@@ -3586,8 +3586,8 @@
     const strong = ranked[0], weak = ranked.length > 1 ? ranked[ranked.length - 1] : null;
     const best = (label, x, cls) => `<div class="mp-best ${cls}"><span>${label}</span><b>${esc(x.side.name)}</b><small>${x.st.pct}% correct</small></div>`;
     const rows = stats.map(({ side, st }) => `<li class="mp-side${st.tried ? '' : ' none'}" data-side="${esc(side.id)}">
-        <span class="mp-side-name">${esc(side.name)}${st.improvement > 0 ? upArrow(st.improvement) : ''}</span>
-        <span class="mp-side-val">${st.tried ? `${st.right}/${st.tried}` : '—'}</span></li>`).join('');
+        <span class="mp-side-name">${esc(side.name)}</span>
+        <span class="mp-side-val">${st.improvement > 0 ? upArrow(st.improvement) : ''}<span class="mp-side-num">${st.tried ? `${st.right}/${st.tried}` : '—'}</span></span></li>`).join('');
     const anim = ui.trDrawn !== 'radar';
     return `<div class="mp-radar-grid">
         <div class="tr-charts${anim ? ' anim' : ''}" data-key="radar">${radarSVG(PROGRESS_SIDES, stats.map((x) => x.st.pct))}</div>
