@@ -242,7 +242,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await click('#mode-exam');
   ok(!(await has('.lang-row')), 'Exam Mode has no Language picker');
   const examIds = await page.$$eval('input[name="exam-id"]', (els) => els.map((e) => e.value));
-  ok(examIds.length === Object.values(P.EXAMS).filter((e) => e.kind === 'mt2').length && examIds.every((id) => P.EXAMS[id] && P.EXAMS[id].kind === 'mt2'), 'the full-exam list holds only the Python midterms (Midterm 2 is the default kind)');
+  ok(examIds.length === Object.values(P.EXAMS).filter((e) => e.kind === 'mt2').length && examIds.every((id) => P.EXAMS[id] && P.EXAMS[id].kind === 'mt2'), 'the default full-exam list holds only the Midterm 2 exams');
   await click('#exam-kind-custom');
   await page.waitForSelector('#pick-list');
   const chips = await page.$$eval('.exam-setup [data-action="xtopic"]', (els) => els.map((e) => ({ id: e.dataset.id, t: e.textContent })));

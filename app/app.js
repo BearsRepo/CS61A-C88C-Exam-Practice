@@ -50,7 +50,7 @@
   const SQL_SOURCES = Object.keys(EXAMS).filter((id) => Object.keys(PROBLEMS).some((pid) => isSql(pid) && PROBLEMS[pid].exam === id));
   const EVERY_QUESTION = ALL_QUESTIONS.concat(GL.QUESTIONS); // id lookups and blank links, both languages
   // Exam Mode: the Python bank, plus the Gleam exam-prep worksheets in topic-based exams only (the "Gleam" chip).
-  // Full past exams stay Python midterms. Gleam lecture examples are Practice Mode only.
+  // Full past exams stay Python (and SQL for finals). Gleam lecture examples are Practice Mode only.
   const isExamPrep = (pid) => isGleam(pid) && GL.SOURCES[GL.PROBLEMS[pid].exam].kind === 'exam-prep';
   const EXAM_QUESTIONS = QUESTIONS.concat(GL_QUESTIONS.filter((q) => isExamPrep(q.problem)));
   const EXAM_PIDS = Object.keys(PROBLEMS).concat(Object.keys(GL.PROBLEMS).filter(isExamPrep));
@@ -82,15 +82,23 @@
   // The exam PDFs don't state a time limit, so exams start from an editable default (labeled as such in the UI):
   // 120 minutes for a midterm, 180 for a final.
   const EXAM_KINDS = [
+    { id: 'mt1', name: 'Midterm 1', minutes: 120 },
     { id: 'mt2', name: 'Midterm 2', minutes: 120 },
     { id: 'final', name: 'Final', minutes: 180 },
   ];
-  const examKindOf = (examId) => (EXAMS[examId] && EXAMS[examId].kind === 'final' ? 'final' : 'mt2');
-  const examsOfKind = (kind) => Object.keys(EXAMS).filter((id) => examKindOf(id) === kind);
+  const examKindOf = (examId) => {
+    const kind = EXAMS[examId] && EXAMS[examId].kind;
+    return EXAM_KINDS.some((x) => x.id === kind) ? kind : 'mt2';
+  };
+  const examsOfKind = (kind) => Object.keys(EXAMS).filter((id) => examKindOf(id) === kind).sort((a, b) => {
+    const year = (id) => Number((EXAMS[id].label.match(/20\d{2}/) || [0])[0]);
+    const season = (id) => EXAMS[id].label.startsWith('Fall') ? 0 : 1;
+    return year(b) - year(a) || season(a) - season(b);
+  });
   const kindMinutes = (kind) => EXAM_KINDS.find((k) => k.id === kind).minutes;
   const EXAM_DEFAULT_MINUTES = kindMinutes('mt2');
   const EXAM_MAX_MINUTES = 300;
-  // examKind: which past exams the Full past exam step lists ('mt2' or 'final'); examId is one of them.
+  // examKind: which past exams the Full past exam step lists; examId is one of them.
   const DEFAULT_EXAM_PREFS = { kind: 'full', examKind: 'mt2', examId: examsOfKind('mt2')[0], topics: [], picked: [], timerOn: true, minutes: EXAM_DEFAULT_MINUTES };
   const STORE_VERSION = 5; // v1: prefs/session/notes/annotations; v2: + exam, attempts, examPrefs; v3: + reviews, frozen grades;
                            // v4: practice notes/annotations move onto the practice session (no longer shared across sessions)
@@ -316,7 +324,7 @@
     }));
   }
   if (!EXAMS[store.examPrefs.examId]) store.examPrefs.examId = DEFAULT_EXAM_PREFS.examId;
-  // Saves from before finals have no examKind: it follows the saved exam (a midterm).
+  // Saves from before exam kinds were selectable infer the kind from their saved exam.
   if (!EXAM_KINDS.some((k) => k.id === store.examPrefs.examKind)) store.examPrefs.examKind = examKindOf(store.examPrefs.examId);
   if (examKindOf(store.examPrefs.examId) !== store.examPrefs.examKind) store.examPrefs.examId = examsOfKind(store.examPrefs.examKind)[0];
   // Set size is any whole number of question groups (up to how many match; see sizeMax). Older saves could hold
@@ -3186,7 +3194,7 @@
         return optRow('checkbox', sec.topicsPref, t.id, t.name, sec.topics.includes(t.id), count ? String(count) : 'soon', !count);
       }).join('')}</div>`).join('')}
       <p class="hint">Numbers are questions (each may have several parts). Leave everything unchecked to include all topics.</p>`;
-    // Python's exams are listed under Midterm 2 and Final, each with its own Select all / Clear.
+    // Python's exams are listed by kind, each with its own Select all / Clear.
     const sourceRows = (sec, list) => `<div class="dd-list">${list.map((e) => optRow('checkbox', sec.sourcesPref, e.id, e.label, sec.sources.includes(e.id))).join('')}</div>`;
     // Other sections (SQL's exams, Gleam's sources) get one Select all / Clear row for the whole list.
     const sourceTools = (sec) => `<div class="dd-tools"><button class="link" data-action="sources-all" data-pref="${sec.sourcesPref}" data-on="1" aria-label="Select all ${esc(sec.name)} ${sec.id === 'gleam' ? 'sources' : 'exams'}">Select all</button><button class="link" data-action="sources-all" data-pref="${sec.sourcesPref}" data-on="" aria-label="Clear ${esc(sec.name)} ${sec.id === 'gleam' ? 'sources' : 'exams'}">Clear</button></div>`;
@@ -3243,7 +3251,7 @@
       <div class="feedback-row"><a class="btn btn-sm btn-home btn-feedback" href="${FEEDBACK_URL}" target="_blank" rel="noopener noreferrer">${icon('msg')}Give Feedback</a><span class="feedback-note">Your feedback can make this platform better!</span></div>
       <div class="notice">No account needed. Your answers, code notes and annotations are saved in <b>this browser on this device</b> and are gone if you clear site data.</div>
       <p class="disclaimer">Privacy: this site uses Cloudflare Web Analytics for aggregate visit counts, without cookies. When you start practicing, Supabase gives this browser an anonymous ID (no name, email or password), and the site records usage summaries under it: which questions you practice, automatic grades and your self-grades, Check counts, solutions opened, Run Code and other feature use, estimated active time and active days. Your answers, code, notes and exam history stay in your browser’s localStorage and are never sent anywhere, unless you choose Python Tutor on a question, which opens pythontutor.com with that question’s code. <a href="privacy.html">Privacy Policy</a></p>
-      <p class="disclaimer">Independent student project, not an official UC Berkeley / CS 61A service. Questions and answers are transcribed from CS 61A Midterm 2 (Fall 2025, Spring 2025, Fall 2024, Spring 2024, Fall 2023, Spring 2023, Fall 2022 and Fall 2021), the Finals of Fall 2025, Spring 2025, Fall 2024, Spring 2024, Fall 2023, Spring 2023, Fall 2022, Fall 2021 and Fall 2020 (including their SQL questions) and, for Gleam, from this semester’s exam-prep worksheets and lecture examples, and credited on each question. Explanations were written for this prototype and are not official.</p>
+      <p class="disclaimer">Independent student project, not an official UC Berkeley / CS 61A service. Questions and answers are transcribed from CS 61A Midterm 1, Midterm 2, and Final exams, and, for Gleam, from this semester’s exam-prep worksheets and lecture examples, and credited on each question. Explanations were written for this prototype and are not official.</p>
     </main>`;
   }
 
@@ -3314,9 +3322,9 @@
       <span class="kind-txt"><b>${title}</b><small>${sub}</small></span>${extra || ''}</label>`;
     let config;
     if (p.kind === 'full') {
-      // Midterm 2 or Final first, then that kind's past exams. Past exams come from semesters without Gleam.
-      config = `<div class="kind-note" role="note"><b>No Gleam questions in this mode.</b> Full past exams are from semesters before Gleam was taught. For Gleam practice, use Practice Mode or a Topic-based exam.</div>
-        <div class="kind-row exam-kind-row" role="radiogroup" aria-label="Midterm 2 or Final">${EXAM_KINDS.map((k) => {
+      // Choose an exam kind first, then one of that kind's past exams.
+      config = `<div class="kind-note" role="note"><b>No Gleam questions in this mode.</b> For Gleam practice, use Practice Mode or a Topic-based exam.</div>
+        <div class="kind-row exam-kind-row" role="radiogroup" aria-label="Exam kind">${EXAM_KINDS.map((k) => {
           const n = examsOfKind(k.id).length;
           return opt('exam-type', 'examKind', k.id, p.examKind === k.id, esc(k.name), `${n} past exam${n === 1 ? '' : 's'}`);
         }).join('')}</div>
@@ -3345,7 +3353,7 @@
         <label><input type="radio" id="exam-timer-on" name="exam-timer" data-xpref="timerOn" value="on" ${p.timerOn ? 'checked' : ''}> Countdown</label>
         <label><input type="number" id="exam-min" min="1" max="${EXAM_MAX_MINUTES}" step="1" value="${esc(p.minutes)}" ${p.timerOn ? '' : 'disabled'} aria-label="Minutes (1 to ${EXAM_MAX_MINUTES})"> min</label>
       </div>
-      ${examMinutesOk(p) ? `<p class="hint">${p.kind === 'full' && p.examKind === 'final' ? `${kindMinutes('final')} minutes is this site's suggested default for a final` : `${EXAM_DEFAULT_MINUTES} minutes is this site's suggested default`}, <b>not</b> an official time limit (the exams' limits aren't recorded here). Use any whole number from 1 to ${EXAM_MAX_MINUTES}. The timer pauses only when you Save &amp; Leave, and the exam is submitted automatically at 0:00.</p>`
+      ${examMinutesOk(p) ? `<p class="hint">${p.kind === 'full' ? `${kindMinutes(p.examKind)} minutes is this site's suggested default for a ${p.examKind === 'final' ? 'final' : 'midterm'}` : `${EXAM_DEFAULT_MINUTES} minutes is this site's suggested default`}, <b>not</b> an official time limit (the exams' limits aren't recorded here). Use any whole number from 1 to ${EXAM_MAX_MINUTES}. The timer pauses only when you Save &amp; Leave, and the exam is submitted automatically at 0:00.</p>`
         : `<p class="err" role="alert">Enter a whole number from 1 to ${EXAM_MAX_MINUTES}.</p>`}`;
     return `<section class="setup-card exam-setup" aria-label="Exam setup">
       <div class="step"><h3><span class="step-n">1</span>Exam type</h3><div class="kind-row" role="radiogroup" aria-label="Exam type">
@@ -4928,7 +4936,7 @@
       case 'topics-all': langView(p).sections.forEach((sec) => { p[sec.topicsPref] = sec.topicList.filter((t) => sec.questions.some((x) => x.topics.includes(t.id))).map((t) => t.id); }); break;
       case 'topics-none': langView(p).sections.forEach((sec) => { p[sec.topicsPref] = []; }); break;
       case 'lang': p.lang = btn.dataset.v; ui.sizeDraft = null; break;
-      case 'sources-kind': { // Exams menu: select or clear every Midterm 2 / Final exam of one language
+      case 'sources-kind': { // Exams menu: select or clear every exam of one kind and language
         const ids = examsOfKind(btn.dataset.kind);
         const pref = btn.dataset.pref;
         p[pref] = btn.dataset.on ? Object.keys(EXAMS).filter((id) => p[pref].includes(id) || ids.includes(id)) : p[pref].filter((id) => !ids.includes(id));
@@ -5200,7 +5208,7 @@
     if (xpref) { // exam setup radios
       const xp = store.examPrefs;
       if (xpref === 'timerOn') xp.timerOn = el.value === 'on';
-      else if (xpref === 'examKind') { // Midterm 2 / Final: pick that kind's first exam and its default time
+      else if (xpref === 'examKind') { // Pick that kind's first exam and its default time
         const was = xp.examKind;
         xp.examKind = el.value;
         if (examKindOf(xp.examId) !== xp.examKind) xp.examId = examsOfKind(xp.examKind)[0];

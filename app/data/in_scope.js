@@ -1,9 +1,10 @@
-// What is in scope for the current exam. Edit this file each semester; questions.js and final_questions.js never change.
+// What is in scope for the current exam. Edit this file each semester; question banks never change.
 //
-// The question bank is past CS 61A Midterm 2 and Final exams. In Fall 2026 the midterms are practice for CS 61A
-// Midterm 3 and C88C Midterm 2, which cover about the same material, and the finals are practice for the final.
+// The question bank contains past CS 61A Midterm 1, Midterm 2 and Final exams. In Fall 2026 the Midterm 2
+// questions are practice for CS 61A Midterm 3 and C88C Midterm 2, which cover about the same material; Midterm 1
+// and Final banks use this semester's topic scope to filter out-of-scope questions.
 //
-// Source for the midterms: Ed post #1237, "Midterm 3 Practice: Past Midterm 2 Exam Index"
+// Source for Midterm 2: Ed post #1237, "Midterm 3 Practice: Past Midterm 2 Exam Index"
 //   https://edstem.org/us/courses/100850/discussion/8416140
 // Out of scope this semester: mutating linked lists and trees, repr / __repr__, orders of growth, nonlocal.
 // Finals: there is no Ed post for the final yet (2026-11-15). The final is expected to be about 2/3 Python and 1/3
@@ -130,6 +131,8 @@ window.CS61A_SCOPE = {
   },
 
   questions: {
+    // Spring 2024 Midterm 1
+    'sp24m1-3a': { status: 'out', reason: 'Orders of growth (not on this semester’s syllabus)', source: 'inferred' },
     // Fall 2025
     'fa25-1c': { status: 'out', reason: 'Orders of growth', source: 'ed' },
     // Spring 2025

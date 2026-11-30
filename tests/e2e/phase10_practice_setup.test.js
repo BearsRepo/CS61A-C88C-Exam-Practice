@@ -129,7 +129,7 @@ const groupsMatching = (exams, diffs, topics) => [...new Set(B.QUESTIONS.filter(
 
   // ── Exam Mode untouched ──
   await seed({ prefs: { mode: 'exam', exams: all, examsKnown: all }, examPrefs: { kind: 'full', examId: 'fa25', topics: [], picked: [], timerOn: false, minutes: 120 } });
-  ok(await page.$$eval('.kind-list .kind-opt', (l) => l.length) === all.filter((e) => B.EXAMS[e].kind === 'mt2').length && !(await page.$('#set-size')), '15. Exam Mode: full exams listed (the midterms, the default kind), no practice set size');
+  ok(await page.$$eval('.kind-list .kind-opt', (l) => l.length) === all.filter((e) => B.EXAMS[e].kind === 'mt2').length && !(await page.$('#set-size')), '15. Exam Mode: Midterm 2s listed by default, no practice set size');
 
   // ── phone width ──
   await page.setViewport({ width: 390, height: 844 });

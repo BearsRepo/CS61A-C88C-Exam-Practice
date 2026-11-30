@@ -1,4 +1,4 @@
-// Question bank for the CS 61A practice prototype.
+// Main question bank for the CS 61A practice prototype.
 //
 // Content source: CS 61A Midterm 2 of Fall 2025, Spring 2025, Fall 2024, Spring 2024, Fall 2023, Spring 2023,
 // Fall 2022 and Fall 2021
@@ -45,7 +45,7 @@ window.CS61A_BANK = (function () {
   // Fall 2025, Spring 2025, Spring 2024 and Fall 2021 total 50 points; Fall 2024, Fall 2023 and Spring 2023 total 45;
   // Fall 2022 prints 45 but its part values sum to 44, because Q6(b) prints 6 points over parts worth 1 + 1 + 2 + 1).
   // Set it to false for a partial transcription; Exam Mode then labels the full exam as incomplete.
-  // kind: 'mt2' or 'final' (finals are in data/final_questions.js); Exam Mode lists full past exams by kind.
+  // kind: 'mt2' (Midterm 1 and Final banks are added by their own data files).
   const EXAMS = {
     fa25: { id: 'fa25', label: 'Fall 2025 Midterm 2', kind: 'mt2', url: 'https://cs61a.org/resources/', complete: true },
     sp25: { id: 'sp25', label: 'Spring 2025 Midterm 2', kind: 'mt2', url: 'https://cs61a.org/resources/', complete: true },

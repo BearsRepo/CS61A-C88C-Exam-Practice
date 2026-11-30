@@ -10,7 +10,9 @@ const vm = require('vm');
 const DATA = path.join(__dirname, '..', 'app', 'data');
 const sandbox = { window: {} };
 vm.createContext(sandbox);
-for (const f of ['questions.js', 'final_questions.js', 'in_scope.js']) vm.runInContext(fs.readFileSync(path.join(DATA, f), 'utf8'), sandbox, { filename: f });
+for (const f of ['questions.js', 'mt1_fa20_fa23.js', 'mt1_spring.js', 'mt1_fa24_fa26_sp25.js', 'final_questions.js', 'in_scope.js']) {
+  vm.runInContext(fs.readFileSync(path.join(DATA, f), 'utf8'), sandbox, { filename: f });
+}
 const { TOPICS, EXAMS, PROBLEMS, QUESTIONS } = sandbox.window.CS61A_BANK;
 const SCOPE = sandbox.window.CS61A_SCOPE;
 

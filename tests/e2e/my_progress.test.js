@@ -55,6 +55,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // ── home: a My Progress button; no history sections in either mode ──
   await seed(null);
+  const fullExamCount = await page.evaluate(() => Object.keys(window.CS61A_BANK.EXAMS).length);
   ok(!(await has('.home-head [data-action="progress"]')), 'no My Progress button in the header any more');
   const card = await page.evaluate(() => {
     const c = document.querySelector('.mp-teaser'), m = document.querySelector('.mode-switch');
@@ -73,8 +74,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await toProgress();
   ok(/My Progress/.test(await text('.progress h1')) && (await text('.mp-sub')) === 'Summary from your practice sets and exams', 'My Progress page: heading and "Summary from your practice sets and exams"');
   const empty = await page.$$eval('.mp-stat b', (b) => b.map((x) => x.textContent));
-  ok(empty[0] === '0/17' && /^0\/\d{3,}$/.test(empty[1]) && empty[2] === '—', `nothing done yet: 0 of the 17 full exams, 0 of all questions, — accuracy (${empty.join(', ')})`);
-  ok(await page.$eval('.mp-stat b small', (s) => parseFloat(getComputedStyle(s).fontSize) < parseFloat(getComputedStyle(s.parentElement).fontSize) * 0.6), 'the total ("/17") is about half the size of the number');
+  ok(empty[0] === `0/${fullExamCount}` && /^0\/\d{3,}$/.test(empty[1]) && empty[2] === '—', `nothing done yet: 0 of ${fullExamCount} full exams, 0 of all questions, — accuracy (${empty.join(', ')})`);
+  ok(await page.$eval('.mp-stat b small', (s) => parseFloat(getComputedStyle(s).fontSize) < parseFloat(getComputedStyle(s.parentElement).fontSize) * 0.6) &&
+    (await page.$eval('.mp-stat b small', (s) => s.textContent)) === `/${fullExamCount}`, 'the dynamic full-exam total is about half the size of the number');
   ok(/Nothing here yet/.test(await text('#mh-h ~ .mp-empty, .mp-card:nth-of-type(2) .mp-empty')) && !(await has('.mh-filter')), 'empty My History: a hint and no Filter button');
   ok(/Answer questions in Practice or Exam Mode/.test(await text('#tr-sec .mp-empty')), 'empty Topics to Review: a hint');
   await toHome();
@@ -207,7 +209,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // questions with an answered part in the Completed exams (A1 skipped its A+ part; A2 is Incomplete, so it is left out)
   const problems = new Set(plan.ids.map((id) => plan.problemOf[id]).concat(plan.p3problem));
   const stats = await page.$$eval('.mp-stat b', (b) => b.map((x) => x.textContent));
-  ok(stats[0] === '1/17', `Full Exams Completed: full exams with every part answered (A+ excepted), out of all 17: ${stats[0]}`);
+  ok(stats[0] === `1/${fullExamCount}`, `Full Exams Completed: full exams with every part answered (A+ excepted), out of all ${fullExamCount}: ${stats[0]}`);
   ok(stats[1].split('/')[0] === String(problems.size), `Questions Practiced: every submitted exam (the Incomplete retake too), each question once (${stats[1]}, expected ${problems.size})`);
   ok(stats[2] === '33%', `Automatic Accuracy: each part's first try (the retake that got Q1 right comes later, so Q1 stays wrong; unchecked practice is left out): ${stats[2]}`);
   R = await cards();
@@ -288,7 +290,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await seed({ version: 5, prefs: { mode: 'practice' }, attempts: [A1, A2, A3, A4] });
   await toProgress();
   const stats2 = await page.$$eval('.mp-stat b', (b) => b.map((x) => x.textContent));
-  ok(stats2[0] === '1/17' && stats2[1] === stats[1] && stats2[2] === '33%', `a Completed retake of the same exam: still 1 of 17 full exams, questions still counted once (${stats2[1]}), accuracy keeps each part's first try (${stats2[2]})`);
+  ok(stats2[0] === `1/${fullExamCount}` && stats2[1] === stats[1] && stats2[2] === '33%', `a Completed retake of the same exam: still 1 of ${fullExamCount} full exams, questions still counted once (${stats2[1]}), accuracy keeps each part's first try (${stats2[2]})`);
 
   // ── phone width: no sideways scroll ──
   await toProgress();

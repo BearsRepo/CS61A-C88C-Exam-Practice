@@ -1,6 +1,6 @@
-// Past finals and SQL: the Midterm 2 / Final choice for full past exams (with the no-Gleam notice and the final's
+// Past finals and SQL: the Midterm 1 / Midterm 2 / Final choice for full past exams (with the no-Gleam notice and final's
 // default time), out-of-scope final questions left out, the SQL language in Practice Mode (never mixed into Python),
-// the SQL exam chip, Run Code for SQL with its verified tests, and the scrolling Exams menu with Midterm 2 / Final
+// the SQL exam chip, Run Code for SQL with its verified tests, and the scrolling Exams menu grouped by exam kind
 // groups.
 const puppeteer = require('puppeteer-core');
 const { APP_URL, CHROME, skipTour } = require('./config');
@@ -58,13 +58,14 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const isSql = (pid) => B.PROBLEMS[pid].lang === 'sql';
   const finals = Object.keys(B.EXAMS).filter((id) => B.EXAMS[id].kind === 'final');
   const mids = Object.keys(B.EXAMS).filter((id) => B.EXAMS[id].kind === 'mt2');
-  ok(finals[0] === 'fa25f' && finals[1] === 'sp25f' && finals.length >= 2 && mids.length === 8, `the bank has ${mids.length} midterms and the finals ${finals.join(', ')}`);
+  const mt1s = Object.keys(B.EXAMS).filter((id) => B.EXAMS[id].kind === 'mt1');
+  ok(finals[0] === 'fa25f' && finals[1] === 'sp25f' && finals.length >= 2 && mids.length === 8 && mt1s.length === 12, `the bank has ${mt1s.length} Midterm 1s, ${mids.length} Midterm 2s and the finals ${finals.join(', ')}`);
 
   // ── Practice: Exams menu ──
   await fresh();
   await click('[data-action="menu"][data-id="exams"]');
   const subs = await page.$$eval('.dd-panel .dd-sub-name', (e) => e.map((x) => x.textContent));
-  ok(subs.join() === 'Midterm 2,Final', `the Exams menu groups exams under Midterm 2 and Final (${subs.join(', ')})`);
+  ok(subs.join() === 'Midterm 1,Midterm 2,Final', `the Exams menu groups exams by kind (${subs.join(', ')})`);
   ok((await text('[data-id="exams"] .dd-val')) === 'All exams', 'all exams are selected by default ("All exams")');
   const panel = await page.$eval('.dd-panel', (p) => ({ ovf: getComputedStyle(p).overflowY, max: getComputedStyle(p).maxHeight, sh: p.scrollHeight, ch: p.clientHeight }));
   ok(panel.ovf === 'auto' && panel.max !== 'none' && panel.sh > panel.ch, `the Exams menu has a max height and scrolls (${panel.ch}px shown of ${panel.sh}px)`);
@@ -76,11 +77,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok(!(await st()).prefs.exams.includes('sp25f'), 'unchecking Spring 2025 Final removes it');
   await page.click('[data-action="sources-kind"][data-kind="final"][data-on=""]'); await wait(120);
   let P = (await st()).prefs;
-  ok(finals.every((id) => !P.exams.includes(id)) && mids.every((id) => P.exams.includes(id)), 'Final → Clear unchecks every final and keeps the midterms');
+  ok(finals.every((id) => !P.exams.includes(id)) && mids.every((id) => P.exams.includes(id)) && mt1s.every((id) => P.exams.includes(id)), 'Final → Clear unchecks every final and keeps both midterm kinds');
   await page.click('[data-action="sources-kind"][data-kind="final"][data-on="1"]'); await wait(120);
   await page.click('[data-action="sources-kind"][data-kind="mt2"][data-on=""]'); await wait(120);
   P = (await st()).prefs;
-  ok(finals.every((id) => P.exams.includes(id)) && mids.every((id) => !P.exams.includes(id)), 'Final → Select all and Midterm 2 → Clear leave only the finals');
+  ok(finals.every((id) => P.exams.includes(id)) && mids.every((id) => !P.exams.includes(id)) && mt1s.every((id) => P.exams.includes(id)), 'Final → Select all and Midterm 2 → Clear preserve Midterm 1 sources');
   await click('[data-action="menu"][data-id="exams"]');
   await page.$eval('#set-size', (i) => { i.value = '200'; i.dispatchEvent(new Event('change', { bubbles: true })); }); await wait(100);
   await click('[data-action="start"]'); await page.waitForSelector('#problem-article');
