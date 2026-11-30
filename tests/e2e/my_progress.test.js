@@ -61,11 +61,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     if (!c || !m) return null;
     const a = c.getBoundingClientRect(), b = m.getBoundingClientRect();
     return { tag: c.tagName, action: c.dataset.action, above: a.bottom <= b.top, wide: Math.abs(a.width - b.width) < 2, tall: a.height > b.height, rings: c.querySelectorAll('.ring').length,
-      done: c.querySelector('.ring-done .ring-mid b').textContent, acc: c.querySelector('.ring-pct .ring-mid b').textContent, cap: c.querySelector('.ring-done figcaption').textContent };
+      acc: c.querySelector('.ring-pct .ring-mid b').textContent, imp: (c.querySelector('.mp-teaser-imp') || {}).textContent || '', totals: /\/\d/.test(c.textContent) };
   });
   ok(card && card.tag === 'BUTTON' && card.action === 'progress', 'a My Progress card on the home page; the whole card is one button');
   ok(card && card.above && card.wide && card.tall, `it sits right above Practice Mode / Exam Mode, as wide as both, and taller (${JSON.stringify(card && { above: card.above, wide: card.wide, tall: card.tall })})`);
-  ok(card && card.rings === 2 && card.done === '0%' && card.acc === '—' && card.cap.startsWith("0/") && card.cap.endsWith(" done"), `it shows questions done (${card && card.done}, ${card && card.cap}) and accuracy (${card && card.acc}) as rings`);
+  ok(card && card.rings === 1 && card.acc === '—' && /Improvement/.test(card.imp) && /—/.test(card.imp) && !card.totals, `it shows accuracy (${card && card.acc}) and improvement (${card && card.imp.replace(/\s+/g, ' ').trim()}), with no "out of" totals`);
   ok(!(await has('.history')) && !(await has('.practice-history')), 'Practice Mode: no history at the bottom of the home page');
   await click('#mode-exam');
   ok(!(await has('.history')) && !(await has('.hist-row')), 'Exam Mode: no Exam history at the bottom of the home page');
@@ -73,8 +73,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await toProgress();
   ok(/My Progress/.test(await text('.progress h1')) && (await text('.mp-sub')) === 'Summary from your practice sets and exams', 'My Progress page: heading and "Summary from your practice sets and exams"');
   const empty = await page.$$eval('.mp-stat b', (b) => b.map((x) => x.textContent));
-  ok(empty[0] === '0/17' && /^0\/\d{3,}$/.test(empty[1]) && empty[2] === '—', `nothing done yet: 0 of the 17 full exams, 0 of all questions, — accuracy (${empty.join(', ')})`);
-  ok(await page.$eval('.mp-stat b small', (s) => parseFloat(getComputedStyle(s).fontSize) < parseFloat(getComputedStyle(s.parentElement).fontSize) * 0.6), 'the total ("/17") is about half the size of the number');
+  ok(empty.join() === '0,0,—', `nothing done yet: 0 full exams, 0 questions, — accuracy, as plain counts with no totals (${empty.join(', ')})`);
   ok(/Nothing here yet/.test(await text('#mh-h ~ .mp-empty, .mp-card:nth-of-type(2) .mp-empty')) && !(await has('.mh-filter')), 'empty My History: a hint and no Filter button');
   ok(/Answer questions in Practice or Exam Mode/.test(await text('#tr-sec .mp-empty')), 'empty Topics to Review: a hint');
   await toHome();
@@ -207,7 +206,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // questions with an answered part in the Completed exams (A1 skipped its A+ part; A2 is Incomplete, so it is left out)
   const problems = new Set(plan.ids.map((id) => plan.problemOf[id]).concat(plan.p3problem));
   const stats = await page.$$eval('.mp-stat b', (b) => b.map((x) => x.textContent));
-  ok(stats[0] === '1/17', `Full Exams Completed: full exams with every part answered (A+ excepted), out of all 17: ${stats[0]}`);
+  ok(stats[0] === '1', `Full Exams Completed: full exams with every part answered (A+ excepted): ${stats[0]}`);
   ok(stats[1].split('/')[0] === String(problems.size), `Questions Practiced: every submitted exam (the Incomplete retake too), each question once (${stats[1]}, expected ${problems.size})`);
   ok(stats[2] === '33%', `Automatic Accuracy: each part's first try (the retake that got Q1 right comes later, so Q1 stays wrong; unchecked practice is left out): ${stats[2]}`);
   R = await cards();
@@ -288,7 +287,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await seed({ version: 5, prefs: { mode: 'practice' }, attempts: [A1, A2, A3, A4] });
   await toProgress();
   const stats2 = await page.$$eval('.mp-stat b', (b) => b.map((x) => x.textContent));
-  ok(stats2[0] === '1/17' && stats2[1] === stats[1] && stats2[2] === '33%', `a Completed retake of the same exam: still 1 of 17 full exams, questions still counted once (${stats2[1]}), accuracy keeps each part's first try (${stats2[2]})`);
+  ok(stats2[0] === '1' && stats2[1] === stats[1] && stats2[2] === '33%', `a Completed retake of the same exam: still 1 full exam (the same exam counts once), questions still counted once (${stats2[1]}), accuracy keeps each part's first try (${stats2[2]})`);
 
   // ── phone width: no sideways scroll ──
   await toProgress();
