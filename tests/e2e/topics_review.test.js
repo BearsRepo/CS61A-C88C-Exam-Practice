@@ -84,14 +84,14 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     nums: [...document.querySelectorAll('.rd text')].filter((t) => /[0-9]/.test(t.textContent)).length,
     fill: getComputedStyle(document.querySelector('.rd-area')).fill,
     left: document.querySelector('.tr-charts').getBoundingClientRect().right <= document.querySelector('.mp-side-panel').getBoundingClientRect().left + 1,
-    aboveStats: document.querySelector('.rd').getBoundingClientRect().bottom <= document.querySelector('.mp-stats').getBoundingClientRect().top,
+    belowStats: document.querySelector('.mp-stats').getBoundingClientRect().bottom <= document.querySelector('.mp-radar-grid').getBoundingClientRect().top,
   }));
   const pyCount = await page.evaluate(() => window.CS61A_BANK.TOPICS.filter((t) => !t.lang && !['efficiency', 'async', 'scheme'].includes(t.id)).length);
   ok(radar.labels.length === pyCount + 2 && radar.labels.slice(-2).join() === 'Gleam,SQL' && radar.labels.includes('Trees'), `one side per Python topic plus one for Gleam and one for SQL (${radar.labels.length}: ${radar.labels.join(', ')})`);
   ok(radar.nums === 0, 'no numbers on the radar');
   ok(radar.grey.includes('Gleam') && radar.grey.includes('SQL') && !radar.grey.includes('Trees'), `topics not tried yet are greyed out (${radar.grey.join(', ')})`);
   ok(/rgba\(74, 114, 201, 0\.3/.test(radar.fill), `a filled blue area (${radar.fill})`);
-  ok(radar.left && radar.aboveStats, 'the radar is on the left, above the three boxes');
+  ok(radar.left && radar.belowStats, 'the three boxes come first; the radar is below them, on the left');
 
   // ── beside it: strongest / weakest, and each topic's correctness with improvement arrows ──
   let S = await sides();

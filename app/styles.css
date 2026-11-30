@@ -657,7 +657,7 @@ kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line-st
 .mp-topic-name { font-size: 15.5px; }
 .mp-topic-n { font-size: 13.5px; color: var(--muted); white-space: nowrap; }
 /* My Progress: radar of every topic (left), strongest / weakest and each topic's correctness (right) */
-.mp-radar-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; align-items: start; margin: 6px 0 14px; }
+.mp-radar-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; align-items: start; margin: 22px 0 4px; }
 .tr-charts { min-width: 0; }
 .rd { display: block; width: 100%; height: auto; overflow: visible; }
 .rd-grid { fill: none; stroke: #d9dde3; stroke-width: 1; }

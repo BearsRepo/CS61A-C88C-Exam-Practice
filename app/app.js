@@ -3692,13 +3692,13 @@
       <section class="mp-card" aria-labelledby="mp-h">
         <h1 id="mp-h" class="mp-h1">My Progress</h1>
         <p class="hint mp-sub">Summary from your practice sets and exams</p>
-        ${progressRadarHTML(ev)}
         <div class="mp-stats">
           ${stat(st.fullCompleted, 'Full Exams Completed')}
           ${stat(st.questions, 'Questions Practiced')}
           ${stat(st.accuracy === null ? '—' : `${st.accuracy}%`, 'Automatic Accuracy')}
         </div>
         ${st.any ? '' : '<p class="hint">Check answers in Practice Mode or complete an exam to see your numbers here.</p>'}
+        ${progressRadarHTML(ev)}
       </section>
       <section class="mp-card" aria-labelledby="mh-h">
         <div class="mp-head"><h2 id="mh-h">My History</h2>${items.length ? historyFilterHTML(items) : ''}</div>
