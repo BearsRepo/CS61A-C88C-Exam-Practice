@@ -1,0 +1,857 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "fa23",
+    "label": "Fall 2023 Midterm 2",
+    "kind": "mt2",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "topics": [
+    {
+      "id": "fundamentals",
+      "name": "Python Fundamentals",
+      "blurb": "Expressions, control, dictionaries"
+    },
+    {
+      "id": "hof",
+      "name": "Higher-Order Functions",
+      "blurb": "Lambdas, functions as values, key="
+    },
+    {
+      "id": "env",
+      "name": "Environment Diagrams",
+      "blurb": "Frames, bindings, what gets printed"
+    },
+    {
+      "id": "recursion",
+      "name": "Recursion",
+      "blurb": "Base cases, tree recursion, counting"
+    },
+    {
+      "id": "lists",
+      "name": "Lists & Mutation",
+      "blurb": "Comprehensions, aliasing, append/extend"
+    },
+    {
+      "id": "links",
+      "name": "Linked Lists",
+      "blurb": "The Link class"
+    },
+    {
+      "id": "trees",
+      "name": "Trees",
+      "blurb": "The Tree class, depth, labels"
+    },
+    {
+      "id": "iterators",
+      "name": "Iterators",
+      "blurb": "iter, next, map, filter"
+    },
+    {
+      "id": "generators",
+      "name": "Generators",
+      "blurb": "yield, yield from"
+    },
+    {
+      "id": "oop",
+      "name": "OOP",
+      "blurb": "Classes, inheritance, attributes"
+    },
+    {
+      "id": "efficiency",
+      "name": "Efficiency",
+      "blurb": "Order of growth"
+    },
+    {
+      "id": "async",
+      "name": "Async",
+      "blurb": "Coroutines, async / await"
+    },
+    {
+      "id": "scheme",
+      "name": "Scheme",
+      "blurb": "Scheme procedures, lists and macros"
+    },
+    {
+      "id": "sql-joins",
+      "name": "Joins",
+      "blurb": "JOIN, self-joins, WHERE",
+      "lang": "sql"
+    },
+    {
+      "id": "sql-agg",
+      "name": "Aggregation",
+      "blurb": "GROUP BY, HAVING, COUNT, ORDER BY",
+      "lang": "sql"
+    }
+  ],
+  "bubble_note": "For questions with circular bubbles, select exactly one choice. For questions with square checkboxes, you may select multiple choices.",
+  "problems": {
+    "fa23-1": {
+      "exam": "fa23",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 4,
+      "intro": "Assume the following code has been executed.",
+      "code": "s = range(3, 7)\nt = iter(s)\nu = map(lambda x: 2 * x, t)\nv = [next(t), next(t)]      # This line does not cause an error",
+      "outro": "Choose the output **displayed by the interactive Python interpreter** when each expression below is evaluated or *Error* if an error occurs. These expressions are evaluated **in order** and the value of later expressions may be affected by evaluating previous expressions."
+    },
+    "fa23-2": {
+      "exam": "fa23",
+      "number": "2",
+      "title": "Making a List, Checking it Twice",
+      "points": 6,
+      "intro": "Complete the environment diagram below and then answer the questions that follow. There is one question for each labeled blank in the diagram. The blanks with no labels have no questions associated with them and are not scored. **Some blanks may be empty or unused. If a blank contains an arrow to a function, write the function as it would appear in the diagram. Do not add frames for calls to built-in functions.**\n\n**Reminder**: `list(s)` creates a new list with the same elements as `s`; `s.pop()` removes and returns the last element of `s`.",
+      "figure": {
+        "src": "assets/fa23-mt2-q2.png",
+        "width": 557,
+        "height": 281,
+        "alt": "From the exam: the code and an environment diagram to complete. The Global frame binds push to func push(t, x) [parent=Global] and pull to func pull() [parent=Global], and has empty boxes for s and t. Frame f1: pull [parent=Global] has empty boxes for s and for its Return value, and a box for u labeled (a). Frame f2: push [parent=Global] has empty boxes for t, x and s, and Return value None.",
+        "slots": [
+          [
+            263,
+            60,
+            33
+          ],
+          [
+            263,
+            80,
+            33
+          ],
+          [
+            263,
+            121,
+            33
+          ],
+          [
+            263,
+            142,
+            33
+          ],
+          [
+            263,
+            162,
+            33
+          ],
+          [
+            263,
+            204,
+            33
+          ],
+          [
+            263,
+            225,
+            33
+          ],
+          [
+            263,
+            248,
+            33
+          ]
+        ]
+      },
+      "code": "def push(t, x):\n    s = list(t)\n    s[1].append(x)\n\ndef pull():\n    s = list(t)\n    u = s.pop()\n    return u[1][0]\n\ns = [7, [8, 9]]\nt = [6, s]\n\npush(s, pull())\nprint(t)"
+    },
+    "fa23-3": {
+      "exam": "fa23",
+      "number": "3",
+      "title": "24-Hour Library",
+      "points": 6,
+      "intro": "Anyone can check out a book from a library and then bring that book back. Implement the `Library` and `Book` classes. A `Library` takes a list of unique strings called `titles` and constructs a `books` dictionary that has strings as keys and `Book` objects as values. Its `checkout` method takes a string `title` and returns the corresponding `Book` object if that `title` is not checked out, or prints a message. After `bring_back` is invoked on that book, it can be checked out again.",
+      "code": "class Library:\n    \"\"\"A library with one copy of each title that can be checked out.\n\n    >>> cs = Library(['Composing Programs', 'Python Docs', 'Berkeley Academic Guide'])\n    >>> bs = [cs.checkout('Composing Programs'), cs.checkout('Python Docs')]\n    >>> cs.checkout('Composing Programs')        # This time, no Book is returned\n    Composing Programs is checked out\n    >>> bs[0].bring_back()\n    >>> cs.checkout('Composing Programs').title  # This time, a Book is returned\n    'Composing Programs'\n    \"\"\"\n    def __init__(self, titles):\n        self.books = {t: Book(t, ⟦a⟧) for t in titles}\n        self.out = []  # A list of Book objects\n\n    def checkout(self, title):\n        assert title in self.books, title + \" isn't in this library's collection\"\n        book = ⟦b⟧\n        if book not in self.out:\n            ⟦c⟧\n            return book\n        else:\n            print(book, 'is checked out')\n\nclass Book:\n    def __init__(self, title, library):\n        self.title = title      # a string\n        self.library = library  # a Library object\n\n    def bring_back(self):\n        ⟦d⟧.remove(⟦e⟧)\n\n    def __str__(self):\n        return ⟦f⟧"
+    },
+    "fa23-4a": {
+      "exam": "fa23",
+      "number": "4(a)",
+      "title": "A Perfect Question — fit",
+      "points": 7,
+      "intro": "**Definition.** A *perfect square* is `k*k` for some integer `k`.\n\nImplement `fit`, which takes **positive** integers `total` and `n`. It returns `True` or `False` indicating whether there are `n` **positive** perfect squares that sum to `total`. The perfect squares need not be unique.",
+      "code": "def fit(total, n):\n    \"\"\"Return whether there are n positive perfect squares that sums to total.\n\n    >>> [fit(4, 1), fit(4, 2), fit(4, 3), fit(4, 4)]  # 1*(2*2) for n=1; 4*(1*1) for n=4\n    [True, False, False, True]\n    >>> [fit(12, n) for n in range(3, 8)]  # 3*(2*2), 3*(1*1)+3*3, 4*(1*1)+2*(2*2)\n    [True, True, False, True, False]\n    >>> [fit(32, 2), fit(32, 3), fit(32, 4), fit(32, 5)] # 2*(4*4), 3*(1*1)+2*2+5*5\n    [True, False, False, True]\n    \"\"\"\n    def f(total, n, k):\n\n        if ⟦a⟧:\n            return True\n\n        elif ⟦b⟧:\n            return False\n        else:\n            return ⟦c⟧\n\n    return f(total, n, 1)"
+    },
+    "fa23-4b": {
+      "exam": "fa23",
+      "number": "4(b)",
+      "title": "A Perfect Question — squares",
+      "points": 9,
+      "intro": "**Definition.** A *perfect square* is `k*k` for some integer `k`.\n\nImplement the generator function `squares`, which takes **positive** integers `total` and `k`. It yields all lists of perfect squares greater or equal to `k*k` that sum to `total`. Each list is in non-increasing order (large to small).",
+      "code": "def squares(total, k):\n    \"\"\"Yield the ways in which perfect squares greater or equal to k*k sum to total.\n\n    >>> list(squares(10, 1))  # All lists of perfect squares that sum to 10\n    [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [4, 1, 1, 1, 1, 1, 1], [4, 4, 1, 1], [9, 1]]\n    >>> list(squares(20, 2))  # Only use perfect squares greater or equal to 4 (2*2).\n    [[4, 4, 4, 4, 4], [16, 4]]\n    \"\"\"\n    assert total > 0 and k > 0\n    if total == k * k:\n\n        yield ⟦d⟧\n    elif total > k * k:\n\n        for s in ⟦e⟧:\n\n            yield ⟦f⟧\n        yield from squares(total, k + 1)"
+    },
+    "fa23-5": {
+      "exam": "fa23",
+      "number": "5",
+      "title": "Only Paths",
+      "points": 7,
+      "intro": "Implement `only_paths`, which takes a Tree of numbers `t` and a number `n`. It returns a new Tree with only the nodes of `t` on a path from the root to a leaf with labels that sum to `n`, or `None` if no path sums to `n`. Do not mutate `t`.\n\nThe Tree class appears on the midterm 2 study guide. Here is an illustration of the doctest examples involving `t`.",
+      "illustration": {
+        "src": "assets/fa23-mt2-q5.png",
+        "width": 541,
+        "height": 80,
+        "alt": "From the exam: three trees drawn as boxes. t: root 3 with branches 4 and 1; 1 has branches 3 (with branch 2), 2 (with branch 1), 5 and 3. only_paths(t, 7): root 3 with branches 4 and 1; 1 has branches 2 (with branch 1) and 3. only_paths(t, 9): root 3 with branch 1; 1 has branches 3 (with branch 2) and 5."
+      },
+      "code": "def only_paths(t, n):\n    \"\"\"Return a Tree with only the nodes of t along paths from the root to a leaf of t\n    for which the node labels of the path sum to n. If no paths sum to n, return None.\n\n    >>> print(only_paths(Tree(5, [Tree(2), Tree(1, [Tree(2)]), Tree(1, [Tree(1)])]), 7))\n    5\n      2\n      1\n        1\n    >>> t = Tree(3, [Tree(4), Tree(1, [Tree(3, [Tree(2)]), Tree(2, [Tree(1)]), Tree(5), Tree(3)])])\n    >>> print(only_paths(t, 7))\n    3\n      4\n      1\n        2\n          1\n        3\n    >>> print(only_paths(t, 9))\n    3\n      1\n        3\n          2\n        5\n    >>> print(only_paths(t, 3))\n    None\n    \"\"\"\n    if ⟦a⟧:\n\n        return t\n\n    new_branches = [⟦b⟧ for b in t.branches]\n\n    if ⟦c⟧(new_branches):\n\n        return Tree(t.label, [b for b in new_branches if ⟦d⟧])"
+    },
+    "fa23-5aplus": {
+      "exam": "fa23",
+      "number": "5(e)",
+      "title": "Only Paths — A+ question",
+      "points": 0,
+      "intro": "**This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+. Finish the rest of the exam first!** Fill in the blank to implement `only_long_paths`, which takes a Tree of numbers `t` and a number `n`. It returns a new Tree containing only the nodes of `t` that lie on a path from the root to a leaf for which the sum of the labels **plus the length of the path** is `n`. Do not mutate `t`. You may not write `and`, `or`, `if`, `[` or `]`. Assume `only_paths` is implemented correctly.",
+      "code": "only_paths = ⟦A+⟧\n\ndef only_long_paths(t, n):\n    \"\"\"Return a Tree with only the nodes of t along paths from the root to a leaf of t\n    for which the sum of node labels plus the length of the path is n.\n\n    >>> example = Tree(5, [Tree(3), Tree(1, [Tree(2)]), Tree(1, [Tree(1)])])\n    >>> only_long_paths(example, 10)  # Result has paths 5-3 (length 2) and 5-1-1 (length 3)\n    Tree(5, [Tree(3), Tree(1, [Tree(1)])])\n    \"\"\"\n    return only_paths(t, n)"
+    },
+    "fa23-6": {
+      "exam": "fa23",
+      "number": "6",
+      "title": "After Party",
+      "points": 6,
+      "intro": "Implement `after`, which takes a linked list `s` and values `a` and `b`. It returns whether an element of `s` equal to `b` appears after an element of `s` equal to `a`. The `Link` class appears on the Midterm 2 study guide.",
+      "code": "def after(s, a, b):\n    \"\"\"Return whether b comes after a in linked list s.\n\n    >>> t = Link(3, Link(6, Link(5, Link(4))))\n    >>> after(t, 6, 4)\n    True\n    >>> after(t, 4, 6)\n    False\n    >>> after(t, 6, 6)\n    False\n    \"\"\"\n    def find(s, n, f):\n\n        if s == Link.empty:\n\n            return ⟦a⟧\n\n        elif s.first == n:\n            return f(s.rest)\n        else:\n            return find(s.rest, n, f)\n\n    return find(s, a, lambda rest: ⟦b⟧)"
+    }
+  },
+  "questions": [
+    {
+      "id": "fa23-1a",
+      "problem": "fa23-1",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "iterators",
+        "lists"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "`[-k for k in v if k in s]`",
+      "choices": [
+        "[]",
+        "[3, 4]",
+        "[-3, -4]",
+        "Error"
+      ]
+    },
+    {
+      "id": "fa23-1b",
+      "problem": "fa23-1",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "iterators",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "`tuple(u)`",
+      "choices": [
+        "(3, 4, 5, 6)",
+        "(3, 4, 5, 6, 7)",
+        "(6, 8, 10, 12)",
+        "(6, 8, 10, 12, 14)",
+        "(10, 12)",
+        "(10, 12, 14)",
+        "Error"
+      ]
+    },
+    {
+      "id": "fa23-1c",
+      "problem": "fa23-1",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "iterators"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "`next(t)`",
+      "choices": [
+        "3",
+        "5",
+        "range(3, 7)",
+        "range(5, 7)",
+        "Error"
+      ]
+    },
+    {
+      "id": "fa23-1d",
+      "problem": "fa23-1",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "iterators"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "`next(iter(s)) + next(iter(s))`",
+      "choices": [
+        "6",
+        "7",
+        "10",
+        "11",
+        "Error"
+      ]
+    },
+    {
+      "id": "fa23-2a",
+      "problem": "fa23-2",
+      "label": "(a)",
+      "points": 3,
+      "topics": [
+        "env",
+        "lists"
+      ],
+      "difficulty": "hard",
+      "type": "multi_select",
+      "prompt": "What value fills blank (a)? Select **all** that apply.",
+      "choices": [
+        "None",
+        "A list",
+        "A number",
+        "The object bound to global s",
+        "The object bound to global t",
+        "The same object that s[0] would evaluate to in the global frame",
+        "The same object that s[1] would evaluate to in the global frame",
+        "The same object that t[0] would evaluate to in the global frame",
+        "The same object that t[1] would evaluate to in the global frame"
+      ]
+    },
+    {
+      "id": "fa23-2b",
+      "problem": "fa23-2",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "env",
+        "lists"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "What would be printed by the expression `print(t)` at the end?"
+    },
+    {
+      "id": "fa23-3a",
+      "problem": "fa23-3",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "self",
+        "self.books",
+        "Library",
+        "Library()",
+        "Library(titles)"
+      ]
+    },
+    {
+      "id": "fa23-3b",
+      "problem": "fa23-3",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "oop",
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa23-3c",
+      "problem": "fa23-3",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "oop",
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "out.append(book)",
+        "out.extend(book)",
+        "Library.append(book)",
+        "Library.extend(book)",
+        "self.out.append(book)",
+        "self.out.extend(book)"
+      ]
+    },
+    {
+      "id": "fa23-3d",
+      "problem": "fa23-3",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "self.",
+        "self.out",
+        "library",
+        "library.out",
+        "self.library.out"
+      ]
+    },
+    {
+      "id": "fa23-3e",
+      "problem": "fa23-3",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (e).",
+      "choices": [
+        "self",
+        "title",
+        "library",
+        "self.title",
+        "self.library"
+      ]
+    },
+    {
+      "id": "fa23-3f",
+      "problem": "fa23-3",
+      "label": "(f)",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (f).",
+      "choices": [
+        "self",
+        "title",
+        "self.title",
+        "repr(self)",
+        "repr(title)",
+        "repr(self.title)"
+      ]
+    },
+    {
+      "id": "fa23-4a",
+      "problem": "fa23-4a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "a",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Select **all** of the options that could fill blank (a).",
+      "choices": [
+        "total == 0",
+        "n == k",
+        "total == 0 and n == 0",
+        "total == k * k",
+        "total == k * k and n == 1",
+        "total == n * k * k"
+      ]
+    },
+    {
+      "id": "fa23-4b",
+      "problem": "fa23-4a",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa23-4c",
+      "problem": "fa23-4a",
+      "label": "iii.",
+      "points": 3,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c) with an expression of the form `f(___, ___, ___) ___ f(___, ___, ___)`."
+    },
+    {
+      "id": "fa23-4d",
+      "problem": "fa23-4b",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "generators",
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "fa23-4e",
+      "problem": "fa23-4b",
+      "label": "ii.",
+      "points": 3,
+      "topics": [
+        "generators",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "fa23-4f",
+      "problem": "fa23-4b",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "generators",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Select **all** of the options that could fill in blank (f).",
+      "choices": [
+        "s + k*k",
+        "s.append(k*k)",
+        "s + [k*k]",
+        "[s] + [k*k]"
+      ]
+    },
+    {
+      "id": "fa23-4b-iv",
+      "problem": "fa23-4b",
+      "label": "iv.",
+      "points": 3,
+      "topics": [
+        "generators",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "Write an expression containing `a` that evaluates to the **shortest** list of perfect squares that sum to an integer `a`. For example, if `a = 32`, your expression should evaluate to `[16, 16]` (not `[25, 4, 1, 1, 1]`). If there are two or more such lists that are both shortest, it can evaluate to any of them. Assume `squares` is implemented correctly."
+    },
+    {
+      "id": "fa23-5a",
+      "problem": "fa23-5",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa23-5b",
+      "problem": "fa23-5",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "trees",
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "hard",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa23-5c",
+      "problem": "fa23-5",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "trees",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "all",
+        "any",
+        "has",
+        "only_paths"
+      ]
+    },
+    {
+      "id": "fa23-5d",
+      "problem": "fa23-5",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "trees",
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "only_paths(b, n)",
+        "b.label == n",
+        "b.label != n",
+        "b is None",
+        "b is not None"
+      ]
+    },
+    {
+      "id": "fa23-5aplus",
+      "problem": "fa23-5aplus",
+      "label": "(e)",
+      "points": 0,
+      "topics": [
+        "hof",
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "A+",
+      "type": "code",
+      "prompt": "Fill in the blank."
+    },
+    {
+      "id": "fa23-6a",
+      "problem": "fa23-6",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "links",
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "n",
+        "True",
+        "False",
+        "a < b",
+        "f(Link.empty)"
+      ]
+    },
+    {
+      "id": "fa23-6b",
+      "problem": "fa23-6",
+      "label": "(b)",
+      "points": 4,
+      "topics": [
+        "links",
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b). **You may not use `or`, `and`, `if`, `[`, or `]`.**"
+    },
+    {
+      "id": "fa23-6c",
+      "problem": "fa23-6",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "efficiency"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What is the order of growth of the run time of an efficient implementation of `after` in terms of the length of `s`? Here, *efficient* means that you have filled in the blanks to give the function the fastest order of growth.",
+      "choices": [
+        "Constant",
+        "Logarithmic",
+        "Linear",
+        "Quadratic",
+        "Exponential"
+      ]
+    }
+  ],
+  "answer_key": {
+    "fa23-1a": {
+      "correct": 2,
+      "explanation": "`v` took the first two values from `t`, 3 and 4. Both are in `range(3, 7)`, so the comprehension negates them."
+    },
+    "fa23-1b": {
+      "correct": 4,
+      "explanation": "`map` is lazy and shares the iterator `t`. Building `v` already used 3 and 4, so the map doubles only what is left: 5 and 6."
+    },
+    "fa23-1c": {
+      "correct": 4,
+      "explanation": "`tuple(u)` used up the rest of `t`, so `next(t)` raises `StopIteration`."
+    },
+    "fa23-1d": {
+      "correct": 0,
+      "explanation": "Each `iter(s)` makes a new iterator over the range, so each `next` returns its first element, 3."
+    },
+    "fa23-2a": {
+      "correct": [
+        1,
+        3,
+        8
+      ],
+      "explanation": "In `pull`, `s` is a copy of global `t` (which is `[6, s]`), and `u = s.pop()` is its last element: the list bound to global `s`, which is also what `t[1]` evaluates to."
+    },
+    "fa23-2b": {
+      "accepted": [
+        "[6, [7, [8, 9, 8]]]"
+      ],
+      "explanation": "`pull()` returns `u[1][0]`, which is 8. In `push`, `s` is a copy of global `s`, but `s[1]` is still the shared inner list `[8, 9]`, so 8 is appended to it, and `t` shows the change through global `s`."
+    },
+    "fa23-3a": {
+      "correct": 0,
+      "explanation": "Each book belongs to the library being constructed, which is `self`."
+    },
+    "fa23-3b": {
+      "accepted": [
+        "self.books[title]",
+        "self.books.get(title)"
+      ]
+    },
+    "fa23-3c": {
+      "correct": 4,
+      "explanation": "Record the book as checked out. `append` adds one element; `extend` expects an iterable."
+    },
+    "fa23-3d": {
+      "correct": 4,
+      "explanation": "A book reaches its library’s list of checked-out books through its `library` attribute."
+    },
+    "fa23-3e": {
+      "correct": 0,
+      "explanation": "The book being brought back is `self`."
+    },
+    "fa23-3f": {
+      "correct": 2,
+      "explanation": "`print` uses `__str__`, and the expected output is the bare title. `repr` would add quotes."
+    },
+    "fa23-4a": {
+      "correct": [
+        2,
+        4,
+        5
+      ],
+      "explanation": "Each of these is true exactly when no more squares are needed or one more `k*k` (or `n` copies of it) finishes the sum. `total == n * k * k` stops soonest; the other two get there after more recursive calls."
+    },
+    "fa23-4b": {
+      "accepted": [
+        "total < k * k",
+        "k * k > total"
+      ],
+      "explanation": "Only squares of `k*k` or larger are left to use, so if `total` is smaller than `k*k` there is no way."
+    },
+    "fa23-4c": {
+      "accepted": [
+        "f(total - k * k, n - 1, k) or f(total, n, k + 1)",
+        "f(total, n, k + 1) or f(total - k * k, n - 1, k)"
+      ],
+      "explanation": "Either use `k*k` at least once (and possibly again), or move on to larger squares only."
+    },
+    "fa23-4d": {
+      "accepted": [
+        "[k * k]",
+        "[total]"
+      ]
+    },
+    "fa23-4e": {
+      "accepted": [
+        "squares(total - k * k, k)"
+      ],
+      "explanation": "Every way to make `total - k*k` from squares of at least `k*k`, followed by one more `k*k`, is a way to make `total`, and stays in non-increasing order."
+    },
+    "fa23-4f": {
+      "correct": [
+        2
+      ],
+      "explanation": "`s` is a list, so it can only be joined with another list. `append` would return `None`."
+    },
+    "fa23-4b-iv": {
+      "accepted": [
+        "min(squares(a, 1), key=len)",
+        "min(list(squares(a, 1)), key=len)",
+        "min(squares(a, 1), key=lambda s: len(s))"
+      ],
+      "explanation": "`squares(a, 1)` yields every list of perfect squares summing to `a`; `min` with `key=len` picks a shortest one."
+    },
+    "fa23-5a": {
+      "accepted": [
+        "t.is_leaf() and n == t.label",
+        "t.is_leaf() and t.label == n",
+        "n == t.label and t.is_leaf()"
+      ],
+      "explanation": "A leaf whose label is exactly the remaining sum is a whole path on its own."
+    },
+    "fa23-5b": {
+      "accepted": [
+        "only_paths(b, n - t.label)"
+      ],
+      "explanation": "Paths through `b` must make up whatever `t.label` leaves of `n`."
+    },
+    "fa23-5c": {
+      "correct": 1,
+      "explanation": "If at least one branch kept a path (is not `None`), build a tree; otherwise the function ends and returns `None`."
+    },
+    "fa23-5d": {
+      "correct": 4
+    },
+    "fa23-5aplus": {
+      "accepted": [
+        "(lambda f: lambda t, n: f(t, n-1))(only_paths)"
+      ]
+    },
+    "fa23-6a": {
+      "correct": 2,
+      "explanation": "Reaching the end of the list means `n` was never found."
+    },
+    "fa23-6b": {
+      "accepted": [
+        "find(rest, b, lambda rest: True)",
+        "find(rest, b, lambda r: True)",
+        "find(rest, b, lambda x: True)"
+      ],
+      "explanation": "After finding `a`, look for `b` in the rest of the list; finding it returns `True`."
+    },
+    "fa23-6c": {
+      "correct": 2,
+      "explanation": "Each call moves one step down the list, so the work grows with its length. The official solution notes that Constant was also accepted (best case), but this site only marks Linear correct."
+    }
+  }
+}

@@ -1,0 +1,1029 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "fa25",
+    "label": "Fall 2025 Midterm 2",
+    "kind": "mt2",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "topics": [
+    {
+      "id": "fundamentals",
+      "name": "Python Fundamentals",
+      "blurb": "Expressions, control, dictionaries"
+    },
+    {
+      "id": "hof",
+      "name": "Higher-Order Functions",
+      "blurb": "Lambdas, functions as values, key="
+    },
+    {
+      "id": "env",
+      "name": "Environment Diagrams",
+      "blurb": "Frames, bindings, what gets printed"
+    },
+    {
+      "id": "recursion",
+      "name": "Recursion",
+      "blurb": "Base cases, tree recursion, counting"
+    },
+    {
+      "id": "lists",
+      "name": "Lists & Mutation",
+      "blurb": "Comprehensions, aliasing, append/extend"
+    },
+    {
+      "id": "links",
+      "name": "Linked Lists",
+      "blurb": "The Link class"
+    },
+    {
+      "id": "trees",
+      "name": "Trees",
+      "blurb": "The Tree class, depth, labels"
+    },
+    {
+      "id": "iterators",
+      "name": "Iterators",
+      "blurb": "iter, next, map, filter"
+    },
+    {
+      "id": "generators",
+      "name": "Generators",
+      "blurb": "yield, yield from"
+    },
+    {
+      "id": "oop",
+      "name": "OOP",
+      "blurb": "Classes, inheritance, attributes"
+    },
+    {
+      "id": "efficiency",
+      "name": "Efficiency",
+      "blurb": "Order of growth"
+    },
+    {
+      "id": "async",
+      "name": "Async",
+      "blurb": "Coroutines, async / await"
+    },
+    {
+      "id": "scheme",
+      "name": "Scheme",
+      "blurb": "Scheme procedures, lists and macros"
+    },
+    {
+      "id": "sql-joins",
+      "name": "Joins",
+      "blurb": "JOIN, self-joins, WHERE",
+      "lang": "sql"
+    },
+    {
+      "id": "sql-agg",
+      "name": "Aggregation",
+      "blurb": "GROUP BY, HAVING, COUNT, ORDER BY",
+      "lang": "sql"
+    }
+  ],
+  "bubble_note": "For questions with circular bubbles, select exactly one choice. For questions with square checkboxes, you may select multiple choices.",
+  "problems": {
+    "fa25-1": {
+      "exam": "fa25",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 5,
+      "intro": "Assume the following code has been executed.",
+      "code": "def weird(s):\n    if s:\n        if len(s) > 1:\n            yield s[1]\n        for x in weird(s[1:]):\n            yield x\n        yield s[0]\n\nt = weird([5, [6, 7], 8])\n\ndef even(s):\n    def weirder(t, i):\n        if i < len(s):\n            t.append(s[i-1])\n            t.append(s[i])\n            weirder(t, i * 2)\n        return t\n    return weirder([], 1)",
+      "outro": "Write the output displayed by each expression below or *Error* if an error occurs. If some output is displayed before the error, include it. Assume that each expression is evaluated in order and sequentially, so evaluating the first could affect the value of the second. Write *Generator* for a generator object and *Function* for a function."
+    },
+    "fa25-2": {
+      "exam": "fa25",
+      "number": "2",
+      "title": "That’s a Wrap",
+      "points": 4,
+      "intro": "Answer the question below about this code. Draw an environment diagram, but the diagram itself will not be scored.",
+      "figure": {
+        "src": "assets/fa25-mt2-q2.png",
+        "width": 628,
+        "height": 418,
+        "alt": "From the exam: the code, and a blank environment diagram. The Global frame binds wrap to func wrap(s) [parent=Global] and peel to func peel(f, s) [parent=Global]. Frames f1 and f2 have blank names, [parent=Global], three blank bindings and a blank Return value. Frames f3 and f4 have blank names, [parent=Global], one blank binding and a blank Return value.",
+        "slots": [
+          [
+            217,
+            71,
+            57
+          ],
+          [
+            246,
+            91,
+            86
+          ],
+          [
+            343,
+            91,
+            43
+          ],
+          [
+            246,
+            114,
+            86
+          ],
+          [
+            343,
+            114,
+            43
+          ],
+          [
+            246,
+            135,
+            86
+          ],
+          [
+            343,
+            135,
+            43
+          ],
+          [
+            343,
+            161,
+            43
+          ],
+          [
+            217,
+            184,
+            57
+          ],
+          [
+            246,
+            204,
+            86
+          ],
+          [
+            343,
+            204,
+            43
+          ],
+          [
+            246,
+            227,
+            86
+          ],
+          [
+            343,
+            227,
+            43
+          ],
+          [
+            246,
+            248,
+            86
+          ],
+          [
+            343,
+            248,
+            43
+          ],
+          [
+            343,
+            274,
+            43
+          ],
+          [
+            217,
+            297,
+            57
+          ],
+          [
+            246,
+            317,
+            85
+          ],
+          [
+            343,
+            317,
+            43
+          ],
+          [
+            343,
+            341,
+            43
+          ],
+          [
+            217,
+            366,
+            57
+          ],
+          [
+            246,
+            386,
+            86
+          ],
+          [
+            343,
+            386,
+            43
+          ],
+          [
+            343,
+            409,
+            43
+          ]
+        ]
+      },
+      "code": "def wrap(s):\n    return [s[0], s]\n\ndef peel(f, s):\n    f(f(s)).append(2)\n    t = s[1]\n    t[0] = 3\n    t = [4]\n    return s\n\ns = [5, [6, [7]]]\nprint(peel(lambda s: s[1],\n           wrap(s)))",
+      "lineNumbers": true
+    },
+    "fa25-3": {
+      "exam": "fa25",
+      "number": "3",
+      "title": "Inclusive",
+      "points": 5,
+      "intro": "**Definition:** A tree `whole` *includes* a tree `part` if it is possible to create a tree with the same repr string as `part` by removing some of the nodes of `whole` (but making no other changes). When a node is removed, all of its children are removed as well. The order of the nodes that remain must match, so that the repr string is the same.\n\nImplement `includes`, which takes a `Tree` instance `part` and a `Tree` instance `whole` and returns whether `whole` includes `part`.",
+      "code": "def includes(part, whole):\n    \"\"\"Return whether the Tree part is included in the Tree whole.\n\n    >>> p1 = Tree(2, [Tree(20), Tree(22)])\n    >>> right = Tree(2, [Tree(19), Tree(20), Tree(21), Tree(22), Tree(23)])\n    >>> wrong = Tree(2, [Tree(19), Tree(22), Tree(20), Tree(23)])\n    >>> [includes(p1, right), includes(p1, wrong), includes(Tree(1, [right]), p1)]\n    [True, False, False]\n    >>> p2 = Tree(1, [Tree(6), p1])\n    >>> includes(p2, Tree(1, [Tree(5), Tree(6, [Tree(7)]), wrong, right]))\n    True\n    >>> includes(p2, Tree(1, [Tree(5), Tree(6, [Tree(7)]), wrong, Tree(8, [right])]))\n    False\n    \"\"\"\n    if whole.label != part.label:\n        return False\n    p, w = 0, 0\n    while ⟦a⟧:\n        if ⟦b⟧:\n            p += 1\n        w += 1\n    return ⟦c⟧"
+    },
+    "fa25-4": {
+      "exam": "fa25",
+      "number": "4",
+      "title": "Exclusive",
+      "points": 6,
+      "intro": "Implement `exclude`, which takes a list of numbers `s` and a number `x`. It returns a list with all the elements of `s` that are not equal to `x`. The input list should not be modified.\n\nImplement `exclude_link`, which takes a linked list of numbers `s` and a number `x`. It returns a linked list with all the elements of `s` that are not equal to `x`. The input linked list should not be modified. It is possible that `s` could be empty.",
+      "code": "def exclude(s, x):\n    \"\"\"Return a list with all of the elements of s except those equal to x.\n\n    >>> a = [3, 4, 5, 3.0, 6, 5, 3]\n    >>> exclude(a, 3)\n    [4, 5, 6, 5]\n    >>> a  # no change to a\n    [3, 4, 5, 3.0, 6, 5, 3]\n    \"\"\"\n    return ⟦a⟧\n\ndef exclude_link(s, x):\n    \"\"\"Return a linked list with all of the elements of linked list s except those equal to x.\n\n    >>> a = Link(3, Link(4, Link(5, Link(3.0, Link(6, Link(5, Link(3)))))))\n    >>> exclude_link(a, 3)\n    Link(4, Link(5, Link(6, Link(5))))\n    >>> a  # no change to a\n    Link(3, Link(4, Link(5, Link(3.0, Link(6, Link(5, Link(3)))))))\n    \"\"\"\n    if ⟦b⟧:\n        return ⟦c⟧\n    elif ⟦d⟧:\n        return ⟦e⟧\n    else:\n        return ⟦f⟧"
+    },
+    "fa25-5": {
+      "exam": "fa25",
+      "number": "5",
+      "title": "Pizza Parlor",
+      "points": 10,
+      "intro": "A Pizza `Parlor` has attributes for its `name` (str), the `price` (int) of each pizza it sells, the number of `pizzas` (int) it has available to cook, an `alt` (an alternative `Parlor`) to help with large orders, and its total `profit` (int). Its `order` method takes a positive integer `quantity` and optionally a `Parlor` instance `source` and processes an order as follows. A `Parlor` will cook at most its number of `pizzas`. If an order is larger than its number of `pizzas`, it will order the rest from its `alt`. Its `profit` increases by its `price` times the `quantity` of pizzas ordered, but decreases by its `alt`’s `price` times the quantity it orders from `alt`. A message is printed each time an order is completed or made with another `Parlor` as the `source`. A `MegaParlor` can cook any quantity of pizzas and has no `alt`.",
+      "code": "class Parlor:\n    \"\"\"A Pizza Parlor has an alt(ernative) Parlor that helps it handle big orders.\n\n    >>> c = Parlor('Sliver', 3, 10, Parlor('Cheeseboard', 4, 10, MegaParlor(5)))\n    >>> c.order(6)  # All $3*6 goes to Sliver; it has 4 pizzas left\n    Sliver now has $18 profit\n    >>> c.order(6)  # Another $3*6 goes to Sliver, which pays $4*2 to Cheeseboard\n    Sliver forwarded an order of 2 to Cheeseboard\n    Cheeseboard now has $8 profit\n    Sliver now has $28 profit\n    >>> c.order(10) # Sliver gets $3*10 but pays Cheeseboard $4*10, which pays $5*2 to MEGA\n    Sliver forwarded an order of 10 to Cheeseboard\n    Cheeseboard forwarded an order of 2 to MEGA\n    MEGA now has $10 profit\n    Cheeseboard now has $38 profit\n    Sliver now has $18 profit\n    \"\"\"\n    def __init__(self, name, price, pizzas, alt):\n        self.name, self.price, self.pizzas, self.alt = name, price, pizzas, alt\n        self.profit = 0\n\n    def cook(self, q):\n        overload = ⟦a⟧   # The quantity that must be ordered from alt\n        self.pizzas -= (q - overload)   # The quantity cooked by this Parlor\n        return overload\n\n    def order(self, quantity, source=None):\n        if isinstance(source, Parlor):\n            print(source.name, 'forwarded an order of', quantity, 'to', self.name)\n        self.profit += ⟦b⟧\n        rest = ⟦c⟧\n        if rest:\n            self.profit -= ⟦d⟧\n            ⟦e⟧\n        print(f'{self.name} now has ${self.profit} profit')\n\nclass MegaParlor(Parlor):\n    def __init__(self, price):\n        self.name, self.price, self.profit = \"MEGA\", price, 0\n\n    def cook(self, q):\n        return ⟦f⟧"
+    },
+    "fa25-6a": {
+      "exam": "fa25",
+      "number": "6(a)",
+      "title": "Two Topping Pizzas — symmetrical",
+      "points": 2,
+      "intro": "Kay and John want to share a pizza. Kay likes mushroom and John likes pineapple, but they won’t eat a pizza that has a mushroom slice next to a pineapple slice. A pizza with *n* slices is a length-*n* string containing `M` for mushroom, `P` for pineapple, and `_` for no topping. Slices are next to each other if they are adjacent in the string **or** are the first and last element of the string.\n\nImplement `symmetrical`, which takes a dictionary `d` and returns `True` if for every pair `(k, v)` for which `d[k] == v`, it’s also true that `d[v] == k`, and returns `False` otherwise. Assume `None` is not a key or value in `d`. The `get` method of a dict returns the value for a key if the key is in the dictionary and otherwise returns `None`.",
+      "code": "def symmetrical(d):\n    \"\"\"Return whether every key-value pair in d is also a value-key pair.\n\n    >>> symmetrical({'M': 'P', 'P': 'M', 'G': 'G'})\n    True\n    >>> symmetrical({'M': 'P', 'P': 'M', 'G': 'M'})  # No M->G\n    False\n    >>> symmetrical({'M': 'P', 'P': 'M', 'G': 'T'})  # No T->G\n    False\n    \"\"\"\n    return all([⟦a⟧ for k in d.keys()])"
+    },
+    "fa25-6b": {
+      "exam": "fa25",
+      "number": "6(b)",
+      "title": "Two Topping Pizzas — acceptable",
+      "points": 4,
+      "intro": "Implement `acceptable`, which takes a non-empty string `pizza` and a symmetrical dictionary of strings `disallow`. It returns whether `pizza` represents a pizza in which no slice that is next to another slice appears as a key-value pair in `disallow`. Assume that every key in `disallow` is not equal to its value. (Remember: the first and last slices are also next to each other.)",
+      "code": "def acceptable(pizza, disallow={'M': 'P', 'P': 'M'}):\n    \"\"\"Return whether there are no slices next to each other with a disallowed topping pair.\n\n    >>> acceptable(\"MM_PPP__M\")\n    True\n    >>> acceptable(\"MM__PPP\")  # The first slice M and last slice P are next to each other.\n    False\n    >>> acceptable(\"MM__PPP_\")\n    True\n    >>> acceptable(\"MM__MPPP_\")\n    False\n    \"\"\"\n    assert symmetrical(disallow)\n    previous = ''\n    for slice in pizza:\n        if previous ⟦b⟧:\n            return False\n        ⟦c⟧\n    return ⟦d⟧"
+    },
+    "fa25-6c": {
+      "exam": "fa25",
+      "number": "6(c)",
+      "title": "Two Topping Pizzas — count_pizzas",
+      "points": 6,
+      "intro": "Implement `count_pizzas`, which takes a positive integer `num_slices` and returns the number of different pizzas that have mushroom (`M`), pineapple (`P`) or no topping (`_`) slices without `M` next to `P`. You may not call `acceptable`.",
+      "code": "def count_pizzas(num_slices):\n    \"\"\"Return the number of ways to top a pizza with num_slices.\n\n    >>> count_pizzas(1)  # One slice can have mushroom, or pineapple, or no topping.\n    3\n    >>> count_pizzas(2)  # MM M_ _M __ PP P_ _P\n    7\n    \"\"\"\n    def f(n, first, previous):\n        if ⟦e⟧:\n            if first == previous or ⟦f⟧:\n                return 1\n            return 0\n        allowed_next = ⟦g⟧\n        if previous == 'P':\n            allowed_next.remove('M')\n        if previous == 'M':\n            allowed_next.remove('P')\n        return sum([⟦h⟧ for x in allowed_next])\n    slice_types = ['_', 'M', 'P']\n    return sum([f(1, x, x) for x in slice_types])"
+    },
+    "fa25-6d": {
+      "exam": "fa25",
+      "number": "6(d)",
+      "title": "Two Topping Pizzas — pizzas",
+      "points": 8,
+      "intro": "Implement `pizzas`, which takes a positive integer `n` and returns a list of all different pizzas that have `M`, `P` or `_` slices and do not have `M` next to `P`. The `check_ends` argument indicates whether to check that the first and last slice are allowed to be next to each other. You may not call `acceptable`.",
+      "code": "def pizzas(n, check_ends=True):\n    \"\"\"Ways to distribute M and P toppings on a pizza with n slices.\n\n    >>> pizzas(1)\n    ['_', 'M', 'P']\n    >>> pizzas(2)\n    ['__', '_M', '_P', 'M_', 'MM', 'P_', 'PP']\n    >>> pizzas(3)\n    ['___', '__M', '__P', '_M_', '_MM', '_P_', '_PP',\n     'M__', 'M_M', 'MM_', 'MMM', 'P__', 'P_P', 'PP_', 'PPP']\n    >>> '_M_P' in pizzas(4)\n    True\n    \"\"\"\n    if n == 0:\n        return ⟦i⟧\n    recurse = pizzas(n-1, False)\n    ways = ⟦j⟧\n    for y, z in [['M', 'P'], ['P', 'M']]:\n        ⟦k⟧([y + x for x in recurse if not x or ⟦l⟧])\n    ok = lambda x: True\n    if check_ends:\n        ok = lambda x: x[0] + x[-1] not in ['MP', 'PM']\n    return ⟦m⟧   # Must be a call expression"
+    },
+    "fa25-6aplus": {
+      "exam": "fa25",
+      "number": "6(d) vi",
+      "title": "Two Topping Pizzas — A+ question",
+      "points": 0,
+      "intro": "This A+ question is not worth any points. Here are two examples of calling `sum` on a list of lists with an optional `start` argument:\n\n`sum([[1, 2], [3]], start=[])` → `[1, 2, 3]`  and  `sum([], start=[])` → `[]`\n\nFill in the blank of this alternate implementation of `pizzas`. You may call `acceptable` and `count_pizzas`.",
+      "code": "def pizzas(n):\n    \"\"\"Ways to distribute M and P toppings on a pizza with n slices.\"\"\"\n    def g(pizzas):\n        yield from pizzas\n        yield from g(sum([[p + s for s in slices] for p in pizzas], start=[]))\n    slices = ['_', 'M', 'P']\n    t, u = ⟦A+⟧\n    return [next(t) for _ in u]"
+    }
+  },
+  "questions": [
+    {
+      "id": "fa25-1a",
+      "problem": "fa25-1",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "generators"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "`print(next(t))`",
+      "choices": [
+        "5",
+        "6",
+        "7",
+        "[6, 7]"
+      ]
+    },
+    {
+      "id": "fa25-1b",
+      "problem": "fa25-1",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "generators",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "`print([x for x in t])`"
+    },
+    {
+      "id": "fa25-1c",
+      "problem": "fa25-1",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "efficiency"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "What is the order of growth of the time it takes to execute `even(s)` for a list of numbers `s` in terms of the length of `s`? Assume that `len`, `list.append`, accessing a list item using square brackets, and all arithmetic operators (such as `-`, `<`, and `*`) each takes a constant amount of time.",
+      "choices": [
+        "exponential",
+        "quadratic",
+        "linear",
+        "logarithmic",
+        "constant"
+      ]
+    },
+    {
+      "id": "fa25-2a",
+      "problem": "fa25-2",
+      "label": "(a)",
+      "points": 4,
+      "topics": [
+        "env",
+        "lists",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "What is displayed by running this code? If the code errors, write *Error*."
+    },
+    {
+      "id": "fa25-3a",
+      "problem": "fa25-3",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "p < len(part.branches)",
+        "w < len(whole.branches)",
+        "p < len(part.branches) or w < len(whole.branches)",
+        "p < len(part.branches) and w < len(whole.branches)"
+      ]
+    },
+    {
+      "id": "fa25-3b",
+      "problem": "fa25-3",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa25-3c",
+      "problem": "fa25-3",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "fa25-4a",
+      "problem": "fa25-4",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Implement `exclude`."
+    },
+    {
+      "id": "fa25-4b",
+      "problem": "fa25-4",
+      "label": "(b)",
+      "points": null,
+      "topics": [
+        "links"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in the first blank of `exclude_link` (if condition)."
+    },
+    {
+      "id": "fa25-4c",
+      "problem": "fa25-4",
+      "label": "(c)",
+      "points": null,
+      "topics": [
+        "links"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in the second blank of `exclude_link` (first return statement)."
+    },
+    {
+      "id": "fa25-4d",
+      "problem": "fa25-4",
+      "label": "(d)",
+      "points": null,
+      "topics": [
+        "links"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in the third blank of `exclude_link` (elif condition)."
+    },
+    {
+      "id": "fa25-4e",
+      "problem": "fa25-4",
+      "label": "(e)",
+      "points": null,
+      "topics": [
+        "links",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in the fourth blank of `exclude_link` (elif return statement)."
+    },
+    {
+      "id": "fa25-4f",
+      "problem": "fa25-4",
+      "label": "(f)",
+      "points": null,
+      "topics": [
+        "links",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "short_answer",
+      "prompt": "Fill in the fifth blank of `exclude_link` (else return statement)."
+    },
+    {
+      "id": "fa25-5a",
+      "problem": "fa25-5",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "q - self.pizzas",
+        "abs(q - self.pizzas)",
+        "max(0, q - self.pizzas)",
+        "min(0, q - self.pizzas)"
+      ]
+    },
+    {
+      "id": "fa25-5b",
+      "problem": "fa25-5",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "price * quantity",
+        "price * self.quantity",
+        "price * pizzas",
+        "price * self.pizzas",
+        "self.price * quantity",
+        "self.price * self.quantity",
+        "self.price * pizzas",
+        "self.price * self.pizzas"
+      ]
+    },
+    {
+      "id": "fa25-5c",
+      "problem": "fa25-5",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c). **IMPORTANT:** You **may not** call `type` or `isinstance`."
+    },
+    {
+      "id": "fa25-5d",
+      "problem": "fa25-5",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "fa25-5e",
+      "problem": "fa25-5",
+      "label": "(e)",
+      "points": 3,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "hard",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e). **IMPORTANT:** You **may not** write `=`."
+    },
+    {
+      "id": "fa25-5f",
+      "problem": "fa25-5",
+      "label": "(f)",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "short_answer",
+      "prompt": "Fill in blank (f)."
+    },
+    {
+      "id": "fa25-6a",
+      "problem": "fa25-6a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "k in d and d[k] in d",
+        "k in d.keys() and d[k] in d.values()",
+        "k in d.keys() and v in d.values()",
+        "d[k] == d.get(k)",
+        "d[k] == d.get(v)",
+        "d[k] == v and d.get(v) == k",
+        "d[k] != v or d.get(v) == k",
+        "d[k].get(v) == v",
+        "d[k].get(v) == k",
+        "d[k].get(k) == v",
+        "d[k].get(k) == k",
+        "d.get(d[k]) == v",
+        "d.get(d[k]) == k",
+        "d.get(d[k]) == d.get(v)",
+        "d.get(d[k]) == d.get(k)"
+      ]
+    },
+    {
+      "id": "fa25-6b",
+      "problem": "fa25-6b",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "or disallow.get(previous) == slice",
+        "and disallow.get(previous) == slice",
+        "or disallow.get(previous) == disallow.get(slice)",
+        "and disallow.get(previous) == disallow.get(slice)"
+      ]
+    },
+    {
+      "id": "fa25-6c",
+      "problem": "fa25-6b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "previous = slice",
+        "previous = pizza[slice]",
+        "previous = previous + 1",
+        "slice = previous",
+        "slice = pizza[slice]",
+        "slice = disallow.get(previous)"
+      ]
+    },
+    {
+      "id": "fa25-6d",
+      "problem": "fa25-6b",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "hard",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d). **IMPORTANT:** You **may not** call `acceptable`."
+    },
+    {
+      "id": "fa25-6e",
+      "problem": "fa25-6c",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "fa25-6f",
+      "problem": "fa25-6c",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (f).",
+      "choices": [
+        "'_' in [first, previous]",
+        "first in ['M', 'P']",
+        "first in ['M', 'P'] or previous in ['M', 'P']",
+        "first != previous"
+      ]
+    },
+    {
+      "id": "fa25-6g",
+      "problem": "fa25-6c",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "g",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (g).",
+      "choices": [
+        "slice_types",
+        "list(slice_types)",
+        "[first, previous]",
+        "[first, previous, '_']"
+      ]
+    },
+    {
+      "id": "fa25-6h",
+      "problem": "fa25-6c",
+      "label": "iv.",
+      "points": 3,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "h",
+      "type": "short_answer",
+      "prompt": "Fill in blank (h)."
+    },
+    {
+      "id": "fa25-6i",
+      "problem": "fa25-6d",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "i",
+      "type": "short_answer",
+      "prompt": "Fill in blank (i)."
+    },
+    {
+      "id": "fa25-6j",
+      "problem": "fa25-6d",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "j",
+      "type": "short_answer",
+      "prompt": "Fill in blank (j). **IMPORTANT:** You **may not** call `pizzas` in this blank."
+    },
+    {
+      "id": "fa25-6k",
+      "problem": "fa25-6d",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "lists",
+        "generators"
+      ],
+      "difficulty": "easy",
+      "blank": "k",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (k).",
+      "choices": [
+        "yield",
+        "yield from",
+        "return",
+        "ways =",
+        "ways.append",
+        "ways.extend"
+      ]
+    },
+    {
+      "id": "fa25-6l",
+      "problem": "fa25-6d",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "l",
+      "type": "short_answer",
+      "prompt": "Fill in blank (l)."
+    },
+    {
+      "id": "fa25-6m",
+      "problem": "fa25-6d",
+      "label": "v.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "iterators"
+      ],
+      "difficulty": "medium",
+      "blank": "m",
+      "type": "short_answer",
+      "prompt": "Fill in blank (m). **IMPORTANT:** You **may only** write names, parentheses, and commas. No `[ ]`."
+    },
+    {
+      "id": "fa25-6aplus",
+      "problem": "fa25-6aplus",
+      "label": "vi.",
+      "points": 0,
+      "topics": [
+        "generators",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "A+",
+      "type": "code",
+      "prompt": "Fill in the blank. If your answer is too long, you can write it on multiple lines."
+    }
+  ],
+  "answer_key": {
+    "fa25-1a": {
+      "correct": 3,
+      "explanation": "Calling `next(t)` runs `weird([5, [6, 7], 8])` until its first `yield`. Since `s` is non-empty and `len(s) > 1`, the first value yielded is `s[1]`, which is `[6, 7]`."
+    },
+    "fa25-1b": {
+      "accepted": [
+        "[8, 8, [6, 7], 5]"
+      ],
+      "explanation": "After `[6, 7]`, the generator loops over `weird([[6, 7], 8])`, which yields its `s[1]` (8), then everything from `weird([8])` (just 8), then its `s[0]` (`[6, 7]`). Finally the outer call yields its own `s[0]`, 5."
+    },
+    "fa25-1c": {
+      "correct": 3,
+      "explanation": "`i` starts at 1 and doubles on each recursive call (`i * 2`), stopping once `i >= len(s)`. That is about log₂(n) calls, each doing constant work."
+    },
+    "fa25-2a": {
+      "accepted": [
+        "[5, [3, [6, [7], 2]]]"
+      ],
+      "explanation": "`wrap(s)` returns `w = [5, s]`. `f(w)` is `s`, and `f(s)` is `s[1]`, which is `[6, [7]]`; appending 2 gives `[6, [7], 2]`. Inside `peel`, the local `s` is `w`, so `t = w[1]` is the global `s`, and `t[0] = 3` makes it `[3, [6, [7], 2]]`. Rebinding `t = [4]` changes nothing that is printed. `peel` returns `w`."
+    },
+    "fa25-3a": {
+      "correct": 3,
+      "explanation": "Keep scanning while there are branches left in **both** trees. If either runs out, the loop must stop, or indexing `part.branches[p]` or `whole.branches[w]` would fail."
+    },
+    "fa25-3b": {
+      "accepted": [
+        "includes(part.branches[p], whole.branches[w])"
+      ],
+      "explanation": "Advance `p` only when the current part branch is included in the current whole branch. `w` always advances, which skips nodes of `whole` that get removed."
+    },
+    "fa25-3c": {
+      "accepted": [
+        "p == len(part.branches)",
+        "len(part.branches) == p",
+        "p >= len(part.branches)"
+      ],
+      "explanation": "`whole` includes `part` only if every branch of `part` was matched, in order."
+    },
+    "fa25-4a": {
+      "accepted": [
+        "[y for y in s if y != x]",
+        "[e for e in s if e != x]",
+        "[i for i in s if i != x]",
+        "[v for v in s if v != x]",
+        "[n for n in s if n != x]",
+        "list(filter(lambda y: y != x, s))"
+      ],
+      "explanation": "A list comprehension builds a new list, so `s` is not modified. Note `3.0 == 3` is `True` in Python, so 3.0 is also removed."
+    },
+    "fa25-4b": {
+      "accepted": [
+        "s is Link.empty",
+        "s == Link.empty"
+      ]
+    },
+    "fa25-4c": {
+      "accepted": [
+        "s",
+        "Link.empty"
+      ]
+    },
+    "fa25-4d": {
+      "accepted": [
+        "s.first == x",
+        "x == s.first"
+      ]
+    },
+    "fa25-4e": {
+      "accepted": [
+        "exclude_link(s.rest, x)"
+      ]
+    },
+    "fa25-4f": {
+      "accepted": [
+        "Link(s.first, exclude_link(s.rest, x))"
+      ],
+      "explanation": "Build a new `Link` rather than mutating `s.rest`, so the input is not modified."
+    },
+    "fa25-5a": {
+      "correct": 2,
+      "explanation": "If `q <= self.pizzas`, nothing needs to be ordered from `alt` (0). Otherwise the overflow is `q - self.pizzas`. `max(0, ...)` handles both cases. Plain subtraction would give a negative number and make `self.pizzas` grow."
+    },
+    "fa25-5b": {
+      "correct": 4,
+      "explanation": "The parlor earns its own `price` (an instance attribute, so `self.price`) times the `quantity` argument, a local name. There is no `self.quantity`."
+    },
+    "fa25-5c": {
+      "accepted": [
+        "self.cook(quantity)"
+      ],
+      "explanation": "Dynamic dispatch picks `Parlor.cook` or `MegaParlor.cook` with no type check. The method returns the overload amount."
+    },
+    "fa25-5d": {
+      "accepted": [
+        "rest * self.alt.price",
+        "self.alt.price * rest"
+      ]
+    },
+    "fa25-5e": {
+      "accepted": [
+        "self.alt.order(rest, self)",
+        "self.alt.order(rest, source=self)"
+      ],
+      "explanation": "Pass `self` as `source` so the alt prints the “forwarded an order” message."
+    },
+    "fa25-5f": {
+      "accepted": [
+        "0"
+      ],
+      "explanation": "A `MegaParlor` can cook any quantity, so nothing overflows. Returning 0 also keeps `if rest:` from touching its missing `alt`."
+    },
+    "fa25-6a": {
+      "correct": 12,
+      "explanation": "For key `k`, its value is `d[k]`. The pair is symmetric when looking up that value gives back `k`. `d.get` returns `None` (not an error) when `d[k]` is not a key. Only `k` is bound in the comprehension, so options using `v` raise NameError."
+    },
+    "fa25-6b": {
+      "correct": 1,
+      "explanation": "On the first iteration `previous` is `''`, which is falsy, so `and` short-circuits. After that, fail if the disallowed partner of `previous` is the current slice."
+    },
+    "fa25-6c": {
+      "correct": 0,
+      "explanation": "`slice` is already a character, not an index, so just remember it for the next iteration."
+    },
+    "fa25-6d": {
+      "accepted": [
+        "disallow.get(slice) != pizza[0]",
+        "disallow.get(pizza[0]) != slice",
+        "disallow.get(pizza[-1]) != pizza[0]",
+        "disallow.get(pizza[0]) != pizza[-1]"
+      ],
+      "explanation": "After the loop, `slice` is the last slice. The first and last slices are also adjacent, so check that pair too."
+    },
+    "fa25-6e": {
+      "accepted": [
+        "n == num_slices",
+        "num_slices == n"
+      ],
+      "explanation": "`n` counts how many slices have been placed so far. When it reaches `num_slices`, only the wrap-around (first, last) pair is left to check."
+    },
+    "fa25-6f": {
+      "correct": 0,
+      "explanation": "The first and last slices are compatible when they are equal or either one is `_`."
+    },
+    "fa25-6g": {
+      "correct": 1,
+      "explanation": "`.remove` mutates the list, so each call needs a fresh copy. Using `slice_types` directly would permanently delete toppings for every later call."
+    },
+    "fa25-6h": {
+      "accepted": [
+        "f(n+1, first, x)",
+        "f(n + 1, first, x)"
+      ]
+    },
+    "fa25-6i": {
+      "accepted": [
+        "[\"\"]",
+        "['']"
+      ],
+      "explanation": "There is exactly one way to top zero slices: the empty string. The `not x` check in the comprehension relies on it."
+    },
+    "fa25-6j": {
+      "accepted": [
+        "['_' + x for x in recurse]",
+        "[\"_\" + x for x in recurse]"
+      ],
+      "explanation": "A `_` can go in front of any shorter pizza."
+    },
+    "fa25-6k": {
+      "correct": 5,
+      "explanation": "`ways` is a list, and the argument is a list of new pizzas to add, so use `extend`. `append` would nest the list."
+    },
+    "fa25-6l": {
+      "accepted": [
+        "x[0] != z",
+        "z != x[0]"
+      ],
+      "explanation": "Putting `y` in front of `x` is only allowed if `x` does not start with the conflicting topping `z`."
+    },
+    "fa25-6m": {
+      "accepted": [
+        "list(filter(ok, ways))"
+      ]
+    },
+    "fa25-6aplus": {
+      "accepted": [
+        "filter(lambda p: len(p) == n and acceptable(p), g(slices)), range(count_pizzas(n))"
+      ]
+    }
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "fa26m1",
+    "label": "Fall 2026 Midterm 1",
+    "kind": "mt1",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "topics": [
+    {
+      "id": "fundamentals",
+      "name": "Python Fundamentals",
+      "blurb": "Expressions, control, dictionaries"
+    },
+    {
+      "id": "hof",
+      "name": "Higher-Order Functions",
+      "blurb": "Lambdas, functions as values, key="
+    },
+    {
+      "id": "env",
+      "name": "Environment Diagrams",
+      "blurb": "Frames, bindings, what gets printed"
+    },
+    {
+      "id": "recursion",
+      "name": "Recursion",
+      "blurb": "Base cases, tree recursion, counting"
+    },
+    {
+      "id": "lists",
+      "name": "Lists & Mutation",
+      "blurb": "Comprehensions, aliasing, append/extend"
+    },
+    {
+      "id": "links",
+      "name": "Linked Lists",
+      "blurb": "The Link class"
+    },
+    {
+      "id": "trees",
+      "name": "Trees",
+      "blurb": "The Tree class, depth, labels"
+    },
+    {
+      "id": "iterators",
+      "name": "Iterators",
+      "blurb": "iter, next, map, filter"
+    },
+    {
+      "id": "generators",
+      "name": "Generators",
+      "blurb": "yield, yield from"
+    },
+    {
+      "id": "oop",
+      "name": "OOP",
+      "blurb": "Classes, inheritance, attributes"
+    },
+    {
+      "id": "efficiency",
+      "name": "Efficiency",
+      "blurb": "Order of growth"
+    },
+    {
+      "id": "async",
+      "name": "Async",
+      "blurb": "Coroutines, async / await"
+    },
+    {
+      "id": "scheme",
+      "name": "Scheme",
+      "blurb": "Scheme procedures, lists and macros"
+    },
+    {
+      "id": "sql-joins",
+      "name": "Joins",
+      "blurb": "JOIN, self-joins, WHERE",
+      "lang": "sql"
+    },
+    {
+      "id": "sql-agg",
+      "name": "Aggregation",
+      "blurb": "GROUP BY, HAVING, COUNT, ORDER BY",
+      "lang": "sql"
+    }
+  ],
+  "bubble_note": "For questions with circular bubbles, select exactly one choice. For questions with square checkboxes, you may select multiple choices.",
+  "problems": {
+    "fa26m1-1": {
+      "exam": "fa26m1",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 6,
+      "intro": "Complete the interactive interpreter output. For a function value write `FUNCTION`; if an error occurs write `ERROR`.",
+      "code": ">>> z = 'but'\n>>> f = lambda g: g(z)\n>>> z = 'so'\n>>> x, y = print(1 or 2), (3 and 0)\n(a)\n>>> print(print(x, '=', y), '+', f(print), '= zero?')\n(b) (c) (d)"
+    },
+    "fa26m1-2": {
+      "exam": "fa26m1",
+      "number": "2",
+      "title": "New Print",
+      "points": 4,
+      "intro": "Write what this code displays.",
+      "code": "def new_print(print):\n    def f(x):\n        value = print(x)\n        if value != None:\n            return print('What?')\n        return x\n    return f\nog = print\nprint = new_print(print)\nprint = new_print(print)\nog('print returned', print(2))"
+    },
+    "fa26m1-3": {
+      "exam": "fa26m1",
+      "number": "3",
+      "title": "Long Odds",
+      "points": 4,
+      "intro": "A group is a consecutive sequence of digits that are either all odd or all even. Implement `num_long_groups` without the restricted characters named in the exam.",
+      "code": "def num_long_groups(n, k):\n    assert n > 0 and k > 0\n    group_size, count = 0, 0\n    while n:\n        group_size += 1\n        if ⟦a⟧:\n            count += 1\n        if ⟦b⟧:\n            group_size = 0\n        n = n // 10\n    return count"
+    },
+    "fa26m1-4a": {
+      "exam": "fa26m1",
+      "number": "4.1",
+      "title": "Space Between — gap",
+      "points": 4,
+      "intro": "Implement `gap`, which returns the largest absolute difference between consecutive terms `term(1)` through `term(n)`.",
+      "code": "def gap(n, term):\n    k, largest = 1, 0\n    while ⟦a⟧:\n        largest = ⟦b⟧\n        k = k + 1\n    return largest"
+    },
+    "fa26m1-4b": {
+      "exam": "fa26m1",
+      "number": "4.2",
+      "title": "Space Between — odd_gap",
+      "points": 2,
+      "intro": "Implement `odd_gap`, which only examines odd inputs to `term` and calls `gap`.",
+      "code": "def odd_gap(n, term):\n    return gap((n + 1) // 2, ⟦c⟧)"
+    },
+    "fa26m1-4c": {
+      "exam": "fa26m1",
+      "number": "4.3",
+      "title": "Space Between — make_gap",
+      "points": 0,
+      "intro": "A+ part: `make_gap(use)` uses `gap` and helper `f` to include only inputs for which `use` is true.",
+      "code": "def f(use, go, then):\n    y, i = 0, 0\n    while go(y, i):\n        i += 1\n        if use(i):\n            y += 1\n    return then(y, i)\n\ndef make_gap(use):\n    return lambda n, term: gap(⟦d⟧)"
+    }
+  },
+  "questions": [
+    {
+      "id": "fa26m1-1a",
+      "problem": "fa26m1-1",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "fundamentals",
+        "hof"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa26m1-1b",
+      "problem": "fa26m1-1",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa26m1-1c",
+      "problem": "fa26m1-1",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "fa26m1-1d",
+      "problem": "fa26m1-1",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "fa26m1-2a",
+      "problem": "fa26m1-2",
+      "label": "(a)",
+      "points": 4,
+      "topics": [
+        "hof",
+        "env"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "Write the complete displayed output."
+    },
+    {
+      "id": "fa26m1-3a",
+      "problem": "fa26m1-3",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "group_size < k",
+        "group_size <= k",
+        "group_size > k",
+        "group_size >= k",
+        "group_size == k",
+        "group_size != k",
+        "group_size % k == 0",
+        "group_size % k != 0"
+      ]
+    },
+    {
+      "id": "fa26m1-3b",
+      "problem": "fa26m1-3",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa26m1-4a-a",
+      "problem": "fa26m1-4a",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "fundamentals",
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "k < n - 1",
+        "k < n",
+        "k < n + 1",
+        "k < n + 2"
+      ]
+    },
+    {
+      "id": "fa26m1-4a-b",
+      "problem": "fa26m1-4a",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "fundamentals",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa26m1-4b-c",
+      "problem": "fa26m1-4b",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "code",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "fa26m1-4c-d",
+      "problem": "fa26m1-4c",
+      "label": "A+",
+      "points": 0,
+      "topics": [
+        "hof",
+        "fundamentals"
+      ],
+      "difficulty": "hard",
+      "blank": "d",
+      "type": "code",
+      "prompt": "Fill in the blank in `make_gap`."
+    }
+  ],
+  "answer_key": {
+    "fa26m1-1a": {
+      "accepted": [
+        "1"
+      ]
+    },
+    "fa26m1-1b": {
+      "accepted": [
+        "None = 0"
+      ]
+    },
+    "fa26m1-1c": {
+      "accepted": [
+        "so"
+      ]
+    },
+    "fa26m1-1d": {
+      "accepted": [
+        "None + None = zero?"
+      ]
+    },
+    "fa26m1-2a": {
+      "accepted": [
+        "2\nWhat?\nprint returned What?"
+      ]
+    },
+    "fa26m1-3a": {
+      "correct": 3
+    },
+    "fa26m1-3b": {
+      "accepted": [
+        "n % 2 != n // 10 % 2"
+      ]
+    },
+    "fa26m1-4a-a": {
+      "correct": 1
+    },
+    "fa26m1-4a-b": {
+      "accepted": [
+        "max(largest, abs(term(k + 1) - term(k)))",
+        "max(largest, abs(term(k+1)-term(k)))"
+      ]
+    },
+    "fa26m1-4b-c": {
+      "accepted": [
+        "lambda k: term(2 * k - 1)",
+        "lambda k: term(2*k-1)"
+      ]
+    },
+    "fa26m1-4c-d": {
+      "accepted": [
+        "f(use, lambda y, i: i < n, lambda y, i: y), lambda k: term(f(use, lambda y, i: y < k, lambda y, i: i))"
+      ]
+    }
+  }
+}

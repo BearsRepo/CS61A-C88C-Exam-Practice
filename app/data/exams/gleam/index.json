@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "gl-ep11",
+      "file": "gl-ep11.json",
+      "label": "Exam Prep Week 11: Gleam and Linked Lists",
+      "kind": "exam-prep"
+    },
+    {
+      "id": "gl-ep12",
+      "file": "gl-ep12.json",
+      "label": "Exam Prep Week 12: Gleam",
+      "kind": "exam-prep"
+    },
+    {
+      "id": "gl-lec28",
+      "file": "gl-lec28.json",
+      "label": "Lecture 28: Algebraic Data Types",
+      "kind": "lecture"
+    },
+    {
+      "id": "gl-lec29",
+      "file": "gl-lec29.json",
+      "label": "Lecture 29: Immutable Data",
+      "kind": "lecture"
+    }
+  ]
+}

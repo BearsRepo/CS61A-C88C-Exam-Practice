@@ -1,0 +1,1361 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "sp25f",
+    "label": "Spring 2025 Final",
+    "kind": "final",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "topics": [
+    {
+      "id": "fundamentals",
+      "name": "Python Fundamentals",
+      "blurb": "Expressions, control, dictionaries"
+    },
+    {
+      "id": "hof",
+      "name": "Higher-Order Functions",
+      "blurb": "Lambdas, functions as values, key="
+    },
+    {
+      "id": "env",
+      "name": "Environment Diagrams",
+      "blurb": "Frames, bindings, what gets printed"
+    },
+    {
+      "id": "recursion",
+      "name": "Recursion",
+      "blurb": "Base cases, tree recursion, counting"
+    },
+    {
+      "id": "lists",
+      "name": "Lists & Mutation",
+      "blurb": "Comprehensions, aliasing, append/extend"
+    },
+    {
+      "id": "links",
+      "name": "Linked Lists",
+      "blurb": "The Link class"
+    },
+    {
+      "id": "trees",
+      "name": "Trees",
+      "blurb": "The Tree class, depth, labels"
+    },
+    {
+      "id": "iterators",
+      "name": "Iterators",
+      "blurb": "iter, next, map, filter"
+    },
+    {
+      "id": "generators",
+      "name": "Generators",
+      "blurb": "yield, yield from"
+    },
+    {
+      "id": "oop",
+      "name": "OOP",
+      "blurb": "Classes, inheritance, attributes"
+    },
+    {
+      "id": "efficiency",
+      "name": "Efficiency",
+      "blurb": "Order of growth"
+    },
+    {
+      "id": "async",
+      "name": "Async",
+      "blurb": "Coroutines, async / await"
+    },
+    {
+      "id": "scheme",
+      "name": "Scheme",
+      "blurb": "Scheme procedures, lists and macros"
+    },
+    {
+      "id": "sql-joins",
+      "name": "Joins",
+      "blurb": "JOIN, self-joins, WHERE",
+      "lang": "sql"
+    },
+    {
+      "id": "sql-agg",
+      "name": "Aggregation",
+      "blurb": "GROUP BY, HAVING, COUNT, ORDER BY",
+      "lang": "sql"
+    }
+  ],
+  "bubble_note": "For questions with circular bubbles, select exactly one choice. For questions with square checkboxes, you may select multiple choices.",
+  "problems": {
+    "sp25f-1": {
+      "exam": "sp25f",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 5,
+      "intro": "Assume the following code has been executed.",
+      "code": "nest = [[[x, y] for x in range(y, 3)] for y in range(1, 3)]\n\ndef dip(s):\n    if s:\n        for x in dip(s[1:]):\n            yield x + 1\n        yield s[0]",
+      "outro": "Write the output that would be displayed by printing the result of each expression. If an error occurs, write *ERROR*."
+    },
+    "sp25f-2": {
+      "exam": "sp25f",
+      "number": "2",
+      "title": "Square Bears on Stairs",
+      "points": 5,
+      "intro": "Complete the environment diagram to answer the following questions. Only the questions will be scored.",
+      "figure": {
+        "src": "assets/sp25-final-q2.png",
+        "width": 490,
+        "height": 263,
+        "alt": "From the exam: the code with line numbers 1 to 11, and a blank environment diagram. The Global frame has five blank bindings. Frames f1 and f2 each have a blank name and blank parent, two blank bindings and a blank Return value.",
+        "slots": [
+          [
+            340,
+            19,
+            86
+          ],
+          [
+            437,
+            19,
+            43
+          ],
+          [
+            340,
+            36,
+            86
+          ],
+          [
+            437,
+            36,
+            43
+          ],
+          [
+            340,
+            53,
+            85
+          ],
+          [
+            436,
+            53,
+            44
+          ],
+          [
+            340,
+            71,
+            86
+          ],
+          [
+            437,
+            71,
+            43
+          ],
+          [
+            340,
+            90,
+            86
+          ],
+          [
+            437,
+            90,
+            43
+          ],
+          [
+            308,
+            121,
+            50
+          ],
+          [
+            410,
+            121,
+            50
+          ],
+          [
+            340,
+            137,
+            86
+          ],
+          [
+            437,
+            137,
+            43
+          ],
+          [
+            340,
+            156,
+            86
+          ],
+          [
+            437,
+            156,
+            43
+          ],
+          [
+            437,
+            175,
+            43
+          ],
+          [
+            308,
+            201,
+            50
+          ],
+          [
+            410,
+            201,
+            50
+          ],
+          [
+            340,
+            217,
+            86
+          ],
+          [
+            437,
+            217,
+            43
+          ],
+          [
+            340,
+            236,
+            85
+          ],
+          [
+            437,
+            236,
+            43
+          ],
+          [
+            437,
+            255,
+            43
+          ]
+        ]
+      },
+      "code": "stairs = [2, [3, [4, 5]]]\nsquares = [[9], [16], [25]]\nwhere = lambda i: squares[i]\n\ndef bears(squares):\n    stairs[1].append(squares[1].pop())\n    squares[2] = 36\n    print(where(1))\n    print(stairs[1])\n\nbears(stairs[1] + squares[1])",
+      "lineNumbers": true
+    },
+    "sp25f-2c": {
+      "exam": "sp25f",
+      "number": "2(c)",
+      "title": "Square Bears on Stairs — order of growth",
+      "points": 2,
+      "intro": "Answer the questions about `skipsum` below.",
+      "code": "def skipsum(s):\n    if len(s) <= 2:\n        return max(s + [0])\n    return max(s[0] + skipsum(s[2:]), s[1] + skipsum(s[3:]))"
+    },
+    "sp25f-3": {
+      "exam": "sp25f",
+      "number": "3",
+      "title": "Swap Meet",
+      "points": 6,
+      "intro": "Implement `swap`, which takes a list `s` and non-negative numbers `t` and `u`. It returns a list with the same elements as `s`, but with the elements at indices `t` and `u` swapped. Hint: `(a + b) - a == b` for any integers `a` and `b`.",
+      "code": "def swap(s, t, u):\n    \"\"\"Return a new list like s but with the elements at positions t and u swapped.\n    >>> letters = ['p', 'q', 'r', 's']\n    >>> swap(letters, 0, 2)\n    ['r', 'q', 'p', 's']\n    >>> letters\n    ['p', 'q', 'r', 's']\n    \"\"\"\n    assert min(t, u) >= 0 and max(t, u) < len(s)\n    def select(i):\n        if ⟦a⟧:\n            return ⟦b⟧\n        else:\n            return ⟦c⟧\n    return [select(x) for x in ⟦d⟧]"
+    },
+    "sp25f-4a": {
+      "exam": "sp25f",
+      "number": "4(a)",
+      "title": "Tree Spree — offspring",
+      "points": 5,
+      "intro": "Implement `offspring`, which takes a `Tree` instance `t` and a value `x`. It returns a list of the labels of the nodes in `t` that are children of nodes labeled `x`. The returned list can have any order.\n\nThe `Tree` class appears on the left side of Page 2 of the Midterm 2 study guide.",
+      "code": "def offspring(t, x):\n    \"\"\"List the labels of all nodes whose parents are labeled x.\n\n    >>> a = Tree(5, [Tree(6, [Tree(7), Tree(8)]), Tree(9, [Tree(10)])])\n    >>> sorted(offspring(a, 6))\n    [7, 8]\n    >>> b = Tree(3, [Tree(5, [Tree(3, [Tree(3), Tree(5)])]), Tree(7, [Tree(3)])])\n    >>> sorted(offspring(b, 3))\n    [3, 5, 5, 7]\n    \"\"\"\n    result = []\n    for b in t.branches:\n        if ⟦a⟧:\n            result.append(⟦b⟧)\n        result.⟦c⟧\n    return result"
+    },
+    "sp25f-4b": {
+      "exam": "sp25f",
+      "number": "4(b)",
+      "title": "Tree Spree — graft",
+      "points": 6,
+      "intro": "Implement `graft`, which takes two `Tree` instances `t` and `u` and a value `x`. All labels in `t` and `u` are unique, and `x` is a label in `t`. It mutates `t`, replacing the node labeled `x` with `u`, so that `u` is now a node in `t`, and the node labeled `x` along with all of its descendants are removed from `t`.\n\n**Hint:** The `index` method of a list takes a value `x` and returns the index of the first occurence of `x` in the list. `['a', 'b', 'c'].index('b')` evaluates to 1.",
+      "code": "def graft(t, u, x):\n    \"\"\"Mutate Tree t so that the node rooted at label x is replaced by Tree u.\n\n    >>> lemon = Tree(13, [Tree(14), Tree(15)])\n    >>> lime = Tree(1, [Tree(2, [Tree(3), Tree(4, [Tree(5)])]), Tree(6, [Tree(7)])])\n    >>> graft(lime, lemon, 4)\n    >>> lime\n    Tree(1, [Tree(2, [Tree(3), Tree(13, [Tree(14), Tree(15)])]), Tree(6, [Tree(7)])])\n    >>> lime.branches[0].branches[1] is lemon\n    True\n    \"\"\"\n    s = ⟦d⟧\n    if x in s:\n        ⟦e⟧\n    else:\n        for b in t.branches:\n            ⟦f⟧"
+    },
+    "sp25f-5": {
+      "exam": "sp25f",
+      "number": "5",
+      "title": "Row, Row, Row Your Boat",
+      "points": 12,
+      "intro": "Each `Boat` has a `number`. Each `Rower` has a `name`. The `add` method of a `Boat` takes a list of `Rower` instances called `folks`. Then, for each `Rower` in `folks`, if they can `sit` in the `Boat`, they are assigned the lowest non-negative seat number that hasn’t yet been assigned for that boat (starting at 0). The seat number for each `Rower` is stored in the `where` attribute of their boat: a dictionary whose keys are `Rower` instances and whose values are non-negative integers. The `sit` method of a `Rower` returns `True` if that `Rower` doesn’t already have a seat, and prints a message otherwise.\n\nA `Captain` is a `Rower` that won’t sit in a boat with another `Captain`. The `sit` method of the `Captain` class first checks for another captain in the boat and prints a message and returns `None` if there is one, then checks that the `Captain` doesn’t already have a seat in a boat (and prints a message and returns `None` if they do), and finally claims the boat so that no other captain will sit there (and returns `True`).",
+      "code": "class Boat:\n    \"\"\"A boat full of rowers.\n    >>> bella, finn, hank = Rower('Bella'), Captain('Finn'), Captain('Hank')\n    >>> Boat(5).add([Rower('Ace'), bella, Rower('Charlie'), finn, Rower('Ginger')])\n    >>> Boat(7).add([Rower('Daisy'), finn, hank, bella, Captain('Ellie')])\n    Finn in Boat 5 Seat 3 already has a seat!\n    Bella in Boat 5 Seat 1 already has a seat!\n    Ellie won't sit. Hank is captain of Boat 7!\n    >>> print(hank)\n    Hank in Boat 7 Seat 1\n    \"\"\"\n    def __init__(self, number):\n        self.number = number  # The number of the boat\n        self.where = {}       # A dict from Rowers to seat numbers\n    def add(self, folks):\n        for p in folks:\n            if p.sit( ⟦a⟧ ):\n                ⟦b⟧  # Assign them the lowest available seat number\nclass Rower:\n    \"\"\"A Rower in a Boat.\"\"\"\n    def __init__(self, name):\n        self.name = name\n        self.boat = None\n    def sit(self, boat):\n        if self.boat is None:\n            self.boat = boat\n            return True\n        print(self, 'already has a seat!')\n    def __str__(self):\n        return f'{self.name} in Boat {self.boat.number} Seat { ⟦c⟧ }'\nclass Captain(Rower):\n    \"\"\"A captain will not sit in a boat that already has a captain.\"\"\"\n    claimed = {}\n    def sit(self, boat):\n        if boat not in Captain.claimed:\n            if ⟦d⟧ :\n                ⟦e⟧  # Claim the boat\n                return True\n        else:\n            print(f\"{self.name} won't sit. { ⟦f⟧ } is captain of Boat {boat.number}!\")"
+    },
+    "sp25f-6a": {
+      "exam": "sp25f",
+      "number": "6(a)",
+      "title": "Arithmetic — can_equal",
+      "points": 8,
+      "intro": "Implement `can_equal`, which takes a string `digits` containing a sequence of digits from 1 to 9 (no zeros) and an integer `n`. It returns `True` if there is a way to add zero or more `+` and `-` symbols to `digits` to form an expression that evaluates to `n`.\n\n**Hint:** The built-in `int` can be called on a string to convert it to an integer. For example, `int('-42')` returns -42.",
+      "code": "def can_equal(digits, n):\n    \"\"\"Whether adding + and - symbols to digits can form an expression that evaluates to n.\n\n    >>> can_equal('45332', 14)   # 45-33+2 = 14\n    True\n    >>> can_equal('45332', 527)  # -4+533-2 = 527\n    True\n    >>> can_equal('45332', 38)   # 4+5-3+32 = 38\n    True\n    >>> can_equal('45332', 287)  # -45+332 = 287\n    True\n    >>> can_equal('45332', -287) # 45-332 = -287\n    True\n    >>> can_equal('45332', 45)   # Impossible\n    False\n    >>> can_equal('45332', 39)   # Impossible\n    False\n    \"\"\"\n    if ⟦a⟧ :\n        return True\n    for k in range(1, ⟦b⟧ ):\n        if ⟦c⟧ ([can_equal( ⟦d⟧ , n - sign * ⟦e⟧ ) for sign in [1, -1]]):\n            return True\n    return ⟦f⟧"
+    },
+    "sp25f-6b": {
+      "exam": "sp25f",
+      "number": "6(b)",
+      "title": "Arithmetic — join_link and to_link",
+      "points": 4,
+      "intro": "The `Link` class appears on the left side of Page 2 of the Midterm 2 study guide.\n\n**i.** Fill in blank (g) to implement `join_link`, a function that takes a linked list of strings `s`. It returns a string that contains all of the characters in all of the strings in `s` in order.\n\n**ii.** Fill in blank (h) to implement `to_link`, a function that takes a finite iterator `t`. It returns a linked list containing all of the values that `t` iterates over.",
+      "code": "def join_link(s):\n    \"\"\"Return a string that concatenates all of the strings in linked list s.\n\n    >>> join_link(Link('cs', Link('6', Link('1a'))))\n    'cs61a'\n    \"\"\"\n    if s is Link.empty:\n        return ''\n    return ⟦g⟧\n\ndef to_link(t):\n    \"\"\"Return a linked list containing the values in iterator t.\n\n    >>> to_link(iter([3, 5, 7, 9]))\n    Link(3, Link(5, Link(7, Link(9))))\n    \"\"\"\n    try:\n        return ⟦h⟧\n    except StopIteration:\n        return Link.empty"
+    },
+    "sp25f-6c": {
+      "exam": "sp25f",
+      "number": "6(c)",
+      "title": "Arithmetic — terms",
+      "points": 6,
+      "intro": "Implement `terms`, a generator function that takes a string `digits` containing digits from 1 to 9 and an integer `n` for which `can_equal(digits, n)` returns `True`. It yields integers whose digits are the contents of `digits` and that sum to `n`. If there is more than one such sequence of numbers, yield any one of them. You may call `can_equal`, `join_link`, and `to_link`.",
+      "code": "def terms(digits, n):\n    \"\"\"Yield the numbers in an expression that demonstrates can_equal(digits, n) is True.\n\n    >>> list(terms('45332', 38))   # 4+5-3+32 = 38\n    [4, 5, -3, 32]\n    >>> list(terms('45332', 527))  # -4+533-2 = 527\n    [-4, 533, -2]\n    \"\"\"\n    assert can_equal(digits, n)\n    digits = to_link(iter(digits))  # Create a linked list over one-digit strings\n    first = 0\n    while digits:\n        first = ⟦i⟧\n        rest = ⟦j⟧\n        if can_equal(rest, n - first):\n            yield first\n            first, n = 0, n - first\n        elif can_equal(rest, n + first):\n            ⟦k⟧\n            first, n = 0, n + first\n        digits = digits.rest"
+    },
+    "sp25f-7a": {
+      "exam": "sp25f",
+      "number": "7(a)",
+      "title": "Finally Some Scheme — except-last",
+      "points": 6,
+      "intro": "Implement `except-last`, a procedure that takes a list `s` and returns a list with all of the elements of `s` except the last one. If there is no last element because `s` is empty, return `nil`.\n\nThen fill in blank (c) to implement `except-last-k`, which takes a non-negative integer `k` and a list `s`. It returns a list with all of the elements of `s` except the last `k` elements. If there are `k` or fewer elements, return `nil`. You may call `except-last`.",
+      "code": ";;; Return all but the last element of s in a list.\n;;;\n;;; scm> (except-last nil)\n;;; ()\n;;; scm> (except-last '(2))\n;;; ()\n;;; scm> (except-last '(2 3 4 5))\n;;; (2 3 4)\n;;; scm> (except-last '(2 (3 3) 4 (5 6)))\n;;; (2 (3 3) 4)\n\n(define (except-last s)\n  (if ⟦a⟧ nil\n    (cons (car s) ⟦b⟧ )))\n\n(define (except-last-k k s)\n  (if (= k 0) s ⟦c⟧ ))"
+    },
+    "sp25f-7b": {
+      "exam": "sp25f",
+      "number": "7(b)",
+      "title": "Finally Some Scheme — mystery macro",
+      "points": 4,
+      "intro": "Assume the following code had been evaluated and that `except-last` is implemented correctly.",
+      "code": "(define-macro (mystery expr other)\n  (append (except-last expr) (list other)))",
+      "outro": "What would Scheme display as the value of the following expression? Write *ERROR* if an error occurs."
+    },
+    "sp25f-8a": {
+      "exam": "sp25f",
+      "number": "8(a)",
+      "title": "WHERE Brainrot='Italian' — total living size",
+      "points": 3,
+      "lang": "sql",
+      "intro": "The `who` table has one row per character with its `name` (a unique string), `size` (a number), and `kind` (a string). The `kinds` table has one row per kind that shows whether it’s `living` (`'yes'` or `'no'`) and `what` kind it is (a unique string).\n\n```\nwho:\n| name                 | size   | kind    |\n|----------------------|--------|---------|\n| tralalero tralala    | 800.0  | reptile |\n| bombardiro crocodillo| 600.0  | reptile |\n| lirili larila        | 1500.0 | mammal  |\n| capuchino assassino  | 60.0   | object  |\n| brr brr patapim      | 80.0   | mammal  |\n| chimpanzini bananini | 90.0   | mammal  |\n| tung tung tung sahur | 200.0  | object  |\n\nkinds:\n| living | what    |\n|--------|---------|\n| yes    | mammal  |\n| yes    | reptile |\n| no     | object  |\n\nResult, part (a):\n| total  |\n|--------|\n| 3070.0 |\n```\n\nFill in blank (a) to create a one-row, one-column table containing the `total` size of all characters that have a `living` kind.",
+      "sqlSetup": "CREATE TABLE who(name, size, kind);\nINSERT INTO who VALUES\n  ('tralalero tralala', 800.0, 'reptile'), ('bombardiro crocodillo', 600.0, 'reptile'),\n  ('lirili larila', 1500.0, 'mammal'), ('capuchino assassino', 60.0, 'object'),\n  ('brr brr patapim', 80.0, 'mammal'), ('chimpanzini bananini', 90.0, 'mammal'),\n  ('tung tung tung sahur', 200.0, 'object');\nCREATE TABLE kinds(living, what);\nINSERT INTO kinds VALUES ('yes', 'mammal'), ('yes', 'reptile'), ('no', 'object');",
+      "code": "SELECT SUM(size) AS total FROM ⟦a⟧ ;"
+    },
+    "sp25f-8b": {
+      "exam": "sp25f",
+      "number": "8(b)",
+      "title": "WHERE Brainrot='Italian' — battles",
+      "points": 3,
+      "lang": "sql",
+      "intro": "The `who` and `kinds` tables are the same as in part (a).\n\n```\nwho:\n| name                 | size   | kind    |\n|----------------------|--------|---------|\n| tralalero tralala    | 800.0  | reptile |\n| bombardiro crocodillo| 600.0  | reptile |\n| lirili larila        | 1500.0 | mammal  |\n| capuchino assassino  | 60.0   | object  |\n| brr brr patapim      | 80.0   | mammal  |\n| chimpanzini bananini | 90.0   | mammal  |\n| tung tung tung sahur | 200.0  | object  |\n\nkinds:\n| living | what    |\n|--------|---------|\n| yes    | mammal  |\n| yes    | reptile |\n| no     | object  |\n\nResult, part (b):\n| name                  | number |\n|-----------------------|--------|\n| bombardiro crocodillo | 1      |\n| brr brr patapim       | 2      |\n| capuchino assassino   | 2      |\n| chimpanzini bananini  | 2      |\n| lirili larila         | 1      |\n| tralalero tralala     | 2      |\n```\n\nTwo characters can battle if the smaller one is at least half the size of the larger one (or they are the same size). Fill in blank (b) to create a table with one row per character that has two columns: the character’s `name` and the `number` of other characters it can battle. For example, `lirili larila` can only battle `tralalero tralala` because all other characters are too small. Do not include rows for characters that cannot battle any other characters.",
+      "sqlSetup": "CREATE TABLE who(name, size, kind);\nINSERT INTO who VALUES\n  ('tralalero tralala', 800.0, 'reptile'), ('bombardiro crocodillo', 600.0, 'reptile'),\n  ('lirili larila', 1500.0, 'mammal'), ('capuchino assassino', 60.0, 'object'),\n  ('brr brr patapim', 80.0, 'mammal'), ('chimpanzini bananini', 90.0, 'mammal'),\n  ('tung tung tung sahur', 200.0, 'object');\nCREATE TABLE kinds(living, what);\nINSERT INTO kinds VALUES ('yes', 'mammal'), ('yes', 'reptile'), ('no', 'object');",
+      "code": "SELECT a.name, COUNT(*) FROM who AS a, who AS b WHERE a.name != b.name AND ⟦b⟧ GROUP BY a.name;"
+    },
+    "sp25f-9a": {
+      "exam": "sp25f",
+      "number": "9(a)",
+      "title": "A+ — swap",
+      "points": 0,
+      "intro": "This A+ question is not worth any points.\n\nFill in the blank to implement `swap`, which takes a list `s` and non-negative numbers `t` and `u`. It returns a list with the same elements as `s`, but with the elements at indices `t` and `u` swapped. Do not write `if`, `and`, `or`, or `lambda`. You may not call functions from elsewhere on the exam. **Hint:** Try using a dictionary.",
+      "code": "def swap(s, t, u):\n    \"\"\"Return a new list like s but with the elements at positions t and u swapped.\n    >>> letters = ['p', 'q', 'r', 's']\n    >>> swap(letters, 0, 2)\n    ['r', 'q', 'p', 's']\n    >>> letters\n    ['p', 'q', 'r', 's']\n    \"\"\"\n    return [ ⟦A+⟧ for x in range(len(s)) ]"
+    },
+    "sp25f-9b": {
+      "exam": "sp25f",
+      "number": "9(b)",
+      "title": "A+ — equal",
+      "points": 0,
+      "intro": "This A+ question is not worth any points.\n\nFill in the blank to implement `equal`, which takes a string `digits` containing digits from 1 to 9 and an integer `n` for which `can_equal(digits, n)` returns `True`. It returns a string `s` containing all of `digits` and zero or more `+` or `-` symbols such that `eval(s) == n`. You may call `eval` and `can_equal`. If there is more than one possible return value, return any of them. **Important:** For credit, your implementation must ensure that the generator returned by `f` only yields as many values as necessary for correctness (and no more).",
+      "code": "def equal(digits, n):\n    \"\"\"Return a string containing digits and + and - that evaluates to n.\n\n    >>> equal('45332', 527)\n    '-4+533-2'\n    >>> equal('45332', 38)\n    '4+5-3+32'\n    \"\"\"\n    assert can_equal(digits, n)\n    def f(digits):\n        yield digits\n        yield '-' + digits\n        for k in range(1, len(digits)):\n            for rest in f(digits[k:]):\n                yield digits[:k] + '+' + rest\n                yield digits[:k] + '-' + rest\n                yield '-' + digits[:k] + '+' + rest\n                yield '-' + digits[:k] + '-' + rest\n    return ⟦A+⟧"
+    }
+  },
+  "questions": [
+    {
+      "id": "sp25f-1a",
+      "problem": "sp25f-1",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "hof",
+        "iterators"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "`next(map(lambda x: 6 // (x - 2), range(5)))`"
+    },
+    {
+      "id": "sp25f-1b",
+      "problem": "sp25f-1",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "`nest[1]`"
+    },
+    {
+      "id": "sp25f-1c",
+      "problem": "sp25f-1",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "generators",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "`list(dip([3, 4, 5]))`"
+    },
+    {
+      "id": "sp25f-2a",
+      "problem": "sp25f-2",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "env",
+        "lists",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is displayed by `print(where(1))` on line 8?"
+    },
+    {
+      "id": "sp25f-2b",
+      "problem": "sp25f-2",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "env",
+        "lists"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "What is displayed by `print(stairs[1])` on line 9?"
+    },
+    {
+      "id": "sp25f-2c",
+      "problem": "sp25f-2c",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "efficiency"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "What is the order of growth of the time it takes to evaluate `skipsum(s)` in terms of the length of list `s`?",
+      "choices": [
+        "logarithmic",
+        "linear",
+        "quadratic",
+        "exponential"
+      ]
+    },
+    {
+      "id": "sp25f-2d",
+      "problem": "sp25f-2c",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "efficiency"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "What would be the order of growth of the time to evaluate `skipsum(s)` if `skipsum` were memoized?",
+      "choices": [
+        "logarithmic",
+        "linear",
+        "quadratic",
+        "exponential"
+      ]
+    },
+    {
+      "id": "sp25f-3a",
+      "problem": "sp25f-3",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Fill in blank (a). **Select all that apply.**",
+      "choices": [
+        "i == t or u",
+        "i == t and u",
+        "i == t or i == u",
+        "i == t and i == u",
+        "i in [t, u]"
+      ]
+    },
+    {
+      "id": "sp25f-3b",
+      "problem": "sp25f-3",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "lists",
+        "fundamentals"
+      ],
+      "difficulty": "hard",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "sp25f-3c",
+      "problem": "sp25f-3",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "i",
+        "x",
+        "s[i]",
+        "s[x]"
+      ]
+    },
+    {
+      "id": "sp25f-3d",
+      "problem": "sp25f-3",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "s",
+        "s[t:u]",
+        "range(s)",
+        "range(len(s))"
+      ]
+    },
+    {
+      "id": "sp25f-4a",
+      "problem": "sp25f-4a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "t.label == x",
+        "b.label == x",
+        "t.label == x.label",
+        "b.label == x.label"
+      ]
+    },
+    {
+      "id": "sp25f-4b",
+      "problem": "sp25f-4a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "t",
+        "t.label",
+        "b",
+        "b.label"
+      ]
+    },
+    {
+      "id": "sp25f-4c",
+      "problem": "sp25f-4a",
+      "label": "iii.",
+      "points": 3,
+      "topics": [
+        "trees",
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "hard",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "sp25f-4d",
+      "problem": "sp25f-4b",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "trees",
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "[t.label]",
+        "t.branches",
+        "[b.label for b in t.branches]",
+        "[graft(b, u, x) for b in t.branches]"
+      ]
+    },
+    {
+      "id": "sp25f-4e",
+      "problem": "sp25f-4b",
+      "label": "ii.",
+      "points": 4,
+      "topics": [
+        "trees",
+        "lists"
+      ],
+      "difficulty": "hard",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "sp25f-4f",
+      "problem": "sp25f-4b",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (f).",
+      "choices": [
+        "graft(b, u, x)",
+        "return graft(b, u, x)",
+        "b = u",
+        "b.label = u.label"
+      ]
+    },
+    {
+      "id": "sp25f-5a",
+      "problem": "sp25f-5",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "self",
+        "self.number",
+        "Boat",
+        "Boat.number"
+      ]
+    },
+    {
+      "id": "sp25f-5b",
+      "problem": "sp25f-5",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "oop",
+        "fundamentals"
+      ],
+      "difficulty": "hard",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "sp25f-5c",
+      "problem": "sp25f-5",
+      "label": "(c)",
+      "points": 3,
+      "topics": [
+        "oop",
+        "fundamentals"
+      ],
+      "difficulty": "hard",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c), which evaluates to the seat number assigned to the `Rower` when they sat."
+    },
+    {
+      "id": "sp25f-5d",
+      "problem": "sp25f-5",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Fill in blank (d). **Select all that apply.**",
+      "choices": [
+        "self.boat is not None",
+        "super().sit(boat)",
+        "super(self).sit(boat)",
+        "super().sit(self, boat)",
+        "Rower.sit(boat)",
+        "self.Rower.sit(boat)",
+        "Rower.sit(self, boat)"
+      ]
+    },
+    {
+      "id": "sp25f-5e",
+      "problem": "sp25f-5",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "oop",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (e).",
+      "choices": [
+        "claimed = True",
+        "self.claimed = True",
+        "claimed[boat] = self",
+        "self.claimed[boat] = self",
+        "boat.captain = self",
+        "boat.captain = True"
+      ]
+    },
+    {
+      "id": "sp25f-5f",
+      "problem": "sp25f-5",
+      "label": "(f)",
+      "points": 2,
+      "topics": [
+        "oop",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "short_answer",
+      "prompt": "Fill in blank (f), which evaluates to the name of the captain that claimed this boat."
+    },
+    {
+      "id": "sp25f-6a",
+      "problem": "sp25f-6a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "digits == ''",
+        "n == 0",
+        "digits == '' and n == 0",
+        "digits == '' or n == 0"
+      ]
+    },
+    {
+      "id": "sp25f-6b",
+      "problem": "sp25f-6a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "10",
+        "int(digits)",
+        "int(digits) + 1",
+        "len(digits)",
+        "len(digits) + 1"
+      ]
+    },
+    {
+      "id": "sp25f-6c",
+      "problem": "sp25f-6a",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "recursion",
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "any",
+        "all",
+        "list",
+        "min",
+        "iter"
+      ]
+    },
+    {
+      "id": "sp25f-6d",
+      "problem": "sp25f-6a",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "sp25f-6e",
+      "problem": "sp25f-6a",
+      "label": "v.",
+      "points": 2,
+      "topics": [
+        "recursion",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "sp25f-6f",
+      "problem": "sp25f-6a",
+      "label": "vi.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (f).",
+      "choices": [
+        "True",
+        "False",
+        "n == 0",
+        "n in digits",
+        "str(n) in digits"
+      ]
+    },
+    {
+      "id": "sp25f-6g",
+      "problem": "sp25f-6b",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "links",
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "g",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (g) to implement `join_link`.",
+      "choices": [
+        "s + str(s.rest)",
+        "s + join_link(s.rest)",
+        "s + join_link(s.rest.first)",
+        "s.first + str(s.rest)",
+        "s.first + join_link(s.rest)",
+        "s.first + join_link(s.rest.first)"
+      ]
+    },
+    {
+      "id": "sp25f-6h",
+      "problem": "sp25f-6b",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "links",
+        "iterators",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "h",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (h) to implement `to_link`.",
+      "choices": [
+        "Link(t, to_link(t))",
+        "Link(t, to_link(t.rest))",
+        "Link(t, to_link(t).rest)",
+        "Link(t, to_link(next(t)))",
+        "Link(next(t), to_link(t))",
+        "Link(next(t), to_link(t.rest))",
+        "Link(next(t), to_link(t).rest)",
+        "Link(next(t), to_link(next(t)))"
+      ]
+    },
+    {
+      "id": "sp25f-6i",
+      "problem": "sp25f-6c",
+      "label": "i.",
+      "points": 3,
+      "topics": [
+        "links",
+        "fundamentals"
+      ],
+      "difficulty": "hard",
+      "blank": "i",
+      "type": "short_answer",
+      "prompt": "Fill in blank (i)."
+    },
+    {
+      "id": "sp25f-6j",
+      "problem": "sp25f-6c",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "links"
+      ],
+      "difficulty": "medium",
+      "blank": "j",
+      "type": "short_answer",
+      "prompt": "Fill in blank (j)."
+    },
+    {
+      "id": "sp25f-6k",
+      "problem": "sp25f-6c",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "generators"
+      ],
+      "difficulty": "medium",
+      "blank": "k",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (k).",
+      "choices": [
+        "n = -n",
+        "yield first",
+        "yield -first",
+        "yield n-first",
+        "yield from terms(digits, -n)"
+      ]
+    },
+    {
+      "id": "sp25f-7a",
+      "problem": "sp25f-7a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "scheme"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "sp25f-7b",
+      "problem": "sp25f-7a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "scheme"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "s",
+        "(cdr s)",
+        "(cdr (cdr s))",
+        "(except-last s)",
+        "(except-last (cdr s))",
+        "(except-last (cdr (cdr s)))"
+      ]
+    },
+    {
+      "id": "sp25f-7c",
+      "problem": "sp25f-7a",
+      "label": "iii.",
+      "points": 3,
+      "topics": [
+        "scheme"
+      ],
+      "difficulty": "hard",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c) to implement `except-last-k`."
+    },
+    {
+      "id": "sp25f-7b-i",
+      "problem": "sp25f-7b",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "scheme"
+      ],
+      "difficulty": "hard",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "`(cons 2 (mystery (cons 3 nil) '(4)))`",
+      "choices": [
+        "(2 4)",
+        "(2 (4))",
+        "(2 3 4)",
+        "(2 3 (4))",
+        "(2 (3 4))",
+        "(2 (3 (4)))",
+        "ERROR"
+      ]
+    },
+    {
+      "id": "sp25f-7b-ii",
+      "problem": "sp25f-7b",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "scheme"
+      ],
+      "difficulty": "hard",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "`(mystery (* (+ 2 3) (+ 4 (/ 2 0))) (- 5 2))`",
+      "choices": [
+        "3",
+        "5",
+        "8",
+        "15",
+        "20",
+        "35",
+        "ERROR"
+      ]
+    },
+    {
+      "id": "sp25f-8a",
+      "problem": "sp25f-8a",
+      "label": "(a)",
+      "points": 3,
+      "topics": [
+        "sql-joins"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "who JOIN kinds ON kind=what WHERE kind=living",
+        "who JOIN kinds ON kind=what WHERE kind='living'",
+        "who JOIN kinds ON kind=what WHERE living=yes",
+        "who JOIN kinds ON kind=what WHERE living='yes'",
+        "who JOIN kinds ON kind=kinds WHERE kind=living",
+        "who JOIN kinds ON kind=kinds WHERE kind='living'",
+        "who JOIN kinds ON kind=kinds WHERE living=yes",
+        "who JOIN kinds ON kind=kinds WHERE living='yes'"
+      ]
+    },
+    {
+      "id": "sp25f-8b",
+      "problem": "sp25f-8b",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "sql-joins",
+        "sql-agg"
+      ],
+      "difficulty": "hard",
+      "blank": "b",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Fill in blank (b). **Select all that apply.**",
+      "choices": [
+        "a.size >= b.size * 0.5",
+        "b.size >= a.size * 0.5",
+        "a.size >= b.size * 0.5 OR b.size >= a.size * 0.5",
+        "a.size >= b.size * 0.5 AND b.size >= a.size * 0.5",
+        "MIN(a.size, b.size) >= b.size * 0.5",
+        "a.size >= MAX(a.size, b.size) * 0.5",
+        "MIN(a.size, b.size) >= MAX(a.size, b.size) * 0.5",
+        "MIN(a.size / b.size, b.size / a.size) >= 0.5",
+        "MAX(a.size / b.size, b.size / a.size) >= 0.5"
+      ]
+    },
+    {
+      "id": "sp25f-9a",
+      "problem": "sp25f-9a",
+      "label": "(a)",
+      "points": 0,
+      "topics": [
+        "lists",
+        "fundamentals"
+      ],
+      "difficulty": "hard",
+      "blank": "A+",
+      "type": "code",
+      "prompt": "Fill in the blank. Do not write `if`, `and`, `or`, or `lambda`."
+    },
+    {
+      "id": "sp25f-9b",
+      "problem": "sp25f-9b",
+      "label": "(b)",
+      "points": 0,
+      "topics": [
+        "generators",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "A+",
+      "type": "code",
+      "prompt": "Fill in the blank. If your answer is long, write it on multiple lines."
+    }
+  ],
+  "answer_key": {
+    "sp25f-1a": {
+      "accepted": [
+        "-3"
+      ],
+      "explanation": "The first element of the map is computed for `x = 0`: `6 // (0 - 2)` is `6 // -2`, which is -3."
+    },
+    "sp25f-1b": {
+      "accepted": [
+        "[[2, 2]]"
+      ],
+      "explanation": "For `y = 2`, `range(2, 3)` has just 2, so the inner list is `[[2, 2]]`. (For `y = 1` it was `[[1, 1], [2, 1]]`.)"
+    },
+    "sp25f-1c": {
+      "accepted": [
+        "[7, 5, 3]"
+      ],
+      "explanation": "`dip` yields the values of `dip(s[1:])` plus 1, then `s[0]`. `dip([5])` yields 5; `dip([4, 5])` yields 6, 4; `dip([3, 4, 5])` yields 7, 5, 3."
+    },
+    "sp25f-2a": {
+      "accepted": [
+        "[16]"
+      ],
+      "explanation": "`where` looks up the *global* `squares`, not `bears`’ parameter. Neither line 6 nor line 7 changes the global list `[[9], [16], [25]]`, so `where(1)` is `[16]`."
+    },
+    "sp25f-2b": {
+      "accepted": [
+        "[3, [4], 5]"
+      ],
+      "explanation": "The argument is a new list `[3, [4, 5], 16]` whose second element is the same `[4, 5]` that is inside `stairs[1]`. `squares[1].pop()` removes 5 from that shared list, and `stairs[1].append(5)` adds it to `stairs[1]`, giving `[3, [4], 5]`."
+    },
+    "sp25f-2c": {
+      "correct": 3,
+      "explanation": "Each call makes two recursive calls on lists that are only 2 or 3 shorter, so the number of calls grows exponentially (like Fibonacci)."
+    },
+    "sp25f-2d": {
+      "correct": 1,
+      "explanation": "With memoization each suffix of `s` is computed once. There are about n suffixes, so the calls are linear (ignoring the cost of slicing)."
+    },
+    "sp25f-3a": {
+      "correct": [
+        2,
+        4
+      ],
+      "explanation": "`i` must equal `t` or equal `u`; `i in [t, u]` says the same. `i == t or u` is always truthy when `u` isn’t 0, because `or` doesn’t repeat the comparison."
+    },
+    "sp25f-3b": {
+      "accepted": [
+        "s[t + u - i]",
+        "s[u + t - i]",
+        "s[(t + u) - i]",
+        "s[t - i + u]",
+        "s[u - i + t]"
+      ],
+      "explanation": "If `i` is `t`, then `t + u - i` is `u`, and if `i` is `u` it is `t`: the other index, as the hint suggests."
+    },
+    "sp25f-3c": {
+      "correct": 2,
+      "explanation": "Any other index keeps its own element."
+    },
+    "sp25f-3d": {
+      "correct": 3,
+      "explanation": "`select` takes an index, so loop over every index of `s`."
+    },
+    "sp25f-4a": {
+      "correct": 0,
+      "explanation": "The branches of `t` are its children. They belong in the result when their parent, `t`, is labeled `x`."
+    },
+    "sp25f-4b": {
+      "correct": 3,
+      "explanation": "The result holds labels, so add the child’s label."
+    },
+    "sp25f-4c": {
+      "accepted": [
+        "extend(offspring(b, x))",
+        "extend(offspring(b, x)) ",
+        "extend(list(offspring(b, x)))"
+      ],
+      "explanation": "Children of `x` deeper in the tree are found by the recursive call on each branch; `extend` adds all of them to `result`."
+    },
+    "sp25f-4d": {
+      "correct": 2,
+      "explanation": "Look for `x` among the labels of `t`’s branches, so its index can be used to replace that branch."
+    },
+    "sp25f-4e": {
+      "accepted": [
+        "t.branches[s.index(x)] = u"
+      ],
+      "explanation": "The branch labeled `x` is at the same index in `t.branches` as `x` is in `s`; replace it with `u`."
+    },
+    "sp25f-4f": {
+      "correct": 0,
+      "explanation": "Otherwise, look in every branch. `graft` mutates and returns nothing, so there is nothing to return (and returning would stop after the first branch)."
+    },
+    "sp25f-5a": {
+      "correct": 0,
+      "explanation": "`sit` takes the boat as its argument; inside `add`, the boat is `self`."
+    },
+    "sp25f-5b": {
+      "accepted": [
+        "self.where[p] = len(self.where)"
+      ],
+      "explanation": "Seats are given out in order from 0, so the next free seat is the number of rowers already seated."
+    },
+    "sp25f-5c": {
+      "accepted": [
+        "self.boat.where[self]"
+      ],
+      "explanation": "A rower’s seat number is stored in their boat’s `where` dictionary, under the rower."
+    },
+    "sp25f-5d": {
+      "correct": [
+        1,
+        6
+      ],
+      "explanation": "This should run `Rower`’s `sit` (which seats the captain or prints “already has a seat!”). `super().sit(boat)` and `Rower.sit(self, boat)` both call it with this captain as `self`."
+    },
+    "sp25f-5e": {
+      "correct": 3,
+      "explanation": "`claimed` is a class attribute dictionary from boats to their captain. `self.claimed[boat] = self` mutates that shared dictionary (assigning to `self.claimed` would make an instance attribute instead)."
+    },
+    "sp25f-5f": {
+      "accepted": [
+        "self.claimed[boat].name",
+        "Captain.claimed[boat].name"
+      ],
+      "explanation": "The captain who claimed the boat is stored in `claimed` under that boat."
+    },
+    "sp25f-6a": {
+      "correct": 2,
+      "explanation": "Every digit is used, so success means no digits are left and the remaining target is 0."
+    },
+    "sp25f-6b": {
+      "correct": 4,
+      "explanation": "`k` is how many digits the first number uses, from 1 up to all of them, so the range stops at `len(digits) + 1`."
+    },
+    "sp25f-6c": {
+      "correct": 0,
+      "explanation": "Either sign may work, so succeed if any of the two recursive calls does."
+    },
+    "sp25f-6d": {
+      "accepted": [
+        "digits[k:]"
+      ],
+      "explanation": "The rest of the digits, after the first number."
+    },
+    "sp25f-6e": {
+      "accepted": [
+        "int(digits[:k])"
+      ],
+      "explanation": "The first number is made of the first `k` digits. Adding it with `sign` means the rest must make `n - sign * first`."
+    },
+    "sp25f-6f": {
+      "correct": 1,
+      "explanation": "No split worked."
+    },
+    "sp25f-6g": {
+      "correct": 4,
+      "explanation": "`s.first` is a string and `join_link(s.rest)` joins the rest."
+    },
+    "sp25f-6h": {
+      "correct": 4,
+      "explanation": "`next(t)` takes the first value; the recursive call then builds the rest from the same iterator. When `t` runs out, `next` raises `StopIteration`, which ends the list."
+    },
+    "sp25f-6i": {
+      "accepted": [
+        "first * 10 + int(digits.first)",
+        "int(digits.first) + first * 10",
+        "10 * first + int(digits.first)",
+        "int(str(first) + digits.first)"
+      ],
+      "explanation": "Each step adds the next digit to the number being built: shift `first` one place left and add the digit."
+    },
+    "sp25f-6j": {
+      "accepted": [
+        "join_link(digits.rest)"
+      ],
+      "explanation": "`can_equal` takes a string, so turn the digits after this one back into a string."
+    },
+    "sp25f-6k": {
+      "correct": 2,
+      "explanation": "Here the number is subtracted, so the term is `-first`, and the rest must reach `n + first`."
+    },
+    "sp25f-7a": {
+      "accepted": [
+        "(or (null? s) (null? (cdr s)))"
+      ],
+      "explanation": "An empty or one-element list has nothing left after removing the last element."
+    },
+    "sp25f-7b": {
+      "correct": 4,
+      "explanation": "Keep the first element and recurse on the rest."
+    },
+    "sp25f-7c": {
+      "accepted": [
+        "(except-last-k (- k 1) (except-last s))"
+      ],
+      "explanation": "Remove one element, then remove k−1 more."
+    },
+    "sp25f-7b-i": {
+      "correct": 2,
+      "explanation": "The macro receives the expression `(cons 3 nil)` unevaluated. `except-last` gives `(cons 3)`, and appending `'(4)` makes `(cons 3 (quote (4)))`, which evaluates to `(3 4)`. So the result is `(2 3 4)`."
+    },
+    "sp25f-7b-ii": {
+      "correct": 3,
+      "explanation": "The macro drops the last part of the expression, `(+ 4 (/ 2 0))`, before it is ever evaluated, and puts `(- 5 2)` in its place: `(* (+ 2 3) (- 5 2))` is 15."
+    },
+    "sp25f-8a": {
+      "correct": 3,
+      "explanation": "Join each character to its kind (the `what` column) and keep rows where `living` is the string `'yes'`. Without quotes, `yes` would be read as a column name."
+    },
+    "sp25f-8b": {
+      "correct": [
+        3,
+        6,
+        7
+      ],
+      "explanation": "Both sizes must be at least half the other. Writing both conditions with `AND`, comparing the smaller to half the larger, or checking that the smaller ratio is at least 0.5 all say this. One condition alone, `OR`, or the larger ratio are not the same."
+    },
+    "sp25f-9a": {
+      "accepted": [
+        "s[{t: u, u: t}.get(x, x)]"
+      ]
+    },
+    "sp25f-9b": {
+      "accepted": [
+        "next(filter(lambda x: eval(x) == n, f(digits)))"
+      ]
+    }
+  }
+}

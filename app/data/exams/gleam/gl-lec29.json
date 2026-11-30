@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "language": "gleam",
+  "source": {
+    "id": "gl-lec29",
+    "label": "Lecture 29: Immutable Data",
+    "short": "Lecture 29",
+    "url": "https://cs61a.org/",
+    "kind": "lecture"
+  },
+  "topics": [
+    {
+      "id": "gl-lists",
+      "name": "Lists & Pattern Matching",
+      "blurb": "case, [first, ..rest], tuples, guards"
+    },
+    {
+      "id": "gl-recursion",
+      "name": "Recursion & Tail Recursion",
+      "blurb": "Base cases, helpers, accumulators"
+    },
+    {
+      "id": "gl-hof",
+      "name": "Higher-Order Functions",
+      "blurb": "fn(x) { ... }, list.map, list.filter"
+    },
+    {
+      "id": "gl-types",
+      "name": "Custom Types",
+      "blurb": "Variants, records, record update"
+    },
+    {
+      "id": "gl-dicts",
+      "name": "Dictionaries",
+      "blurb": "dict.insert, dict.get"
+    },
+    {
+      "id": "gl-result",
+      "name": "Result",
+      "blurb": "Ok, Error, handling failure"
+    },
+    {
+      "id": "gl-immutable",
+      "name": "Immutable Data",
+      "blurb": "New values instead of changes; external mutation"
+    },
+    {
+      "id": "gl-interpreters",
+      "name": "Interpreters",
+      "blurb": "Parsing and evaluating expressions"
+    }
+  ],
+  "problems": {
+    "gl-lec29-14": {
+      "exam": "gl-lec29",
+      "number": "14",
+      "title": "Example: an Item of a List",
+      "intro": "Implement `nth`, which takes a list `s` and an integer `n`. It returns the `n`th item of `s` (counting from 0), as `Ok(item)`, or `Error(Nil)` if there is no such item.",
+      "code": "fn nth(s: List(a), n: Int) -> Result(a, Nil) {\n  case s, n {\n    [], _ -> Error(Nil)\n    _, _ if n < 0 -> Error(Nil)\n    ⟦a⟧\n    ⟦b⟧\n  }\n}",
+      "outro": "*From the slide:* why didn't the recursive case need to write `Ok(...)` or `Error(...)`?"
+    },
+    "gl-lec29-18": {
+      "exam": "gl-lec29",
+      "number": "18",
+      "title": "Exercise: Count the Number of Function Calls in fib(42)",
+      "intro": "Gleam compiles to JavaScript, which allows mutation, and JavaScript functions can be called from Gleam with `@external`. That makes it possible to create a mutable Gleam object. `fib_ffi.mjs` defines a counter, an object with an attribute named `calls` that starts at 0:\n\n```\n// fib_ffi.mjs\nexport function new_counter() {\n  return { calls: 0 };\n}\n\nexport function increment(counter) {\n  counter.calls += 1;\n}\n\nexport function count(counter) {\n  return counter.calls;\n}\n```\n\nComplete `fib` so that it returns the `n`th Fibonacci number and counts every call to `fib` in `counter`, and complete `main` so that it echoes the number of calls made while computing `fib(42)`.\n\n*Also in Lecture 30. `fib(42)` makes almost 900 million calls, so Run Code can take several seconds here (it allows up to 20); try a smaller number such as `fib(20, counter)` first.*",
+      "code": "pub type Counter\n\n@external(javascript, \"./fib_ffi.mjs\", \"new_counter\")\npub fn new_counter() -> Counter\n\n@external(javascript, \"./fib_ffi.mjs\", \"increment\")\nfn increment(counter: Counter) -> Nil\n\n@external(javascript, \"./fib_ffi.mjs\", \"count\")\npub fn count(counter: Counter) -> Int\n\n/// The nth Fibonacci number.\npub fn fib(n: Int, counter: Counter) -> ⟦a⟧ {\n  ⟦b⟧\n  case n {\n    0 | 1 -> ⟦c⟧\n    _ -> ⟦d⟧\n  }\n}\n\npub fn main() {\n  let counter = new_counter()\n  ⟦e⟧\n  echo ⟦f⟧ // echo number of calls in fib(42)\n}"
+    },
+    "gl-lec29-20": {
+      "exam": "gl-lec29",
+      "number": "20",
+      "title": "Exercise: Trees with Shared Subtrees",
+      "intro": "Implement `remove_leaf`, which removes the leftmost leaf of a tree unless the tree is a leaf.\n\nThe new tree shares every subtree it doesn't change with the original tree: those subtrees are never copied, and the original tree is unchanged.",
+      "code": "pub type Tree(a) {\n  Tree(label: a, branches: List(Tree(a)))\n}\n\npub fn leaf(label: a) -> Tree(a) {\n  Tree(label, [])\n}\n\n/// A new tree without its leftmost leaf; a tree that is a leaf is unchanged\npub fn remove_leaf(tree: Tree(a)) -> Tree(a) {\n  case tree {\n    Tree(label, ⟦a⟧) -> Tree(label, rest)\n    Tree(label, [first, ..rest]) -> ⟦b⟧\n    Tree(_, []) -> tree\n  }\n}"
+    }
+  },
+  "questions": [
+    {
+      "id": "gl-lec29-14a",
+      "problem": "gl-lec29-14",
+      "label": "(a)",
+      "points": null,
+      "topics": [
+        "gl-result",
+        "gl-lists"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a): one pattern line, with the expression it evaluates to."
+    },
+    {
+      "id": "gl-lec29-14b",
+      "problem": "gl-lec29-14",
+      "label": "(b)",
+      "points": null,
+      "topics": [
+        "gl-result",
+        "gl-recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b): one pattern line, with the expression it evaluates to."
+    },
+    {
+      "id": "gl-lec29-18a",
+      "problem": "gl-lec29-18",
+      "label": "(a)",
+      "points": null,
+      "topics": [
+        "gl-immutable"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a): the return type of `fib`."
+    },
+    {
+      "id": "gl-lec29-18b",
+      "problem": "gl-lec29-18",
+      "label": "(b)",
+      "points": null,
+      "topics": [
+        "gl-immutable"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "gl-lec29-18c",
+      "problem": "gl-lec29-18",
+      "label": "(c)",
+      "points": null,
+      "topics": [
+        "gl-recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "gl-lec29-18d",
+      "problem": "gl-lec29-18",
+      "label": "(d)",
+      "points": null,
+      "topics": [
+        "gl-recursion",
+        "gl-immutable"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "gl-lec29-18e",
+      "problem": "gl-lec29-18",
+      "label": "(e)",
+      "points": null,
+      "topics": [
+        "gl-immutable"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "gl-lec29-18f",
+      "problem": "gl-lec29-18",
+      "label": "(f)",
+      "points": null,
+      "topics": [
+        "gl-immutable"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "short_answer",
+      "prompt": "Fill in blank (f)."
+    },
+    {
+      "id": "gl-lec29-20a",
+      "problem": "gl-lec29-20",
+      "label": "(a)",
+      "points": null,
+      "topics": [
+        "gl-types",
+        "gl-lists"
+      ],
+      "difficulty": "hard",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "gl-lec29-20b",
+      "problem": "gl-lec29-20",
+      "label": "(b)",
+      "points": null,
+      "topics": [
+        "gl-types",
+        "gl-recursion",
+        "gl-immutable"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    }
+  ],
+  "answer_key": {
+    "gl-lec29-14a": {
+      "accepted": [
+        "[x, ..], 0 -> Ok(x)",
+        "[x, .._], 0 -> Ok(x)",
+        "[x, ..rest], 0 -> Ok(x)"
+      ],
+      "explanation": "With `n` at 0, the first item is the answer, wrapped in `Ok`."
+    },
+    "gl-lec29-14b": {
+      "accepted": [
+        "[_, ..rest], _ -> nth(rest, n - 1)"
+      ],
+      "explanation": "Otherwise look one item further. The recursive call already returns a `Result(a, Nil)`, so it isn't wrapped in `Ok` or `Error`: that is the answer to the slide's question."
+    },
+    "gl-lec29-18a": {
+      "accepted": [
+        "Int"
+      ],
+      "explanation": "A Fibonacci number is an `Int`."
+    },
+    "gl-lec29-18b": {
+      "accepted": [
+        "increment(counter)"
+      ],
+      "explanation": "Every call counts once, so increment first, before the `case`. `increment` returns `Nil`, and the value of a function body is its last expression, the `case`."
+    },
+    "gl-lec29-18c": {
+      "accepted": [
+        "n"
+      ],
+      "explanation": "`fib(0)` is 0 and `fib(1)` is 1."
+    },
+    "gl-lec29-18d": {
+      "accepted": [
+        "fib(n - 2, counter) + fib(n - 1, counter)",
+        "fib(n - 1, counter) + fib(n - 2, counter)"
+      ],
+      "explanation": "Both recursive calls get the same counter object, so every call increments the same count. That is mutation, made possible by the JavaScript functions."
+    },
+    "gl-lec29-18e": {
+      "accepted": [
+        "fib(42, counter)"
+      ],
+      "explanation": "The result isn't needed, only the calls it makes."
+    },
+    "gl-lec29-18f": {
+      "accepted": [
+        "count(counter)"
+      ],
+      "explanation": "Read the count after `fib(42, counter)` has run: 866,988,873 calls."
+    },
+    "gl-lec29-20a": {
+      "accepted": [
+        "[Tree(_, []), ..rest]"
+      ],
+      "explanation": "The first branch is a leaf (no branches of its own): remove it, keeping the rest of the branches."
+    },
+    "gl-lec29-20b": {
+      "accepted": [
+        "Tree(label, [remove_leaf(first), ..rest])"
+      ],
+      "explanation": "Otherwise the leftmost leaf is inside the first branch: replace that branch, and share `rest` with the original tree."
+    }
+  },
+  "tests": {
+    "gl-lec29-14": {
+      "cases": [
+        {
+          "name": "assert nth([5, 6, 7], 0) == Ok(5)",
+          "origin": "added",
+          "input": "assert nth([5, 6, 7], 0) == Ok(5)"
+        },
+        {
+          "name": "assert nth([5, 6, 7], 2) == Ok(7)",
+          "origin": "added",
+          "input": "assert nth([5, 6, 7], 2) == Ok(7)"
+        },
+        {
+          "name": "assert nth([5, 6, 7], 3) == Error(Nil)",
+          "origin": "added",
+          "input": "assert nth([5, 6, 7], 3) == Error(Nil)"
+        },
+        {
+          "name": "assert nth([5, 6, 7], -1) == Error(Nil)",
+          "origin": "added",
+          "input": "assert nth([5, 6, 7], -1) == Error(Nil)"
+        },
+        {
+          "name": "assert nth([], 0) == Error(Nil)",
+          "origin": "added",
+          "input": "assert nth([], 0) == Error(Nil)"
+        }
+      ]
+    },
+    "gl-lec29-18": {
+      "cases": [
+        {
+          "name": "fib(10) is 55 and makes 177 calls",
+          "origin": "added",
+          "input": "let counter = new_counter()\nassert fib(10, counter) == 55\nassert count(counter) == 177"
+        },
+        {
+          "name": "fib(1) makes 1 call",
+          "origin": "added",
+          "input": "let counter = new_counter()\nassert fib(1, counter) == 1\nassert count(counter) == 1"
+        },
+        {
+          "name": "fib(20) makes 21,891 calls",
+          "origin": "added",
+          "input": "let counter = new_counter()\nassert fib(20, counter) == 6765\nassert count(counter) == 21891"
+        }
+      ]
+    },
+    "gl-lec29-20": {
+      "cases": [
+        {
+          "name": "removes the leftmost leaf",
+          "origin": "added",
+          "input": "let t = Tree(1, [Tree(3, [leaf(2), Tree(2, [leaf(5)])]), leaf(4)])\nassert remove_leaf(t) == Tree(1, [Tree(3, [Tree(2, [leaf(5)])]), leaf(4)])"
+        },
+        {
+          "name": "twice",
+          "origin": "added",
+          "input": "let t = Tree(1, [Tree(3, [leaf(2), Tree(2, [leaf(5)])]), leaf(4)])\nassert remove_leaf(remove_leaf(t)) == Tree(1, [Tree(3, [Tree(2, [])]), leaf(4)])"
+        },
+        {
+          "name": "a leaf is unchanged",
+          "origin": "added",
+          "input": "assert remove_leaf(leaf(7)) == leaf(7)"
+        },
+        {
+          "name": "first branch is a leaf",
+          "origin": "added",
+          "input": "assert remove_leaf(Tree(1, [leaf(2), leaf(3)])) == Tree(1, [leaf(3)])"
+        }
+      ]
+    }
+  },
+  "files": {
+    "gl-lec29-18": {
+      "fib_ffi.mjs": "export function new_counter() {\n  return { calls: 0 };\n}\n\nexport function increment(counter) {\n  counter.calls += 1;\n}\n\nexport function count(counter) {\n  return counter.calls;\n}\n"
+    }
+  },
+  "run_limits": {
+    "gl-lec29-18": 20000
+  }
+}

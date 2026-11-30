@@ -1,0 +1,913 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "sp25",
+    "label": "Spring 2025 Midterm 2",
+    "kind": "mt2",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "topics": [
+    {
+      "id": "fundamentals",
+      "name": "Python Fundamentals",
+      "blurb": "Expressions, control, dictionaries"
+    },
+    {
+      "id": "hof",
+      "name": "Higher-Order Functions",
+      "blurb": "Lambdas, functions as values, key="
+    },
+    {
+      "id": "env",
+      "name": "Environment Diagrams",
+      "blurb": "Frames, bindings, what gets printed"
+    },
+    {
+      "id": "recursion",
+      "name": "Recursion",
+      "blurb": "Base cases, tree recursion, counting"
+    },
+    {
+      "id": "lists",
+      "name": "Lists & Mutation",
+      "blurb": "Comprehensions, aliasing, append/extend"
+    },
+    {
+      "id": "links",
+      "name": "Linked Lists",
+      "blurb": "The Link class"
+    },
+    {
+      "id": "trees",
+      "name": "Trees",
+      "blurb": "The Tree class, depth, labels"
+    },
+    {
+      "id": "iterators",
+      "name": "Iterators",
+      "blurb": "iter, next, map, filter"
+    },
+    {
+      "id": "generators",
+      "name": "Generators",
+      "blurb": "yield, yield from"
+    },
+    {
+      "id": "oop",
+      "name": "OOP",
+      "blurb": "Classes, inheritance, attributes"
+    },
+    {
+      "id": "efficiency",
+      "name": "Efficiency",
+      "blurb": "Order of growth"
+    },
+    {
+      "id": "async",
+      "name": "Async",
+      "blurb": "Coroutines, async / await"
+    },
+    {
+      "id": "scheme",
+      "name": "Scheme",
+      "blurb": "Scheme procedures, lists and macros"
+    },
+    {
+      "id": "sql-joins",
+      "name": "Joins",
+      "blurb": "JOIN, self-joins, WHERE",
+      "lang": "sql"
+    },
+    {
+      "id": "sql-agg",
+      "name": "Aggregation",
+      "blurb": "GROUP BY, HAVING, COUNT, ORDER BY",
+      "lang": "sql"
+    }
+  ],
+  "bubble_note": "For questions with circular bubbles, select exactly one choice. For questions with square checkboxes, you may select multiple choices.",
+  "problems": {
+    "sp25-1": {
+      "exam": "sp25",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 6,
+      "intro": "Assume the following code has been executed. The `pop` method of a list removes and returns its last element.",
+      "code": "s = [2, [5, 8], 11]\nt = [1, 3, 5, 7, 9]\n\ndef add_t(x):\n    if isinstance(x, list):\n        return [add_t(y) for y in x]\n    else:\n        return x + t.pop()\n\nm = map(add_t, s)",
+      "outro": "Write the value of each expression below or *Error* if an error occurs. Assume that each expression is evaluated in order and sequentially, so evaluating the first could affect the value of the second. Write *Map* for a map object and *Function* for a function."
+    },
+    "sp25-2": {
+      "exam": "sp25",
+      "number": "2",
+      "title": "This or That",
+      "points": 6,
+      "intro": "Answer the questions about the code below. Draw an environment diagram, but the diagram itself will not be scored.",
+      "figure": {
+        "src": "assets/sp25-mt2-q2.png",
+        "width": 646,
+        "height": 259,
+        "alt": "From the exam: the code with line numbers 1 to 14, and a blank environment diagram. The Global frame binds f to func f(this) [parent=Global] and has one more blank binding. Frame f1: f [parent=Global] has three blank bindings and a blank Return value. Frame f2: g [parent=f1] has two blank bindings and a blank Return value.",
+        "slots": [
+          [
+            283,
+            45,
+            86
+          ],
+          [
+            380,
+            45,
+            44
+          ],
+          [
+            284,
+            91,
+            85
+          ],
+          [
+            380,
+            91,
+            44
+          ],
+          [
+            284,
+            114,
+            85
+          ],
+          [
+            380,
+            114,
+            44
+          ],
+          [
+            284,
+            135,
+            85
+          ],
+          [
+            380,
+            135,
+            43
+          ],
+          [
+            380,
+            161,
+            44
+          ],
+          [
+            284,
+            204,
+            85
+          ],
+          [
+            380,
+            204,
+            44
+          ],
+          [
+            284,
+            227,
+            85
+          ],
+          [
+            380,
+            227,
+            44
+          ],
+          [
+            381,
+            251,
+            43
+          ]
+        ]
+      },
+      "code": "def f(this):\n    that = this[1]\n    def g(copy):\n        that[0] = 4\n        copy[0] = 5\n        copy[1].append(6)\n        print(copy)\n    g(list(this))\n    this.append(that)\n    that.append(7)\n\nt = [1, [2], 3]\nf(t)\nprint(t)",
+      "lineNumbers": true
+    },
+    "sp25-2c": {
+      "exam": "sp25",
+      "number": "2(c)",
+      "title": "This or That — order of growth",
+      "points": 1,
+      "intro": "What is the order of growth of the time it takes to execute `result = nest(n)` in terms of positive integer `n`? Assume that `append` always takes one step (constant time).",
+      "code": "def nest(n):\n    \"\"\"Create a nested list.\n\n    >>> nest(3)\n    [[[[], []], [[], []]], [[[], []], [[], []]]]\n    \"\"\"\n    s = []\n    first = s\n    for x in range(n):\n        next_s = []\n        s.append(next_s)\n        s.append(next_s)\n        s = next_s\n    return first"
+    },
+    "sp25-3a": {
+      "exam": "sp25",
+      "number": "3(a)",
+      "title": "Berkeley Time — Event",
+      "points": 5,
+      "intro": "An `Event` instance has `start` and `end` attributes that are positive integers representing the number of minutes after midnight that the `Event` begins and concludes.\n\nImplement the `Event` class. The `split` method takes an integer `k` that evenly divides the difference between the end and start times. It is a generator function that yields `k` sequential events of equal length that together span the same time interval as the original event. Calling `split` does not change the event.",
+      "code": "class Event:\n    \"\"\"An Event has a start and end time and can be split into equal-length shorter events.\n\n    >>> calapalooza = Event(980, 1180)\n    >>> list(calapalooza.split(4))  # Split it into 4 smaller events that go from 980 to 1180.\n    [Event(980, 1030), Event(1030, 1080), Event(1080, 1130), Event(1130, 1180)]\n    \"\"\"\n    def __init__(self, start, end):\n        self.start, self.end = start, end\n\n    def __repr__(self):\n        return f'Event({self.start}, {self.end})'\n\n    def split(self, k):\n        assert (self.end - self.start) % k == 0  # k evenly divides the duration of the event.\n        length = (self.end - self.start) // k\n        start = ⟦a⟧\n        for i in range(k):\n            yield ⟦b⟧\n            ⟦c⟧"
+    },
+    "sp25-3b": {
+      "exam": "sp25",
+      "number": "3(b)",
+      "title": "Berkeley Time — BerkeleyEvent",
+      "points": 5,
+      "intro": "A `BerkeleyEvent` is an `Event` (from part (a)) with a modified `split` method. The first `Event` yielded by `split` starts at the same time as the original event, but all events after the first one are 10 minutes shorter and start 10 minutes after the previous event ends. Again, assume `k` evenly divides the difference between the `end` and `start` attributes.",
+      "code": "class BerkeleyEvent(Event):\n    \"\"\"When a BerkeleyEvent is split, there is time between events.\n\n    >>> list(BerkeleyEvent(840, 930).split(3))\n    [Event(840, 870), Event(880, 900), Event(910, 930)]\n    \"\"\"\n    time = 10  # How much time between events\n\n    def split(self, k):\n        first = True\n        for e in ⟦d⟧:\n            if first:\n                first = False\n            else:\n                ⟦e⟧.start = ⟦f⟧ + ⟦g⟧\n            yield e"
+    },
+    "sp25-4a": {
+      "exam": "sp25",
+      "number": "4(a)",
+      "title": "DeepSeek — deepest",
+      "points": 5,
+      "intro": "**Definition.** The *depth* of the root node of a tree is 0. The depth of each other node is one plus the depth of its parent.\n\nImplement `deepest`, which takes a `Tree` instance `t` and a value `x`. It returns the largest depth of a node labeled `x` in `t`. If there are no nodes labeled `x` in `t`, then `deepest(t, x)` returns `None`.",
+      "code": "def deepest(t, x):\n    \"\"\"Return the maximum depth of a node labeled x in Tree t.\n    Return None if x is not a label in t.\n\n    >>> example = Tree(30, [Tree(20), Tree(20, [Tree(30, [Tree(20)])])])\n    >>> deepest(example, 30)\n    2\n    >>> deepest(example, 20)\n    3\n    >>> print(deepest(example, 10))\n    None\n    \"\"\"\n    below = [deepest(b, x) for b in t.branches]\n    depths = [⟦a⟧]\n    if ⟦b⟧:\n        depths.⟦c⟧\n    if depths:\n        return max(depths)\n    else:\n        return None"
+    },
+    "sp25-4b": {
+      "exam": "sp25",
+      "number": "4(b)",
+      "title": "DeepSeek — deep",
+      "points": 6,
+      "intro": "Implement `deep`, which takes a `Tree` instance `t`. It returns a dictionary containing each unique node label of `t` as a key. The value for each key `k` is the largest depth of any node in `t` labeled `k`. **You may not call `deepest`.**\n\n*Hint:* For a dictionary `d`, `d.get(1, 2)` returns the value for the key `1` if that key appears in `d` and `2` otherwise.",
+      "code": "def deep(t):\n    \"\"\"Return a dictionary containing each unique label of t as a key\n    and the maximum depth of a node labeled with that key as its value.\n\n    >>> deep(Tree(30, [Tree(20), Tree(20, [Tree(30, [Tree(20)])])]))\n    {30: 2, 20: 3}\n    \"\"\"\n    result = {}\n    def visit(node, depth):\n        ⟦d⟧ = max(⟦e⟧, result.get(⟦f⟧, 0))\n        for b in node.branches:\n            ⟦g⟧\n    visit(t, 0)\n    return result"
+    },
+    "sp25-5a": {
+      "exam": "sp25",
+      "number": "5(a)",
+      "title": "Just Add and Multiply — muladd",
+      "points": 5,
+      "intro": "**Definition.** A *plus-times-expression* for a list (or linked list) of numbers inserts either `+` or `*` between each adjacent pair of numbers. For example, `2*3+4+5` is one possible plus-times-expression for `[2, 3, 4, 5]`.\n\nImplement `muladd`, which takes a linked list of numbers `s`. It returns the value of the plus-times-expression that starts with `*` and then alternates between `+` and `*`. If `s` has only one element, `muladd` returns that element.",
+      "code": "def muladd(s):\n    \"\"\"Combine the numbers in linked list s by alternately multiplying and adding.\n\n    >>> example = Link(9, Link(4, Link(7, Link(2, Link(0)))))  # <9 4 7 2 0>\n    >>> muladd(example)  # 9 * 4 + 7 * 2 + 0, not 9 * (4 + 7 * (2 + 0))\n    50\n    >>> muladd(Link(2, example))  # 2 * 9 + 4 * 7 + 2 * 0\n    46\n    >>> muladd(Link(2))\n    2\n    \"\"\"\n    if s is Link.empty:\n        return 0\n    elif s.rest is Link.empty:\n        return ⟦a⟧\n    else:\n        return ⟦b⟧"
+    },
+    "sp25-5b": {
+      "exam": "sp25",
+      "number": "5(b)",
+      "title": "Just Add and Multiply — ways",
+      "points": 5,
+      "intro": "Implement `ways`, which takes positive integers `k` and `n`. It returns the number of possible plus-times-expressions for a list of length `n` that have at most `k` `*`-symbols in a row. For example, `2+3*4*5*6+7*8*9+10+11*12*13*14+15*16` has 3 in a row (`3*4*5*6`), then 2 in a row (`7*8*9`), then 3 in a row, then 1 in a row.",
+      "code": "def ways(k, n):\n    \"\"\"Return the number of plus-times-expressions with at most k consecutive *'s for n numbers.\n\n    >>> ways(1, 4)  # For [2, 3, 4, 5], these 5 ways: 2+3+4+5, 2+3+4*5, 2+3*4+5, 2*3+4+5, 2*3+4*5\n    5\n    >>> ways(2, 4)  # For [2, 3, 4, 5], the 7 ways would also include 2+3*4*5 and 2*3*4+5\n    7\n    >>> ways(2, 5)  # Some examples for [2, 3, 4, 5, 6]: 2+3*4+5*6 & 2*3*4+5*6 (but not 2+3*4*5*6)\n    13\n    \"\"\"\n    def f(left, n):\n        if ⟦c⟧:\n            return 1\n        result = f(⟦d⟧, n - 1)\n        if left:\n            result += ⟦e⟧\n        return result\n    return f(k, n)"
+    },
+    "sp25-5c": {
+      "exam": "sp25",
+      "number": "5(c)",
+      "title": "Just Add and Multiply — close",
+      "points": 6,
+      "intro": "Implement `close`, which takes a list of numbers `s` and a number `x`. It returns the number closest (in absolute value) to `x` that is the value of some plus-times-expression for `s`.\n\n*Hint:* A slice that starts past the end of a list is empty. For example, `[2, 3, 4][3:]` evaluates to `[]`.",
+      "code": "def close(s, x):\n    \"\"\"Return the value of a plus-times-expression for s that is closest to x.\n\n    >>> print(close([1, 2, 3, 4], 10))  # 1 + 2 + 3 + 4 = 10\n    10\n    >>> print(close([1, 2, 3, 4], 20))  # 1 * 2 * 3 * 4 = 24 (4 away from 20)\n    24\n    >>> print(close([1, 2, 3, 4], 30))  # 1 + 2 * 3 * 4 = 25 (5 away from 30)\n    25\n    >>> print(close([3, 7, 5, 4, 2, 6], 66))  # 3 * 7 + 5 * 4 * 2 + 6 = 67 (1 away from 66)\n    67\n    \"\"\"\n    if not s:\n        return 0\n    choices = [product(s[:i]) + ⟦f⟧ for i in range(1, len(s) + 1)]\n    return min(choices, key=⟦g⟧)\n\ndef product(s):\n    \"\"\"Return the result of multiplying together the elements of a non-empty list of numbers s.\"\"\"\n    if len(s) == 1:\n        return s[0]\n    return s[0] * product(s[1:])"
+    },
+    "sp25-5d": {
+      "exam": "sp25",
+      "number": "5(d)",
+      "title": "Just Add and Multiply — A+ question",
+      "points": 0,
+      "intro": "This A+ question is not worth any points. Fill in the blank of `close_exp`, which takes a list of numbers `s` and a number `x`. It returns a string containing a plus-times-expression for `s` that evaluates to a number that is as close (in absolute value) as possible to `x`. The built-in `eval` function takes a string containing an expression and returns its value; e.g. `eval('2+2')` evaluates to `4`. Uses `close` from part (c).",
+      "code": "def close_exp(s, x):\n    \"\"\"Return the plus-times-expression of s that has a value closest to x.\n\n    >>> print(close_exp([1, 2, 3, 4], 10))\n    1+2+3+4\n    >>> print(close_exp([1, 2, 3, 4], 20))\n    1*2*3*4\n    >>> print(close_exp([1, 2, 3, 4], 30))\n    1+2*3*4\n    >>> print(close_exp([3, 7, 5, 4, 2, 6], 66))\n    3*7+5*4*2+6\n    \"\"\"\n    goal = close(s, x)\n    term = ''\n    for i in range(len(s)):\n        if term:\n            term += '*'\n        term += str(s[i])\n        candidate = term\n        if i < len(s) - 1:\n            candidate += ⟦A+⟧\n        if eval(candidate) == goal:\n            return candidate"
+    }
+  },
+  "questions": [
+    {
+      "id": "sp25-1a",
+      "problem": "sp25-1",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "`[x[1] for x in s if isinstance(x, list)]`"
+    },
+    {
+      "id": "sp25-1b",
+      "problem": "sp25-1",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "iterators"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "`next(m)`",
+      "choices": [
+        "3",
+        "5",
+        "7",
+        "9",
+        "11"
+      ]
+    },
+    {
+      "id": "sp25-1c",
+      "problem": "sp25-1",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "iterators",
+        "lists"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "`t.pop()`",
+      "choices": [
+        "1",
+        "3",
+        "5",
+        "7",
+        "9"
+      ]
+    },
+    {
+      "id": "sp25-1d",
+      "problem": "sp25-1",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "iterators",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "`[next(m) for z in range(2)]`"
+    },
+    {
+      "id": "sp25-2a",
+      "problem": "sp25-2",
+      "label": "(a)",
+      "points": 3,
+      "topics": [
+        "env",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is displayed by the call to `print` on line 7?"
+    },
+    {
+      "id": "sp25-2b",
+      "problem": "sp25-2",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "env",
+        "lists"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "What is displayed by the call to `print` on line 14?"
+    },
+    {
+      "id": "sp25-2c",
+      "problem": "sp25-2c",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "efficiency"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "What is the order of growth of the time it takes to execute `result = nest(n)` in terms of positive integer `n`?",
+      "choices": [
+        "exponential",
+        "quadratic",
+        "linear",
+        "logarithmic",
+        "constant"
+      ]
+    },
+    {
+      "id": "sp25-3a",
+      "problem": "sp25-3a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "oop",
+        "generators"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "0",
+        "None",
+        "self",
+        "start",
+        "self.start"
+      ]
+    },
+    {
+      "id": "sp25-3b",
+      "problem": "sp25-3a",
+      "label": "ii.",
+      "points": 3,
+      "topics": [
+        "oop",
+        "generators"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "sp25-3c",
+      "problem": "sp25-3a",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "oop",
+        "generators"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "start = start + length",
+        "start = self.start + length",
+        "self.start = start + length",
+        "self.start = self.start + length"
+      ]
+    },
+    {
+      "id": "sp25-3d",
+      "problem": "sp25-3b",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "oop",
+        "generators"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "sp25-3e",
+      "problem": "sp25-3b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (e).",
+      "choices": [
+        "e",
+        "self",
+        "self.e"
+      ]
+    },
+    {
+      "id": "sp25-3f",
+      "problem": "sp25-3b",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (f).",
+      "choices": [
+        "self",
+        "self.start",
+        "self.end",
+        "e",
+        "e.start",
+        "e.end"
+      ]
+    },
+    {
+      "id": "sp25-3g",
+      "problem": "sp25-3b",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "g",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Fill in blank (g). **Select all that apply.**",
+      "choices": [
+        "time",
+        "self.time",
+        "self.BerkeleyEvent.time",
+        "BerkeleyEvent.time",
+        "Event.time"
+      ]
+    },
+    {
+      "id": "sp25-4a",
+      "problem": "sp25-4a",
+      "label": "i.",
+      "points": 3,
+      "topics": [
+        "trees",
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "hard",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a). Include `for` and `in` and `if` in your answer."
+    },
+    {
+      "id": "sp25-4b",
+      "problem": "sp25-4a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "x in depths",
+        "depths",
+        "not depths",
+        "t == x",
+        "t.label == x",
+        "t.is_leaf()"
+      ]
+    },
+    {
+      "id": "sp25-4c",
+      "problem": "sp25-4a",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "trees",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "sp25-4d",
+      "problem": "sp25-4b",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "trees",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "sp25-4e",
+      "problem": "sp25-4b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (e).",
+      "choices": [
+        "0",
+        "1",
+        "depth",
+        "t.label",
+        "node.label"
+      ]
+    },
+    {
+      "id": "sp25-4f",
+      "problem": "sp25-4b",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (f).",
+      "choices": [
+        "depth",
+        "t",
+        "t.label",
+        "node",
+        "node.label"
+      ]
+    },
+    {
+      "id": "sp25-4g",
+      "problem": "sp25-4b",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "g",
+      "type": "short_answer",
+      "prompt": "Fill in blank (g)."
+    },
+    {
+      "id": "sp25-5a",
+      "problem": "sp25-5a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "links"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "0",
+        "1",
+        "s.first",
+        "s.rest",
+        "s.rest.first"
+      ]
+    },
+    {
+      "id": "sp25-5b",
+      "problem": "sp25-5a",
+      "label": "ii.",
+      "points": 4,
+      "topics": [
+        "links",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b). If your answer is too long, you can continue on another line."
+    },
+    {
+      "id": "sp25-5c",
+      "problem": "sp25-5b",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "left == 0",
+        "left == 1",
+        "n == 0",
+        "n == 1"
+      ]
+    },
+    {
+      "id": "sp25-5d",
+      "problem": "sp25-5b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "left",
+        "left - 1",
+        "k",
+        "k - 1"
+      ]
+    },
+    {
+      "id": "sp25-5e",
+      "problem": "sp25-5b",
+      "label": "iii.",
+      "points": 3,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "sp25-5f",
+      "problem": "sp25-5c",
+      "label": "i.",
+      "points": 4,
+      "topics": [
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "hard",
+      "blank": "f",
+      "type": "short_answer",
+      "prompt": "Fill in blank (f)."
+    },
+    {
+      "id": "sp25-5g",
+      "problem": "sp25-5c",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "g",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Fill in blank (g). **Select all that apply.** Assume `sub` has been imported from the `operator` module. The `sub` function takes two arguments and subtracts the second from the first.",
+      "choices": [
+        "abs",
+        "sub",
+        "abs(sub)",
+        "sub(abs)",
+        "lambda y: abs(x - y)",
+        "lambda x, y: abs(x - y)"
+      ]
+    },
+    {
+      "id": "sp25-5h",
+      "problem": "sp25-5d",
+      "label": "i.",
+      "points": 0,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "A+",
+      "type": "code",
+      "prompt": "Fill in the blank. If your answer is too long, you can continue on another line."
+    }
+  ],
+  "answer_key": {
+    "sp25-1a": {
+      "accepted": [
+        "[8]"
+      ],
+      "explanation": "Only `[5, 8]` is a list. Its element at index 1 is 8. `map` is lazy, so nothing has been popped yet."
+    },
+    "sp25-1b": {
+      "correct": 4,
+      "explanation": "The first `next(m)` computes `add_t(2)` = `2 + t.pop()` = 2 + 9 = 11."
+    },
+    "sp25-1c": {
+      "correct": 3,
+      "explanation": "9 was already popped by `next(m)`, so the last element is now 7."
+    },
+    "sp25-1d": {
+      "accepted": [
+        "[[10, 11], 12]"
+      ],
+      "explanation": "`t` is now `[1, 3, 5]`. `add_t([5, 8])` gives `[5 + 5, 8 + 3]`, which is `[10, 11]`. Then `add_t(11)` = 11 + 1 = 12."
+    },
+    "sp25-2a": {
+      "accepted": [
+        "[5, [4, 6], 3]"
+      ],
+      "explanation": "`list(this)` is a shallow copy, so `copy[1]` and `that` are the same inner list. `that[0] = 4` and `.append(6)` change that shared list, and `copy[0] = 5` changes only the copy."
+    },
+    "sp25-2b": {
+      "accepted": [
+        "[1, [4, 6, 7], 3, [4, 6, 7]]"
+      ],
+      "explanation": "`t[0]` is still 1, since only the copy changed. `this.append(that)` adds a second reference to the inner list, and appending 7 shows up in both places."
+    },
+    "sp25-2c": {
+      "correct": 2,
+      "explanation": "The loop runs `n` times with constant work each time. The structure only *looks* exponential because each level holds the same list twice."
+    },
+    "sp25-3a": {
+      "correct": 4
+    },
+    "sp25-3b": {
+      "accepted": [
+        "Event(start, start + length)",
+        "Event(start, length + start)"
+      ]
+    },
+    "sp25-3c": {
+      "correct": 0,
+      "explanation": "Update the local `start`. Changing `self.start` would modify the original event, and the spec says it must not change."
+    },
+    "sp25-3d": {
+      "accepted": [
+        "Event.split(self, k)",
+        "super().split(k)"
+      ],
+      "explanation": "Reuse the parent’s generator: call it through the class, or use `super()`."
+    },
+    "sp25-3e": {
+      "correct": 0
+    },
+    "sp25-3f": {
+      "correct": 4
+    },
+    "sp25-3g": {
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "`time` is a class attribute. It can be reached through an instance (`self.time`) or the class (`BerkeleyEvent.time`). A bare `time` is not in scope inside the method, and `Event` has no `time`."
+    },
+    "sp25-4a": {
+      "accepted": [
+        "y+1 for y in below if y is not None",
+        "y + 1 for y in below if y != None",
+        "d + 1 for d in below if d is not None",
+        "b + 1 for b in below if b is not None"
+      ],
+      "explanation": "Each branch result is a depth relative to that branch (or `None`). Add 1 for the edge to `t`, and drop the `None`s."
+    },
+    "sp25-4b": {
+      "correct": 4
+    },
+    "sp25-4c": {
+      "accepted": [
+        "append(0)"
+      ],
+      "explanation": "If the root itself is labeled `x`, then depth 0 is a candidate too."
+    },
+    "sp25-4d": {
+      "accepted": [
+        "result[node.label]"
+      ]
+    },
+    "sp25-4e": {
+      "correct": 2
+    },
+    "sp25-4f": {
+      "correct": 4
+    },
+    "sp25-4g": {
+      "accepted": [
+        "visit(b, depth + 1)",
+        "visit(b, depth+1)"
+      ]
+    },
+    "sp25-5a": {
+      "correct": 2
+    },
+    "sp25-5b": {
+      "accepted": [
+        "s.first * s.rest.first + muladd(s.rest.rest)",
+        "s.rest.first * s.first + muladd(s.rest.rest)",
+        "muladd(s.rest.rest) + s.first * s.rest.first"
+      ],
+      "explanation": "Multiply the first two elements, then add the result of the same pattern on the rest of the list after those two."
+    },
+    "sp25-5c": {
+      "correct": 3,
+      "explanation": "With one number left there are no more operator slots, so there is exactly one expression."
+    },
+    "sp25-5d": {
+      "correct": 2,
+      "explanation": "The first call places a `+`, which resets the count of consecutive `*` back to `k`."
+    },
+    "sp25-5e": {
+      "accepted": [
+        "f(left - 1, n - 1)"
+      ],
+      "explanation": "Place a `*`, using up one of the remaining consecutive `*`s."
+    },
+    "sp25-5f": {
+      "accepted": [
+        "close(s[i:], x - product(s[:i]))"
+      ],
+      "explanation": "The first `i` numbers are multiplied together as one term. The rest of the list should come as close as possible to the remaining target."
+    },
+    "sp25-5g": {
+      "correct": [
+        4
+      ],
+      "explanation": "`key` must be a one-argument function that scores each candidate `y` by its distance to `x`."
+    },
+    "sp25-5h": {
+      "accepted": [
+        "'+' + close_exp(s[i+1:], x - eval(term))"
+      ]
+    }
+  }
+}

@@ -1,0 +1,662 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "sp23m1",
+    "label": "Spring 2023 Midterm 1",
+    "kind": "mt1",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "topics": [
+    {
+      "id": "fundamentals",
+      "name": "Python Fundamentals",
+      "blurb": "Expressions, control, dictionaries"
+    },
+    {
+      "id": "hof",
+      "name": "Higher-Order Functions",
+      "blurb": "Lambdas, functions as values, key="
+    },
+    {
+      "id": "env",
+      "name": "Environment Diagrams",
+      "blurb": "Frames, bindings, what gets printed"
+    },
+    {
+      "id": "recursion",
+      "name": "Recursion",
+      "blurb": "Base cases, tree recursion, counting"
+    },
+    {
+      "id": "lists",
+      "name": "Lists & Mutation",
+      "blurb": "Comprehensions, aliasing, append/extend"
+    },
+    {
+      "id": "links",
+      "name": "Linked Lists",
+      "blurb": "The Link class"
+    },
+    {
+      "id": "trees",
+      "name": "Trees",
+      "blurb": "The Tree class, depth, labels"
+    },
+    {
+      "id": "iterators",
+      "name": "Iterators",
+      "blurb": "iter, next, map, filter"
+    },
+    {
+      "id": "generators",
+      "name": "Generators",
+      "blurb": "yield, yield from"
+    },
+    {
+      "id": "oop",
+      "name": "OOP",
+      "blurb": "Classes, inheritance, attributes"
+    },
+    {
+      "id": "efficiency",
+      "name": "Efficiency",
+      "blurb": "Order of growth"
+    },
+    {
+      "id": "async",
+      "name": "Async",
+      "blurb": "Coroutines, async / await"
+    },
+    {
+      "id": "scheme",
+      "name": "Scheme",
+      "blurb": "Scheme procedures, lists and macros"
+    },
+    {
+      "id": "sql-joins",
+      "name": "Joins",
+      "blurb": "JOIN, self-joins, WHERE",
+      "lang": "sql"
+    },
+    {
+      "id": "sql-agg",
+      "name": "Aggregation",
+      "blurb": "GROUP BY, HAVING, COUNT, ORDER BY",
+      "lang": "sql"
+    }
+  ],
+  "bubble_note": "For questions with circular bubbles, select exactly one choice. For questions with square checkboxes, you may select multiple choices.",
+  "problems": {
+    "sp23m1-1": {
+      "exam": "sp23m1",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 10,
+      "intro": "Write each output. Include lines printed before an error.",
+      "code": "e = 40\ndef glob(e):\n    print(e)\n    e = e + 1\n    return e\ndef mid(nights):\n    days = 7\n    if days or nights:\n        days, nights = (days and days + 1), (nights or days)\n        print(days)\n    return nights\ndef special(f, x):\n    return f(x) + f(x)"
+    },
+    "sp23m1-2": {
+      "exam": "sp23m1",
+      "number": "2",
+      "title": "Square the Square",
+      "points": 6,
+      "intro": "Complete the environment diagram and answer the labeled blanks.",
+      "code": "def square(pow):\n    y = 2\n    def square(x):\n        pow(x, y)\n    return square\ndef is_it(square):\n    y = 0\n    square(2)\nis_it(square(lambda x, y: pow(x, y+1)))"
+    },
+    "sp23m1-3": {
+      "exam": "sp23m1",
+      "number": "3",
+      "title": "On Repeat",
+      "points": 14,
+      "intro": "Implement `repeating` and `digits` without `str`, `repr`, `[` or `]`, or `for`.",
+      "code": "def repeating(t, n):\n    if ⟦a⟧:\n        return False\n    rest = n\n    while rest:\n        if rest % pow(10, t) != ⟦b⟧:\n            ⟦c⟧\n        ⟦d⟧\n    return ⟦e⟧\n\ndef digits(n):\n    k = 1\n    while True:\n        if ⟦f⟧:\n            return ⟦g⟧\n        ⟦h⟧"
+    },
+    "sp23m1-4": {
+      "exam": "sp23m1",
+      "number": "4",
+      "title": "Perfect Ten",
+      "points": 10,
+      "intro": "Round non-negative function outputs to the nearest multiple of 10 or 100 and compute absolute distance.",
+      "code": "def nearest_ten(f):\n    def g(n):\n        y = ⟦a⟧\n        rest, ones = y // 10, y % 10\n        if ⟦b⟧:\n            rest = ⟦c⟧\n        return ⟦d⟧\n    return g\n\ndef distance(f, n):\n    return abs(⟦e⟧ - ⟦f⟧)\n\ndef nearest_hundred(f):\n    return ⟦g⟧"
+    }
+  },
+  "questions": [
+    {
+      "id": "sp23m1-1a",
+      "problem": "sp23m1-1",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "What is displayed by `print(0, print(1), 2)`?"
+    },
+    {
+      "id": "sp23m1-1b",
+      "problem": "sp23m1-1",
+      "label": "(b)",
+      "points": 4,
+      "topics": [
+        "fundamentals",
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is displayed by `print(glob(e), glob(3), e)`?"
+    },
+    {
+      "id": "sp23m1-1c",
+      "problem": "sp23m1-1",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "hof",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is returned by `mid(not 'swift')`?"
+    },
+    {
+      "id": "sp23m1-1d",
+      "problem": "sp23m1-1",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is returned by `special(str, 10)`?"
+    },
+    {
+      "id": "sp23m1-2a",
+      "problem": "sp23m1-2",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (a).",
+      "choices": [
+        "func pow(...) [parent=Global]",
+        "func pow(...) [parent=f1]",
+        "func lambda <line 11>(x, y) [parent=Global]",
+        "func lambda <line 11>(x, y) [parent=f1]"
+      ]
+    },
+    {
+      "id": "sp23m1-2b",
+      "problem": "sp23m1-2",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (b).",
+      "choices": [
+        "f1",
+        "Global",
+        "square",
+        "None of these"
+      ]
+    },
+    {
+      "id": "sp23m1-2c",
+      "problem": "sp23m1-2",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (c).",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "None of these"
+      ]
+    },
+    {
+      "id": "sp23m1-2d",
+      "problem": "sp23m1-2",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (d).",
+      "choices": [
+        "f1",
+        "Global",
+        "square",
+        "None of these"
+      ]
+    },
+    {
+      "id": "sp23m1-2e",
+      "problem": "sp23m1-2",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (e).",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "None of these"
+      ]
+    },
+    {
+      "id": "sp23m1-2f",
+      "problem": "sp23m1-2",
+      "label": "(f)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (f).",
+      "choices": [
+        "1",
+        "2",
+        "4",
+        "8",
+        "None of these"
+      ]
+    },
+    {
+      "id": "sp23m1-3a-a",
+      "problem": "sp23m1-3",
+      "label": "3(a)i",
+      "points": 2,
+      "topics": [
+        "recursion",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (a).",
+      "choices": [
+        "t",
+        "t - 1",
+        "10 * t",
+        "10 * (t - 1)",
+        "pow(10, t)",
+        "pow(10, t - 1)"
+      ]
+    },
+    {
+      "id": "sp23m1-3a-b",
+      "problem": "sp23m1-3",
+      "label": "3(a)ii",
+      "points": 2,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill blank (b)."
+    },
+    {
+      "id": "sp23m1-3a-c",
+      "problem": "sp23m1-3",
+      "label": "3(a)iii",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "code",
+      "prompt": "Fill blank (c)."
+    },
+    {
+      "id": "sp23m1-3a-d",
+      "problem": "sp23m1-3",
+      "label": "3(a)iv",
+      "points": 2,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "code",
+      "prompt": "Fill blank (d)."
+    },
+    {
+      "id": "sp23m1-3a-e",
+      "problem": "sp23m1-3",
+      "label": "3(a)v",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (e).",
+      "choices": [
+        "True",
+        "False",
+        "rest == n",
+        "rest != n"
+      ]
+    },
+    {
+      "id": "sp23m1-3b-f",
+      "problem": "sp23m1-3",
+      "label": "3(b)i",
+      "points": 3,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "code",
+      "prompt": "Fill blank (f)."
+    },
+    {
+      "id": "sp23m1-3b-g",
+      "problem": "sp23m1-3",
+      "label": "3(b)ii",
+      "points": 2,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "g",
+      "type": "code",
+      "prompt": "Fill blank (g)."
+    },
+    {
+      "id": "sp23m1-3b-h",
+      "problem": "sp23m1-3",
+      "label": "3(b)iii",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "h",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (h).",
+      "choices": [
+        "k = k + 1",
+        "n = n // 10",
+        "return False",
+        "return n"
+      ]
+    },
+    {
+      "id": "sp23m1-4a-a",
+      "problem": "sp23m1-4",
+      "label": "4(a)i",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill blank (a)."
+    },
+    {
+      "id": "sp23m1-4a-b",
+      "problem": "sp23m1-4",
+      "label": "4(a)ii",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (b).",
+      "choices": [
+        "rest > 5",
+        "rest >= 5",
+        "ones > 5",
+        "ones >= 5",
+        "y > 5",
+        "y >= 5"
+      ]
+    },
+    {
+      "id": "sp23m1-4a-c",
+      "problem": "sp23m1-4",
+      "label": "4(a)iii",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (c).",
+      "choices": [
+        "rest + ones",
+        "rest * 10 + ones",
+        "rest // 10",
+        "rest % 10",
+        "rest + 1"
+      ]
+    },
+    {
+      "id": "sp23m1-4a-d",
+      "problem": "sp23m1-4",
+      "label": "4(a)iv",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (d).",
+      "choices": [
+        "rest",
+        "rest * 10",
+        "rest + ones",
+        "rest * 10 + ones",
+        "rest + round(ones)",
+        "rest * 10 + round(ones)",
+        "round(rest + ones)",
+        "round(rest * 10 + ones)"
+      ]
+    },
+    {
+      "id": "sp23m1-4b-e",
+      "problem": "sp23m1-4",
+      "label": "4(b)i",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (e).",
+      "choices": [
+        "f",
+        "f(n)",
+        "n",
+        "n * n",
+        "lambda n: n",
+        "lambda n: f(n)",
+        "lambda n: n * n",
+        "(lambda n: n * n)(n)"
+      ]
+    },
+    {
+      "id": "sp23m1-4b-f",
+      "problem": "sp23m1-4",
+      "label": "4(b)ii",
+      "points": 3,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "code",
+      "prompt": "Fill blank (f)."
+    },
+    {
+      "id": "sp23m1-4c-g",
+      "problem": "sp23m1-4",
+      "label": "4(c)",
+      "points": 0,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "g",
+      "type": "code",
+      "prompt": "Implement nearest_hundred using nearest_ten."
+    }
+  ],
+  "answer_key": {
+    "sp23m1-1a": {
+      "accepted": [
+        "1\n0 None 2"
+      ]
+    },
+    "sp23m1-1b": {
+      "accepted": [
+        "40\n3\n41 4 40"
+      ]
+    },
+    "sp23m1-1c": {
+      "accepted": [
+        "8\n7"
+      ]
+    },
+    "sp23m1-1d": {
+      "accepted": [
+        "1010",
+        "‘1010’",
+        "“1010”"
+      ]
+    },
+    "sp23m1-2a": {
+      "correct": 2
+    },
+    "sp23m1-2b": {
+      "correct": 0
+    },
+    "sp23m1-2c": {
+      "correct": 0
+    },
+    "sp23m1-2d": {
+      "correct": 1
+    },
+    "sp23m1-2e": {
+      "correct": 1
+    },
+    "sp23m1-2f": {
+      "correct": 3
+    },
+    "sp23m1-3a-a": {
+      "correct": 5
+    },
+    "sp23m1-3a-b": {
+      "accepted": [
+        "n % pow(10, t)"
+      ]
+    },
+    "sp23m1-3a-c": {
+      "accepted": [
+        "return False"
+      ]
+    },
+    "sp23m1-3a-d": {
+      "accepted": [
+        "rest = rest // pow(10, t)"
+      ]
+    },
+    "sp23m1-3a-e": {
+      "correct": 0
+    },
+    "sp23m1-3b-f": {
+      "accepted": [
+        "repeating(k, n)"
+      ]
+    },
+    "sp23m1-3b-g": {
+      "accepted": [
+        "n % pow(10, k)"
+      ]
+    },
+    "sp23m1-3b-h": {
+      "correct": 0
+    },
+    "sp23m1-4a-a": {
+      "accepted": [
+        "f(n)"
+      ]
+    },
+    "sp23m1-4a-b": {
+      "correct": 3
+    },
+    "sp23m1-4a-c": {
+      "correct": 4
+    },
+    "sp23m1-4a-d": {
+      "correct": 1
+    },
+    "sp23m1-4b-e": {
+      "correct": 1
+    },
+    "sp23m1-4b-f": {
+      "accepted": [
+        "nearest_ten(f)(n)"
+      ]
+    },
+    "sp23m1-4c-g": {
+      "accepted": [
+        "lambda n: nearest_ten(lambda y: f(y) // 10)(n) * 10",
+        "lambda n: nearest_ten(lambda y: y // 10)(f(n)) * 10",
+        "lambda n: nearest_ten(lambda y: y)(f(n) // 10) * 10"
+      ]
+    }
+  }
+}

@@ -90,11 +90,10 @@
     const kind = EXAMS[examId] && EXAMS[examId].kind;
     return EXAM_KINDS.some((x) => x.id === kind) ? kind : 'mt2';
   };
-  const examsOfKind = (kind) => Object.keys(EXAMS).filter((id) => examKindOf(id) === kind).sort((a, b) => {
-    const year = (id) => Number((EXAMS[id].label.match(/20\d{2}/) || [0])[0]);
-    const season = (id) => EXAMS[id].label.startsWith('Fall') ? 0 : 1;
-    return year(b) - year(a) || season(a) - season(b);
-  });
+  const examYear = (exam) => Number((exam.label.match(/20\d{2}/) || [0])[0]);
+  const examSeason = (exam) => exam.label.startsWith('Fall') ? 2 : exam.label.startsWith('Spring') ? 1 : 0;
+  const compareExams = (a, b) => examYear(b) - examYear(a) || examSeason(b) - examSeason(a) || a.label.localeCompare(b.label);
+  const examsOfKind = (kind) => Object.keys(EXAMS).filter((id) => examKindOf(id) === kind).sort((a, b) => compareExams(EXAMS[a], EXAMS[b]));
   const kindMinutes = (kind) => EXAM_KINDS.find((k) => k.id === kind).minutes;
   const EXAM_DEFAULT_MINUTES = kindMinutes('mt2');
   const EXAM_MAX_MINUTES = 300;
@@ -2846,11 +2845,11 @@
   // them. Source ids can repeat (a final is a source of both Python and SQL), so each section checks its own sources.
   const LANG_SECTIONS = {
     python: (p) => ({ id: 'python', name: 'Python', questions: PY_QUESTIONS, topicList: PY_TOPICS.filter((t) => !OUT_TOPICS.has(t.id)), topics: p.topics, topicsPref: 'topics',
-      sourceList: Object.values(EXAMS), sources: p.exams, sourcesPref: 'exams', byKind: true }),
+      sourceList: Object.values(EXAMS).slice().sort(compareExams), sources: p.exams, sourcesPref: 'exams', byKind: true }),
     gleam: (p) => ({ id: 'gleam', name: 'Gleam', questions: GL_QUESTIONS, topicList: GL.TOPICS, topics: p.glTopics, topicsPref: 'glTopics',
       sourceList: Object.values(GL.SOURCES), sources: p.glSources, sourcesPref: 'glSources' }),
     sql: (p) => ({ id: 'sql', name: 'SQL', questions: SQL_QUESTIONS, topicList: SQL_TOPICS.filter((t) => !OUT_TOPICS.has(t.id)), topics: p.sqlTopics, topicsPref: 'sqlTopics',
-      sourceList: SQL_SOURCES.map((id) => EXAMS[id]), sources: p.sqlSources, sourcesPref: 'sqlSources' }),
+      sourceList: SQL_SOURCES.map((id) => EXAMS[id]).sort(compareExams), sources: p.sqlSources, sourcesPref: 'sqlSources' }),
   };
   const LANG_ORDER = ['python', 'gleam', 'sql'].filter((id) => !LANGS.find((l) => l.id === id).soon);
   function langView(prefs) {

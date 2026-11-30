@@ -1,0 +1,764 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "fa24m1",
+    "label": "Fall 2024 Midterm 1",
+    "kind": "mt1",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "topics": [
+    {
+      "id": "fundamentals",
+      "name": "Python Fundamentals",
+      "blurb": "Expressions, control, dictionaries"
+    },
+    {
+      "id": "hof",
+      "name": "Higher-Order Functions",
+      "blurb": "Lambdas, functions as values, key="
+    },
+    {
+      "id": "env",
+      "name": "Environment Diagrams",
+      "blurb": "Frames, bindings, what gets printed"
+    },
+    {
+      "id": "recursion",
+      "name": "Recursion",
+      "blurb": "Base cases, tree recursion, counting"
+    },
+    {
+      "id": "lists",
+      "name": "Lists & Mutation",
+      "blurb": "Comprehensions, aliasing, append/extend"
+    },
+    {
+      "id": "links",
+      "name": "Linked Lists",
+      "blurb": "The Link class"
+    },
+    {
+      "id": "trees",
+      "name": "Trees",
+      "blurb": "The Tree class, depth, labels"
+    },
+    {
+      "id": "iterators",
+      "name": "Iterators",
+      "blurb": "iter, next, map, filter"
+    },
+    {
+      "id": "generators",
+      "name": "Generators",
+      "blurb": "yield, yield from"
+    },
+    {
+      "id": "oop",
+      "name": "OOP",
+      "blurb": "Classes, inheritance, attributes"
+    },
+    {
+      "id": "efficiency",
+      "name": "Efficiency",
+      "blurb": "Order of growth"
+    },
+    {
+      "id": "async",
+      "name": "Async",
+      "blurb": "Coroutines, async / await"
+    },
+    {
+      "id": "scheme",
+      "name": "Scheme",
+      "blurb": "Scheme procedures, lists and macros"
+    },
+    {
+      "id": "sql-joins",
+      "name": "Joins",
+      "blurb": "JOIN, self-joins, WHERE",
+      "lang": "sql"
+    },
+    {
+      "id": "sql-agg",
+      "name": "Aggregation",
+      "blurb": "GROUP BY, HAVING, COUNT, ORDER BY",
+      "lang": "sql"
+    }
+  ],
+  "bubble_note": "For questions with circular bubbles, select exactly one choice. For questions with square checkboxes, you may select multiple choices.",
+  "problems": {
+    "fa24m1-1": {
+      "exam": "fa24m1",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 8,
+      "intro": "Answer the following questions about the output printed by this code.",
+      "code": "def mad(max):\n    g = lambda: (print(1) or 2) or (print(3) or 4)\n    print(max(5, 6))\n    return g\nprint(mad(print)(), 7, print(8))"
+    },
+    "fa24m1-2": {
+      "exam": "fa24m1",
+      "number": "2",
+      "title": "Which One",
+      "points": 8,
+      "intro": "Complete the environment diagram below and then answer the questions that follow. One question is associated with each labeled blank. Blanks with no labels are not scored.",
+      "code": "x, y, z = 1, 2, 3\n\ndef switch(x):\n    y = 4\n    if x == y:\n        def which(one):\n            return x + one\n    else:\n        def which(one):\n            return x - one\n    x = which(x)\n    which(x)\n\ndef which(one):\n    return x * one\n\nswitch(x + 1)\nx = 5\nwhich(z)",
+      "lineNumbers": true,
+      "illustration": {
+        "src": "assets/fa24m1-q2-04.png",
+        "width": 1020,
+        "height": 1320,
+        "alt": "Fall 2024 Midterm 1, Question 2: code and blank environment diagram, including blanks (a), (b), (c), (d), (e), (f), (g), and (h)."
+      }
+    },
+    "fa24m1-3": {
+      "exam": "fa24m1",
+      "number": "3",
+      "title": "Final Digit",
+      "points": 6,
+      "intro": "Implement `final_digit`, which takes a non-negative integer `n`. As long as `n` has more than one digit, replace `n` with the sum of its digits. Repeat until `n` is a single digit.",
+      "code": "def final_digit(n):\n    \"\"\"Sum the digits of n repeatedly to reach one digit.\"\"\"\n    while n >= 10:\n        s = ⟦a⟧\n        while n:\n            n, s = n // 10, ⟦c⟧\n        ⟦d⟧\n    return n"
+    },
+    "fa24m1-4": {
+      "exam": "fa24m1",
+      "number": "4",
+      "title": "Close Enough",
+      "points": 8,
+      "intro": "Implement `close`, which takes two non-negative integers `m` and `n`. It returns whether `m` can be changed into `n` by inserting, removing, or changing one digit. Equal numbers are not close.",
+      "code": "def close(m, n):\n    if m < n:\n        m, n = n, m\n    while m or n:\n        if ⟦a⟧:\n            m, n = ⟦b⟧\n        else:\n            return ⟦c⟧ or ⟦d⟧\n    return ⟦e⟧"
+    },
+    "fa24m1-5a": {
+      "exam": "fa24m1",
+      "number": "5(a)",
+      "title": "Shifty — shift",
+      "points": 4,
+      "intro": "Implement `shift`, which takes a number `k` and a one-argument function `f`. It returns a one-argument function `g` such that `g(x)` is `f(x + k)`.",
+      "code": "def shift(k, f):\n    \"\"\"Return a function of x that returns f(x+k).\"\"\"\n    return ⟦a⟧\n\ndef compose(f, g):\n    \"\"\"Return a function that takes x and calls f on g of x.\"\"\"\n    return lambda x: f(g(x))"
+    },
+    "fa24m1-5b": {
+      "exam": "fa24m1",
+      "number": "5(b)",
+      "title": "Shifty — sum_range",
+      "points": 6,
+      "intro": "Implement `sum_range(p, q, term)`, which sums `term(p)` through `term(q)`. You may call `shift`, `summation`, and `compose`.",
+      "code": "def summation(n, term):\n    total, k = 0, 1\n    while k <= n:\n        total, k = total + term(k), k + 1\n    return total\n\ndef sum_range(p, q, term):\n    assert p <= q\n    return ⟦a⟧(⟦b⟧, ⟦c⟧)"
+    },
+    "fa24m1-5c": {
+      "exam": "fa24m1",
+      "number": "5(c)",
+      "title": "Shifty — unshift",
+      "points": 0,
+      "intro": "The A+ part. `shifter(k)` is a curried version of `shift`. Implement `unshift`, assuming `shifted` is the result of `shifter(k)` for some `k`. The answer must be a call to `shift`.",
+      "code": "def shifter(k):\n    def shifted(f):\n        return shift(k, f)\n    return shifted\n\ndef unshift(shifted):\n    \"\"\"Assume shifted is shifter(k).\"\"\"\n    return lambda g: ⟦a⟧"
+    }
+  },
+  "questions": [
+    {
+      "id": "fa24m1-1a",
+      "problem": "fa24m1-1",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "hof",
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "What is the last line printed?",
+      "choices": [
+        "1 7 8",
+        "2 7 8",
+        "2 7 None",
+        "4 7 8",
+        "4 7 None",
+        "None 7 8",
+        "None 7 None"
+      ]
+    },
+    {
+      "id": "fa24m1-1b",
+      "problem": "fa24m1-1",
+      "label": "(b)",
+      "points": 4,
+      "topics": [
+        "fundamentals",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Which whole lines appear somewhere in the printed output?",
+      "choices": [
+        "1",
+        "1 2",
+        "1 2 3",
+        "1 2 3 4",
+        "2 3",
+        "2 5",
+        "5 6",
+        "2 6",
+        "2 7",
+        "8",
+        "None",
+        "None None",
+        "True"
+      ]
+    },
+    {
+      "id": "fa24m1-1c",
+      "problem": "fa24m1-1",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "env",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What order do 1, 6, and 8 appear in the printed output (first occurrence only)?",
+      "choices": [
+        "1 6 8",
+        "1 8 6",
+        "6 1 8",
+        "6 8 1",
+        "8 1 6",
+        "8 6 1"
+      ]
+    },
+    {
+      "id": "fa24m1-2a",
+      "problem": "fa24m1-2",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "env",
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "fa24m1-2b",
+      "problem": "fa24m1-2",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "env",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "single_choice",
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "func which(one) [parent=f1]",
+        "func which(one) [parent=Global]",
+        "func which(one) [parent=switch]"
+      ]
+    },
+    {
+      "id": "fa24m1-2c",
+      "problem": "fa24m1-2",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "fa24m1-2d",
+      "problem": "fa24m1-2",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "fa24m1-2e",
+      "problem": "fa24m1-2",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "fa24m1-2f",
+      "problem": "fa24m1-2",
+      "label": "(f)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "single_choice",
+      "prompt": "Fill in blank (f).",
+      "choices": [
+        "Global",
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ]
+    },
+    {
+      "id": "fa24m1-2g",
+      "problem": "fa24m1-2",
+      "label": "(g)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "blank": "g",
+      "type": "single_choice",
+      "prompt": "Fill in blank (g).",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": "fa24m1-2h",
+      "problem": "fa24m1-2",
+      "label": "(h)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "h",
+      "type": "short_answer",
+      "prompt": "Fill in blank (h)."
+    },
+    {
+      "id": "fa24m1-3a",
+      "problem": "fa24m1-3",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "0",
+        "n",
+        "n % 10"
+      ]
+    },
+    {
+      "id": "fa24m1-3b",
+      "problem": "fa24m1-3",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "if s",
+        "if n",
+        "while s",
+        "while n"
+      ]
+    },
+    {
+      "id": "fa24m1-3c",
+      "problem": "fa24m1-3",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "n",
+        "s // 10",
+        "n % 10",
+        "s + n % 10",
+        "10 * s + n % 10"
+      ]
+    },
+    {
+      "id": "fa24m1-3d",
+      "problem": "fa24m1-3",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "code",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "fa24m1-4a",
+      "problem": "fa24m1-4",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "m == n",
+        "m // 10 == n // 10",
+        "m // 10 == n",
+        "m == n // 10",
+        "m % 10 == n % 10"
+      ]
+    },
+    {
+      "id": "fa24m1-4b",
+      "problem": "fa24m1-4",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "n, m",
+        "m // 10, n // 10",
+        "m // 10, n",
+        "m, n // 10",
+        "m % 10, n % 10"
+      ]
+    },
+    {
+      "id": "fa24m1-4c",
+      "problem": "fa24m1-4",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "m == n",
+        "m - n < 10",
+        "n == 0",
+        "m // 10 == n // 10",
+        "m % 10 == n % 10",
+        "m % 100 == n % 100"
+      ]
+    },
+    {
+      "id": "fa24m1-4d",
+      "problem": "fa24m1-4",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "m // 10 == n",
+        "m // 10 - n < 10",
+        "n == 0",
+        "m // 10 == 0",
+        "m // 100 == n // 10",
+        "(m // 10) % 10 == n % 10"
+      ]
+    },
+    {
+      "id": "fa24m1-4e",
+      "problem": "fa24m1-4",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (e).",
+      "choices": [
+        "m == n",
+        "m == 0",
+        "n == 0",
+        "True",
+        "False"
+      ]
+    },
+    {
+      "id": "fa24m1-5a",
+      "problem": "fa24m1-5a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "f(x) + k",
+        "f(x + k)",
+        "f(lambda x: x + k)",
+        "f(lambda x: x) + k",
+        "lambda x: f(x) + k",
+        "lambda x: f(x + k)",
+        "(lambda x: f(x))(x + k)",
+        "g(x) + k",
+        "g(x + k)",
+        "g(lambda x: x + k)",
+        "g(lambda x: x) + k",
+        "lambda x: g(x) + k",
+        "lambda x: g(x + k)",
+        "(lambda x: g(x))(x + k)"
+      ]
+    },
+    {
+      "id": "fa24m1-5a-alt",
+      "problem": "fa24m1-5a",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Provide an alternate solution for blank (a) using `compose`; do not call `f` directly."
+    },
+    {
+      "id": "fa24m1-5b-a",
+      "problem": "fa24m1-5b",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "summation",
+        "shift",
+        "compose",
+        "term"
+      ]
+    },
+    {
+      "id": "fa24m1-5b-b",
+      "problem": "fa24m1-5b",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "p - q - 1",
+        "p - q",
+        "p - q + 1",
+        "q - p - 1",
+        "q - p",
+        "q - p + 1"
+      ]
+    },
+    {
+      "id": "fa24m1-5b-c",
+      "problem": "fa24m1-5b",
+      "label": "iii.",
+      "points": 3,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "code",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "fa24m1-5c-a",
+      "problem": "fa24m1-5c",
+      "label": "A+",
+      "points": 0,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill in blank (a) with a single call to `shift`."
+    }
+  ],
+  "answer_key": {
+    "fa24m1-1a": {
+      "correct": 2
+    },
+    "fa24m1-1b": {
+      "correct": [
+        0,
+        6,
+        9,
+        10
+      ]
+    },
+    "fa24m1-1c": {
+      "correct": 2
+    },
+    "fa24m1-2a": {
+      "correct": 4
+    },
+    "fa24m1-2b": {
+      "correct": 1
+    },
+    "fa24m1-2c": {
+      "accepted": [
+        "None"
+      ]
+    },
+    "fa24m1-2d": {
+      "correct": 4
+    },
+    "fa24m1-2e": {
+      "accepted": [
+        "8"
+      ]
+    },
+    "fa24m1-2f": {
+      "correct": 0
+    },
+    "fa24m1-2g": {
+      "correct": 2
+    },
+    "fa24m1-2h": {
+      "accepted": [
+        "15"
+      ]
+    },
+    "fa24m1-3a": {
+      "correct": 0
+    },
+    "fa24m1-3b": {
+      "correct": 3
+    },
+    "fa24m1-3c": {
+      "correct": 3
+    },
+    "fa24m1-3d": {
+      "accepted": [
+        "n = s"
+      ]
+    },
+    "fa24m1-4a": {
+      "correct": 4
+    },
+    "fa24m1-4b": {
+      "correct": 1
+    },
+    "fa24m1-4c": {
+      "correct": 3
+    },
+    "fa24m1-4d": {
+      "correct": 0
+    },
+    "fa24m1-4e": {
+      "correct": 4
+    },
+    "fa24m1-5a": {
+      "correct": 5
+    },
+    "fa24m1-5a-alt": {
+      "accepted": [
+        "compose(f, lambda x: x + k)",
+        "compose(f, lambda x: k + x)"
+      ]
+    },
+    "fa24m1-5b-a": {
+      "correct": 0
+    },
+    "fa24m1-5b-b": {
+      "correct": 5
+    },
+    "fa24m1-5b-c": {
+      "accepted": [
+        "shift(p - 1, term)",
+        "shift(p-1, term)"
+      ]
+    },
+    "fa24m1-5c-a": {
+      "accepted": [
+        "shift(-shifted(lambda x: x)(0), g)",
+        "shifter(-shifted(lambda x: x)(0))(g)"
+      ]
+    }
+  }
+}

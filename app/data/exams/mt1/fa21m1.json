@@ -1,0 +1,653 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "fa21m1",
+    "label": "Fall 2021 Midterm 1",
+    "kind": "mt1",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "topics": [
+    {
+      "id": "fundamentals",
+      "name": "Python Fundamentals",
+      "blurb": "Expressions, control, dictionaries"
+    },
+    {
+      "id": "hof",
+      "name": "Higher-Order Functions",
+      "blurb": "Lambdas, functions as values, key="
+    },
+    {
+      "id": "env",
+      "name": "Environment Diagrams",
+      "blurb": "Frames, bindings, what gets printed"
+    },
+    {
+      "id": "recursion",
+      "name": "Recursion",
+      "blurb": "Base cases, tree recursion, counting"
+    },
+    {
+      "id": "lists",
+      "name": "Lists & Mutation",
+      "blurb": "Comprehensions, aliasing, append/extend"
+    },
+    {
+      "id": "links",
+      "name": "Linked Lists",
+      "blurb": "The Link class"
+    },
+    {
+      "id": "trees",
+      "name": "Trees",
+      "blurb": "The Tree class, depth, labels"
+    },
+    {
+      "id": "iterators",
+      "name": "Iterators",
+      "blurb": "iter, next, map, filter"
+    },
+    {
+      "id": "generators",
+      "name": "Generators",
+      "blurb": "yield, yield from"
+    },
+    {
+      "id": "oop",
+      "name": "OOP",
+      "blurb": "Classes, inheritance, attributes"
+    },
+    {
+      "id": "efficiency",
+      "name": "Efficiency",
+      "blurb": "Order of growth"
+    },
+    {
+      "id": "async",
+      "name": "Async",
+      "blurb": "Coroutines, async / await"
+    },
+    {
+      "id": "scheme",
+      "name": "Scheme",
+      "blurb": "Scheme procedures, lists and macros"
+    },
+    {
+      "id": "sql-joins",
+      "name": "Joins",
+      "blurb": "JOIN, self-joins, WHERE",
+      "lang": "sql"
+    },
+    {
+      "id": "sql-agg",
+      "name": "Aggregation",
+      "blurb": "GROUP BY, HAVING, COUNT, ORDER BY",
+      "lang": "sql"
+    }
+  ],
+  "bubble_note": "For questions with circular bubbles, select exactly one choice. For questions with square checkboxes, you may select multiple choices.",
+  "problems": {
+    "fa21m1-1": {
+      "exam": "fa21m1",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 8,
+      "intro": "Answer in the order expressions and code are evaluated.",
+      "code": "def os(ki):\n    t = -1\n    i = 5\n    t = 7\n    while i > 3:\n        t = i - 4 and i + 4\n        os(i - 2)\n        i, j = i - 1, i * 2\n        s = i\n\ndef tik(tok):\n    def insta(gram):\n        print(tok, gram)\n    return insta"
+    },
+    "fa21m1-2": {
+      "exam": "fa21m1",
+      "number": "2",
+      "title": "31 Cal Olympians",
+      "points": 5,
+      "intro": "Complete the labeled blanks in the environment diagram; the relevant code needed to fill the blanks is shown in the diagram.",
+      "illustration": {
+        "src": "assets/fa21-mt1-q2-p5.png",
+        "width": 918,
+        "height": 1188,
+        "alt": "From the Fall 2021 exam: an environment diagram with Global bindings olympics = 2020, held = 2021, and the swim, row, and hand functions. Frames f1 through f4 are partly filled, with arrows to functions and blanks labeled (a), (b), (c), (d), and (e)."
+      }
+    },
+    "fa21m1-3a": {
+      "exam": "fa21m1",
+      "number": "3(a)",
+      "title": "All Hail the Stone — hail_min",
+      "points": 8,
+      "intro": "A hailstone sequence starts with n and repeatedly uses `next_hail(k)`: even numbers are divided by 2; odd numbers become `3*k+1`. It ends at 1.",
+      "code": "from operator import add, mul\n\ndef next_hail(k):\n    assert k > 1\n    if k % 2 == 0:\n        return k // 2\n    return 3 * k + 1\n\ndef hail_min(n, measure):\n    apple = ⟦a⟧\n    while n > 1:\n        n = next_hail(n)\n        if ⟦b⟧:\n            ⟦c⟧\n    return ⟦d⟧"
+    },
+    "fa21m1-3b": {
+      "exam": "fa21m1",
+      "number": "3(b)",
+      "title": "All Hail the Stone — sum_some",
+      "points": 6,
+      "code": "def sum_some(select):\n    def f(total, k):\n        if ⟦a⟧:\n            return ⟦b⟧(total, k)\n        return ⟦c⟧\n    ⟦d⟧"
+    },
+    "fa21m1-3c": {
+      "exam": "fa21m1",
+      "number": "3(c)",
+      "title": "All Hail the Stone — hail_odd_sum",
+      "points": 5,
+      "intro": "Include `sum_some` in the implementation.",
+      "code": "def hail_odd_sum(n):\n    return ⟦a⟧(⟦b⟧, ⟦c⟧)"
+    },
+    "fa21m1-3d": {
+      "exam": "fa21m1",
+      "number": "3(d)",
+      "title": "All Hail the Stone — hail",
+      "points": 8,
+      "code": "def hail(n):\n    assert n > 1\n    def check(k):\n        if ⟦a⟧:\n            return True\n        if ⟦b⟧:\n            return False\n        return ⟦c⟧\n    return ⟦d⟧"
+    }
+  },
+  "questions": [
+    {
+      "id": "fa21m1-1a",
+      "problem": "fa21m1-1",
+      "label": "(a) i.",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "prompt": "What value is bound to `i` in the global frame?"
+    },
+    {
+      "id": "fa21m1-1b",
+      "problem": "fa21m1-1",
+      "label": "(a) ii.",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "prompt": "What value is bound to `j` in the global frame?"
+    },
+    {
+      "id": "fa21m1-1c",
+      "problem": "fa21m1-1",
+      "label": "(a) iii.",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "prompt": "What value is bound to `s` in the global frame?"
+    },
+    {
+      "id": "fa21m1-1d",
+      "problem": "fa21m1-1",
+      "label": "(a) iv.",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "prompt": "What value is bound to `t` in the global frame?"
+    },
+    {
+      "id": "fa21m1-1e",
+      "problem": "fa21m1-1",
+      "label": "(b)",
+      "points": 4,
+      "topics": [
+        "hof",
+        "env"
+      ],
+      "difficulty": "hard",
+      "prompt": "What does `tik(tik(5)(print(6)))(print(7))` display?"
+    },
+    {
+      "id": "fa21m1-2a",
+      "problem": "fa21m1-2",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "prompt": "Fill blank (a)."
+    },
+    {
+      "id": "fa21m1-2b",
+      "problem": "fa21m1-2",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What is the parent of the function returned in f3?",
+      "choices": [
+        "parent=Global",
+        "parent=f1",
+        "parent=f2",
+        "parent=f3"
+      ]
+    },
+    {
+      "id": "fa21m1-2c",
+      "problem": "fa21m1-2",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (c).",
+      "choices": [
+        "parent=Global",
+        "parent=f1",
+        "parent=f2",
+        "parent=f3"
+      ]
+    },
+    {
+      "id": "fa21m1-2d",
+      "problem": "fa21m1-2",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "prompt": "Fill blank (d)."
+    },
+    {
+      "id": "fa21m1-2e",
+      "problem": "fa21m1-2",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "prompt": "Fill blank (e)."
+    },
+    {
+      "id": "fa21m1-3a-a",
+      "problem": "fa21m1-3a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill blank (a)."
+    },
+    {
+      "id": "fa21m1-3a-b",
+      "problem": "fa21m1-3a",
+      "label": "ii.",
+      "points": 3,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill blank (b)."
+    },
+    {
+      "id": "fa21m1-3a-c",
+      "problem": "fa21m1-3a",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill blank (c)."
+    },
+    {
+      "id": "fa21m1-3a-d",
+      "problem": "fa21m1-3a",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Which could fill blank (d)? Check all that apply.",
+      "choices": [
+        "n",
+        "apple",
+        "measure(n)",
+        "measure(apple)",
+        "min(n, apple)",
+        "min(measure(n), measure(apple))"
+      ]
+    },
+    {
+      "id": "fa21m1-3a-e",
+      "problem": "fa21m1-3a",
+      "label": "v.",
+      "points": 2,
+      "topics": [
+        "recursion",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "prompt": "What element is returned by `hail_min(n, lambda k: 1 - k % 2)` for n > 1?",
+      "choices": [
+        "Always n (the first element)",
+        "Always 1 (the last element)",
+        "The largest odd element",
+        "The largest even element",
+        "The smallest odd element",
+        "The smallest even element",
+        "The first odd element",
+        "The first even element"
+      ]
+    },
+    {
+      "id": "fa21m1-3b-a",
+      "problem": "fa21m1-3b",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill blank (a)."
+    },
+    {
+      "id": "fa21m1-3b-b",
+      "problem": "fa21m1-3b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Which could fill blank (b)? Check all that apply.",
+      "choices": [
+        "add",
+        "mul",
+        "sum_some",
+        "total",
+        "f",
+        "hail_tally"
+      ]
+    },
+    {
+      "id": "fa21m1-3b-c",
+      "problem": "fa21m1-3b",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which could fill blank (c)?",
+      "choices": [
+        "k",
+        "total",
+        "total + k",
+        "hail_tally(k, sum_some)",
+        "hail_tally(total, sum_some)",
+        "hail_tally(total + k, sum_some)"
+      ]
+    },
+    {
+      "id": "fa21m1-3b-d",
+      "problem": "fa21m1-3b",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill blank (d)."
+    },
+    {
+      "id": "fa21m1-3c-a",
+      "problem": "fa21m1-3c",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill blank (a)."
+    },
+    {
+      "id": "fa21m1-3c-b",
+      "problem": "fa21m1-3c",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill blank (b)."
+    },
+    {
+      "id": "fa21m1-3c-c",
+      "problem": "fa21m1-3c",
+      "label": "iii.",
+      "points": 3,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill blank (c). Include `sum_some`."
+    },
+    {
+      "id": "fa21m1-3d-a",
+      "problem": "fa21m1-3d",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill blank (a)."
+    },
+    {
+      "id": "fa21m1-3d-b",
+      "problem": "fa21m1-3d",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill blank (b)."
+    },
+    {
+      "id": "fa21m1-3d-c",
+      "problem": "fa21m1-3d",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill blank (c)."
+    },
+    {
+      "id": "fa21m1-3d-d",
+      "problem": "fa21m1-3d",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill blank (d)."
+    }
+  ],
+  "answer_key": {
+    "fa21m1-1a": {
+      "accepted": [
+        "3"
+      ]
+    },
+    "fa21m1-1b": {
+      "accepted": [
+        "8"
+      ]
+    },
+    "fa21m1-1c": {
+      "accepted": [
+        "3"
+      ]
+    },
+    "fa21m1-1d": {
+      "accepted": [
+        "0"
+      ]
+    },
+    "fa21m1-1e": {
+      "accepted": [
+        "6\n5 None\n7\nNone None",
+        "6\\n5 None\\n7\\nNone None"
+      ]
+    },
+    "fa21m1-2a": {
+      "accepted": [
+        "3"
+      ]
+    },
+    "fa21m1-2b": {
+      "correct": 3
+    },
+    "fa21m1-2c": {
+      "correct": 3
+    },
+    "fa21m1-2d": {
+      "accepted": [
+        "2021"
+      ]
+    },
+    "fa21m1-2e": {
+      "accepted": [
+        "3"
+      ]
+    },
+    "fa21m1-3a-a": {
+      "accepted": [
+        "n"
+      ]
+    },
+    "fa21m1-3a-b": {
+      "accepted": [
+        "measure(n) < measure(apple)"
+      ]
+    },
+    "fa21m1-3a-c": {
+      "accepted": [
+        "apple = n"
+      ]
+    },
+    "fa21m1-3a-d": {
+      "correct": [
+        1
+      ]
+    },
+    "fa21m1-3a-e": {
+      "correct": 6
+    },
+    "fa21m1-3b-a": {
+      "accepted": [
+        "select(k)"
+      ]
+    },
+    "fa21m1-3b-b": {
+      "correct": [
+        0
+      ]
+    },
+    "fa21m1-3b-c": {
+      "correct": 1
+    },
+    "fa21m1-3b-d": {
+      "accepted": [
+        "return f"
+      ]
+    },
+    "fa21m1-3c-a": {
+      "accepted": [
+        "hail_tally"
+      ]
+    },
+    "fa21m1-3c-b": {
+      "accepted": [
+        "n"
+      ]
+    },
+    "fa21m1-3c-c": {
+      "accepted": [
+        "sum_some(lambda k: k % 2 == 1)",
+        "sum_some(lambda k: k % 2)"
+      ]
+    },
+    "fa21m1-3d-a": {
+      "accepted": [
+        "n == 2 and k == 1"
+      ]
+    },
+    "fa21m1-3d-b": {
+      "accepted": [
+        "next_hail(n) != k"
+      ]
+    },
+    "fa21m1-3d-c": {
+      "accepted": [
+        "hail(k)"
+      ]
+    },
+    "fa21m1-3d-d": {
+      "accepted": [
+        "check"
+      ]
+    }
+  }
+}
