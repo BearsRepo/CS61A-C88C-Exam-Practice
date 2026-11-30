@@ -7,16 +7,17 @@
 (function () {
   'use strict';
 
-  // Python bank. TOPICS, EXAMS, PROBLEMS and QUESTIONS below are Python only: Exam Mode lists and builds exams from
-  // them, so it never sees a Gleam question.
+  // The JSON loader supplies catalog summaries first, then merges full bank records into these same objects on demand.
+  // Python bank. Exam Mode lists and builds full exams from these Python-only records.
   const { TOPICS, EXAMS, PROBLEMS, BUBBLE_NOTE } = window.CS61A_BANK;
   const ALL_QUESTIONS = window.CS61A_BANK.QUESTIONS;
-  // Gleam bank (data/gleam_questions.js), Practice Mode only. Its entries are merged into the id lookups below
+  // Gleam bank (data/exams/gleam/*.json), Practice Mode only. Its entries are merged into the id lookups below
   // (PMAP, SRC, QMAP, ANSWER_KEY, topic names), which work the same for both languages.
   const GL = Object.assign({ TOPICS: [], SOURCES: {}, PROBLEMS: {}, QUESTIONS: [], ANSWER_KEY: {}, TESTS: {}, FILES: {}, RUN_LIMITS: {} }, window.CS61A_GLEAM_BANK || {});
   const PMAP = Object.assign({}, PROBLEMS, GL.PROBLEMS);    // problem id -> problem (either language)
   const SRC = Object.assign({}, EXAMS, GL.SOURCES);         // problem.exam -> its exam or Gleam source
   const ANSWER_KEY = Object.assign({}, window.CS61A_BANK.ANSWER_KEY, GL.ANSWER_KEY);
+  window.CS61A_BANK_LOADER.onLoaded = () => Object.assign(ANSWER_KEY, window.CS61A_BANK.ANSWER_KEY, GL.ANSWER_KEY);
   const ALL_TOPICS = TOPICS.concat(GL.TOPICS);
   const topicById = (id) => ALL_TOPICS.find((t) => t.id === id);
   const isGleam = (pid) => Object.prototype.hasOwnProperty.call(GL.PROBLEMS, pid);
@@ -385,6 +386,24 @@
     live.textContent = '';
     setTimeout(() => { live.textContent = msg; }, 30);
   }
+  let questionLoads = 0;
+  async function loadQuestionData(button, task) {
+    questionLoads++;
+    app.inert = true;
+    if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+    announce('Loading question data.');
+    try {
+      await task();
+    } catch (error) {
+      console.error('Question bank load failed:', error);
+      announce('Question data could not be loaded. Please retry.');
+      window.alert(`Question data could not be loaded. Please try again.\n\n${error.message}`);
+    } finally {
+      if (button && button.isConnected) { button.disabled = false; button.removeAttribute('aria-busy'); }
+      questionLoads--;
+      app.inert = questionLoads > 0;
+    }
+  }
 
   // ───────────────────────────── Text rendering (escaped) ─────────────────────────────
   function esc(s) {
@@ -493,7 +512,9 @@
   }
   const hasPoints = (q) => typeof q.points === 'number';
   // Gradable here at all (by question type, whatever the answer): choices, and short answers with accepted answers.
-  const autoGradable = (q) => isMC(q) || (q.type === 'short_answer' && !!(ANSWER_KEY[q.id] && ANSWER_KEY[q.id].accepted && ANSWER_KEY[q.id].accepted.length));
+  const autoGradable = (q) => isMC(q) || (q.type === 'short_answer' &&
+    (!!(ANSWER_KEY[q.id] && ANSWER_KEY[q.id].accepted && ANSWER_KEY[q.id].accepted.length) ||
+      window.CS61A_BANK.AUTO_GRADABLE.has(q.id) || GL.AUTO_GRADABLE.has(q.id)));
   // Grades are computed once, at submission, and stored on the attempt (graded + score), so later changes
   // to the question bank or answer key never silently change an old attempt's result.
   function gradeAttempt(a) {
@@ -2885,13 +2906,16 @@
     store.session = null;
   }
   // Open a set from the practice history: a finished set shows its summary, an unfinished one continues.
-  function openPracticeSet(id) {
+  async function openPracticeSet(id) {
+    const target = store.session && store.session.id === id ? store.session : store.practice.find((x) => x.id === id);
+    if (!target) return;
+    await window.CS61A_BANK_LOADER.ensureProblems(target.groups.map((g) => g.pid));
     if (!store.session || store.session.id !== id) {
       const i = store.practice.findIndex((x) => x.id === id);
       if (i < 0) return;
-      const target = store.practice.splice(i, 1)[0];
+      const selected = store.practice.splice(i, 1)[0];
       shelveSession();
-      store.session = target;
+      store.session = selected;
     }
     const s = store.session;
     setView('practice');
@@ -2901,6 +2925,8 @@
     const t = s.timer; // restart a timer that was paused when the set was left
     if (t && t.pausedByExit) { delete t.pausedByExit; if (t.remainingMs > 0) t.runningSince = Date.now(); }
     if (ANALYTICS) ANALYTICS.activity(s); // continuing a set from My History counts as activity, like Resume
+    save();
+    render();
   }
   function newSession(ids, title) {
     const p = store.prefs;
@@ -2931,12 +2957,14 @@
   }
   // A problem is picked if any of its parts matches the filters; then all of its parts come along, so multi-part
   // questions always stay together.
-  function startFromPrefs() {
+  async function startFromPrefs() {
     const p = store.prefs;
     if (ui.sizeDraft != null) commitSize(ui.sizeDraft);
     const pids = problemsOf(filtered(p));
     const n = setSize();
     const chosen = new Set(pids.slice().sort(() => Math.random() - 0.5).slice(0, n));
+    if (!chosen.size) return;
+    await window.CS61A_BANK_LOADER.ensureProblems([...chosen]);
     const v = langView(p);
     const ids = v.questions.filter((q) => chosen.has(q.problem) && v.sourceOk(q))
       .sort((a, b) => ORDER[a.id] - ORDER[b.id]).map((q) => q.id);
@@ -3022,10 +3050,11 @@
     render();
     announce(`Exam started: ${store.exam.title}. ${store.exam.groups.length} question${store.exam.groups.length === 1 ? '' : 's'}.`);
   }
-  function startExamFromPrefs() {
+  async function startExamFromPrefs() {
     const p = store.examPrefs;
     const pids = p.kind === 'full' ? examGroups(p.examId) : p.picked.slice();
     if (!pids.length) return;
+    await window.CS61A_BANK_LOADER.ensureProblems(pids);
     createExam(p.kind, p.kind === 'full' ? p.examId : null, pids, p.timerOn ? p.minutes : null);
   }
   function saveAndLeave() {
@@ -3544,11 +3573,12 @@
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
     return pool.slice(0, 5);
   }
-  function startTopicReview(topic) {
+  async function startTopicReview(topic) {
     const t = topicById(topic);
     const pids = t && topicReviewPids(topic);
     if (!pids || !pids.length) return;
     if (store.exam && !confirm(`You have an unfinished exam (${store.exam.title}). Starting a new exam discards it. Continue?`)) return;
+    await window.CS61A_BANK_LOADER.ensureProblems(pids);
     const n = (store.autoCounts[topic] || 0) + 1;
     store.autoCounts[topic] = n;
     createExam('custom', null, pids, null, { title: `${t.name} Review #${n}`, auto: { topic, n } });
@@ -3775,8 +3805,8 @@
   // Learning feedback only: running never changes answers, grades, scores or attempts, and run output is kept
   // in memory (never saved). Available in Practice and in the editable Review; not during a live exam, which
   // shows no feedback until submission (and real exams have no interpreter).
-  // Gleam questions run with gleam_runner.js instead (same API and result shape), with their own tests from
-  // data/gleam_questions.js.
+  // Gleam questions run with gleam_runner.js instead (same API and result shape), with their tests loaded from
+  // the selected JSON source bank.
   // SQL questions run with sql_runner.js (SQLite in the browser), with tests from data/sql_tests.js.
   const RUNNER = window.CS61A_RUNNER || null;
   const GLEAM_RUNNER = window.CS61A_GLEAM_RUNNER || null;
@@ -3808,7 +3838,7 @@
   }
   // The verified suite for a problem, or null. Only an explicit, verified suite with a verification record and
   // well-formed doctest cases counts; anything else means Console Output only, never a made-up test summary.
-  // Gleam problems: their test cases in data/gleam_questions.js, checked by tests/verify_gleam_bank.js; each input
+  // Gleam problems: their test cases in the source JSON bank, checked by tests/verify_gleam_bank.js; each input
   // is Gleam code (usually one assert).
   function suiteFor(pid) {
     // SQL problems: their cases in data/sql_tests.js, checked by tests/verify_sql_bank.js.
@@ -4955,7 +4985,7 @@
       }
       case 'start':
         ui.menu = null;
-        startFromPrefs(); return;
+        return loadQuestionData(btn, startFromPrefs);
       case 'resume': {
         setView('practice'); ui.screen = 'practice'; ui.menu = null;
         const t = store.session && store.session.timer; // restart a timer that Exit paused
@@ -4980,10 +5010,10 @@
       case 'new-set': // Practice Summary: home, with the practice setup showing
         p.mode = 'practice'; setView('practice'); ui.screen = 'home'; window.scrollTo(0, 0); break;
       case 'discard': shelveSession(); break; // Start Over: the unfinished set moves to the practice history
-      case 'open-set': openPracticeSet(btn.dataset.id); break;
+      case 'open-set': return loadQuestionData(btn, () => openPracticeSet(btn.dataset.id));
       case 'progress': ui.screen = 'progress'; ui.menu = null; ui.trDrawn = null; window.scrollTo(0, 0); break;
       case 'hfilter-clear': ui.hFilter = { type: [], status: [], year: [] }; break;
-      case 'topic-exam': startTopicReview(btn.dataset.topic); return;
+      case 'topic-exam': return loadQuestionData(btn, () => startTopicReview(btn.dataset.topic));
       case 'tr-lang': ui.trLang = btn.dataset.v; break; // Topics to Review: All, Python, Gleam or SQL
       case 'delete-attempt': {
         const a = attemptById(btn.dataset.id);
@@ -5008,7 +5038,7 @@
       case 'pick-clear': xp.picked = []; save(); refreshPicker(); announce('Selection cleared.'); return;
       case 'start-exam':
         if (store.exam && !confirm(`You have an unfinished exam (${store.exam.title}). Starting a new exam discards it. Continue?`)) return;
-        startExamFromPrefs(); return;
+        return loadQuestionData(btn, startExamFromPrefs);
       case 'resume-exam': resumeExam(); return;
       case 'discard-exam':
         if (!confirm('Discard your unfinished exam? Its answers will be lost. Submitted exams in My History are kept.')) return;
@@ -5018,7 +5048,10 @@
       case 'save-leave': saveAndLeave(); return;
       case 'submit-exam': if (!store.exam || !confirmSubmit()) return; submitExam(false); return;
       case 'exam-results': ui.screen = 'exam-results'; ui.navOpen = false; ui.dirOpen = false; window.scrollTo(0, 0); break;
-      case 'exam-review': { // opens the attempt's review workspace (never the attempt itself)
+      case 'exam-review': return loadQuestionData(btn, async () => { // opens the attempt's review workspace (never the attempt itself)
+        const attempt = attemptById(ui.attemptId);
+        if (!attempt) return;
+        await window.CS61A_BANK_LOADER.ensureProblems(attempt.groups.map((g) => g.pid));
         const w = workspaceFor(ui.attemptId);
         if (ANALYTICS) ANALYTICS.feature('review_open', { session: attemptById(ui.attemptId) });
         ui.screen = 'practice';
@@ -5029,8 +5062,7 @@
           const panel = document.getElementById(`rv-${btn.dataset.q}`);
           if (panel) panel.scrollIntoView({ block: 'start' });
         }
-        return;
-      }
+      });
       case 'run-code': runCode(); return;
       case 'open-tutor': openTutor(curGroup().pid); return;
       case 'goto-insights': {
@@ -5048,20 +5080,21 @@
         announce(`Part ${QMAP[id].label} reset to your submitted answer.`);
         break;
       }
-      case 'practice-group': { // recommendation: a new practice set with just this question group (all its parts)
+      case 'practice-group': return loadQuestionData(btn, async () => { // recommendation: a new practice set with just this question group (all its parts)
         const pid = btn.dataset.pid;
         if (!PMAP[pid]) return;
+        await window.CS61A_BANK_LOADER.ensureProblems([pid]);
         const pr = PMAP[pid];
         p.mode = 'practice';
         newSession(partsOf(pid).map((q) => q.id), `Practice: ${pr.title} (${shortExam(pr.exam)} Q${pr.number})`);
-        return;
-      }
-      case 'retake': {
+      });
+      case 'retake': return loadQuestionData(btn, async () => {
         const at = attemptById(ui.attemptId);
         if (store.exam && !confirm(`You have an unfinished exam (${store.exam.title}). Retaking discards it. Continue?`)) return;
+        if (!at) return;
+        await window.CS61A_BANK_LOADER.ensureProblems(at.groups.map((g) => g.pid));
         createExam(at.kind, at.examId, at.groups.map((g) => g.pid), at.timer ? at.timer.durationMs / 60000 : null, at.auto ? { title: at.title, auto: at.auto } : null);
-        return;
-      }
+      });
       // practice
       case 'home':
         // Leaving a practice set (its "save and leave"): pause a running timer; Resume restarts it.

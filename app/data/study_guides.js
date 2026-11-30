@@ -1,6 +1,6 @@
 // Study guides for Learning Insights (Exam Mode results).
 //
-// Keyed by TOPICS ids in questions.js. Each topic has 2–4 foundational concepts:
+// Keyed by TOPICS ids in exams/catalog.json. Each topic has 2–4 foundational concepts:
 //   title    – short concept name
 //   body     – explanation (same inline markup as questions: `code`, **bold**, *italic*; blank line = new paragraph)
 //   code     – optional example in doctest form (>>> / ...). Every example is self-contained and was run

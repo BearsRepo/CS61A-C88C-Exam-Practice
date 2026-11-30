@@ -10,8 +10,7 @@ const ok = (c, m) => { console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`); if (!c) fail
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 global.window = {};
-require(path.join(__dirname, '..', '..', 'app', 'data', 'questions.js'));
-require(path.join(__dirname, '..', '..', 'app', 'data', 'final_questions.js'));
+require(path.join(__dirname, '..', 'load_json_banks.js'))();
 require(path.join(__dirname, '..', '..', 'app', 'data', 'in_scope.js'));
 const B = window.CS61A_BANK;
 const SC = window.CS61A_SCOPE;

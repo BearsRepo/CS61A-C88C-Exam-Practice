@@ -8,48 +8,6 @@
     "url": "https://cs61a.org/",
     "kind": "lecture"
   },
-  "topics": [
-    {
-      "id": "gl-lists",
-      "name": "Lists & Pattern Matching",
-      "blurb": "case, [first, ..rest], tuples, guards"
-    },
-    {
-      "id": "gl-recursion",
-      "name": "Recursion & Tail Recursion",
-      "blurb": "Base cases, helpers, accumulators"
-    },
-    {
-      "id": "gl-hof",
-      "name": "Higher-Order Functions",
-      "blurb": "fn(x) { ... }, list.map, list.filter"
-    },
-    {
-      "id": "gl-types",
-      "name": "Custom Types",
-      "blurb": "Variants, records, record update"
-    },
-    {
-      "id": "gl-dicts",
-      "name": "Dictionaries",
-      "blurb": "dict.insert, dict.get"
-    },
-    {
-      "id": "gl-result",
-      "name": "Result",
-      "blurb": "Ok, Error, handling failure"
-    },
-    {
-      "id": "gl-immutable",
-      "name": "Immutable Data",
-      "blurb": "New values instead of changes; external mutation"
-    },
-    {
-      "id": "gl-interpreters",
-      "name": "Interpreters",
-      "blurb": "Parsing and evaluating expressions"
-    }
-  ],
   "problems": {
     "gl-lec28-8": {
       "exam": "gl-lec28",
@@ -538,8 +496,5 @@
       ]
     }
   },
-  "files": {},
-  "run_limits": {
-    "gl-lec29-18": 20000
-  }
+  "files": {}
 }

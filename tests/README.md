@@ -9,18 +9,22 @@ screen, so suites click Enter as before.
 ```sh
 cd tests
 npm install          # puppeteer-core only; uses your installed Chrome
-npm test             # every suite + the study-guide doctests
-node e2e/phase5a_qa.test.js   # one suite
+python3 -m http.server 8000 -d ../app
 ```
 
-Set `CHROME=/path/to/chrome` if Chrome isn't in the default location, or `APP_URL=http://localhost:8000/`
-to test a served copy (a URL ending in `/` gets the app page added). With the landing page split, serve the app
-over HTTP: from `file://`, Chrome blocks `site.webmanifest` and logs a console error that the suites count, e.g.
+In another terminal, run the tests:
 
 ```sh
-python3 -m http.server 8000 -d ../app &   # from tests/
-APP_URL=http://localhost:8000/ node e2e/phase3_exam_mode.test.js
+cd tests
+npm test             # every suite + the study-guide doctests
+node e2e/phase5a_qa.test.js   # one suite
 ``` `npm run test:guides` needs `python3`.
+
+The app must be served over HTTP because it fetches JSON banks; the browser suites default to
+`http://localhost:8000/menu.html`. Set `CHROME=/path/to/chrome` if Chrome isn't in the default location,
+or `APP_URL=http://localhost:8000/` to test another served copy (a URL ending in `/` gets the app page added).
+For compatibility with existing browser suites, the shared harness preloads all banks after app startup;
+`json_banks` explicitly tests the normal lazy-loading behavior. `npm run test:guides` needs `python3`. `npm run test:guides` needs `python3`.
 
 | Suite | Covers |
 |---|---|
@@ -40,6 +44,7 @@ APP_URL=http://localhost:8000/ node e2e/phase3_exam_mode.test.js
 | `phase10_practice_setup` | Practice setup: no Question Types box, Set size and Timer on the left of row 2, set size default 5 / 1 to the matching count / typing, arrows, decimals, empty and out-of-range input / filter changes, Start disabled with no matches, complete question groups, old saved preferences, resuming a saved set, phone layout |
 | `phase11a_2021_2022_exams` | Fall 2022 / Fall 2021 Midterm 2: structure and points vs the PDFs, full exams in order, official answers score 44/44 and 50/50, staff-graded A+ and optional parts, history unchanged, diagram workspace (8 blanks), the exam pictures as illustrations, code shown as printed in question text, topic practice, saved-filter migration |
 | `mt1_exams` | Fall and Spring 2020–2026 Midterm 1 banks: all 12 exams appear under Midterm 1, practice source filtering and full-exam selection work, and current out-of-scope parts are excluded |
+| `json_banks` | Browser-level lazy loading: startup fetches only the catalog, and loading a question fetches only its source bank |
 | `phase11c_fixes` | Audit fixes: bold text containing code renders bold (4 exam places + a study guide) while code spans, italics and fenced code still work; highlights saved before store v5 stay on the same words; Spring 2025 Q2 header 6.0 / 2(c) 1.0, total 50; curly-quote answers graded like straight quotes, stored as typed, official answers unchanged; different answers still wrong |
 | `phase12_autofill` | Exam Settings (⋮ right after the trash icon, exam in progress only): Auto-fill Code on by default for every new exam; off keeps answers saved but code blanks empty; back on shows the current answers; Escape / click outside close it; kept through Save & Leave, Resume and refresh; grading unchanged; no ⋮ in practice or review, which fill blanks as before |
 | `in_scope` | This semester's scope (`app/data/in_scope.js`): out-of-scope parts never offered in Practice or Exam mode, Efficiency shown as not in scope (practice topics and exam topic filter), exam totals and question headers count only in-scope parts, problem and part scope notes, saved filters/picks of hidden items dropped, older sessions and attempts with hidden parts still load. The suites that check exams against their PDFs (phase3, 4, 5a, 8, 9, 10, 11a) load the app with scope off (`fullBank` in `e2e/config.js`) |
@@ -61,6 +66,8 @@ APP_URL=http://localhost:8000/ node e2e/phase3_exam_mode.test.js
 | `supabase_auth` | Anonymous Supabase sign-in (`app/auth.js`), served from a local server inside the test with every outside request blocked, so no real users are ever created: nothing on the welcome page; Start Practicing, Resume set, Resume exam and an exam reopening by itself each sign in without waiting; a saved session is reused; one profile per user (duplicate insert handled); failures and network errors keep practice working, are logged and retried, and never replace a saved session; two tabs make one user; off without config, on other hosts, in automated browsers and with a secret key; saved data untouched; the real vendored supabase-js against mocked responses |
 | `diagram_workspace` | Environment diagram workspace (pen, typing in blanks, lists, magnetic arrows, undo/redo, saving, exam to review) and the Python Tutor link (the classes and calls it adds; greyed out until every blank is filled) |
 | `study_guides_doctest` | every study-guide example runs and prints what it shows |
+| `verify_json_banks` | JSON bank/index/catalog consistency, answer keys, and metadata |
+| `verify_bank_loader` | catalog-only startup, per-source loading, caching, Gleam data, and active-session preload |
 | `verify_test_bank` | every verified suite passes with the official solution and all accepted answers, and fails for every wrong choice and listed wrong answer (local Python, same harness as the browser) |
 | `verify_import_2021_2022` | fills every Fall 2022 / Fall 2021 code blank with its official (and each accepted) answer and runs the exam's own examples in local Python; notes where an example can't run exactly as printed |
 | `verify_gleam_bank` | the Gleam bank with the browser's own compiler and runtime (`gleam_harness.js`, no browser): with the official answers every problem compiles and passes its own asserts and all its tests; every accepted answer passes; every wrong choice and listed wrong answer is caught; What Would Gleam Do answers evaluate as stated |

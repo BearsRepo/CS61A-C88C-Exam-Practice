@@ -13,8 +13,8 @@
 
 ## Script and data conventions
 
-- Preserve script load order in `app/menu.html`. The base Python/Midterm 2 bank loads first, followed by the three `app/data/mt1_*.js` banks and `final_questions.js`; all banks and `in_scope.js` must load before `app/app.js`.
-- Treat `app/data/questions.js` as the base Python and Midterm 2 source, `app/data/mt1_*.js` as Midterm 1 additions, `app/data/final_questions.js` as finals, and `app/data/gleam_questions.js` as the Gleam source. Never add Gleam questions to a Python bank.
+- Preserve script load order in `app/menu.html`: shared scripts and scope data load before `app/data/bank_loader.js`, which fetches the catalog and app, then loads each JSON bank only when needed. Do not add question-bank script tags.
+- Store exam data in `app/data/exams/`: Midterm 1, Midterm 2, and final JSON banks belong in their matching folders; Gleam JSON sources stay in `gleam/`. Never add Gleam questions to Python banks.
 - Keep the data model intact:
   - `TOPICS` describes topic choices.
   - `PROBLEMS` is one navigable question group shown in the left pane.
@@ -38,7 +38,7 @@
 
 ## Study guides
 
-- Study guides belong in `app/data/study_guides.js`, keyed by topic id from `questions.js`.
+- Study guides belong in `app/data/study_guides.js`, keyed by topic id from `app/data/exams/catalog.json`.
 - Each topic uses short concept objects with `title`, `body`, optional `code`, and `pitfall`.
 - Keep `body` concise and student-facing. Use the repository's inline markup and blank lines for paragraphs.
 - Every `code` example is a self-contained Python doctest and must run with the course's Link and Tree classes.

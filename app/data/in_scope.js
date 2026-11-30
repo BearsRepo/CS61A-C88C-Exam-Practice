@@ -12,14 +12,14 @@
 // async / coroutines (not on this semester's syllabus).
 //
 // Shape:
-//   outOfScopeTopics – topic ids (from TOPICS in questions.js). The topic is shown as not in scope, and a question
+//   outOfScopeTopics – topic ids (from TOPICS in exams/catalog.json). The topic is shown as not in scope, and a question
 //                      whose topics are all out of scope is hidden even if it is not listed below.
 //   problems         – keyed by PROBLEMS id. Applies to every part of that problem. A note here is shown in the left
 //                      pane: use it when the out-of-scope idea is in the question itself (its text or code).
 //   questions        – keyed by QUESTIONS id (one part). Use this when only some parts are affected. A note here is
 //                      shown beside that part's answer box: use it when the out-of-scope idea is in the answer.
 // Each entry:
-//   status: 'out'  – hidden from Practice and Exam mode (still kept in questions.js for later semesters)
+//   status: 'out'  – hidden from Practice and Exam mode (still kept in the JSON banks for later semesters)
 //           'note' – still asked, with `note` shown next to it
 //   reason / note    – why; shown to students for 'note'
 //   source: 'ed'       – listed in the Ed post

@@ -2,7 +2,7 @@
 //
 // Each case runs on a fresh SQLite database:
 //   data     SQL that creates and fills the tables (optional: without it, the question's own tables, sqlSetup in
-//            final_questions.js, are used)
+//            the corresponding JSON final bank, is used)
 //   input    a query run after the student's SQL whose result is checked (e.g. SELECT * FROM big), or '' to check the
 //            result of the student's own query
 //   columns  column names shown with the expected rows

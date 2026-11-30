@@ -4,13 +4,13 @@ A no-login, browser-based practice tool for CS 61A, laid out like the Digital SA
 
 ## Run it
 
-There is no build step and nothing to install. Open `app/index.html` in a browser.
-
-To serve it instead:
+There is no build step and nothing to install. Serve `app/` over HTTP because the menu fetches question-bank JSON files on demand:
 
 ```sh
-cd app && python3 -m http.server 8000   # then visit http://localhost:8000
+python3 -m http.server 8000 -d app
 ```
+
+Visit `http://localhost:8000/` for the landing page or `http://localhost:8000/menu.html` for the practice menu. Opening `menu.html` directly with `file://` does not work.
 
 To deploy, upload the `app/` folder to any static host (Netlify drop, Vercel, GitHub Pages).
 
@@ -22,10 +22,10 @@ To deploy, upload the `app/` folder to any static host (Netlify drop, Vercel, Gi
 - **Exams menu (Practice Mode):** Python's exams are grouped under **Midterm 1**, **Midterm 2** and **Final**, each with its own Select all / Clear. Every dropdown menu has a maximum height and scrolls inside itself (the list grows as past exams are added), and keeps its place while options are checked.
 - **Full past exams (Exam Mode):** first choose **Midterm 1**, **Midterm 2** or **Final**, then one of that kind's past exams. A notice says these full exams have no Gleam questions and points to Practice Mode or a Topic-based exam for Gleam. A full final keeps its SQL question in place. The timer starts from 120 minutes for a midterm and 180 for a final (this site's defaults, not official limits); a time the student typed is kept when switching.
 - **Gleam in Exam Mode:** Full past exams stay Python (and SQL) exams. Topic-based exams get a **Gleam** chip after the Python topic chips; it lists the exam-prep worksheet questions only (no lecture examples). An exam can mix Gleam and Python questions. Gleam parts are graded like Python ones; Gleam results have no walkthrough link, and Learning Insights show "No study guide for this topic yet" for Gleam topics. Run Code is off during the exam and uses Gleam in the review.
-- **SQL questions** (finals, `lang: 'sql'` in `app/data/final_questions.js`): one or two per final (13 problems, 34 parts; Spring 2024’s is Q3(d), Fall 2020’s is Q4(c)). They are the SQL bank in Practice Mode (topics Joins and Aggregation; sources are the finals) and behind the **SQL** chip of topic-based exams, after the Gleam chip. The left pane prints the exam's tables as text. The editor uses CodeMirror's SQLite mode, the file is `query.sql`, and comments are `--`. Typed SQL answers ignore case outside quotes, as SQLite does, but not inside them ('yes' and 'Yes' differ). No Python Tutor.
-- **Run Code for SQL:** SQLite compiled to WebAssembly ([sql.js](https://github.com/sql-js/sql.js) 1.14.2, MIT), vendored in `app/vendor/sqljs/sql_bundle.js` (0.9 MB) and added to the page the first time SQL is run, so it works offline and from `file://`. Each run is a fresh database in a Web Worker: the question's tables (the rows printed in the exam), then your SQL one statement at a time. Each `SELECT` prints a table to Console Output; an SQLite error stops the run. Runs stop after 5 seconds. `tools/vendor_sqljs.mjs` rebuilds the bundle from the npm tarball, which must match a pinned SHA-512 and the registry's integrity value.
+- **SQL questions** (finals, `lang: 'sql'` in `app/data/exams/final/*.json`): one or two per final (13 problems, 34 parts; Spring 2024’s is Q3(d), Fall 2020’s is Q4(c)). They are the SQL bank in Practice Mode (topics Joins and Aggregation; sources are the finals) and behind the **SQL** chip of topic-based exams, after the Gleam chip. The left pane prints the exam's tables as text. The editor uses CodeMirror's SQLite mode, the file is `query.sql`, and comments are `--`. Typed SQL answers ignore case outside quotes, as SQLite does, but not inside them ('yes' and 'Yes' differ). No Python Tutor.
+- **Run Code for SQL:** SQLite compiled to WebAssembly ([sql.js](https://github.com/sql-js/sql.js) 1.14.2, MIT), vendored in `app/vendor/sqljs/sql_bundle.js` (0.9 MB) and added to the page the first time SQL is run. The runner is local/offline-capable; loading the app's question banks requires HTTP. Each run is a fresh database in a Web Worker: the question's tables (the rows printed in the exam), then your SQL one statement at a time. Each `SELECT` prints a table to Console Output; an SQLite error stops the run. Runs stop after 5 seconds. `tools/vendor_sqljs.mjs` rebuilds the bundle from the npm tarball, which must match a pinned SHA-512 and the registry's integrity value.
 - **SQL tests** (`app/data/sql_tests.js`): each case loads its own data (or the exam's rows), runs your SQL, then checks the rows of your query, or of a check query such as `SELECT ta, id FROM big;`. Exams show only some rows, so added data sets are built to separate right answers from plausible wrong ones (a discussion with exactly 20 students, a TA with two discussions, sizes exactly half). When several options of a select-all blank are checked, Run Code runs and tests each option on its own and shows one result per option (this works the same for Python questions); the blank in the editor shows the first checked option and a "+N more" tag. `tests/verify_sql_bank.js` checks every suite with the shipped bundle: the official and accepted answers pass, and every wrong choice and listed wrong answer fails.
-- **Gleam questions** (`app/data/gleam_questions.js`): 20 problems (69 parts) from the Fall 2026 TA exam-prep worksheets (weeks 11 and 12, which have official solutions) and the Example / Exercise problems of lectures 28 and 29 (answers from the slide after each one). Their Python questions (an efficiency question and a linked-list question) are left out. Lab, homework and discussion questions aren't included yet, because they have no solutions. Topics: Lists & Pattern Matching, Recursion & Tail Recursion, Higher-Order Functions, Custom Types, Dictionaries, Result, Immutable Data, Interpreters (no questions yet). A worksheet part that asks for two or three blanks together is split into one part per blank, each graded on its own. **Points:** every worksheet part is worth 1 point, and a question is worth as many points as it has parts (so totals differ from the worksheets+ printed points). Lecture examples have no points and cite their slide. Topics, difficulty levels (see `docs/difficulty-guide.md`) and explanations were written for this site.
+- **Gleam questions** (`app/data/exams/gleam/*.json`): 20 problems (69 parts) from the Fall 2026 TA exam-prep worksheets (weeks 11 and 12, which have official solutions) and the Example / Exercise problems of lectures 28 and 29 (answers from the slide after each one). Their Python questions (an efficiency question and a linked-list question) are left out. Lab, homework and discussion questions aren't included yet, because they have no solutions. Topics: Lists & Pattern Matching, Recursion & Tail Recursion, Higher-Order Functions, Custom Types, Dictionaries, Result, Immutable Data, Interpreters (no questions yet). A worksheet part that asks for two or three blanks together is split into one part per blank, each graded on its own. **Points:** every worksheet part is worth 1 point, and a question is worth as many points as it has parts (so totals differ from the worksheets' printed points). Lecture examples have no points and cite their slide. Topics, difficulty levels (see `docs/difficulty-guide.md`) and explanations were written for this site.
 - **Gleam questions on screen:** the same layout as Python, with a Gleam editor (syntax colours, 2-space indents, `//` comments) and Run Code that compiles and runs Gleam. There is no Python Tutor and no environment diagram, and the Practice Summary has no walkthrough videos.
 - **Practice:** a split pane. Each question is a **group**: all of its parts (i, ii, iii…) are shown together on the right.
   - The left side shows the shared problem text and an **editable Python editor** (CodeMirror, dark theme, line numbers), where you can type notes, comments, or your own solution. Nothing is run.
@@ -44,9 +44,9 @@ To deploy, upload the `app/` folder to any static host (Netlify drop, Vercel, Gi
 - **Run Code:** in Practice Mode and in the editable exam review, **Run Code** under the scratch editor runs the code with Python in your browser ([Pyodide](https://pyodide.org) 0.26.4 in a Web Worker) and shows the console output and any error. It runs exactly what the editor shows, with your current answers in the blanks; an unanswered blank fails as a syntax error. Each run starts with fresh globals, and a run is stopped after 5 seconds (the worker is restarted). Running is feedback only: it never changes answers, grades or scores, and it is turned off during a live exam.
 - **Verified tests:** when a question has a *verified* test suite in `app/data/test_suites.js`, the same Run Code click also runs its doctest cases and shows PrairieLearn-style results ("Passed 3/5 tests", with expandable Input / Expected / Actual per case). Each case runs in a fresh namespace; a case that runs over 5 seconds is marked "Timed out" and the remaining cases "Not run" (never counted as passed). Questions without a verified suite show Console Output only.
 - **Verified test bank:** 40 coding problems from the midterms and 63 from the finals have suites: the exam's own doctests plus added boundary cases, each labelled "From the exam" or "Added". What Would Python Display, environment-diagram and order-of-growth questions have none, and neither do sp25 Q3(b) and sp24 Q4(b), where a wrong choice runs exactly like the official answer, so tests can't tell them apart, or fa23 Q4(a), whose select-all blank has three correct options. fa23 Q5(e) and sp23 Q2(b) have none because their code can't run without part (a)'s definitions, and Run Code runs the student's code on its own before any tests. Suites that need the course's `Link`/`Tree` classes, or functions from earlier parts, provide them in a setup that is named under the results. Every suite is validated by `tests/verify_test_bank.js`: it must pass with the official solution and every accepted answer, and fail for every wrong multiple-choice option and a list of plausible wrong answers (1595 versions). The suites were generated and validated by Claude Code and have not been reviewed by course staff.
-  - Needs an internet connection the first time: Python (about 10 MB) is downloaded from the jsDelivr CDN, then cached by the browser. It works both when the site is served and when `index.html` is opened directly.
+  - Needs an internet connection the first time: Python (about 10 MB) is downloaded from the jsDelivr CDN, then cached by the browser. The app must still be served over HTTP to load its JSON banks.
   - Code that uses the course's `Link` or `Tree` classes needs those definitions in the editor; the runner doesn't add them.
-- **Run Code for Gleam:** Gleam's own browser compiler (Gleam 1.19.2, WebAssembly) with `gleam_stdlib` 1.0.5, vendored in `app/vendor/gleam/gleam_bundle.js` (6.9 MB). It is added to the page the first time a Gleam question is run, works offline and from `file://`, and runs in a Web Worker like Python. Each run compiles the code to JavaScript and runs it:
+- **Run Code for Gleam:** Gleam's own browser compiler (Gleam 1.19.2, WebAssembly) with `gleam_stdlib` 1.0.5, vendored in `app/vendor/gleam/gleam_bundle.js` (6.9 MB). It is added to the page the first time a Gleam question is run, works offline, and runs in a Web Worker like Python. Each run compiles the code to JavaScript and runs it:
   - The course writes `assert` and `echo` lines at the top level, which Gleam itself doesn't allow; the runner wraps each run of such lines (with any `let` lines among them) in a function, keeping line numbers, and runs them in order, then `main()` if there is one. `io.println` and `echo` print to Console Output.
   - Compile errors are Gleam's own messages. A failed `assert a == b` shows both sides' values.
   - Every Gleam question has tests (its own asserts, "From the question", plus "Added" boundary cases), shown like the Python ones. They run whenever the code compiles, even when a top-level assert fails.
@@ -75,10 +75,12 @@ app/
   assets/             landing image; environment-diagram and illustration images from the exam PDFs
   vendor/codemirror/  CodeMirror 5.65 (bundled locally, so it works offline)
   vendor/gleam/       Gleam compiler, standard library and runtime (built by tools/vendor_gleam.mjs) and their licences
-  data/questions.js   TOPICS, PROBLEMS (left-pane context), QUESTIONS, ANSWER_KEY (kept separate)
-  data/mt1_*.js       Fall and Spring Midterm 1 question banks, added to the shared bank
-  data/final_questions.js  the past finals (Python and SQL), added to the same bank; load it right after questions.js
-  data/gleam_questions.js  the Gleam bank (Practice Mode only): topics, sources, problems, parts, answers, tests
+  data/exams/catalog.json  shared topics and lightweight metadata used by filters before banks load
+  data/exams/mt1/          one JSON file per Midterm 1 exam, plus its index
+  data/exams/mt2/          one JSON file per Midterm 2 exam, plus its index
+  data/exams/final/        one JSON file per final (Python and SQL), plus its index
+  data/exams/gleam/        one JSON file per Gleam source, plus its index
+  data/bank_loader.js      fetches the catalog at startup and full banks on demand
   data/in_scope.js    this semester's scope: questions hidden from Practice/Exam mode, scope notes, out-of-scope topics
   data/study_guides.js  Learning Insights study guides (examples checked with doctest)
   data/test_suites.js   Verified Run Code test suites (schema and validation documented in the file)
@@ -86,49 +88,43 @@ app/
   sql_runner.js       Run Code for SQL: SQLite (sql.js) in a Web Worker (same API as runner.js)
   vendor/sqljs/       sql.js (SQLite/WebAssembly), built by tools/vendor_sqljs.mjs, and its licence
 tests/                browser regression tests (see tests/README.md); not deployed
-tools/                vendor_gleam.mjs (rebuilds app/vendor/gleam), vendor_sqljs.mjs (rebuilds app/vendor/sqljs); not deployed
+tools/                build_bank_catalog.mjs plus vendor rebuild scripts; not deployed
 mt1/, mt2/, final/    the exam and solution PDFs the questions were transcribed from; not deployed
 docs/                 difficulty-guide.md (how parts are rated easy / medium / hard) and audits
 ```
 
-### Adding Gleam questions
+### Adding question banks
 
-Gleam questions go in `app/data/gleam_questions.js`, never in `questions.js` (Exam Mode reads only `questions.js`). The shapes are the same, plus:
+The JSON files under `app/data/exams/` are the banks loaded by the app. Keep Python and SQL questions in their exam's JSON file; SQL parts stay in their original final. Keep Gleam questions in `app/data/exams/gleam/`, separate from Python.
 
-- A **source** in `SOURCES` (`kind: 'exam-prep'` or `'lecture'`) instead of an exam. A lecture problem's `number` is its slide.
-- **Tests** in `TESTS`: Gleam code, usually one `assert` each, with `origin: 'given'` (printed with the question) or `'added'`. A test can't see the question's own top-level `let` lines, so it sets up what it needs.
-- Plausible wrong answers for the new parts in `WRONG` in `tests/verify_gleam_bank.js`.
+Each exam/source file contains metadata, problems, ordered questions, and a separate `answer_key`. Gleam source files also contain their Run Code tests and supporting files. `catalog.json` contains the shared topics and lightweight problem/part metadata so setup and filters can work without downloading the question text, code, choices, or answers. The per-kind `index.json` files list available banks.
 
-Then run `node tests/verify_gleam_bank.js`. It fills every blank with the official answer and checks that the code compiles and that the question's asserts and every test pass, using the browser's own compiler. It also checks that every accepted answer passes, and that every wrong choice and listed wrong answer is caught.
+To add a bank, create its JSON file in the corresponding kind folder with its source metadata, then run:
 
-### Adding questions
+```sh
+node tools/build_bank_catalog.mjs
+```
 
-Add a `PROBLEMS` entry (intro text, plus code with blanks written as `⟦a⟧`). A problem is one question group. Then add one `QUESTIONS` item per part (`problem` names the group, and `blank: 'a'` links the part to the `⟦a⟧` blank), and its answer in `ANSWER_KEY`:
+The tool rebuilds the indexes and catalog summaries while preserving the existing catalog order. Add any new topic to `catalog.json` first. Use a unique exam id (Midterm 1 ids end in `m1`; final ids end in `f`), and use it consistently in the source metadata, problem ids, and part ids. A problem is one group; each part's `problem` identifies that group, and `blank` links it to a code blank such as `⟦a⟧`.
 
 - Multiple choice: `correct` is the index of the right choice. For select-all, it is an array of indices.
-- Short answer and code: `accepted` lists the answers, with the official one first.
+- Short answer and code: `accepted` lists accepted answers, with the official answer first.
+- Gleam source metadata uses `kind: 'exam-prep'` or `'lecture'`; lecture problems use `number` for their slide. Put Gleam tests in `tests` and `@external` files in `files`.
+- Keep out-of-scope questions in the bank and update `app/data/in_scope.js`; do not delete them.
 
-Topics are configured in `TOPICS`. A topic with no questions yet (such as Gleam's Interpreters) is listed as "soon" and can't be chosen. The former Scheme placeholder is gone: Scheme was replaced by Gleam in the course.
+Run `node tests/verify_json_banks.js` and `node tests/verify_bank_loader.js` after bank changes. The first validator also compares migrated records with the retained JS copies where their ids overlap. Continue to run the appropriate question, scope, SQL, Gleam, and browser validators for the content changed.
 
-### Adding a past Midterm 1
+### Legacy question-bank files
 
-Keep Midterm 1 data in `app/data/mt1_*.js`, separate from the Midterm 2 bank. Use a unique exam id ending in `m1` (for example, `fa25m1`), set `kind: 'mt1'`, and use that id in the problem and part ids. Load every Midterm 1 data file in `app/menu.html` after `questions.js` and before `in_scope.js`. Add any questions outside the current semester's scope to `app/data/in_scope.js` with an `out` reason; do not delete them from the bank. Run `node tests/verify_in_scope.js` and `node tests/e2e/mt1_exams.test.js` after adding or changing the bank.
+The original JS banks remain in `app/data/` as migration references and as parity fixtures for existing content. They are no longer loaded by `menu.html`; new banks should be added to JSON only.
 
-### Adding a past final
+### Other question-related data
 
-Copy the exam and its solutions into `final/exams/` and `final/solutions/`, then transcribe it into `app/data/final_questions.js` like the existing finals:
-
-- An `EXAMS` entry with `kind: 'final'` (the id ends in `f`, e.g. `fa24f`, so it never collides with that semester's midterm). Exam Mode lists it under **Final** and Practice Mode's Exams menu under **Final** automatically.
-- Problem ids are `<exam>-<question><sub-question>` and part ids `<exam>-<question><blank>` (blank letters restart at each numbered question, as in the PDFs).
-- Transcribe every question, including Scheme and other out-of-scope ones, and hide them in `in_scope.js` (Scheme, async and order-of-growth questions get the topics `scheme`, `async` and `efficiency`).
-- SQL questions get `lang: 'sql'`, an SQL topic (`sql-joins`, `sql-agg`), `sqlSetup` (SQL that creates the printed rows) and the tables as text in `intro`. Add their tests to `app/data/sql_tests.js` (plausible wrong answers for written blanks go in `WRONG` in `tests/verify_sql_bank.js`).
-- Python coding questions get suites in `app/data/test_suites.js` and wrong answers in `tests/test_bank/variants.js`, as for the midterms. A select-all blank of a final with several correct options is checked one option at a time.
-
-Then run `node tests/verify_in_scope.js`, `node tests/verify_sql_bank.js` and `node tests/verify_test_bank.js`.
+Run Code suites, SQL tests, in-scope rules, study guides, and walkthrough playlists remain separate files (`test_suites.js`, `sql_tests.js`, `in_scope.js`, `study_guides.js`, and `walkthroughs.js`). They are not part of the exam-bank JSON migration.
 
 ### Updating the scope each semester
 
-`app/data/in_scope.js` decides what is in scope; `questions.js` is never edited for this, so out-of-scope questions stay in the bank for later semesters. Staff usually post the list on Ed (for Fall 2026: Ed #1237, past Midterm 2 exams as practice for 61A Midterm 3 / C88C Midterm 2).
+`app/data/in_scope.js` decides what is in scope; exam-bank JSON is never edited for this, so out-of-scope questions stay in the bank for later semesters. Staff usually post the list on Ed (for Fall 2026: Ed #1237, past Midterm 2 exams as practice for 61A Midterm 3 / C88C Midterm 2).
 
 - `problems` / `questions`: mark a whole problem or one part `status: 'out'` (hidden, with a `reason`) or `status: 'note'` (still asked, with a `note`). Where the note shows follows where the out-of-scope idea is: a note under `problems` sits in the left pane (the idea is in the question text or code); a note under `questions` sits beside that part's answer box (the answer itself needs it). Use `source: 'ed'` when the Ed post lists it and `'inferred'` when you applied the post's rules to an exam it doesn't cover.
 - `outOfScopeTopics`: the topic is hidden from the Practice topic menu and the Exam topic filter; it comes back when removed from this list. Fall 2026: `efficiency`, `async` and `scheme`.
@@ -138,7 +134,7 @@ Then run `node tests/verify_in_scope.js`, `node tests/verify_sql_bank.js` and `n
 
 ## Notes and decisions
 
-- I used plain HTML/JS instead of React/Vite so the prototype opens with a double-click. The data model follows the spec, so moving to React later only means porting the UI.
+- This is a dependency-free static app with no build step. Run it through HTTP so the browser can fetch its JSON question banks; the data model follows the spec, so moving to React later only means porting the UI.
 - Answer keys come from the official solution PDFs. I filled every blank with its official answer and ran the docstring tests to check the transcription.
 - The PDFs had a few typos, which I corrected: `num-slices` → `num_slices`, `count-pizzas` → `count_pizzas`, `"-" + x` → `'_' + x`.
 - Explanations were written for this prototype and are **not official**. Questions without one say "Explanation not yet available."
