@@ -31,6 +31,19 @@
     { id: 'gleam', name: 'Gleam' },
     { id: 'sql', name: 'SQL', soon: !Object.keys(PROBLEMS).some(isSql) },
   ];
+  // Courses. The question bank above is CS 61A's; C88C has no past exams yet (bank: false), so its Home shows the same
+  // setup with no topics or exams and nothing to start. Each course lists the languages it teaches (C88C has no Gleam).
+  // The course picked last is remembered (prefs.course). Practice sets and exams are tagged with the course they were
+  // started in, so the resume banners, My Progress and My History show only the chosen course's work. Records from
+  // before courses existed are CS 61A's.
+  const COURSES = [
+    { id: 'cs61a', name: 'CS 61A', full: 'Structure and Interpretation of Computer Programs', langs: ['all', 'python', 'gleam', 'sql'], bank: true },
+    { id: 'c88c', name: 'C88C', full: 'Computational Structures in Data Science', langs: ['all', 'python', 'sql'], bank: false },
+  ];
+  const DEFAULT_COURSE = 'cs61a';
+  const courseById = (id) => COURSES.find((c) => c.id === id) || COURSES[0];
+  const curCourse = () => courseById(store.prefs.course);
+  const inCourse = (r) => !!r && (r.course || DEFAULT_COURSE) === curCourse().id; // r: a practice set or an exam
   // Scope for this semester (data/in_scope.js). Out-of-scope parts stay in the bank, so saved sessions and past
   // attempts that include them still load (QMAP and ORDER cover every part); they are only left out of new
   // practice sets and exams, which are all built from QUESTIONS.
@@ -78,7 +91,7 @@
   // Practice Mode filters. lang picks the bank; topics/exams filter Python, glTopics/glSources filter Gleam (each
   // language keeps its own selection when you switch).
   // sqlTopics/sqlSources filter SQL; SQL sources are exam ids too, but each language section filters its own questions.
-  const DEFAULT_PREFS = { mode: 'practice', lang: 'python', topics: [], exams: Object.keys(EXAMS), glTopics: [], glSources: Object.keys(GL.SOURCES), sqlTopics: [], sqlSources: SQL_SOURCES.slice(), difficulties: DIFFS.slice(), size: 5, timerOn: true, minutes: 25 };
+  const DEFAULT_PREFS = { course: DEFAULT_COURSE, mode: 'practice', lang: 'python', topics: [], exams: Object.keys(EXAMS), glTopics: [], glSources: Object.keys(GL.SOURCES), sqlTopics: [], sqlSources: SQL_SOURCES.slice(), difficulties: DIFFS.slice(), size: 5, timerOn: true, minutes: 25 };
   // The exam PDFs don't state a time limit, so exams start from an editable default (labeled as such in the UI):
   // 120 minutes for a midterm, 180 for a final.
   const EXAM_KINDS = [
@@ -252,6 +265,7 @@
     // deleted exam's number is not reused.
     autoCounts: isObj(saved && saved.autoCounts) ? saved.autoCounts : {},
   };
+  if (!COURSES.some((c) => c.id === store.prefs.course)) store.prefs.course = DEFAULT_COURSE;
   snapshotInk(); // what storage holds now (see save)
   // Scratch code and annotations belong to the session they were made in. Before v4, practice kept them in
   // store-wide maps keyed by problem, so they leaked into every later set with the same question. A saved
@@ -2846,8 +2860,10 @@
   };
   const LANG_ORDER = ['python', 'gleam', 'sql'].filter((id) => !LANGS.find((l) => l.id === id).soon);
   function langView(prefs) {
-    const all = prefs.lang === 'all';
-    const sections = (all ? LANG_ORDER : [LANG_ORDER.includes(prefs.lang) ? prefs.lang : 'python']).map((id) => LANG_SECTIONS[id](prefs));
+    const langs = courseById(prefs.course).langs;
+    const order = LANG_ORDER.filter((id) => langs.includes(id));
+    const all = prefs.lang === 'all' || !langs.includes(prefs.lang);
+    const sections = (all ? order : [order.includes(prefs.lang) ? prefs.lang : 'python']).map((id) => LANG_SECTIONS[id](prefs));
     const cat = (k) => sections.flatMap((s) => s[k]);
     const one = sections[0].id;
     return { lang: all ? 'all' : one, sections, questions: cat('questions'), topicList: cat('topicList'), topics: cat('topics'),
@@ -2858,6 +2874,7 @@
       sourceOk: (q) => { const sec = sections.find((s) => s.questions.includes(q)); return !!sec && sec.sources.includes(PMAP[q.problem].exam); } };
   }
   function filtered(prefs, ignoreTopics) {
+    if (!courseById(prefs.course).bank) return []; // no past exams for this course yet
     const v = langView(prefs);
     return v.questions.filter((q) =>
       v.sourceOk(q) &&
@@ -2899,7 +2916,7 @@
     const p = store.prefs;
     const timer = p.timerOn ? { durationMs: p.minutes * 60000, remainingMs: p.minutes * 60000, runningSince: Date.now(), expired: false } : null;
     shelveSession(); // the previous set stays in the practice history
-    store.session = { id: newSetId(), aid: newAid(), ids, groups: groupIds(ids), index: 0, title, answers: {}, checked: {}, revealed: {}, selfGrade: {}, marked: {}, eliminated: {}, notes: {}, annotations: {}, timer, startedAt: Date.now(), finishedAt: null, finished: false };
+    store.session = { id: newSetId(), aid: newAid(), course: curCourse().id, ids, groups: groupIds(ids), index: 0, title, answers: {}, checked: {}, revealed: {}, selfGrade: {}, marked: {}, eliminated: {}, notes: {}, annotations: {}, timer, startedAt: Date.now(), finishedAt: null, finished: false };
     setView('practice');
     ui.screen = 'practice';
     ui.navOpen = false;
@@ -3000,7 +3017,7 @@
     const ids = pids.flatMap((pid) => partsOf(pid).map((q) => q.id)); // group order as given; parts in exam order
     const now = Date.now();
     store.exam = {
-      id: `x${now.toString(36)}${Math.random().toString(36).slice(2, 6)}`, aid: newAid(), mode: 'exam', kind, examId: examId || null,
+      id: `x${now.toString(36)}${Math.random().toString(36).slice(2, 6)}`, aid: newAid(), course: curCourse().id, mode: 'exam', kind, examId: examId || null,
       title: (extra && extra.title) || (kind === 'full' ? EXAMS[examId].label : `Custom exam · ${pids.length} question${pids.length === 1 ? '' : 's'}`),
       auto: (extra && extra.auto) || null,
       ids, groups: groupIds(ids), index: 0, answers: {}, checked: {}, revealed: {}, selfGrade: {}, marked: {}, eliminated: {},
@@ -3017,6 +3034,7 @@
   }
   function startExamFromPrefs() {
     const p = store.examPrefs;
+    if (!curCourse().bank) return;
     const pids = p.kind === 'full' ? examGroups(p.examId) : p.picked.slice();
     if (!pids.length) return;
     createExam(p.kind, p.kind === 'full' ? p.examId : null, pids, p.timerOn ? p.minutes : null);
@@ -3082,8 +3100,8 @@
 
   // ───────────────────────────── Screens ─────────────────────────────
   function renderLanding() {
-    const s = store.session;
-    const ex = store.exam;
+    const s = inCourse(store.session) ? store.session : null;
+    const ex = inCourse(store.exam) ? store.exam : null;
     const resume = (ex ? `<button class="landing-resume" data-action="resume-exam">Resume your exam: ${esc(ex.title)} (Q ${ex.index + 1} of ${ex.groups.length}) →</button>` : '') +
       (s && !s.finished ? `<button class="landing-resume" data-action="resume">Resume your unfinished set (Q ${s.index + 1} of ${s.groups.length}) →</button>` : '');
     return `<main class="landing">
@@ -3120,6 +3138,7 @@
     const p = store.prefs;
     const max = sizeMax();
     const v = langView(p);
+    if (!curCourse().bank) return `No ${esc(curCourse().name)} questions yet`;
     return `<b>${max}</b> matching question${max === 1 ? '' : 's'} · this set has <b>${setSize()}</b>${v.topics.length > 2 ? ` · ${esc(topicNames(v.topics))}` : ''}`;
   }
   // Set size: a number box styled like the dropdowns, typed into directly or stepped with the arrows on its right.
@@ -3157,9 +3176,26 @@
     if (unit) unit.textContent = Number(ui.sizeDraft) === 1 ? 'question' : 'questions';
   }
 
+  // Home's course picker (top right, left of Import / Export): shows the course in use; opens a list of the courses.
+  // It is a .dd like the setup dropdowns, so a click elsewhere or Escape closes it.
+  function courseMenuHTML() {
+    const c = curCourse();
+    const open = ui.menu === 'course';
+    const row = (x) => `<button class="course-opt" role="menuitemradio" data-action="course" data-v="${x.id}" aria-checked="${x.id === c.id}">
+        <span class="course-check" aria-hidden="true">${x.id === c.id ? '✓' : ''}</span>
+        <span class="course-opt-txt"><b>${esc(x.name)}</b><small>${esc(x.full)}${x.bank ? '' : ' · past exams coming soon'}</small></span></button>`;
+    return `<div class="dd course-dd${open ? ' open' : ''}">
+        <button class="course-btn" id="course-btn" data-action="menu" data-id="course" aria-haspopup="true" aria-expanded="${open}" aria-label="Course: ${esc(c.name)}. Change course" title="Choose your course">
+          ${icon('cap')}<span class="course-btn-txt"><small>My course</small><b>${esc(c.name)}</b></span><span class="course-caret" aria-hidden="true">▾</span>
+        </button>
+        ${open ? `<div class="course-panel" role="menu" aria-label="Choose your course"><p class="course-panel-h">Choose your course</p>${COURSES.map(row).join('')}</div>` : ''}
+      </div>`;
+  }
+  // A course with no past exams yet (C88C for now): said where the topics and exams would be.
+  const comingSoonHTML = (c) => `<div class="kind-note course-soon" role="note"><b>${esc(c.name)} past exams are coming soon.</b> There are no ${esc(c.name)} questions yet, so there is nothing to practice. To practice CS 61A questions, switch the course at the top of the page.</div>`;
   function renderHome() {
     const p = store.prefs;
-    const s = store.session;
+    const s = inCourse(store.session) ? store.session : null; // another course's set stays in its own Home
     const pool = filtered(p);
     const pids = problemsOf(pool);
     const base = filtered(p, true);
@@ -3197,9 +3233,10 @@
           <span class="dd-sub-tools"><button class="link" data-action="sources-kind" data-pref="${sec.sourcesPref}" data-kind="${k.id}" data-on="1" aria-label="Select all ${esc(k.name)} exams">Select all</button><button class="link" data-action="sources-kind" data-pref="${sec.sourcesPref}" data-kind="${k.id}" data-on="" aria-label="Clear ${esc(k.name)} exams">Clear</button></span></div>${sourceRows(sec, list)}` : '';
       }).join(''))).join('');
     // Language: each one has its own question bank, topics and sources. SQL is listed but not available yet.
+    const course = curCourse();
     const langRow = `<div class="lang-row" role="radiogroup" aria-label="Language">
         <span class="lang-label" aria-hidden="true">Language</span>
-        ${LANGS.map((l) => (l.soon
+        ${LANGS.filter((l) => course.langs.includes(l.id)).map((l) => (l.soon
           ? `<button class="lang-opt soon" role="radio" aria-checked="false" aria-disabled="true" disabled title="${esc(l.name)} questions are coming soon">${esc(l.name)}<small>Coming soon</small></button>`
           : `<button class="lang-opt" id="lang-${l.id}" role="radio" data-action="lang" data-v="${l.id}" aria-checked="${v.lang === l.id}">${esc(l.name)}</button>`)).join('')}
       </div>`;
@@ -3214,7 +3251,7 @@
     const mode = p.mode === 'exam' ? 'exam' : 'practice';
     const modeBtn = (m, title, sub) => `<button class="mode-opt" id="mode-${m}" data-action="mode" data-v="${m}" aria-pressed="${mode === m}"><b>${title}</b><span>${sub}</span></button>`;
     return `<main class="home">
-      <div class="home-head"><div><button class="home-brand" data-action="landing" title="Back to the welcome page"><h1>CS 61A &amp; C88C Exam Practice</h1></button><p class="tagline">Past-exam questions, one at a time. Pick topics, set a timer, check your work.</p></div><div class="home-actions">${EXPORTER ? `<button class="btn btn-sm btn-home btn-exporter" data-action="import-progress">Import Progress</button><button class="btn btn-sm btn-home btn-exporter" data-action="export-progress">Export Progress</button>` : ''} ${TOUR ? `<button class="btn btn-sm btn-home btn-feedback" data-action="replay-tour">${icon('tour')}Replay the tutorial</button>` : ''}</div></div>
+      <div class="home-head"><div><button class="home-brand" data-action="landing" title="Back to the welcome page"><h1>CS 61A &amp; C88C Exam Practice</h1></button></div><div class="home-actions">${courseMenuHTML()}${EXPORTER ? `<button class="btn btn-sm btn-home btn-exporter" data-action="import-progress">Import Progress</button><button class="btn btn-sm btn-home btn-exporter" data-action="export-progress">Export Progress</button>` : ''} ${TOUR ? `<button class="btn btn-sm btn-home btn-feedback" data-action="replay-tour">${icon('tour')}Replay the tutorial</button>` : ''}</div></div>
       ${storageWarningHTML()}
       ${examResumeHTML()}
       ${resume}
@@ -3227,9 +3264,10 @@
 
       ${mode === 'exam' ? renderExamSetup() : `<section class="setup-card" aria-label="Practice setup">
         ${langRow}
+        ${course.bank ? '' : comingSoonHTML(course)}
         <div class="dd-row">
-          ${dropdown('topics', 'Topics', v.topics.length ? summarize(v.topics, v.topicList.map((t) => t.id), topicName, 'All topics') : 'All topics', topicsBody, true)}
-          ${dropdown('exams', v.sourcesLabel, summarize(v.sources, v.sourceList.map((e) => e.id), (id) => SRC[id].label, v.allSources), examsBody)}
+          ${course.bank ? `${dropdown('topics', 'Topics', v.topics.length ? summarize(v.topics, v.topicList.map((t) => t.id), topicName, 'All topics') : 'All topics', topicsBody, true)}
+          ${dropdown('exams', v.sourcesLabel, summarize(v.sources, v.sourceList.map((e) => e.id), (id) => SRC[id].label, v.allSources), examsBody)}` : ''}
           ${dropdown('difficulties', 'Difficulty', summarize(p.difficulties, DIFFS, cap, 'Any'), diffBody)}
           ${setSizeBox()}
           ${dropdown('timer', 'Timer', p.timerOn ? (minutesOk ? `${p.minutes} min` : 'Invalid') : 'Off', timerBody)}
@@ -3259,7 +3297,7 @@
 
   function examResumeHTML() {
     const ex = store.exam;
-    if (!ex) return '';
+    if (!inCourse(ex)) return ''; // none, or another course's (its Home shows it)
     const done = ex.ids.filter((id) => hasAnswer(ex, id)).length;
     return `<div class="resume" role="region" aria-label="Unfinished exam">
       <div><strong>Unfinished exam: ${esc(ex.title)}</strong>
@@ -3313,7 +3351,8 @@
     const opt = (name, pref, value, on, title, sub, extra) => `<label class="kind-opt${on ? ' on' : ''}"><input type="radio" id="${name}-${value}" name="${name}" data-xpref="${pref}" value="${value}" ${on ? 'checked' : ''}>
       <span class="kind-txt"><b>${title}</b><small>${sub}</small></span>${extra || ''}</label>`;
     let config;
-    if (p.kind === 'full') {
+    if (!curCourse().bank) config = comingSoonHTML(curCourse());
+    else if (p.kind === 'full') {
       // Midterm 2 or Final first, then that kind's past exams. Past exams come from semesters without Gleam.
       config = `<div class="kind-note" role="note"><b>No Gleam questions in this mode.</b> Full past exams are from semesters before Gleam was taught. For Gleam practice, use Practice Mode or a Topic-based exam.</div>
         <div class="kind-row exam-kind-row" role="radiogroup" aria-label="Midterm 2 or Final">${EXAM_KINDS.map((k) => {
@@ -3358,7 +3397,7 @@
   }
   function examStartHTML() {
     const p = store.examPrefs;
-    const count = p.kind === 'full' ? examGroups(p.examId).length : p.picked.length;
+    const count = !curCourse().bank ? 0 : p.kind === 'full' ? examGroups(p.examId).length : p.picked.length;
     return `<div class="summary">${count ? `<b>${count}</b> question${count === 1 ? '' : 's'}` : 'No questions selected'} · answers and solutions stay hidden until you submit</div>
       <button class="btn btn-primary btn-lg" data-action="start-exam" ${count && examMinutesOk(p) ? '' : 'disabled'}>Start Exam →</button>`;
   }
@@ -3395,6 +3434,9 @@
   const STATUS = { completed: 'Completed', incomplete: 'Incomplete', progress: 'In Progress' };
   // Submitted exams, oldest first (store.attempts is kept in submission order).
   const doneExams = () => store.attempts.filter((a) => a.submitted);
+  // My Progress and My History show the chosen course's work only (inCourse).
+  const coursePractice = () => [store.session, ...store.practice].filter(inCourse);
+  const courseExams = () => doneExams().filter(inCourse);
   // ── Results per question part (My Progress) ──
   // A practice part's result is a Check: its first Check in a set (firstCheck, [result, time]) and its latest
   // (lastCheck). Sets checked before these were kept fall back to the saved Check with the set's time. An exam part's
@@ -3404,7 +3446,7 @@
   function partEvents(examFilter) {
     const first = []; // first tries: { id, r, t }
     const last = [];  // latest results
-    [store.session, ...store.practice].filter(Boolean).forEach((s) => s.ids.forEach((id) => {
+    coursePractice().forEach((s) => s.ids.forEach((id) => {
       if (!QMAP[id]) return;
       const when = s.finishedAt || s.startedAt || 0;
       const fc = s.firstCheck && s.firstCheck[id];
@@ -3414,7 +3456,7 @@
       if (f && RESULT(f[0])) first.push({ id, r: f[0], t: f[1] });
       if (l && RESULT(l[0])) last.push({ id, r: l[0], t: l[1] });
     }));
-    doneExams().filter(examFilter).forEach((a) => a.ids.forEach((id) => {
+    courseExams().filter(examFilter).forEach((a) => a.ids.forEach((id) => {
       const g = a.graded && a.graded[id];
       if (QMAP[id] && RESULT(g)) { first.push({ id, r: g, t: a.finishedAt }); last.push({ id, r: g, t: a.finishedAt }); }
     }));
@@ -3456,11 +3498,11 @@
   //   Questions Practiced: questions with a part answered (or Checked) in Practice or answered in a submitted exam
   function progressStats() {
     const practiced = new Set();
-    [store.session, ...store.practice].filter(Boolean).forEach((s) => s.ids.forEach((id) => {
+    coursePractice().forEach((s) => s.ids.forEach((id) => {
       if (QMAP[id] && (hasAnswer(s, id) || (s.checked && s.checked[id]) || (s.firstCheck && s.firstCheck[id]))) practiced.add(QMAP[id].problem);
     }));
-    doneExams().forEach((a) => a.ids.forEach((id) => { if (QMAP[id] && answered(a, id)) practiced.add(QMAP[id].problem); }));
-    const fullDone = new Set(doneExams().filter((a) => a.kind === 'full' && setStatus(a) === 'completed').map((a) => a.examId));
+    courseExams().forEach((a) => a.ids.forEach((id) => { if (QMAP[id] && answered(a, id)) practiced.add(QMAP[id].problem); }));
+    const fullDone = new Set(courseExams().filter((a) => a.kind === 'full' && setStatus(a) === 'completed').map((a) => a.examId));
     return {
       any: practiced.size > 0 || fullDone.size > 0,
       fullCompleted: fullDone.size,
@@ -3470,9 +3512,9 @@
   // Every set and exam for My History: { s, type, status, at }. type: practice | full | topic | review (Topic Review).
   function historyItems() {
     const items = [];
-    [store.session, ...store.practice].filter(Boolean).forEach((x) => items.push({ s: x, type: 'practice' }));
-    if (store.exam) items.push({ s: store.exam, type: store.exam.kind === 'full' ? 'full' : store.exam.auto ? 'review' : 'topic' });
-    store.attempts.forEach((a) => items.push({ s: a, type: a.kind === 'full' ? 'full' : a.auto ? 'review' : 'topic' }));
+    coursePractice().forEach((x) => items.push({ s: x, type: 'practice' }));
+    if (inCourse(store.exam)) items.push({ s: store.exam, type: store.exam.kind === 'full' ? 'full' : store.exam.auto ? 'review' : 'topic' });
+    store.attempts.filter(inCourse).forEach((a) => items.push({ s: a, type: a.kind === 'full' ? 'full' : a.auto ? 'review' : 'topic' }));
     items.forEach((it) => { it.status = setStatus(it.s); it.at = it.s.finishedAt || it.s.startedAt; });
     return items.sort((a, b) => b.at - a.at);
   }
@@ -3547,11 +3589,13 @@
   // number is first-try correctness (Practice first Checks and every submitted exam, each part once); improvement is
   // Jacob's early-vs-late split (partStats). Untried topics are greyed out. The radar draws in when scrolled into view.
   const SHORT_TOPIC = { fundamentals: 'Fundamentals', hof: 'HOF', env: 'Env Diagrams', lists: 'Lists & Mutation', links: 'Linked Lists' };
-  const PROGRESS_SIDES = TOPICS_IN_SCOPE.filter((t) => TOPIC_POOL.some((q) => q.topics.includes(t)))
+  const ALL_SIDES = TOPICS_IN_SCOPE.filter((t) => TOPIC_POOL.some((q) => q.topics.includes(t)))
     .map((t) => ({ id: t, label: SHORT_TOPIC[t] || topicById(t).name, name: topicById(t).name, has: (q) => q.topics.includes(t) }))
     .concat({ id: 'gleam', label: 'Gleam', name: 'Gleam', has: (q) => q.topics.some(isGleamTopic) },
       { id: 'sql', label: 'SQL', name: 'SQL', has: (q) => q.topics.some(isSqlTopic) });
-  const sideById = (id) => PROGRESS_SIDES.find((s) => s.id === id);
+  // The chosen course's sides: none until it has questions; no Gleam side for a course that doesn't teach Gleam.
+  const progressSides = () => (curCourse().bank ? ALL_SIDES.filter((x) => x.id !== 'gleam' || curCourse().langs.includes('gleam')) : []);
+  const sideById = (id) => progressSides().find((s) => s.id === id);
   // Radar: 0% sits on a small inner circle (not the very centre), so the shape stays a filled area even with 0% topics.
   function radarSVG(sides, values) {
     const R = 100, R0 = 18, n = sides.length;
@@ -3577,7 +3621,9 @@
   // Strongest / weakest: among topics with at least 3 questions tried, by first-try correctness (more tried breaks ties).
   const MIN_FOR_RANK = 3;
   function progressRadarHTML(ev) {
-    const stats = PROGRESS_SIDES.map((s) => ({ side: s, st: partStats(ev, s.has) }));
+    const sides = progressSides();
+    if (!sides.length) return `<p class="hint">Your topics show here once ${esc(curCourse().name)} has practice questions.</p>`;
+    const stats = sides.map((s) => ({ side: s, st: partStats(ev, s.has) }));
     const ranked = stats.filter((x) => x.st.tried >= MIN_FOR_RANK).sort((a, b) => b.st.pct - a.st.pct || b.st.tried - a.st.tried);
     const strong = ranked[0], weak = ranked.length > 1 ? ranked[ranked.length - 1] : null;
     const best = (label, x, cls) => `<div class="mp-best ${cls}"><span>${label}</span><b>${esc(x.side.name)}</b><small>${x.st.pct}% correct</small></div>`;
@@ -3586,7 +3632,7 @@
         <span class="mp-side-val">${st.improvement > 0 ? upArrow(st.improvement) : ''}<span class="mp-side-num">${st.tried ? `${st.right}/${st.tried}` : '—'}</span></span></li>`).join('');
     const anim = ui.trDrawn !== 'radar';
     return `<div class="mp-radar-grid">
-        <div class="tr-charts${anim ? ' anim' : ''}" data-key="radar">${radarSVG(PROGRESS_SIDES, stats.map((x) => x.st.pct))}</div>
+        <div class="tr-charts${anim ? ' anim' : ''}" data-key="radar">${radarSVG(sides, stats.map((x) => x.st.pct))}</div>
         <div class="mp-side-panel">
           ${strong ? `<div class="mp-bests">${best('Strongest topic', strong, 'strong')}${weak ? best('Weakest topic', weak, 'weak') : ''}</div>`
             : `<p class="hint mp-bests-hint">Try at least ${MIN_FOR_RANK} questions in a topic to see your strongest and weakest topics.</p>`}
@@ -3605,10 +3651,10 @@
   function topicsSectionHTML(ev) {
     const pick = sideById(ui.trTopic) ? ui.trTopic : 'all';
     const opt = (s) => `<option value="${esc(s.id)}" ${s.id === pick ? 'selected' : ''}>${esc(s.name)}</option>`;
-    const picker = `<label class="tr-pick"><span>Topic</span><select id="tr-topic"><option value="all" ${pick === 'all' ? 'selected' : ''}>All topics</option>${PROGRESS_SIDES.map(opt).join('')}</select></label>`;
+    const picker = `<label class="tr-pick"><span>Topic</span><select id="tr-topic"><option value="all" ${pick === 'all' ? 'selected' : ''}>All topics</option>${progressSides().map(opt).join('')}</select></label>`;
     let rows;
     if (pick === 'all') {
-      rows = PROGRESS_SIDES.map((side) => [side, partStats(ev, side.has)]).filter(([, x]) => x.tried)
+      rows = progressSides().map((side) => [side, partStats(ev, side.has)]).filter(([, x]) => x.tried)
         .sort((a, b) => b[1].wrong - a[1].wrong || a[1].pct - b[1].pct || a[0].name.localeCompare(b[0].name))
         .map(([side, x]) => topicRow(side, x)).join('');
     } else rows = topicRow(sideById(pick), partStats(ev, sideById(pick).has));
@@ -3655,7 +3701,7 @@
     const say = `My Progress: ${plural(st.fullCompleted, 'full exam')} completed, ${plural(st.questions, 'question')} practiced. Open My Progress`;
     return `<button class="mp-teaser" data-action="progress" aria-label="${say}">
         <span class="mp-teaser-text"><span class="mp-teaser-h">${icon('chart')}My Progress</span>
-          <span class="mp-teaser-sub">${st.any ? 'Your practice so far.' : 'Start practicing to see your progress here.'}</span>
+          <span class="mp-teaser-sub">${st.any ? `Your ${esc(curCourse().name)} practice so far.` : `Start practicing to see your ${esc(curCourse().name)} progress here.`}</span>
           <span class="mp-teaser-go">See all →</span></span>
         <span class="mp-teaser-counts">${count(st.fullCompleted, 'Full Exams Completed')}${count(st.questions, 'Questions Practiced')}</span>
       </button>`;
@@ -3670,7 +3716,7 @@
       <div class="mp-top"><button class="btn btn-sm btn-home" data-action="go-home">${icon('home')}Home</button></div>
       ${storageWarningHTML()}
       <section class="mp-card" aria-labelledby="mp-h">
-        <h1 id="mp-h" class="mp-h1">My Progress</h1>
+        <h1 id="mp-h" class="mp-h1">My Progress <span class="mp-course">${esc(curCourse().name)}</span></h1>
         <p class="hint mp-sub">Summary from your practice sets and exams</p>
         <div class="mp-stats">
           ${stat(st.fullCompleted, 'Full Exams Completed')}
@@ -3714,6 +3760,7 @@
     video: '<rect x="3" y="6" width="13" height="12" rx="2" /><path d="M16 10.5l5-3v9l-5-3z" />',
     chev: '<path d="M6 9l6 6 6-6" />',
     chart: '<path d="M5 20V12M12 20V5M19 20v-9" />',
+    cap: '<path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" /><path d="M22 9v6" />',
     msg: '<path d="M4 5h16v11H9l-5 4z" /><path d="M8 9h8M8 12h5" />',
     tour: '<circle cx="12" cy="12" r="9" /><path d="M10 8.5l5 3.5-5 3.5z" />',
     more: '<circle cx="12" cy="5.5" r="1.3" fill="currentColor" /><circle cx="12" cy="12" r="1.3" fill="currentColor" /><circle cx="12" cy="18.5" r="1.3" fill="currentColor" />',
@@ -4931,6 +4978,14 @@
       case 'topics-all': langView(p).sections.forEach((sec) => { p[sec.topicsPref] = sec.topicList.filter((t) => sec.questions.some((x) => x.topics.includes(t.id))).map((t) => t.id); }); break;
       case 'topics-none': langView(p).sections.forEach((sec) => { p[sec.topicsPref] = []; }); break;
       case 'lang': p.lang = btn.dataset.v; ui.sizeDraft = null; break;
+      case 'course': {
+        const c = courseById(btn.dataset.v);
+        ui.menu = null;
+        if (c.id === p.course) break;
+        p.course = c.id; ui.sizeDraft = null; ui.trTopic = 'all';
+        announce(`Course changed to ${c.name}.`);
+        save(); render(); focusEl('course-btn'); return;
+      }
       case 'sources-kind': { // Exams menu: select or clear every Midterm 2 / Final exam of one language
         const ids = examsOfKind(btn.dataset.kind);
         const pref = btn.dataset.pref;
