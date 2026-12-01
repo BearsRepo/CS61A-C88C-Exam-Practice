@@ -37,8 +37,8 @@
   // started in, so the resume banners, My Progress and My History show only the chosen course's work. Records from
   // before courses existed are CS 61A's.
   const COURSES = [
-    { id: 'cs61a', name: 'CS 61A', full: 'Structure and Interpretation of Computer Programs', langs: ['all', 'python', 'gleam', 'sql'], bank: true },
-    { id: 'c88c', name: 'C88C', full: 'Computational Structures in Data Science', langs: ['all', 'python', 'sql'], bank: false },
+    { id: 'cs61a', name: 'CS 61A', langs: ['all', 'python', 'gleam', 'sql'], bank: true },
+    { id: 'c88c', name: 'C88C', langs: ['all', 'python', 'sql'], bank: false },
   ];
   const DEFAULT_COURSE = 'cs61a';
   const courseById = (id) => COURSES.find((c) => c.id === id) || COURSES[0];
@@ -3183,7 +3183,7 @@
     const open = ui.menu === 'course';
     const row = (x) => `<button class="course-opt" role="menuitemradio" data-action="course" data-v="${x.id}" aria-checked="${x.id === c.id}">
         <span class="course-check" aria-hidden="true">${x.id === c.id ? '✓' : ''}</span>
-        <span class="course-opt-txt"><b>${esc(x.name)}</b><small>${esc(x.full)}${x.bank ? '' : ' · past exams coming soon'}</small></span></button>`;
+        <span class="course-opt-txt"><b>${esc(x.name)}</b></span></button>`;
     return `<div class="dd course-dd${open ? ' open' : ''}">
         <button class="course-btn" id="course-btn" data-action="menu" data-id="course" aria-haspopup="true" aria-expanded="${open}" aria-label="Course: ${esc(c.name)}. Change course" title="Choose your course">
           ${icon('cap')}<span class="course-btn-txt"><small>My course</small><b>${esc(c.name)}</b></span><span class="course-caret" aria-hidden="true">▾</span>
