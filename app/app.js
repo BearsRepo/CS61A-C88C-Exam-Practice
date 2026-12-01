@@ -3454,7 +3454,6 @@
   // The summary, from everything done in every language (each question counted once; shown as plain counts):
   //   Full Exams Completed: different full past exams with a Completed attempt
   //   Questions Practiced: questions with a part answered (or Checked) in Practice or answered in a submitted exam
-  //   Automatic Accuracy: each part's first try ever (Practice first Check or exam grade): correct ÷ tried
   function progressStats() {
     const practiced = new Set();
     [store.session, ...store.practice].filter(Boolean).forEach((s) => s.ids.forEach((id) => {
@@ -3462,13 +3461,10 @@
     }));
     doneExams().forEach((a) => a.ids.forEach((id) => { if (QMAP[id] && answered(a, id)) practiced.add(QMAP[id].problem); }));
     const fullDone = new Set(doneExams().filter((a) => a.kind === 'full' && setStatus(a) === 'completed').map((a) => a.examId));
-    const acc = partStats(partEvents(() => true), () => true);
     return {
       any: practiced.size > 0 || fullDone.size > 0,
       fullCompleted: fullDone.size,
       questions: practiced.size,
-      tried: acc.tried,
-      accuracy: acc.pct,
     };
   }
   // Every set and exam for My History: { s, type, status, at }. type: practice | full | topic | review (Topic Review).
@@ -3623,16 +3619,6 @@
         ${rows ? `<ul class="mp-topics">${rows}</ul>` : '<p class="mp-empty">Answer questions in Practice or Exam Mode to see your topics here.</p>'}
       </section>`;
   }
-  // A ring that fills clockwise from the bottom (the home page's accuracy): frac 0..1, the number in the middle.
-  function ringSVG(cls, frac, big, band, label) {
-    const r = 48, C = 2 * Math.PI * r;
-    const off = C * (1 - Math.max(0, Math.min(1, frac)));
-    return `<figure class="ring ${cls} band-${band}"><svg viewBox="0 0 120 120" aria-hidden="true">
-        <circle class="ring-track" cx="60" cy="60" r="${r}"/>
-        <circle class="ring-arc" cx="60" cy="60" r="${r}" transform="rotate(90 60 60)" style="--c:${C.toFixed(2)};--off:${off.toFixed(2)}" stroke-dasharray="${C.toFixed(2)}"/>
-      </svg><div class="ring-mid"><span class="ring-num"><b>${big}</b></span></div><figcaption>${label}</figcaption></figure>`;
-  }
-  const pctBand = (p) => (p === null ? 'none' : p >= 70 ? 'good' : p >= 50 ? 'mid' : 'bad');
   // Start the draw-in animation when the charts scroll into view (once per topic while on My Progress).
   let trObserver = null;
   function wireTopicCharts() {
@@ -3662,22 +3648,16 @@
     }, { threshold: 0.3 });
     trObserver.observe(el);
   }
-  // Home: a brief look at My Progress (accuracy and improvement); the whole card opens My Progress.
+  // Home: a brief look at My Progress (full exams completed, questions practiced); the whole card opens My Progress.
   function progressCardHTML() {
     const st = progressStats();
-    const ev = partEvents(() => true);
-    const most = PROGRESS_SIDES.map((side) => ({ side, up: partStats(ev, side.has).improvement })).filter((x) => x.up > 0).sort((a, b) => b.up - a.up)[0];
-    const accRing = ringSVG('ring-pct', (st.accuracy || 0) / 100, st.accuracy === null ? '—' : `${st.accuracy}%`, pctBand(st.accuracy), 'Accuracy');
-    // Improvement: the most improved topic (Jacob's early-vs-late split), or — until a topic has improved
-    const imp = most ? `<b class="mp-teaser-up">↑ +${most.up}%</b>` : '<b class="mp-teaser-flat">—</b>';
-    const impSub = most ? `Most improved: ${esc(most.side.name)}` : 'Shows once you’ve answered a few more questions';
-    const say = `My Progress: accuracy ${st.accuracy === null ? 'not yet measured' : `${st.accuracy}%`}, ${most ? `most improved topic ${most.side.name}, up ${most.up}%` : 'improvement not yet measured'}. Open My Progress`;
+    const count = (n, label) => `<span class="mp-teaser-count"><b>${n}</b><small>${label}</small></span>`;
+    const say = `My Progress: ${plural(st.fullCompleted, 'full exam')} completed, ${plural(st.questions, 'question')} practiced. Open My Progress`;
     return `<button class="mp-teaser" data-action="progress" aria-label="${say}">
         <span class="mp-teaser-text"><span class="mp-teaser-h">${icon('chart')}My Progress</span>
-          <span class="mp-teaser-sub">${st.any ? 'Your accuracy and improvement so far.' : 'Start practicing to see your progress here.'}</span>
+          <span class="mp-teaser-sub">${st.any ? 'Your practice so far.' : 'Start practicing to see your progress here.'}</span>
           <span class="mp-teaser-go">See all →</span></span>
-        <span class="mp-teaser-rings">${accRing}
-          <span class="mp-teaser-imp">${imp}<small>${impSub}</small><span class="mp-teaser-cap">Improvement</span></span></span>
+        <span class="mp-teaser-counts">${count(st.fullCompleted, 'Full Exams Completed')}${count(st.questions, 'Questions Practiced')}</span>
       </button>`;
   }
   function renderProgress() {
@@ -3695,7 +3675,6 @@
         <div class="mp-stats">
           ${stat(st.fullCompleted, 'Full Exams Completed')}
           ${stat(st.questions, 'Questions Practiced')}
-          ${stat(st.accuracy === null ? '—' : `${st.accuracy}%`, 'Automatic Accuracy')}
         </div>
         ${st.any ? '' : '<p class="hint">Check answers in Practice Mode or complete an exam to see your numbers here.</p>'}
         ${progressRadarHTML(ev)}

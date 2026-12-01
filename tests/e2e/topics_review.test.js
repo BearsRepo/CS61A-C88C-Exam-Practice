@@ -65,16 +65,15 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const E1 = exam('e1', [P.c, P.d, P.a], { [P.c]: 'correct', [P.d]: 'correct', [P.a]: 'incorrect' }, T3);
   const DATA = { version: 5, prefs: { mode: 'practice' }, practice: [S1, S2], attempts: [E1] };
 
-  // ── home card: accuracy and improvement ──
+  // ── home card: full exams completed and questions practiced ──
   await home(DATA);
-  const card = await page.evaluate(() => { const c = document.querySelector('.mp-teaser'); return { acc: c.querySelector('.ring-pct .ring-mid b').textContent, up: (c.querySelector('.mp-teaser-up') || {}).textContent || null, sub: c.querySelector('.mp-teaser-imp small').textContent, cap: c.querySelector('.mp-teaser-cap').textContent, totals: /\/\d/.test(c.textContent) }; });
-  ok(card.acc === '50%' && card.cap === 'Improvement', `home card: accuracy (${card.acc}) and an Improvement figure`);
-  ok(card.up === '↑ +100%' && /Most improved: Trees/.test(card.sub) && !card.totals, `home card: the most improved topic with a green up arrow (${card.up}, "${card.sub}"), no "out of" totals`);
+  const card = await page.evaluate(() => { const c = document.querySelector('.mp-teaser'); return { counts: [...c.querySelectorAll('.mp-teaser-count')].map((x) => `${x.querySelector('b').textContent} ${x.querySelector('small').textContent}`), other: /Accuracy|Improvement/.test(c.textContent) || !!c.querySelector('.ring'), totals: /\/\d/.test(c.textContent) }; });
+  ok(card.counts.join() === '0 Full Exams Completed,5 Questions Practiced' && !card.other && !card.totals, `home card: full exams completed and questions practiced (${card.counts.join(', ')}), no accuracy or improvement`);
 
   // ── My Progress: plain counts from every language ──
   await click('[data-action="progress"]'); await wait(1300);
   const st = await stats();
-  ok(st.join() === '0,5,50%', `the three boxes: 0 full exams, 5 questions practiced (Checked practice parts + exam parts, each once), 50% accuracy (first tries: a, b wrong; c, d right; u not an exact match) (${st.join(', ')})`);
+  ok(st.join() === '0,5', `two boxes: 0 full exams, 5 questions practiced (Checked practice parts + exam parts, each once) (${st.join(', ')})`);
   ok(!(await has('.mp-stat small')) && !(await has('.tr-langs')) && !(await has('[data-action="tr-lang"]')), 'no "out of" totals and no language buttons');
 
   // ── the radar ──
@@ -153,9 +152,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const live = await page.evaluate((k, id) => { const s = JSON.parse(localStorage.getItem(k)).session; return { first: s.firstCheck && s.firstCheck[id] && s.firstCheck[id][0], last: s.lastCheck && s.lastCheck[id] && s.lastCheck[id][0] }; }, KEY, P.a);
   ok(live.first === 'incorrect' && live.last === 'correct', `Check records the first try and the latest result (${live.first} → ${live.last})`);
   await click('[data-action="home"]'); await click('[data-action="progress"]'); await wait(1300);
-  const st2 = await stats();
   R = await rows();
-  ok(st2[2] === '0%' && R.find((r) => r.topic === 'trees').meta === '0 incorrect · 0% correct', `retrying until right does not raise correctness (${st2[2]}), and the part is no longer incorrect`);
+  ok(R.find((r) => r.topic === 'trees').meta === '0 incorrect · 0% correct', 'retrying until right does not raise correctness, and the part is no longer incorrect');
 
   // ── animation (a short window, so the radar starts below the fold) ──
   await page.setViewport({ width: 1200, height: 360 });
