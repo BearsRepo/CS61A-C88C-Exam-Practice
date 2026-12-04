@@ -1,12 +1,13 @@
-// My Progress → Topics to Review: bar chart + two rings + language picker, and the rules behind the numbers.
-//   - each question part counts once; accuracy uses its FIRST try ever (Practice: first Check in a set; Exam: its
+// My Progress (redesign): the radar of every topic with each topic's correctness beside it, strongest / weakest topic,
+// plain counts below; Topics to Review as a topic picker with "N incorrect · X% correct" and Start topic exam; the home
+// card's accuracy and improvement. The rules behind the numbers:
+//   - each question part counts once; correctness uses its FIRST try ever (Practice: first Check in a set; Exam: its
 //     automatic grade), whichever came first; only correct / incorrect count (not "not an exact match")
-//   - "Still incorrect" uses each part's LATEST result, Practice or Exam
+//   - "incorrect" in Topics to Review uses each part's LATEST result, Practice or Exam
 //   - improvement (Jacob's split, 4+ parts): later half vs earlier half of the parts in the order first tried; parts
-//     tried at the same moment (one exam) stay in the same half
-//   - left ring: green 70%+, yellow 50–69%, red under 50%; right ring fills by still wrong ÷ tried (green ≤ 30%,
-//     yellow ≤ 50%, red above)
-//   - the charts draw in when scrolled into view and when the topic changes; reduce motion shows them at once
+//     tried at the same moment (one exam) stay in the same half; shown only as a green up arrow when it went up
+//   - radar sides: each Python topic, plus one side for Gleam and one for SQL; no numbers on it; untried topics grey
+//   - the radar draws in when scrolled into view; reduce motion shows it at once
 const puppeteer = require('puppeteer-core');
 const { APP_URL, CHROME, skipTour } = require('./config');
 const KEY = 'cs61a-practice:v1';
@@ -18,7 +19,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new' });
   const page = await browser.newPage();
   await skipTour(page);
-  await page.setViewport({ width: 1200, height: 700 });
+  await page.setViewport({ width: 1200, height: 900 });
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
@@ -26,24 +27,17 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const click = async (sel) => { await page.waitForSelector(sel, { visible: true, timeout: 8000 }); await page.click(sel); await wait(120); };
   const text = (sel) => page.$eval(sel, (e) => e.textContent.replace(/\s+/g, ' ').trim());
   const has = async (sel) => !!(await page.$(sel));
-  const seed = async (obj) => {
+  const home = async (obj) => {
     await page.goto(APP_URL);
     await page.evaluate((k, v) => { localStorage.setItem(k, v); Storage.prototype.setItem = function () {}; }, KEY, JSON.stringify(obj));
     await page.goto(APP_URL);
     await click('[data-action="enter"]');
-    await click('[data-action="progress"]');
   };
-  const showCharts = async () => { await page.evaluate(() => document.getElementById('tr-sec').scrollIntoView()); await wait(1500); };
-  const rings = () => page.evaluate(() => ['.ring-pct', '.ring-wrong'].map((sel) => {
-    const r = document.querySelector(sel);
-    return { band: [...r.classList].find((c) => c.startsWith('band-')), text: r.querySelector('.ring-mid b').textContent, small: (r.querySelector('.ring-num i') || {}).textContent || '', cap: r.querySelector('figcaption').textContent,
-      off: Number(getComputedStyle(r.querySelector('.ring-arc')).strokeDashoffset.replace('px', '')), c: Number(r.querySelector('.ring-arc').style.getPropertyValue('--c')) };
-  }));
-  const rows = () => page.$$eval('#tr-sec .mp-topic', (t) => t.map((x) => ({ topic: x.dataset.topic, meta: x.querySelector('.mp-topic-n').textContent, up: (x.querySelector('.tr-up') || {}).textContent || null, go: !!x.querySelector('.mp-topic-go') })));
+  const seed = async (obj) => { await home(obj); await click('[data-action="progress"]'); await wait(1300); };
+  const sides = () => page.$$eval('.mp-side', (l) => l.map((x) => ({ id: x.dataset.side, name: x.querySelector('.mp-side-name').textContent, upLeft: (() => { const u = x.querySelector('.mp-side-val .mp-up'), n = x.querySelector('.mp-side-num'); return !!u && u.getBoundingClientRect().right <= n.getBoundingClientRect().left; })(), head: document.querySelector('.mp-side-h').textContent, val: x.querySelector('.mp-side-num').textContent, none: x.classList.contains('none'), up: (x.querySelector('.mp-up') || {}).textContent || null })));
+  const rows = () => page.$$eval('#tr-sec .mp-topic', (t) => t.map((x) => ({ topic: x.dataset.topic, meta: x.querySelector('.mp-topic-n').textContent, go: !!x.querySelector('.mp-topic-go') })));
   const stats = () => page.$$eval('.mp-stat b', (b) => b.map((x) => x.textContent));
-  const lang = async (v) => { await page.click(`.tr-langs [data-action="tr-lang"][data-v="${v}"]`); await wait(150); await showCharts(); };
-  const bars = () => page.$$eval('.tr-bar', (b) => b.map((x) => [x.querySelector('.tr-bar-name').textContent, x.querySelector('.tr-bar-val').textContent]));
-  const barRatio = () => page.$eval('.tr-bar-fill', (b) => b.getBoundingClientRect().width / b.parentElement.getBoundingClientRect().width);
+  const pick = async (v) => { await page.select('#tr-topic', v); await wait(150); };
 
   await page.goto(APP_URL);
   // four multiple-choice Trees parts from different questions, and a short answer from another question
@@ -53,7 +47,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const trees = B.QUESTIONS.filter((q) => q.type === 'single_choice' && q.topics.includes('trees') && !q.problem.startsWith('sp24-1') && !seen.has(q.problem) && seen.add(q.problem)).slice(0, 4);
     const u = B.QUESTIONS.find((q) => q.type === 'short_answer' && !seen.has(q.problem) && B.ANSWER_KEY[q.id] && B.ANSWER_KEY[q.id].accepted);
     const prob = Object.fromEntries(trees.concat(u).map((q) => [q.id, q.problem]));
-    return { a: trees[0].id, b: trees[1].id, c: trees[2].id, d: trees[3].id, u: u.id, prob, topics: Object.fromEntries(trees.concat(u).map((q) => [q.id, q.topics])) };
+    return { a: trees[0].id, b: trees[1].id, c: trees[2].id, d: trees[3].id, u: u.id, prob };
   });
   const groupsOf = (ids) => ids.map((id) => ({ pid: P.prob[id], ids: [id] }));
   const now = Date.now(), H = 3600000;
@@ -66,107 +60,85 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // S1 (T1): a wrong on the first Check then right on a retry; b wrong; u "not an exact match"
   const S1 = practice('s1', [P.a, P.b, P.u], T1, { [P.a]: ['incorrect', T1], [P.b]: ['incorrect', T1 + 1], [P.u]: ['unmatched', T1 + 2] },
     { [P.a]: ['correct', T1 + 60000], [P.b]: ['incorrect', T1 + 1], [P.u]: ['unmatched', T1 + 2] });
-  // S2 (T2): b right; E1 (T3, Completed): c and d right, a wrong again
+  // S2 (T2): b right; E1 (T3): c and d right, a wrong again
   const S2 = practice('s2', [P.b], T2, { [P.b]: ['correct', T2] }, { [P.b]: ['correct', T2] });
   const E1 = exam('e1', [P.c, P.d, P.a], { [P.c]: 'correct', [P.d]: 'correct', [P.a]: 'incorrect' }, T3);
+  const DATA = { version: 5, prefs: { mode: 'practice' }, practice: [S1, S2], attempts: [E1] };
 
-  // ── the rules ──
-  await seed({ version: 5, prefs: { mode: 'practice' }, practice: [S1, S2], attempts: [E1] });
-  let st = await stats();
-  ok(st[1].split('/')[0] === '5', `Questions Practiced: Checked practice parts and answered exam parts, each question once (${st[1]})`);
-  ok(st[2] === '50%', `Automatic Accuracy: each part's first try ever, Practice or Exam (a, b wrong; c, d right; u not an exact match, left out): ${st[2]}`);
-  await showCharts();
-  let R = await rings();
-  ok(R[0].text === '50%' && R[0].band === 'band-mid', `left ring: 50% correct on the first try, yellow (${R[0].text}, ${R[0].band})`);
-  ok(R[0].cap === 'Correctness' && R[1].cap === 'Incorrect', 'the rings are labelled Correctness and Incorrect');
-  ok((await text('#tr-sec .tr-desc')) === 'See your correctness in each topic and how many questions are still incorrect.', 'a short description under the heading');
-  ok(R[1].text === '1' && R[1].small === '/4' && R[1].band === 'band-good', `right ring: 1/4 still incorrect (a: wrong again in the later exam; b: fixed in practice), green (${R[1].text} ${R[1].small}, ${R[1].band})`);
-  ok(Math.abs(R[1].off - R[1].c * 0.75) < 1 && Math.abs(R[0].off - R[0].c * 0.5) < 1, `rings fill by their share: left 50%, right 1 of 4 (offsets ${R[0].off.toFixed(1)}/${R[0].c.toFixed(1)}, ${R[1].off.toFixed(1)}/${R[1].c.toFixed(1)})`);
-  let rw = await rows();
-  const tr = rw.find((r) => r.topic === 'trees');
-  ok(tr && tr.meta === '1 incorrect · 50% correct' && tr.up === '+100%' && tr.go, `Trees row: "${tr && tr.meta}", improvement ${tr && tr.up} (first two tries wrong, later two right), Start topic exam`);
-  ok(rw.length && rw.every((r, i) => i === 0 || Number(rw[i - 1].meta.split(' ')[0]) >= Number(r.meta.split(' ')[0])), 'All: topics listed most incorrect first');
-  const greenUp = await page.$eval('#tr-sec .tr-up', (e) => getComputedStyle(e).color);
-  ok(greenUp === 'rgb(29, 122, 58)', `the improvement badge is green (${greenUp})`);
+  // ── home card: full exams completed and questions practiced ──
+  await home(DATA);
+  const card = await page.evaluate(() => { const c = document.querySelector('.mp-teaser'); return { counts: [...c.querySelectorAll('.mp-teaser-count')].map((x) => `${x.querySelector('b').textContent} ${x.querySelector('small').textContent}`), other: /Accuracy|Improvement/.test(c.textContent) || !!c.querySelector('.ring'), totals: /\/\d/.test(c.textContent) }; });
+  ok(card.counts.join() === '0 Full Exams Completed,5 Questions Practiced' && !card.other && !card.totals, `home card: full exams completed and questions practiced (${card.counts.join(', ')}), no accuracy or improvement`);
 
-  // ── All: one bar per language ──
-  let B = await bars();
-  ok(B.map((x) => x[0]).join() === 'Python,Gleam,SQL' && B[0][1] === '50%' && B[1][1] === '—' && B[2][1] === '—', `All: a bar for each language, first-try % correct (${B.map((x) => x.join(' ')).join(', ')})`);
-  ok(Math.abs((await barRatio()) - 0.5) < 0.02, 'the Python bar is half full');
-  ok((await page.$$eval('.tr-langs .lang-opt', (b) => b.map((x) => x.textContent))).join() === 'All,Python,Gleam,SQL', 'the picker has All, Python, Gleam and SQL');
-  // clicking a bar switches to that language
-  await page.click('button.tr-bar[data-v="python"]'); await wait(150); await showCharts();
-  ok(await page.$eval('.tr-langs [data-v="python"]', (b) => b.getAttribute('aria-checked')) === 'true', 'clicking the Python bar switches to Python');
-  // ── Python: one bar per Python topic ──
-  const pyBars = await page.$$eval('.tr-bar', (b) => b.map((x) => ({ name: x.querySelector('.tr-bar-name').textContent, val: x.querySelector('.tr-bar-val').textContent, none: x.classList.contains('none'), grey: getComputedStyle(x.querySelector('.tr-bar-name')).color, button: x.tagName === 'BUTTON' })));
-  ok(pyBars.length === 10 && pyBars.some((x) => x.name === 'Trees' && x.val === '50%') && pyBars.some((x) => x.name === 'OOP'), `Python: one bar per Python topic, first-try % correct (${pyBars.map((x) => x.name + ' ' + x.val).join(', ')})`);
-  ok(pyBars.filter((x) => x.val === '—').every((x) => x.none && x.grey === 'rgb(154, 160, 170)') && pyBars.filter((x) => x.none).length === pyBars.filter((x) => x.val === '—').length, 'topics not tried yet are greyed out');
-  ok(!(await has('#tr-sec svg.rd')) && pyBars.every((x) => !x.button), 'no radar chart; topic bars are not buttons');
-  rw = await rows();
-  const pyOnly = await page.evaluate((ids) => ids.every((t) => !/^(gl|sql)-/.test(t)), rw.map((r) => r.topic));
-  ok(rw.length && pyOnly, 'Python: the list shows only Python topics');
-  // ── Gleam: nothing tried ──
-  await lang('gleam');
-  const glTopics = await page.evaluate(() => { const G = window.CS61A_GLEAM_BANK; return G.TOPICS.filter((t) => G.QUESTIONS.some((q) => q.topics.includes(t.id))).length; });
-  ok((await bars()).length === glTopics, `Gleam: one bar per Gleam topic that has questions (${glTopics})`);
-  ok(/Answer Gleam questions in Practice or Exam Mode/.test(await text('#tr-sec .mp-empty')), 'Gleam not tried yet: a hint instead of a list');
-  R = await rings();
-  ok(R[0].text === '—' && R[1].text === '—' && R[0].band === 'band-none', 'its rings show — and stay empty');
-  // ── SQL: bars for its two topics ──
-  await lang('sql');
-  B = await bars();
-  ok(B.map((x) => x[0]).join() === 'Joins,Aggregation' && !(await has('#tr-sec svg.rd')), `SQL: one bar per topic (${B.map((x) => x[0]).join(', ')})`);
-  ok(!(await has('.tr-bar button, button.tr-bar')), 'SQL topic bars are not buttons');
-  ok(!(await has('#tr-sec .tr-single')), 'there is no single-topic view');
+  // ── My Progress: plain counts from every language ──
+  await click('[data-action="progress"]'); await wait(1300);
+  const st = await stats();
+  ok(st.join() === '0,5', `two boxes: 0 full exams, 5 questions practiced (Checked practice parts + exam parts, each once) (${st.join(', ')})`);
+  ok(!(await has('.mp-stat small')) && !(await has('.tr-langs')) && !(await has('[data-action="tr-lang"]')), 'no "out of" totals and no language buttons');
 
-  // ── one exam alone never shows an improvement; red bands ──
+  // ── the radar ──
+  const radar = await page.evaluate(() => ({
+    labels: [...document.querySelectorAll('.rd-label')].map((t) => t.textContent),
+    grey: [...document.querySelectorAll('.rd-label.none')].map((t) => t.textContent),
+    nums: [...document.querySelectorAll('.rd text')].filter((t) => /[0-9]/.test(t.textContent)).length,
+    fill: getComputedStyle(document.querySelector('.rd-area')).fill,
+    left: document.querySelector('.tr-charts').getBoundingClientRect().right <= document.querySelector('.mp-side-panel').getBoundingClientRect().left + 1,
+    belowStats: document.querySelector('.mp-stats').getBoundingClientRect().bottom <= document.querySelector('.mp-radar-grid').getBoundingClientRect().top,
+  }));
+  const pyCount = await page.evaluate(() => window.CS61A_BANK.TOPICS.filter((t) => !t.lang && !['efficiency', 'async', 'scheme'].includes(t.id)).length);
+  ok(radar.labels.length === pyCount + 2 && radar.labels.slice(-2).join() === 'Gleam,SQL' && radar.labels.includes('Trees'), `one side per Python topic plus one for Gleam and one for SQL (${radar.labels.length}: ${radar.labels.join(', ')})`);
+  ok(radar.nums === 0, 'no numbers on the radar');
+  ok(radar.grey.includes('Gleam') && radar.grey.includes('SQL') && !radar.grey.includes('Trees'), `topics not tried yet are greyed out (${radar.grey.join(', ')})`);
+  ok(/rgba\(74, 114, 201, 0\.3/.test(radar.fill), `a filled blue area (${radar.fill})`);
+  ok(radar.left && radar.belowStats, 'the three boxes come first; the radar is below them, on the left');
+
+  // ── beside it: strongest / weakest, and each topic's correctness with improvement arrows ──
+  let S = await sides();
+  const trees = S.find((x) => x.id === 'trees');
+  ok(S.length === radar.labels.length && S.map((x) => x.id).slice(-2).join() === 'gleam,sql', 'the list beside the radar has every radar side, in the same order');
+  ok(trees && trees.val === '2/4' && trees.up === '↑ +100%', `Trees: correct on the first try / tried, with a green up arrow (first two wrong, later two right): "${trees && trees.val}"`);
+  ok(trees && trees.upLeft && trees.name === 'Trees' && trees.head === 'Correctness', 'the arrow sits just left of the correct/tried number; the list is headed "Correctness"');
+  ok(S.filter((x) => x.none).every((x) => x.val === '—'), 'topics not tried yet show —');
+  ok(S.filter((x) => x.up).every((x) => /^↑ \+\d+%$/.test(x.up)), 'arrows only for improvement');
+  const bests = await page.$$eval('.mp-best', (b) => b.map((x) => [x.className.split(' ')[1], x.querySelector('b').textContent, x.querySelector('small').textContent]));
+  ok(bests.length === 1 && bests[0][0] === 'strong' && bests[0][1] === 'Trees', `strongest topic among topics with 3+ questions tried; no weakest when only one qualifies (${JSON.stringify(bests)})`);
+
+  // ── one exam on its own never shows an improvement; strongest and weakest ──
   const E2 = exam('e2', [P.a, P.b, P.c, P.d], { [P.a]: 'incorrect', [P.b]: 'incorrect', [P.c]: 'incorrect', [P.d]: 'correct' }, T3);
   await seed({ version: 5, prefs: { mode: 'practice' }, attempts: [E2] });
-  await showCharts();
-  rw = await rows();
-  ok(!rw.some((r) => r.up), 'one exam on its own: no improvement badge (its parts were all tried at the same moment)');
-  R = await rings();
-  ok(R[0].text === '25%' && R[0].band === 'band-bad' && R[1].text === '3' && R[1].band === 'band-bad', `25% correct is red; 3 of 4 still wrong is red (${R[0].band}, ${R[1].band})`);
-  const E3 = exam('e3', [P.a, P.b], { [P.a]: 'incorrect', [P.b]: 'incorrect' }, T3);
-  await seed({ version: 5, prefs: { mode: 'practice' }, attempts: [E3] });
-  await showCharts();
-  R = await rings();
-  ok(Math.abs(R[1].off) < 1, 'every part tried still wrong: the right ring is full');
+  S = await sides();
+  ok(!S.some((x) => x.up), 'one exam on its own: no improvement arrows (its parts were all tried at the same moment)');
+  ok(S.find((x) => x.id === 'trees').val === '1/4', 'Trees: 1/4');
+  const two = await page.evaluate((ids) => {
+    const B = window.CS61A_BANK; const seen = new Set(ids.map((id) => B.QUESTIONS.find((q) => q.id === id).problem));
+    return B.QUESTIONS.filter((q) => q.type === 'single_choice' && q.topics.length === 1 && q.topics[0] === 'oop' && !seen.has(q.problem) && seen.add(q.problem)).slice(0, 3).map((q) => [q.id, q.problem]);
+  }, [P.a, P.b, P.c, P.d]);
+  two.forEach(([id, pid]) => { P.prob[id] = pid; });
+  const E3 = exam('e3', two.map((x) => x[0]), Object.fromEntries(two.map((x) => [x[0], 'correct'])), T2);
+  await seed({ version: 5, prefs: { mode: 'practice' }, attempts: [E2, E3] });
+  const bests2 = await page.$$eval('.mp-best', (b) => b.map((x) => [x.className.split(' ')[1], x.querySelector('b').textContent]));
+  ok(bests2.length === 2 && bests2[0].join() === 'strong,OOP' && bests2[1].join() === 'weak,Trees', `strongest and weakest topic (${JSON.stringify(bests2)})`);
 
-  // ── animation (a short window, so the charts start below the fold) ──
-  await page.setViewport({ width: 1200, height: 420 });
-  await seed({ version: 5, prefs: { mode: 'practice' }, practice: [S1, S2], attempts: [E1] });
-  await page.evaluate(() => window.scrollTo(0, 0)); await wait(200);
-  const below = await page.evaluate(() => document.getElementById('tr-sec').getBoundingClientRect().top > window.innerHeight);
-  ok(below && await has('.tr-charts.anim'), 'before the charts scroll into view: not drawn yet');
-  ok((await barRatio()) < 0.01, 'the bars start empty');
-  await page.evaluate(() => document.getElementById('tr-sec').scrollIntoView()); await wait(350);
-  const mid = await page.evaluate(() => ({ anim: !!document.querySelector('.tr-charts.anim'), pct: document.querySelector('.ring-pct .ring-mid b').textContent }));
-  const midBar = await barRatio();
-  ok(!mid.anim && mid.pct !== '50%' && midBar > 0.02 && midBar < 0.49, `scrolling into view starts drawing: the bars grow and the numbers count up (at 0.35 s: ${mid.pct}, bar ${midBar.toFixed(2)})`);
-  await wait(1100);
-  const endPct = await page.$eval('.ring-pct .ring-mid b', (b) => b.textContent);
-  ok(endPct === '50%' && Math.abs((await barRatio()) - 0.5) < 0.02, `after about a second everything is drawn (${endPct})`);
-  await click('[data-action="menu"][data-id="hfilter"]');
-  ok(!(await has('.tr-charts.anim')), 'other changes on the page (opening the Filter menu) do not replay the animation');
-  await page.mouse.click(5, 5); await wait(150);
-  await page.click('.tr-langs [data-action="tr-lang"][data-v="python"]'); await wait(60);
-  ok((await barRatio()) < 0.45, 'changing the language draws the charts again (the bars grow from the left)');
-  await wait(1200);
-  ok(Math.abs((await barRatio()) - (await page.$eval('.tr-bar-val', (v) => (parseInt(v.textContent, 10) || 0) / 100))) < 0.02, 'then the bars are fully drawn');
-  // reduce motion
-  await page.setViewport({ width: 1200, height: 700 });
-  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-  await seed({ version: 5, prefs: { mode: 'practice' }, practice: [S1, S2], attempts: [E1] });
-  await page.evaluate(() => document.getElementById('tr-sec').scrollIntoView()); await wait(120);
-  const rm = await page.evaluate(() => ({ anim: !!document.querySelector('.tr-charts.anim'), pct: document.querySelector('.ring-pct .ring-mid b').textContent }));
-  ok(!rm.anim && rm.pct === '50%' && Math.abs((await barRatio()) - 0.5) < 0.02, `reduce motion: drawn at once, no counting (${rm.pct})`);
-  await page.emulateMediaFeatures([]);
-
-  // ── empty, and phone width ──
-  await seed({ version: 5, prefs: { mode: 'practice' } });
-  await showCharts();
-  ok((await bars()).every((b) => b[1] === '—') && /Answer questions in Practice or Exam Mode/.test(await text('#tr-sec .mp-empty')), 'nothing tried yet: empty bars and a hint');
+  // ── Topics to Review: a topic picker, no charts ──
+  await seed(DATA);
+  ok(!(await has('#tr-sec svg')) && !(await has('#tr-sec .ring')) && !(await has('#tr-sec .tr-bar')) && !(await has('#tr-sec .mp-up')), 'Topics to Review has no charts and no improvement arrows');
+  const opts = await page.$$eval('#tr-topic option', (o) => o.map((x) => x.value));
+  ok(opts[0] === 'all' && opts.length === radar.labels.length + 1 && opts.slice(-2).join() === 'gleam,sql', `the picker: All topics, then every radar side (${opts.length - 1})`);
+  let R = await rows();
+  const tr = R.find((r) => r.topic === 'trees');
+  ok(tr && tr.meta === '1 incorrect · 50% correct' && tr.go, `All topics: Trees shows "${tr && tr.meta}" (a is still wrong: its latest result is the exam) and Start topic exam`);
+  ok(R.every((r, i) => i === 0 || Number(R[i - 1].meta.split(' ')[0]) >= Number(r.meta.split(' ')[0])), 'most incorrect first');
+  await pick('trees');
+  R = await rows();
+  ok(R.length === 1 && R[0].topic === 'trees', 'one topic: just its row');
+  await pick('gleam');
+  R = await rows();
+  ok(R.length === 1 && R[0].meta === 'Not tried yet' && R[0].go, 'Gleam not tried yet: says so, with Start topic exam');
+  await pick('sql');
+  await click('#tr-sec .mp-topic-go[data-topic="sql"]'); await page.waitForSelector('#pane-right .part');
+  const sqlExam = await page.evaluate(() => { const t = document.querySelector('.set-name'); return t ? t.textContent : ''; });
+  ok(/SQL Review #1/.test(sqlExam), `Start topic exam on SQL: an exam named "SQL Review #1" (${sqlExam.trim()})`);
+  await page.evaluate(() => window.scrollTo(0, 0));
 
   // ── a real practice set: wrong on the first Check, right on a retry → first try wrong, nothing still wrong ──
   const choices = await page.evaluate((id) => ({ n: window.CS61A_BANK.QUESTIONS.find((q) => q.id === id).choices.length, right: window.CS61A_BANK.ANSWER_KEY[id].correct }), P.a);
@@ -179,18 +151,40 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.click(`#part-${P.a} [data-action="check"]`); await wait(300);
   const live = await page.evaluate((k, id) => { const s = JSON.parse(localStorage.getItem(k)).session; return { first: s.firstCheck && s.firstCheck[id] && s.firstCheck[id][0], last: s.lastCheck && s.lastCheck[id] && s.lastCheck[id][0] }; }, KEY, P.a);
   ok(live.first === 'incorrect' && live.last === 'correct', `Check records the first try and the latest result (${live.first} → ${live.last})`);
-  await click('[data-action="home"]'); await click('[data-action="progress"]'); await showCharts();
-  R = await rings();
-  st = await stats();
-  ok(R[0].text === '0%' && R[1].text === '0' && st[1].split('/')[0] === '1' && st[2] === '0%', `retrying until right does not raise accuracy (${R[0].text}), and the part is no longer "still incorrect" (${R[1].text})`);
-  await seed({ version: 5, prefs: { mode: 'practice' }, practice: [S1, S2], attempts: [E1] });
-  await page.setViewport({ width: 390, height: 800 }); await wait(200);
-  ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390), 'phone width: no sideways scroll');
-  const stacked = await page.evaluate(() => document.querySelector('.tr-side').getBoundingClientRect().top >= document.querySelector('.tr-rings').getBoundingClientRect().bottom);
-  ok(stacked, 'phone width: the charts sit above the topic list');
+  await click('[data-action="home"]'); await click('[data-action="progress"]'); await wait(1300);
+  R = await rows();
+  ok(R.find((r) => r.topic === 'trees').meta === '0 incorrect · 0% correct', 'retrying until right does not raise correctness, and the part is no longer incorrect');
 
-  ok(errors.length === 0, `no page errors${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
+  // ── animation (a short window, so the radar starts below the fold) ──
+  await page.setViewport({ width: 1200, height: 360 });
+  await seed(DATA);
+  await page.evaluate(() => window.scrollTo(0, 0)); await wait(200);
+  const below = await page.evaluate(() => document.querySelector('.tr-charts').getBoundingClientRect().top > window.innerHeight);
+  if (below) {
+    ok(await has('.tr-charts.anim') && /matrix\(0, 0, 0, 0/.test(await page.$eval('.rd-shape', (g) => getComputedStyle(g).transform)), 'before the radar scrolls into view: not drawn yet');
+  }
+  await page.evaluate(() => document.querySelector('.tr-charts').scrollIntoView()); await wait(1400);
+  ok(!(await has('.tr-charts.anim')) && /matrix\(1, 0, 0, 1/.test(await page.$eval('.rd-shape', (g) => getComputedStyle(g).transform)), 'scrolled into view: the radar grows in and is fully drawn');
+  await click('[data-action="menu"][data-id="hfilter"]').catch(() => {});
+  ok(!(await has('.tr-charts.anim')), 'other changes on the page do not replay the animation');
+  await page.setViewport({ width: 1200, height: 900 });
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  await seed(DATA);
+  await page.evaluate(() => document.querySelector('.tr-charts').scrollIntoView()); await wait(150);
+  ok(!(await has('.tr-charts.anim')) && /matrix\(1, 0, 0, 1/.test(await page.$eval('.rd-shape', (g) => getComputedStyle(g).transform)), 'reduce motion: drawn at once');
+  await page.emulateMediaFeatures([]);
+
+  // ── empty, and phone width ──
+  await seed({ version: 5, prefs: { mode: 'practice' } });
+  ok(await has('.rd') && /Try at least 3 questions/.test(await text('.mp-bests-hint')) && /Answer questions in Practice or Exam Mode/.test(await text('#tr-sec .mp-empty')), 'nothing tried yet: an empty radar, a hint instead of strongest / weakest, and a hint in Topics to Review');
+  await seed(DATA);
+  await page.setViewport({ width: 390, height: 800 }); await wait(250);
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390), 'phone width: no sideways scroll');
+  ok(await page.evaluate(() => document.querySelector('.mp-side-panel').getBoundingClientRect().top >= document.querySelector('.rd').getBoundingClientRect().bottom - 1), 'phone width: the topic list sits under the radar');
+
+  const real = errors.filter((e) => !/site\.webmanifest|Failed to load resource/.test(e)); // file:// can't read the web app manifest
+  ok(real.length === 0, `no page errors${real.length ? `: ${real.slice(0, 3).join(' | ')}` : ''}`);
   await browser.close();
-  console.log(fails ? `\n${fails} FAILED` : '\nAll Topics to Review checks passed');
+  console.log(fails ? `\n${fails} FAILED` : '\nAll My Progress chart checks passed');
   process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

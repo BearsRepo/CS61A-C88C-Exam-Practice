@@ -337,7 +337,7 @@
   // A saved pick can be a question that is now wholly out of scope; drop it so it can't start an empty group.
   store.examPrefs.picked = [...new Set(store.examPrefs.picked)].filter((pid) => PMAP[pid] && EXAM_QUESTIONS.some((q) => q.problem === pid));
   // view: which session the question screen shows. 'practice' | 'exam' (in progress) | 'review' (a submitted attempt)
-  const ui = { trLang: 'all', trDrawn: null, hFilter: { type: [], status: [], year: [] }, screen: document.body.dataset.page === 'menu' ? 'home' : 'landing', view: 'practice', attemptId: null, menu: null, navOpen: false, dirOpen: false, hideClock: false, confirmReveal: null, annMode: 'none', examQuery: '', sizeDraft: null, walkCollapsed: false };
+  const ui = { trTopic: 'all', trDrawn: null, hFilter: { type: [], status: [], year: [] }, screen: document.body.dataset.page === 'menu' ? 'home' : 'landing', view: 'practice', attemptId: null, menu: null, navOpen: false, dirOpen: false, hideClock: false, confirmReveal: null, annMode: 'none', examQuery: '', sizeDraft: null, walkCollapsed: false };
 
   // iPad: Safari on iPadOS 13+ reports a Mac user agent by default, and a Mac never has a touch screen, so a "Mac"
   // with more than one touch point is an iPad. Turns on Apple Pencil drawing over both panes during an exam.
@@ -3476,7 +3476,7 @@
       const acc = (list) => (list.filter((e) => e.r === 'correct').length / list.length) * 100;
       if (early.length && late.length) improvement = Math.round(acc(late) - acc(early));
     }
-    return { tried: n, pct: n ? Math.round((right / n) * 100) : null, wrong, improvement };
+    return { tried: n, right, pct: n ? Math.round((right / n) * 100) : null, wrong, improvement };
   }
   const isGleamTopic = (t) => /^gl-/.test(t);
   const isSqlTopic = (t) => /^sql-/.test(t);
@@ -3487,13 +3487,9 @@
     ['Gleam', GL.TOPICS.map((t) => t.id)],
     ['SQL', SQL_TOPICS_IN_SCOPE],
   ].map(([name, ids]) => [name, ids.filter((t) => TOPIC_POOL.some((q) => q.topics.includes(t)))]);
-  // The summary, from everything done (each question counted once):
-  //   Full Exams Completed: different full past exams with a Completed attempt, out of all full past exams
-  //   Questions Practiced: questions with a part answered (or Checked) in Practice or answered in a submitted exam, out of all
-  //     questions in this semester's scope
-  //   Automatic Accuracy: each part's first try ever (Practice first Check or exam grade): correct ÷ tried
-  const TOTAL_QUESTIONS = new Set(TOPIC_POOL.map((q) => q.problem)).size;
-  const TOTAL_FULL_EXAMS = Object.keys(EXAMS).length;
+  // The summary, from everything done in every language (each question counted once; shown as plain counts):
+  //   Full Exams Completed: different full past exams with a Completed attempt
+  //   Questions Practiced: questions with a part answered (or Checked) in Practice or answered in a submitted exam
   function progressStats() {
     const practiced = new Set();
     [store.session, ...store.practice].filter(Boolean).forEach((s) => s.ids.forEach((id) => {
@@ -3501,13 +3497,10 @@
     }));
     doneExams().forEach((a) => a.ids.forEach((id) => { if (QMAP[id] && answered(a, id)) practiced.add(QMAP[id].problem); }));
     const fullDone = new Set(doneExams().filter((a) => a.kind === 'full' && setStatus(a) === 'completed').map((a) => a.examId));
-    const acc = partStats(partEvents(() => true), () => true);
     return {
       any: practiced.size > 0 || fullDone.size > 0,
       fullCompleted: fullDone.size,
       questions: practiced.size,
-      tried: acc.tried,
-      accuracy: acc.pct,
     };
   }
   // Every set and exam for My History: { s, type, status, at }. type: practice | full | topic | review (Topic Review).
@@ -3568,13 +3561,16 @@
       </div>`;
   }
   // Topic Review exam: up to 5 random question groups with this topic, from every past exam in this semester's scope.
+  // The questions a topic exam picks from: a topic's, or (My Progress's Gleam and SQL sides) every Gleam / SQL question.
+  const topicPool = (topic) => EXAM_PIDS.filter((pid) => partsOf(pid).length
+    && (topic === 'gleam' ? isGleam(pid) : topic === 'sql' ? isSql(pid) : groupTopics(pid).includes(topic)));
   function topicReviewPids(topic) {
-    const pool = EXAM_PIDS.filter((pid) => partsOf(pid).length && groupTopics(pid).includes(topic));
+    const pool = topicPool(topic);
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
     return pool.slice(0, 5);
   }
   async function startTopicReview(topic) {
-    const t = topicById(topic);
+    const t = sideById(topic) || topicById(topic);
     const pids = t && topicReviewPids(topic);
     if (!pids || !pids.length) return;
     if (store.exam && !confirm(`You have an unfinished exam (${store.exam.title}). Starting a new exam discards it. Continue?`)) return;
@@ -3583,74 +3579,81 @@
     store.autoCounts[topic] = n;
     createExam('custom', null, pids, null, { title: `${t.name} Review #${n}`, auto: { topic, n } });
   }
-  // ── Topics to Review: chart + two rings (left), language picker + topic list (right) ──
-  // Every submitted exam counts here (Incomplete ones too), with Practice Checks. All: one bar per language; Python,
-  // Gleam and SQL: one bar per topic. Charts draw in once when scrolled into
-  // view, and again when the language changes (not on other re-renders); reduce motion shows them at once.
-  const SHORT_TOPIC = { fundamentals: 'Fundamentals', hof: 'HOF', env: 'Env Diagrams', lists: 'Lists & Mutation', links: 'Linked Lists',
-    'gl-lists': 'Lists & Patterns', 'gl-recursion': 'Recursion', 'gl-hof': 'HOF', 'gl-types': 'Custom Types', 'gl-dicts': 'Dictionaries',
-    'gl-result': 'Result', 'gl-immutable': 'Immutable Data', 'gl-interpreters': 'Interpreters' };
-  const shortTopic = (t) => SHORT_TOPIC[t] || topicById(t).name;
-  const TR_LANGS = [['all', 'All'], ['python', 'Python'], ['gleam', 'Gleam'], ['sql', 'SQL']];
-  const langTopics = (lang) => (PROGRESS_TOPICS.find(([name]) => name.toLowerCase() === lang) || [null, []])[1];
-  const isPyTopic = (t) => !isGleamTopic(t) && !isSqlTopic(t);
-  const LANG_HAS = { all: () => true, python: (q) => q.topics.some(isPyTopic), gleam: (q) => q.topics.some(isGleamTopic), sql: (q) => q.topics.some(isSqlTopic) };
-  // Bars: one per row ({ label, value, key? }); a row with a key switches the language when clicked.
-  function barsHTML(rows) {
-    return `<ul class="tr-bars">${rows.map((r) => {
-      const inner = `<span class="tr-bar-name">${esc(r.label)}</span><span class="tr-bar-track"><span class="tr-bar-fill band-${pctBand(r.value)}" style="--w:${r.value || 0}%"></span></span>
-        <span class="tr-bar-val">${r.value === null ? '—' : `${r.value}%`}</span>`;
-      return `<li>${r.key ? `<button class="tr-bar" data-action="tr-lang" data-v="${r.key}" aria-label="${esc(r.label)}: ${r.value === null ? 'not tried' : `${r.value}% correct`}. Show ${esc(r.label)} topics">${inner}</button>` : `<div class="tr-bar${r.value === null ? ' none' : ''}">${inner}</div>`}</li>`;
-    }).join('')}</ul>`;
+  // ── My Progress: the radar of every topic, with each topic's correctness beside it ──
+  // Sides: each Python topic in scope, plus one side for Gleam and one for SQL (Python is most of the course). Every
+  // number is first-try correctness (Practice first Checks and every submitted exam, each part once); improvement is
+  // Jacob's early-vs-late split (partStats). Untried topics are greyed out. The radar draws in when scrolled into view.
+  const SHORT_TOPIC = { fundamentals: 'Fundamentals', hof: 'HOF', env: 'Env Diagrams', lists: 'Lists & Mutation', links: 'Linked Lists' };
+  const PROGRESS_SIDES = TOPICS_IN_SCOPE.filter((t) => TOPIC_POOL.some((q) => q.topics.includes(t)))
+    .map((t) => ({ id: t, label: SHORT_TOPIC[t] || topicById(t).name, name: topicById(t).name, has: (q) => q.topics.includes(t) }))
+    .concat({ id: 'gleam', label: 'Gleam', name: 'Gleam', has: (q) => q.topics.some(isGleamTopic) },
+      { id: 'sql', label: 'SQL', name: 'SQL', has: (q) => q.topics.some(isSqlTopic) });
+  const sideById = (id) => PROGRESS_SIDES.find((s) => s.id === id);
+  // Radar: 0% sits on a small inner circle (not the very centre), so the shape stays a filled area even with 0% topics.
+  function radarSVG(sides, values) {
+    const R = 100, R0 = 18, n = sides.length;
+    const at = (i, r) => { const a = (-90 + (i * 360) / n) * (Math.PI / 180); return [r * Math.cos(a), r * Math.sin(a)]; };
+    const rad = (v) => R0 + ((R - R0) * (v || 0)) / 100;
+    const fmt = (p) => p.map((v) => v.toFixed(1)).join(',');
+    const poly = (r) => sides.map((_, i) => fmt(at(i, r))).join(' ');
+    const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => `<polygon class="rd-grid${f === 1 ? ' outer' : ''}" points="${poly(R0 + (R - R0) * f)}"/>`).join('');
+    const spokes = sides.map((_, i) => { const [x0, y0] = at(i, R0), [x, y] = at(i, R); return `<line class="rd-spoke" x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; }).join('');
+    const pts = values.map((v, i) => at(i, rad(v)));
+    const shape = `<polygon class="rd-area" points="${pts.map(fmt).join(' ')}"/>`
+      + pts.map(([x, y], i) => `<circle class="rd-dot${values[i] === null ? ' none' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5"/>`).join('');
+    const labels = sides.map((s, i) => {
+      const [x, y] = at(i, R + 28);
+      const anchor = x > 6 ? 'start' : x < -6 ? 'end' : 'middle';
+      const dy = y < -6 ? -2 : y > 6 ? 10 : 4;
+      return `<text class="rd-label${values[i] === null ? ' none' : ''}" x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}">${esc(s.label)}</text>`;
+    }).join('');
+    const desc = sides.map((s, i) => `${s.name}: ${values[i] === null ? 'not tried yet' : `${values[i]}% correct`}`).join('; ');
+    return `<svg class="rd" viewBox="-230 -142 460 284" role="img" aria-label="First-try correctness by topic. ${esc(desc)}">${grid}${spokes}<g class="rd-shape">${shape}</g>${labels}</svg>`;
   }
-  // A ring that fills clockwise from the bottom: frac 0..1, the number in the middle, a colour band.
-  function ringSVG(cls, frac, big, small, band, label) {
-    const r = 48, C = 2 * Math.PI * r;
-    const off = C * (1 - Math.max(0, Math.min(1, frac)));
-    return `<figure class="ring ${cls} band-${band}"><svg viewBox="0 0 120 120" aria-hidden="true">
-        <circle class="ring-track" cx="60" cy="60" r="${r}"/>
-        <circle class="ring-arc" cx="60" cy="60" r="${r}" transform="rotate(90 60 60)" style="--c:${C.toFixed(2)};--off:${off.toFixed(2)}" stroke-dasharray="${C.toFixed(2)}"/>
-      </svg><div class="ring-mid"><span class="ring-num"><b ${big.count !== undefined ? `data-count="${big.count}" data-suffix="${big.suffix || ''}"` : ''}>${big.text}</b>${big.of !== undefined ? `<i>/${big.of}</i>` : ''}</span>${small ? `<small>${small}</small>` : ''}</div>
-      <figcaption>${label}</figcaption></figure>`;
+  const upArrow = (n) => `<span class="mp-up" title="Correct on the first try: your later questions in this topic compared with your earlier ones">↑ +${n}%</span>`;
+  // Strongest / weakest: among topics with at least 3 questions tried, by first-try correctness (more tried breaks ties).
+  const MIN_FOR_RANK = 3;
+  function progressRadarHTML(ev) {
+    const stats = PROGRESS_SIDES.map((s) => ({ side: s, st: partStats(ev, s.has) }));
+    const ranked = stats.filter((x) => x.st.tried >= MIN_FOR_RANK).sort((a, b) => b.st.pct - a.st.pct || b.st.tried - a.st.tried);
+    const strong = ranked[0], weak = ranked.length > 1 ? ranked[ranked.length - 1] : null;
+    const best = (label, x, cls) => `<div class="mp-best ${cls}"><span>${label}</span><b>${esc(x.side.name)}</b><small>${x.st.pct}% correct</small></div>`;
+    const rows = stats.map(({ side, st }) => `<li class="mp-side${st.tried ? '' : ' none'}" data-side="${esc(side.id)}">
+        <span class="mp-side-name">${esc(side.name)}</span>
+        <span class="mp-side-val">${st.improvement > 0 ? upArrow(st.improvement) : ''}<span class="mp-side-num">${st.tried ? `${st.right}/${st.tried}` : '—'}</span></span></li>`).join('');
+    const anim = ui.trDrawn !== 'radar';
+    return `<div class="mp-radar-grid">
+        <div class="tr-charts${anim ? ' anim' : ''}" data-key="radar">${radarSVG(PROGRESS_SIDES, stats.map((x) => x.st.pct))}</div>
+        <div class="mp-side-panel">
+          ${strong ? `<div class="mp-bests">${best('Strongest topic', strong, 'strong')}${weak ? best('Weakest topic', weak, 'weak') : ''}</div>`
+            : `<p class="hint mp-bests-hint">Try at least ${MIN_FOR_RANK} questions in a topic to see your strongest and weakest topics.</p>`}
+          <p class="mp-side-h">Correctness</p>
+          <ul class="mp-sides">${rows}</ul>
+        </div>
+      </div>`;
   }
-  const pctBand = (p) => (p === null ? 'none' : p >= 70 ? 'good' : p >= 50 ? 'mid' : 'bad');
-  const wrongBand = (wrong, tried) => (!tried ? 'none' : wrong / tried <= 0.3 ? 'good' : wrong / tried <= 0.5 ? 'mid' : 'bad');
-  const canTopicExam = (t) => EXAM_PIDS.some((pid) => partsOf(pid).length && groupTopics(pid).includes(t));
-  function topicRow(t, s) {
-    const name = topicById(t).name;
-    return `<li class="mp-topic" data-topic="${esc(t)}"><span class="mp-topic-name">${esc(name)}${s.improvement > 0 ? ` <span class="tr-up" title="First-try % correct, later questions compared with earlier ones">+${s.improvement}%</span>` : ''}</span>
-        <span class="mp-topic-n">${s.wrong} incorrect · ${s.pct}% correct</span>
-        ${canTopicExam(t) ? `<button class="btn btn-sm mp-topic-go" data-action="topic-exam" data-topic="${esc(t)}" aria-label="Start a 5-question ${esc(name)} exam">Start topic exam</button>` : ''}</li>`;
+  // ── Topics to Review: pick a topic (every radar side), see its incorrect count and correctness, start a topic exam ──
+  const canTopicExam = (t) => topicPool(t).length > 0;
+  function topicRow(side, s) {
+    return `<li class="mp-topic" data-topic="${esc(side.id)}"><span class="mp-topic-name">${esc(side.name)}</span>
+        <span class="mp-topic-n">${s.tried ? `${s.wrong} incorrect · ${s.pct}% correct` : 'Not tried yet'}</span>
+        ${canTopicExam(side.id) ? `<button class="btn btn-sm mp-topic-go" data-action="topic-exam" data-topic="${esc(side.id)}" aria-label="Start a 5-question ${esc(side.name)} exam">Start topic exam</button>` : ''}</li>`;
   }
-  function topicsSectionHTML() {
-    const lang = TR_LANGS.some(([k]) => k === ui.trLang) ? ui.trLang : 'all';
-    const ev = partEvents(() => true);
-    const s = partStats(ev, LANG_HAS[lang]);
-    const pctOf = (has) => partStats(ev, has).pct;
-    let chart;
-    if (lang === 'all') chart = barsHTML(TR_LANGS.slice(1).map(([k, label]) => ({ key: k, label, value: pctOf(LANG_HAS[k]) })));
-    else chart = barsHTML(langTopics(lang).map((t) => ({ label: shortTopic(t), value: pctOf((q) => q.topics.includes(t)) })));
-    const anim = ui.trDrawn !== lang;
-    const left = ringSVG('ring-pct', (s.pct || 0) / 100, s.pct === null ? { text: '—' } : { text: `${s.pct}%`, count: s.pct, suffix: '%' }, '', pctBand(s.pct), 'Correctness');
-    const right = ringSVG('ring-wrong', s.tried ? s.wrong / s.tried : 0, s.tried ? { text: String(s.wrong), count: s.wrong, of: s.tried } : { text: '—' }, '', wrongBand(s.wrong, s.tried), 'Incorrect');
-    const picker = `<div class="tr-langs" role="radiogroup" aria-label="Language">${TR_LANGS.map(([k, label]) =>
-      `<button class="lang-opt" role="radio" data-action="tr-lang" data-v="${k}" aria-checked="${k === lang}">${label}</button>`).join('')}</div>`;
-    const topics = lang === 'all' ? PROGRESS_TOPICS.flatMap(([, ids]) => ids) : langTopics(lang);
-    const rows = topics.map((t) => [t, partStats(ev, (q) => q.topics.includes(t))]).filter(([, x]) => x.tried)
-      .sort((a, b) => b[1].wrong - a[1].wrong || a[1].pct - b[1].pct || topicById(a[0]).name.localeCompare(topicById(b[0]).name))
-      .map(([t, x]) => topicRow(t, x)).join('');
+  function topicsSectionHTML(ev) {
+    const pick = sideById(ui.trTopic) ? ui.trTopic : 'all';
+    const opt = (s) => `<option value="${esc(s.id)}" ${s.id === pick ? 'selected' : ''}>${esc(s.name)}</option>`;
+    const picker = `<label class="tr-pick"><span>Topic</span><select id="tr-topic"><option value="all" ${pick === 'all' ? 'selected' : ''}>All topics</option>${PROGRESS_SIDES.map(opt).join('')}</select></label>`;
+    let rows;
+    if (pick === 'all') {
+      rows = PROGRESS_SIDES.map((side) => [side, partStats(ev, side.has)]).filter(([, x]) => x.tried)
+        .sort((a, b) => b[1].wrong - a[1].wrong || a[1].pct - b[1].pct || a[0].name.localeCompare(b[0].name))
+        .map(([side, x]) => topicRow(side, x)).join('');
+    } else rows = topicRow(sideById(pick), partStats(ev, sideById(pick).has));
     return `<section class="mp-card" aria-labelledby="mt-h" id="tr-sec">
         <h2 id="mt-h">Topics to Review</h2>
         <p class="hint mp-sub tr-desc">See your correctness in each topic and how many questions are still incorrect.</p>
-        <div class="tr-grid">
-          <div class="tr-charts${anim ? ' anim' : ''}" data-key="${lang}">
-            <div class="tr-chart tr-chart-bars">${chart}</div>
-            <div class="tr-rings">${left}${right}</div>
-          </div>
-          <div class="tr-side">${picker}
-            ${rows ? `<ul class="mp-topics">${rows}</ul>` : `<p class="mp-empty">Answer ${lang === 'all' ? '' : `${TR_LANGS.find(([k]) => k === lang)[1]} `}questions in Practice or Exam Mode to see your topics here.</p>`}
-          </div>
-        </div>
+        ${picker}
+        ${rows ? `<ul class="mp-topics">${rows}</ul>` : '<p class="mp-empty">Answer questions in Practice or Exam Mode to see your topics here.</p>'}
       </section>`;
   }
   // Start the draw-in animation when the charts scroll into view (once per topic while on My Progress).
@@ -3682,24 +3685,24 @@
     }, { threshold: 0.3 });
     trObserver.observe(el);
   }
-  // Home: a brief look at My Progress (questions done and accuracy); the whole card opens My Progress.
+  // Home: a brief look at My Progress (full exams completed, questions practiced); the whole card opens My Progress.
   function progressCardHTML() {
     const st = progressStats();
-    const done = Math.round((st.questions / TOTAL_QUESTIONS) * 100);
-    const doneRing = ringSVG('ring-done', st.questions / TOTAL_QUESTIONS, { text: `${done}%` }, '', 'done', `<b>${st.questions}</b>/${TOTAL_QUESTIONS} done`);
-    const accRing = ringSVG('ring-pct', (st.accuracy || 0) / 100, { text: st.accuracy === null ? '—' : `${st.accuracy}%` }, '', pctBand(st.accuracy), 'Accuracy');
-    return `<button class="mp-teaser" data-action="progress" aria-label="My Progress: ${st.questions} of ${TOTAL_QUESTIONS} questions done, accuracy ${st.accuracy === null ? 'not yet measured' : `${st.accuracy}%`}. Open My Progress">
+    const count = (n, label) => `<span class="mp-teaser-count"><b>${n}</b><small>${label}</small></span>`;
+    const say = `My Progress: ${plural(st.fullCompleted, 'full exam')} completed, ${plural(st.questions, 'question')} practiced. Open My Progress`;
+    return `<button class="mp-teaser" data-action="progress" aria-label="${say}">
         <span class="mp-teaser-text"><span class="mp-teaser-h">${icon('chart')}My Progress</span>
-          <span class="mp-teaser-sub">${st.any ? 'Your questions done and accuracy so far.' : 'Start practicing to see your progress here.'}</span>
+          <span class="mp-teaser-sub">${st.any ? 'Your practice so far.' : 'Start practicing to see your progress here.'}</span>
           <span class="mp-teaser-go">See all →</span></span>
-        <span class="mp-teaser-rings">${doneRing}${accRing}</span>
+        <span class="mp-teaser-counts">${count(st.fullCompleted, 'Full Exams Completed')}${count(st.questions, 'Questions Practiced')}</span>
       </button>`;
   }
   function renderProgress() {
     const st = progressStats();
     const items = historyItems();
     const shown = items.filter(historyMatches);
-    const stat = (v, label, total) => `<div class="mp-stat"><b>${v}${total !== undefined ? `<small>/${total}</small>` : ''}</b><span>${label}</span></div>`;
+    const ev = partEvents(() => true);
+    const stat = (v, label) => `<div class="mp-stat"><b>${v}</b><span>${label}</span></div>`;
     return `<main class="home progress">
       <div class="mp-top"><button class="btn btn-sm btn-home" data-action="go-home">${icon('home')}Home</button></div>
       ${storageWarningHTML()}
@@ -3707,11 +3710,11 @@
         <h1 id="mp-h" class="mp-h1">My Progress</h1>
         <p class="hint mp-sub">Summary from your practice sets and exams</p>
         <div class="mp-stats">
-          ${stat(st.fullCompleted, 'Full Exams Completed', TOTAL_FULL_EXAMS)}
-          ${stat(st.questions, 'Questions Practiced', TOTAL_QUESTIONS)}
-          ${stat(st.accuracy === null ? '—' : `${st.accuracy}%`, 'Automatic Accuracy')}
+          ${stat(st.fullCompleted, 'Full Exams Completed')}
+          ${stat(st.questions, 'Questions Practiced')}
         </div>
         ${st.any ? '' : '<p class="hint">Check answers in Practice Mode or complete an exam to see your numbers here.</p>'}
+        ${progressRadarHTML(ev)}
       </section>
       <section class="mp-card" aria-labelledby="mh-h">
         <div class="mp-head"><h2 id="mh-h">My History</h2>${items.length ? historyFilterHTML(items) : ''}</div>
@@ -3719,7 +3722,7 @@
         ${!items.length ? '<p class="mp-empty">Nothing here yet. Start a practice set or an exam from Home.</p>'
           : shown.length ? `<ul class="mh-list">${shown.map(historyCard).join('')}</ul>` : '<p class="mp-empty">No sets match these filters.</p>'}
       </section>
-      ${topicsSectionHTML()}
+      ${topicsSectionHTML(ev)}
     </main>`;
   }
   function storageWarningHTML() {
@@ -5230,6 +5233,7 @@
       store.prefs.minutes = Number.isInteger(v) ? v : NaN;
       save(); render(); return;
     }
+    if (el.id === 'tr-topic') { ui.trTopic = el.value; render(); return; } // Topics to Review: All topics or one
     const hf = el.dataset && el.dataset.hf;
     if (hf) { // My History filter
       const list = ui.hFilter[hf];
