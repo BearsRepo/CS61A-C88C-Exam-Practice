@@ -79,8 +79,7 @@
       "points": 2,
       "topics": [
         "env",
-        "hof",
-        "nonlocal"
+        "hof"
       ],
       "difficulty": "hard",
       "type": "single_choice",

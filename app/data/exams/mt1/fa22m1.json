@@ -124,6 +124,7 @@
         "env"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "Fill blank (a)."
     },
     {
@@ -135,6 +136,7 @@
         "env"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "Fill blank (b)."
     },
     {
@@ -183,6 +185,7 @@
         "hof"
       ],
       "difficulty": "medium",
+      "type": "short_answer",
       "prompt": "Fill blank (e)."
     },
     {
@@ -194,6 +197,7 @@
         "env"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "Fill blank (f)."
     },
     {
@@ -225,6 +229,7 @@
         "env"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "Fill blank (h)."
     },
     {
@@ -236,6 +241,7 @@
         "env"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "Fill blank (i)."
     },
     {
@@ -247,6 +253,7 @@
         "env"
       ],
       "difficulty": "medium",
+      "type": "short_answer",
       "prompt": "Explain in 10 words or less why the `int` object is not callable error occurred."
     },
     {
@@ -277,6 +284,7 @@
         "fundamentals"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "Fill BLANK 2."
     },
     {
@@ -288,6 +296,7 @@
         "fundamentals"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "Fill BLANK 3."
     },
     {
@@ -299,6 +308,7 @@
         "fundamentals"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "Fill BLANK 4."
     },
     {
@@ -311,6 +321,7 @@
         "recursion"
       ],
       "difficulty": "medium",
+      "type": "short_answer",
       "prompt": "Fill BLANK 5."
     },
     {
@@ -344,6 +355,7 @@
         "fundamentals"
       ],
       "difficulty": "medium",
+      "type": "short_answer",
       "prompt": "Fill BLANK 7."
     },
     {
@@ -355,6 +367,7 @@
         "fundamentals"
       ],
       "difficulty": "medium",
+      "type": "short_answer",
       "prompt": "Fill BLANK 8."
     },
     {
@@ -387,6 +400,7 @@
         "hof"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "Fill BLANK 1 to define `quadruple`."
     },
     {
@@ -398,6 +412,7 @@
         "hof"
       ],
       "difficulty": "medium",
+      "type": "short_answer",
       "prompt": "Fill BLANK 2 to define `funfourth` without a lambda."
     },
     {

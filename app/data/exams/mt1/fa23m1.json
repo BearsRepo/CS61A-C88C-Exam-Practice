@@ -117,6 +117,7 @@
         "env"
       ],
       "difficulty": "medium",
+      "type": "short_answer",
       "prompt": "What does `print((lambda dog: print(dog()))(lambda: 6))` display?"
     },
     {
@@ -128,6 +129,7 @@
         "env"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "What does `hog()` display?"
     },
     {
@@ -175,8 +177,7 @@
       "label": "(c)",
       "points": 1,
       "topics": [
-        "env",
-        "nonlocal"
+        "env"
       ],
       "difficulty": "medium",
       "type": "single_choice",
@@ -216,8 +217,7 @@
       "label": "(e)",
       "points": 1,
       "topics": [
-        "env",
-        "nonlocal"
+        "env"
       ],
       "difficulty": "medium",
       "type": "single_choice",
@@ -259,8 +259,7 @@
       "label": "(g)",
       "points": 2,
       "topics": [
-        "env",
-        "nonlocal"
+        "env"
       ],
       "difficulty": "hard",
       "type": "multi_select",

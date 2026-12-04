@@ -71,6 +71,7 @@
         "env"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "What value is bound to `i` in the global frame?"
     },
     {
@@ -82,6 +83,7 @@
         "env"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "What value is bound to `j` in the global frame?"
     },
     {
@@ -93,6 +95,7 @@
         "env"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "What value is bound to `s` in the global frame?"
     },
     {
@@ -104,6 +107,7 @@
         "env"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "What value is bound to `t` in the global frame?"
     },
     {
@@ -116,6 +120,7 @@
         "env"
       ],
       "difficulty": "hard",
+      "type": "short_answer",
       "prompt": "What does `tik(tik(5)(print(6)))(print(7))` display?"
     },
     {
@@ -127,6 +132,7 @@
         "env"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "Fill blank (a)."
     },
     {
@@ -176,6 +182,7 @@
         "env"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "Fill blank (d)."
     },
     {
@@ -187,6 +194,7 @@
         "env"
       ],
       "difficulty": "easy",
+      "type": "short_answer",
       "prompt": "Fill blank (e)."
     },
     {
@@ -260,6 +268,7 @@
         "hof"
       ],
       "difficulty": "medium",
+      "type": "single_choice",
       "prompt": "What element is returned by `hail_min(n, lambda k: 1 - k % 2)` for n > 1?",
       "choices": [
         "Always n (the first element)",

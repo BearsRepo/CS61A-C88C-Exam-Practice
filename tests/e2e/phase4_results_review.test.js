@@ -152,7 +152,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const recTopicsOk = recs.every((pid) => parts(pid).some((q) => q.topics.some((t) => B.QUESTIONS.find((x) => x.id === 'fa25-1b').topics.includes(t))));
   ok(recTopicsOk && (await page.$$eval('.rec-topic', (ts) => ts.every((t) => t.querySelectorAll('.rec-row').length <= 3))), 'each recommendation shares a missed topic; at most 3 per topic');
   const recLabel = await page.$eval('.rec-row', (r) => r.textContent.replace(/\s+/g, ' ').trim());
-  ok(/(Midterm 2|Final) · Q/.test(recLabel), `recommendation shows exam/term + question: "${recLabel.slice(0, 70)}"`);
+  ok(/(Midterm 1|Midterm 2|Final) · Q/.test(recLabel), `recommendation shows exam/term + question: "${recLabel.slice(0, 70)}"`);
   // Practice action
   const target = recs[0];
   await click(`[data-action="practice-group"][data-pid="${target}"]`);

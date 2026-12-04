@@ -550,13 +550,19 @@
   const TOKEN_RE = /⟦([^⟧]+)⟧/g;
   const editors = {}; // problemId -> { pid, wrap, cm, blanks, hl, current } — kept alive across re-renders
 
+  // Some questions (environment diagrams, a phrase, an A+ line) have no code template.
+  function problemCode(pid) {
+    const code = PMAP[pid] && PMAP[pid].code;
+    return typeof code === 'string' ? code : '';
+  }
   function fileName(pid) {
     if (isSql(pid)) return 'query.sql';
+    const code = problemCode(pid);
     if (isGleam(pid)) {
-      const g = PMAP[pid].code.match(/^(?:pub\s+)?fn\s+(\w+)/m);
+      const g = code.match(/^(?:pub\s+)?fn\s+(\w+)/m);
       return `${g ? g[1] : 'your_code'}.gleam`;
     }
-    const m = PMAP[pid].code.match(/^(?:def|class)\s+(\w+)/m);
+    const m = code.match(/^(?:def|class)\s+(\w+)/m);
     return m ? `${m[1]}.py` : `problem_${PMAP[pid].number.replace(/\W+/g, '')}.py`;
   }
   // The code a problem's editor starts from (and resets to): the exam template, or in a review workspace
@@ -564,7 +570,7 @@
   function notesBase(pid) {
     const s = cur();
     const a = isReview(s) && attemptById(s.reviewOf);
-    return a && a.notes[pid] !== undefined ? a.notes[pid] : PMAP[pid].code;
+    return a && a.notes[pid] !== undefined ? a.notes[pid] : problemCode(pid);
   }
   function editedNotes(pid) {
     const notes = notesOf();
@@ -2920,7 +2926,7 @@
     const s = store.session;
     setView('practice');
     ui.menu = null;
-    if (s.finished) { ui.screen = 'results'; window.scrollTo(0, 0); return; }
+    if (s.finished) { ui.screen = 'results'; window.scrollTo(0, 0); save(); render(); return; }
     ui.screen = 'practice';
     const t = s.timer; // restart a timer that was paused when the set was left
     if (t && t.pausedByExit) { delete t.pausedByExit; if (t.remainingMs > 0) t.runningSince = Date.now(); }
@@ -5061,9 +5067,12 @@
         w.index = Number(btn.dataset.i);
         save(); render();
         if (btn.dataset.q) {
-          focusPart(null, btn.dataset.q);
-          const panel = document.getElementById(`rv-${btn.dataset.q}`);
-          if (panel) panel.scrollIntoView({ block: 'start' });
+          const qid = btn.dataset.q;
+          requestAnimationFrame(() => {
+            focusPart(null, qid);
+            const panel = document.getElementById(`rv-${qid}`);
+            if (panel) panel.scrollIntoView({ block: 'start' });
+          });
         }
       });
       case 'run-code': runCode(); return;

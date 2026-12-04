@@ -6917,7 +6917,8 @@
         "topics": [
           "env"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa21m1-1b",
@@ -6927,7 +6928,8 @@
         "topics": [
           "env"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa21m1-1c",
@@ -6937,7 +6939,8 @@
         "topics": [
           "env"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa21m1-1d",
@@ -6947,7 +6950,8 @@
         "topics": [
           "env"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa21m1-1e",
@@ -6958,7 +6962,8 @@
           "hof",
           "env"
         ],
-        "difficulty": "hard"
+        "difficulty": "hard",
+        "type": "short_answer"
       },
       {
         "id": "fa21m1-2a",
@@ -6968,7 +6973,8 @@
         "topics": [
           "env"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa21m1-2b",
@@ -7002,7 +7008,8 @@
         "topics": [
           "env"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa21m1-2e",
@@ -7012,7 +7019,8 @@
         "topics": [
           "env"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa21m1-3a-a",
@@ -7072,7 +7080,8 @@
           "recursion",
           "hof"
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "type": "single_choice"
       },
       {
         "id": "fa21m1-3b-a",
@@ -7262,7 +7271,8 @@
         "topics": [
           "env"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa22m1-2b",
@@ -7272,7 +7282,8 @@
         "topics": [
           "env"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa22m1-2c",
@@ -7307,7 +7318,8 @@
           "env",
           "hof"
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "type": "short_answer"
       },
       {
         "id": "fa22m1-2f",
@@ -7317,7 +7329,8 @@
         "topics": [
           "env"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa22m1-2g",
@@ -7339,7 +7352,8 @@
         "topics": [
           "env"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa22m1-2i",
@@ -7349,7 +7363,8 @@
         "topics": [
           "env"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa22m1-2j",
@@ -7359,7 +7374,8 @@
         "topics": [
           "env"
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "type": "short_answer"
       },
       {
         "id": "fa22m1-3a-a",
@@ -7381,7 +7397,8 @@
         "topics": [
           "fundamentals"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa22m1-3a-c",
@@ -7391,7 +7408,8 @@
         "topics": [
           "fundamentals"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa22m1-3a-d",
@@ -7401,7 +7419,8 @@
         "topics": [
           "fundamentals"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa22m1-3b-a",
@@ -7412,7 +7431,8 @@
           "fundamentals",
           "recursion"
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "type": "short_answer"
       },
       {
         "id": "fa22m1-3b-b",
@@ -7434,7 +7454,8 @@
         "topics": [
           "fundamentals"
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "type": "short_answer"
       },
       {
         "id": "fa22m1-3b-d",
@@ -7444,7 +7465,8 @@
         "topics": [
           "fundamentals"
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "type": "short_answer"
       },
       {
         "id": "fa22m1-4a",
@@ -7466,7 +7488,8 @@
         "topics": [
           "hof"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa22m1-4c",
@@ -7476,7 +7499,8 @@
         "topics": [
           "hof"
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "type": "short_answer"
       },
       {
         "id": "fa22m1-5a",
@@ -7549,7 +7573,8 @@
           "hof",
           "env"
         ],
-        "difficulty": "medium"
+        "difficulty": "medium",
+        "type": "short_answer"
       },
       {
         "id": "fa23m1-1d",
@@ -7559,7 +7584,8 @@
         "topics": [
           "env"
         ],
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "type": "short_answer"
       },
       {
         "id": "fa23m1-2a",
@@ -7592,8 +7618,7 @@
         "label": "(c)",
         "points": 1,
         "topics": [
-          "env",
-          "nonlocal"
+          "env"
         ],
         "difficulty": "medium",
         "type": "single_choice",
@@ -7618,8 +7643,7 @@
         "label": "(e)",
         "points": 1,
         "topics": [
-          "env",
-          "nonlocal"
+          "env"
         ],
         "difficulty": "medium",
         "type": "single_choice",
@@ -7643,8 +7667,7 @@
         "label": "(g)",
         "points": 2,
         "topics": [
-          "env",
-          "nonlocal"
+          "env"
         ],
         "difficulty": "hard",
         "type": "multi_select"
@@ -9111,8 +9134,7 @@
         "points": 2,
         "topics": [
           "env",
-          "hof",
-          "nonlocal"
+          "hof"
         ],
         "difficulty": "hard",
         "type": "single_choice",
@@ -16173,12 +16195,21 @@
       "fa20m1-4c",
       "fa20m1-4d",
       "fa20m1-4e",
+      "fa21m1-1a",
+      "fa21m1-1b",
+      "fa21m1-1c",
+      "fa21m1-1d",
+      "fa21m1-1e",
+      "fa21m1-2a",
       "fa21m1-2b",
       "fa21m1-2c",
+      "fa21m1-2d",
+      "fa21m1-2e",
       "fa21m1-3a-a",
       "fa21m1-3a-b",
       "fa21m1-3a-c",
       "fa21m1-3a-d",
+      "fa21m1-3a-e",
       "fa21m1-3b-a",
       "fa21m1-3b-b",
       "fa21m1-3b-c",
@@ -16193,17 +16224,34 @@
       "fa22m1-1a",
       "fa22m1-1b",
       "fa22m1-1c",
+      "fa22m1-2a",
+      "fa22m1-2b",
       "fa22m1-2c",
       "fa22m1-2d",
+      "fa22m1-2e",
+      "fa22m1-2f",
       "fa22m1-2g",
+      "fa22m1-2h",
+      "fa22m1-2i",
+      "fa22m1-2j",
       "fa22m1-3a-a",
+      "fa22m1-3a-b",
+      "fa22m1-3a-c",
+      "fa22m1-3a-d",
+      "fa22m1-3b-a",
       "fa22m1-3b-b",
+      "fa22m1-3b-c",
+      "fa22m1-3b-d",
       "fa22m1-4a",
+      "fa22m1-4b",
+      "fa22m1-4c",
       "fa22m1-5a",
       "fa22m1-5b",
       "fa22m1-5c",
       "fa23m1-1a",
       "fa23m1-1b",
+      "fa23m1-1c",
+      "fa23m1-1d",
       "fa23m1-2a",
       "fa23m1-2b",
       "fa23m1-2c",

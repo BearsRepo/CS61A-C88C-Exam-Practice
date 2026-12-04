@@ -324,7 +324,7 @@ mark.hl { background: #fff176; color: inherit; border-radius: 2px; padding: 0; }
 .dg { margin-bottom: 18px; font-family: var(--sans); }
 .dg summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 2px 0 6px; }
 .dg-note { font-weight: 400; font-size: 12px; color: var(--muted); margin-left: 6px; }
-.dg-bar { flex-wrap: wrap; max-width: none; }
+.dg-bar { position: static; z-index: auto; flex-wrap: wrap; max-width: none; } /* not sticky: a stuck toolbar covers the top blanks of the diagram */
 .dg-bar .annot-hint { flex-basis: 100%; margin: 2px 0 0; min-height: 16px; }
 .ann-btn[data-dg="pen"] { color: #c62828; }
 .dg-scroll { overflow: auto; max-height: 72vh; border: 1px solid var(--line); border-radius: 4px; background: #fff; }

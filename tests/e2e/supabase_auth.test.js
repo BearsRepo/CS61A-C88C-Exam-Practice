@@ -26,7 +26,8 @@ const PUB = 'sb_publishable_TEST_ONLY_not_a_real_key';
 function installFake() {
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const put = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-  const log = (what) => put('fake-sb-log', [...get('fake-sb-log', []), what]);
+  // One key per call. Two tabs read-modify-write a shared array and drop each other's entries.
+  const log = (what) => localStorage.setItem(`fake-sb-log-${Date.now()}-${Math.random().toString(36).slice(2)}`, JSON.stringify(what));
   const opts = () => get('fake-sb-opts', {});
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   window.supabase = {
@@ -122,7 +123,7 @@ function installFake() {
   const ON = { supabase: { url: SB, publishableKey: PUB, hosts: ['localhost'], allowAutomation: true }, analytics: { enabled: false } };
   const status = (page) => page.evaluate(() => window.CS61A_AUTH.status());
   const settled = (page) => page.waitForFunction(() => !['idle', 'pending'].includes(window.CS61A_AUTH.status().status), { timeout: 8000, polling: 100 }).then(() => status(page)); // timed polling: a background tab gets no animation frames
-  const fakeLog = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('fake-sb-log') || '[]'));
+  const fakeLog = (page) => page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('fake-sb-log-')).sort().map((k) => JSON.parse(localStorage.getItem(k))));
   const calls = async (page, name) => (await fakeLog(page)).filter((c) => c.call === name).length;
   const reset = (page, opts) => page.evaluate((o) => {
     Object.keys(localStorage).filter((k) => k.startsWith('fake-sb-') || k === 'cs61a-practice:v1').forEach((k) => localStorage.removeItem(k));
@@ -179,13 +180,13 @@ function installFake() {
   ok((await status(offTab)).status === 'disabled' && (await status(offTab)).reason === 'not configured' && await calls(offTab, 'createClient') === 0, 'no URL/key in config: sign-in off, the exam works as before');
   await click(offTab, '.p-footer [data-action="save-leave"]'); await wait(400);
   await offTab.close();
-  await page.evaluate(() => { ['fake-sb-log', 'fake-sb-session', 'fake-sb-users', 'fake-sb-profiles'].forEach((k) => localStorage.removeItem(k)); });
+  await page.evaluate(() => { Object.keys(localStorage).filter((k) => k === 'fake-sb-session' || k === 'fake-sb-users' || k === 'fake-sb-profiles' || k.startsWith('fake-sb-log')).forEach((k) => localStorage.removeItem(k)); });
   await page.goto(URL_); await page.waitForSelector('.landing-resume[data-action="resume-exam"]');
   ok((await status(page)).status === 'idle', 'Resume your exam: nothing before the click');
   await click(page, '.landing-resume[data-action="resume-exam"]'); S = await settled(page);
   ok(S.status === 'ready' && S.session === 'created' && await page.$('#pane-right .part'), 'Resume your exam: signs in and reopens the exam');
   const examBefore = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).exam.id, KEY);
-  await page.evaluate(() => { ['fake-sb-log', 'fake-sb-session', 'fake-sb-users', 'fake-sb-profiles'].forEach((k) => localStorage.removeItem(k)); });
+  await page.evaluate(() => { Object.keys(localStorage).filter((k) => k === 'fake-sb-session' || k === 'fake-sb-users' || k === 'fake-sb-profiles' || k.startsWith('fake-sb-log')).forEach((k) => localStorage.removeItem(k)); });
   await page.reload(); await page.waitForSelector('#pane-right .part');
   S = await settled(page);
   ok(!(await page.$('.landing')) && S.status === 'ready' && S.session === 'created' && await calls(page, 'signInAnonymously') === 1, 'exam reopening by itself after a refresh: signs in with no click');
