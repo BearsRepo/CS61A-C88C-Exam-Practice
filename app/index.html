@@ -85,6 +85,9 @@
   }
   @media (max-height: 480px) and (orientation: landscape) and (max-width: 759px) { main { padding-top: calc(20 * var(--u)); } }
   .credit { padding: 0 calc(16 * var(--u)) calc(12 * var(--u)); text-align: center; color: var(--grey); font: 400 calc(11 * var(--u))/1.4 var(--sans); }
+  /* Privacy notice right under the credits: a touch smaller, same grey, link in the site's navy */
+  .credit .privacy-note { margin-top: calc(2 * var(--u)); font-size: calc(10 * var(--u)); }
+  .credit .privacy-note a { color: var(--navy); text-underline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
 </style>
 </head>
@@ -145,7 +148,10 @@
         <span><h3>Track Progress</h3><p>See your practice and improvement</p></span>
       </a>
     </nav>
-    <footer class="credit">Created by Jacob Kao, Osbert Huang, Sofia Nguyen, and Thomas Bandy.</footer>
+    <footer class="credit">
+      <p>Created by Jacob Kao, Osbert Huang, Sofia Nguyen, and Thomas Bandy.</p>
+      <p class="privacy-note">Your privacy matters. View our <a href="privacy.html">Privacy Policy</a>.</p>
+    </footer>
   </div>
 </div>
 <script>
