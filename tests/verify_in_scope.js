@@ -9,8 +9,9 @@ const vm = require('vm');
 
 const DATA = path.join(__dirname, '..', 'app', 'data');
 const sandbox = { window: {} };
+require('./load_json_banks')(sandbox.window);
 vm.createContext(sandbox);
-for (const f of ['questions.js', 'final_questions.js', 'in_scope.js']) vm.runInContext(fs.readFileSync(path.join(DATA, f), 'utf8'), sandbox, { filename: f });
+vm.runInContext(fs.readFileSync(path.join(DATA, 'in_scope.js'), 'utf8'), sandbox, { filename: 'in_scope.js' });
 const { TOPICS, EXAMS, PROBLEMS, QUESTIONS } = sandbox.window.CS61A_BANK;
 const SCOPE = sandbox.window.CS61A_SCOPE;
 

@@ -1,0 +1,640 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "sp23",
+    "label": "Spring 2023 Midterm 2",
+    "kind": "mt2",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "sp23-1": {
+      "exam": "sp23",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 6,
+      "intro": "Assume the following code has been executed.",
+      "code": "def chain(s):\n    return [s[0], s[1:]]\n\nsilver = [2, chain([3, 4, 5])]\ngold = [silver[0], silver[1].pop()]\nsilver[0] = 1\nplatinum = chain(chain([6, 7, 8]))",
+      "outro": "Write the output **displayed by the interactive Python interpreter** when each expression below is evaluated.\n\n*Hint*: Try drawing an environment diagram!\n\n*Reminder*: `s.pop()` removes and returns the last item in list `s`."
+    },
+    "sp23-2a": {
+      "exam": "sp23",
+      "number": "2(a)",
+      "title": "Letter Grade — Letter",
+      "points": 4,
+      "intro": "Implement the `Letter` class. A `Letter` has two instance attributes: `contents` (a `str`) and `sent` (a `bool`). Each `Letter` can only be sent once. The `send` method prints whether the letter was sent, and if it was, returns the reply, which is a new `Letter` instance with the same `contents`, but in all caps. *Hint*: `'hi'.upper()` evaluates to `'HI'`.",
+      "code": "class Letter:\n    \"\"\"A letter receives an all-caps reply when sent successfully.\n\n    >>> hi = Letter('Hello, World!')\n    >>> hi.send()\n    Hello, World! has been sent.\n    HELLO, WORLD!\n    >>> hi.send()\n    Hello, World! was already sent.\n    >>> Letter('Hey').send().send()\n    Hey has been sent.\n    HEY has been sent.\n    HEY\n    \"\"\"\n    def __init__(self, contents):\n        self.contents = contents\n        ⟦a⟧\n    def send(self):\n        if self.sent:\n            print(self, 'was already sent.')\n        else:\n            print(self, 'has been sent.')\n            ⟦b⟧\n            return ⟦c⟧\n    def __repr__(self):\n        # Note: since no __str__ method is defined, the repr and str strings are the same.\n        return self.contents"
+    },
+    "sp23-2b": {
+      "exam": "sp23",
+      "number": "2(b)",
+      "title": "Letter Grade — Numbered",
+      "points": 6,
+      "intro": "Implement the `Numbered` class. A `Numbered` letter has a `number` attribute equal to how many numbered letters have previously been constructed. This number appears in its `repr` string. Assume `Letter` is implemented correctly.",
+      "code": "class Numbered(Letter):\n    \"\"\"A numbered letter has a different repr method that shows its number.\n\n    >>> hey = Numbered('Hello, World!')\n    >>> hey.send()\n    #0 has been sent.\n    HELLO, WORLD!\n    >>> Numbered('Hi!').send()\n    #1 has been sent.\n    HI!\n    >>> hey\n    #0\n    \"\"\"\n    number = 0\n\n    def __init__(self, contents):\n        super().__init__(contents)\n        ⟦d⟧\n        ⟦e⟧\n\n    def __repr__(self):\n        return '#' + ⟦f⟧"
+    },
+    "sp23-3a": {
+      "exam": "sp23",
+      "number": "3(a)",
+      "title": "Prefixes — prefix",
+      "points": 3,
+      "intro": "**Definition.** A *prefix sum* of a sequence of numbers is the sum of the first `n` elements for some positive length `n`.\n\nImplement `prefix`, which takes a list of numbers `s` and returns a list of the prefix sums of `s` in increasing order of the length of the prefix.",
+      "code": "def prefix(s):\n    \"\"\"Return a list of all prefix sums of list s.\n\n    >>> prefix([1, 2, 3, 0, 4, 5])\n    [1, 3, 6, 6, 10, 15]\n    >>> prefix([2, 2, 2, 0, -5, 5])\n    [2, 4, 6, 6, 1, 6]\n    \"\"\"\n    return [⟦a⟧ for k in ⟦b⟧]"
+    },
+    "sp23-3a-iii": {
+      "exam": "sp23",
+      "number": "3(a) iii",
+      "title": "Prefixes — order of growth",
+      "points": 1,
+      "intro": "**Definition.** A *prefix sum* of a sequence of numbers is the sum of the first `n` elements for some positive length `n`.",
+      "code": "def prefix(s):\n    \"\"\"Return a list of all prefix sums of list s.\"\"\"\n    t = 0\n    result = []\n    for x in s:\n        t = t + x\n        result.append(t)\n    return result"
+    },
+    "sp23-3b": {
+      "exam": "sp23",
+      "number": "3(b)",
+      "title": "Prefixes — tens",
+      "points": 5,
+      "intro": "**Definition.** A *prefix sum* of a sequence of numbers is the sum of the first `n` elements for some positive length `n`.\n\nImplement `tens`, which takes a **non-empty** linked list of numbers `s` represented as a `Link` instance. It prints all of the prefix sums of `s` that are multiples of 10 in increasing order of the length of the prefix.\n\nThe `Link` class appears on the midterm 2 study guide.",
+      "code": "def tens(s):\n    \"\"\"Print all prefix sums of Link s that are multiples of ten.\n\n    >>> tens(Link(3, Link(9, Link(8, Link(10, Link(0, Link(14, Link(6))))))))\n    20\n    30\n    30\n    50\n    \"\"\"\n\n    def f(suffix, total):\n\n        if total % 10 == 0:\n\n            print(total)\n\n        if ⟦d⟧:\n\n            ⟦e⟧\n\n    ⟦f⟧"
+    },
+    "sp23-4a": {
+      "exam": "sp23",
+      "number": "4(a)",
+      "title": "Tree Trimming — exclude",
+      "points": 7,
+      "intro": "Implement `exclude`, which takes a `Tree` instance `t` and a value `x`. It returns a `Tree` containing the root node of `t` as well as each non-root node of `t` with a label not equal to `x`. The parent of a node in the result is its nearest ancestor node that is not excluded. The input `t` must not be modified.\n\nThe `Tree` class appears on the midterm 2 study guide.",
+      "code": "def exclude(t, x):\n    \"\"\"Return a Tree with the non-root nodes of t whose labels are not equal to x.\n\n    >>> t = Tree(1, [Tree(2, [Tree(2), Tree(3)]), Tree(4, [Tree(1)])])\n    >>> exclude(t, 2)\n    Tree(1, [Tree(3), Tree(4, [Tree(1)])])\n    >>> t               # t is not changed\n    Tree(1, [Tree(2, [Tree(2), Tree(3)]), Tree(4, [Tree(1)])])\n    >>> exclude(t, 1)  # The root node cannot be excluded\n    Tree(1, [Tree(2, [Tree(2), Tree(3)]), Tree(4)])\n    \"\"\"\n\n    filtered_branches = map(lambda y: ⟦a⟧, t.branches)\n\n    bs = []\n\n    for b in filtered_branches:\n\n        if ⟦b⟧:\n\n            bs.⟦c⟧(⟦d⟧)\n\n        else:\n\n            bs.append(b)\n\n    return Tree(t.label, bs)"
+    },
+    "sp23-4b": {
+      "exam": "sp23",
+      "number": "4(b)",
+      "title": "Tree Trimming — remove",
+      "points": 3,
+      "intro": "Implement `remove`, which takes a `Tree` instance `t` and a value `x`. It removes all non-root nodes from `t` that have a label equal to `x`, then returns `t`. The parent of a node in `t` is its nearest ancestor that is not removed. Assume that `exclude` is implemented correctly.",
+      "code": "def remove(t, x):\n    \"\"\"Remove all non-root nodes labeled x from t and return t.\n\n    >>> t = Tree(1, [Tree(2, [Tree(2), Tree(3)]), Tree(4)])\n    >>> remove(t, 2)\n    Tree(1, [Tree(3), Tree(4)])\n    >>> remove(t, 3)  # t was changed, so both 2 and 3 are now removed.\n    Tree(1, [Tree(4)])\n    \"\"\"\n\n    ⟦e⟧\n\n    return t"
+    },
+    "sp23-5a": {
+      "exam": "sp23",
+      "number": "5(a)",
+      "title": "Parking — count_park",
+      "points": 4,
+      "intro": "**Definition.** When parking vehicles in a row, a *motorcycle* takes up 1 parking spot and a *car* takes up 2 adjacent parking spots. A string of length `n` can represent `n` adjacent parking spots using `%` for a motorcycle, `<>` for a car, and `.` for an empty spot. For example `'.%%.<><>'` represents an empty spot, then two spots containing motorcycles, then another empty spot, then four spots containing two cars.\n\nThanks to the Berkeley Math Circle for introducing this question.\n\nImplement `count_park`, which returns the number of ways that vehicles can be parked in `n` adjacent parking spots for positive integer `n`. Some or all spots can be empty.",
+      "code": "def count_park(n):\n    \"\"\"Count the ways to park cars and motorcycles in n adjacent spots.\n\n    >>> count_park(1)  # '.' or '%'\n    2\n    >>> count_park(2)  # '..', '.%', '%.', '%%', or '<>'\n    5\n    >>> count_park(4)  # some examples: '<><>', '.%%.', '%<>%', '%.<>'\n    29\n    \"\"\"\n\n    if n < 0:\n\n        return 0\n\n    if n == 0:\n\n        return ⟦a⟧\n\n    return ⟦b⟧"
+    },
+    "sp23-5b": {
+      "exam": "sp23",
+      "number": "5(b)",
+      "title": "Parking — park",
+      "points": 6,
+      "intro": "**Definition.** When parking vehicles in a row, a *motorcycle* takes up 1 parking spot and a *car* takes up 2 adjacent parking spots. A string of length `n` can represent `n` adjacent parking spots using `%` for a motorcycle, `<>` for a car, and `.` for an empty spot.\n\nImplement `park`, a generator function that takes a non-negative integer `n`. It yields (in any order) all possible strings representing `n` adjacent parking spots.",
+      "code": "def park(n):\n    \"\"\"Yield the ways to park cars and motorcycles in n adjacent spots.\n\n    >>> sorted(park(1))\n    ['%', '.']\n    >>> sorted(park(2))\n    ['%%', '%.', '.%', '..', '<>']\n    >>> sorted(park(3))\n    ['%%%', '%%.', '%.%', '%..', '%<>', '.%%', '.%.', '..%', '...', '.<>', '<>%', '<>.']\n    >>> len(list(park(4)))\n    29\n    \"\"\"\n    if n == 0:\n        yield ''\n    elif n > 0:\n        for s in park(n-1):\n            ⟦c, d⟧\n        for s in ⟦e⟧:\n            ⟦f⟧"
+    },
+    "sp23-5aplus": {
+      "exam": "sp23",
+      "number": "5(c)",
+      "title": "Parking — A+ question",
+      "points": 0,
+      "intro": "**This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+. Finish the rest of the exam first!**\n\nImplement `pack`, a generator function that takes a non-negative integer `n`. It yields (in any order) all possible strings representing `n` adjacent parking spots in which an equal number of cars and motorcycles are parked, no motorcycle is adjacent to a car, and no empty spot is adjacent to another empty spot.",
+      "code": "def pack(n):\n    \"\"\"Yield the ways to park an equal number of cars and motorcycles\n    in n adjacent spots with no motorcycle adjacent to a car and no\n    empty spot adjacent to another empty spot.\n\n    >>> sorted(pack(4))\n    ['%.<>', '<>.%']\n    >>> sorted(pack(7))\n    ['%%.<><>', '<><>.%%']\n    >>> sorted(pack(8))\n    ['%%.<>.<>', '%%.<><>.', '%.%.<><>', '%.<><>.%', '.%%.<><>',\n     '.<><>.%%', '<>.%%.<>', '<>.<>.%%', '<><>.%%.', '<><>.%.%']\n    \"\"\"\n    def f(n, k):\n        if n == 0 and k == 0:\n            yield ''\n        elif n > 0:\n            yield from g(n-1, k-1, '<', '%' )\n            yield from g(n-1, k,   '.', '.' )\n            yield from g(n-2, k+1, '%', '<>')\n\n    def g(n, k, no, yes):\n\n        yield from ⟦A+⟧\n\n    yield from f(n, 0)"
+    }
+  },
+  "questions": [
+    {
+      "id": "sp23-1a",
+      "problem": "sp23-1",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "`silver`"
+    },
+    {
+      "id": "sp23-1b",
+      "problem": "sp23-1",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "`gold`"
+    },
+    {
+      "id": "sp23-1c",
+      "problem": "sp23-1",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "`platinum`"
+    },
+    {
+      "id": "sp23-2a",
+      "problem": "sp23-2a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "sp23-2b",
+      "problem": "sp23-2a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "sp23-2c",
+      "problem": "sp23-2a",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "sp23-2d",
+      "problem": "sp23-2b",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "Numbered.number = 0",
+        "Numbered.number = number",
+        "Numbered.number = self.number",
+        "self.number = 0",
+        "self.number = number",
+        "self.number = Numbered.number"
+      ]
+    },
+    {
+      "id": "sp23-2e",
+      "problem": "sp23-2b",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "sp23-2f",
+      "problem": "sp23-2b",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "short_answer",
+      "prompt": "Fill in blank (f)."
+    },
+    {
+      "id": "sp23-3a",
+      "problem": "sp23-3a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "sp23-3b",
+      "problem": "sp23-3a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "s",
+        "[s]",
+        "s[1:]",
+        "range(s)",
+        "range(len(s))"
+      ]
+    },
+    {
+      "id": "sp23-3a-iii",
+      "problem": "sp23-3a-iii",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "efficiency"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What is the order of growth of the time to run this alternate implentation in terms of the length of `s`?\n\nAssume that the `append` method of a list takes just 1 step (constant time).",
+      "choices": [
+        "Constant",
+        "Logarithmic",
+        "Linear",
+        "Quadratic",
+        "Exponential"
+      ]
+    },
+    {
+      "id": "sp23-3d",
+      "problem": "sp23-3b",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "links"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "s is not Link.empty",
+        "s.rest is not Link.empty",
+        "s.rest.rest is not Link.empty",
+        "suffix is not Link.empty",
+        "suffix.rest is not Link.empty",
+        "suffix.rest.rest is not Link.empty"
+      ]
+    },
+    {
+      "id": "sp23-3e",
+      "problem": "sp23-3b",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "links",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "sp23-3f",
+      "problem": "sp23-3b",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "links",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "short_answer",
+      "prompt": "Fill in blank (f)."
+    },
+    {
+      "id": "sp23-4a",
+      "problem": "sp23-4a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "trees",
+        "recursion",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "sp23-4b",
+      "problem": "sp23-4a",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "sp23-4c",
+      "problem": "sp23-4a",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "trees",
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "remove",
+        "pop",
+        "append",
+        "extend"
+      ]
+    },
+    {
+      "id": "sp23-4d",
+      "problem": "sp23-4a",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "trees",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "b",
+        "b.branches",
+        "exclude(b, x)",
+        "Tree(b.label, [exclude(y, x) for y in b.branches])"
+      ]
+    },
+    {
+      "id": "sp23-4e",
+      "problem": "sp23-4b",
+      "label": "i.",
+      "points": 3,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "hard",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "sp23-5a",
+      "problem": "sp23-5a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "sp23-5b",
+      "problem": "sp23-5a",
+      "label": "ii.",
+      "points": 3,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "sp23-5cd",
+      "problem": "sp23-5b",
+      "label": "i.",
+      "points": 3,
+      "topics": [
+        "generators",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "c, d",
+      "type": "short_answer",
+      "prompt": "Fill in blanks (c) and (d) with two lines of code. You may **not** use `yield from`."
+    },
+    {
+      "id": "sp23-5e",
+      "problem": "sp23-5b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "generators",
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "sp23-5f",
+      "problem": "sp23-5b",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "generators"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "short_answer",
+      "prompt": "Fill in blank (f)."
+    },
+    {
+      "id": "sp23-5aplus",
+      "problem": "sp23-5aplus",
+      "label": "i.",
+      "points": 0,
+      "topics": [
+        "generators",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "A+",
+      "type": "code",
+      "prompt": "Fill in the blank."
+    }
+  ],
+  "answer_key": {
+    "sp23-1a": {
+      "accepted": [
+        "[1, [3]]"
+      ],
+      "explanation": "`silver[1]` is `chain([3, 4, 5])`, which is `[3, [4, 5]]`. `pop` removes `[4, 5]`, and then `silver[0]` becomes 1."
+    },
+    "sp23-1b": {
+      "accepted": [
+        "[2, [4, 5]]"
+      ],
+      "explanation": "`gold` was built before `silver[0]` changed, from 2 and the popped list `[4, 5]`."
+    },
+    "sp23-1c": {
+      "accepted": [
+        "[6, [[7, 8]]]"
+      ],
+      "explanation": "`chain([6, 7, 8])` is `[6, [7, 8]]`. Chaining that gives its first element, 6, and a slice holding the rest: `[[7, 8]]`."
+    },
+    "sp23-2a": {
+      "accepted": [
+        "self.sent = False"
+      ]
+    },
+    "sp23-2b": {
+      "accepted": [
+        "self.sent = True"
+      ]
+    },
+    "sp23-2c": {
+      "accepted": [
+        "Letter(self.contents.upper())"
+      ],
+      "explanation": "The reply is a new plain `Letter` with the contents in capitals."
+    },
+    "sp23-2d": {
+      "correct": 5,
+      "explanation": "The new letter’s number is how many numbered letters came before it, kept in the class attribute."
+    },
+    "sp23-2e": {
+      "accepted": [
+        "Numbered.number += 1",
+        "Numbered.number = Numbered.number + 1"
+      ],
+      "explanation": "Update the class attribute so the next numbered letter gets the next number. `self.number += 1` would only change this letter."
+    },
+    "sp23-2f": {
+      "accepted": [
+        "str(self.number)",
+        "repr(self.number)"
+      ],
+      "explanation": "`number` is an int, so convert it to a string before adding it to `'#'`."
+    },
+    "sp23-3a": {
+      "accepted": [
+        "sum(s[:k+1])",
+        "sum(s[0:k+1])"
+      ],
+      "explanation": "The prefix of length `k + 1` is `s[:k+1]`."
+    },
+    "sp23-3b": {
+      "correct": 4
+    },
+    "sp23-3a-iii": {
+      "correct": 2,
+      "explanation": "One pass over `s` with constant work per element."
+    },
+    "sp23-3d": {
+      "correct": 3,
+      "explanation": "Keep going while there are elements left in the part of the list not yet added."
+    },
+    "sp23-3e": {
+      "accepted": [
+        "f(suffix.rest, total + suffix.first)",
+        "f(suffix.rest, suffix.first + total)"
+      ]
+    },
+    "sp23-3f": {
+      "accepted": [
+        "f(s.rest, s.first)"
+      ],
+      "explanation": "Start with the first prefix sum, `s.first`, and the rest of the list still to add."
+    },
+    "sp23-4a": {
+      "accepted": [
+        "exclude(y, x)"
+      ]
+    },
+    "sp23-4b": {
+      "accepted": [
+        "b.label == x",
+        "x == b.label"
+      ]
+    },
+    "sp23-4c": {
+      "correct": 3
+    },
+    "sp23-4d": {
+      "correct": 1,
+      "explanation": "An excluded branch is dropped, and its (already filtered) branches take its place in `bs`."
+    },
+    "sp23-4e": {
+      "accepted": [
+        "t.branches = exclude(t, x).branches"
+      ],
+      "explanation": "`exclude` builds a new tree, so copy its branches into `t` to change `t` itself."
+    },
+    "sp23-5a": {
+      "accepted": [
+        "1"
+      ],
+      "explanation": "There is exactly one way to fill zero spots: leave them as they are."
+    },
+    "sp23-5b": {
+      "accepted": [
+        "2 * count_park(n-1) + count_park(n-2)",
+        "count_park(n-2) + 2 * count_park(n-1)",
+        "count_park(n-1) * 2 + count_park(n-2)",
+        "count_park(n-1) + count_park(n-1) + count_park(n-2)"
+      ],
+      "explanation": "The last spot is empty or a motorcycle (two ways, each leaving `n-1` spots) or the last two spots are a car (leaving `n-2`)."
+    },
+    "sp23-5cd": {
+      "accepted": [
+        "yield s + '.'\nyield s + '%'",
+        "yield s + '%'\nyield s + '.'"
+      ],
+      "explanation": "Every arrangement of `n-1` spots can be followed by an empty spot or a motorcycle. The order does not matter because the strings may be yielded in any order."
+    },
+    "sp23-5e": {
+      "accepted": [
+        "park(n-2)"
+      ]
+    },
+    "sp23-5f": {
+      "accepted": [
+        "yield s + '<>'"
+      ]
+    },
+    "sp23-5aplus": {
+      "accepted": [
+        "[yes + s for s in f(n, k) if not s or s[0] != no]",
+        "(yes + s for s in f(n, k) if not s or s[0] != no)"
+      ]
+    }
+  }
+}

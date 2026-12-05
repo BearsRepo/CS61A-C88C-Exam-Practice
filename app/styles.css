@@ -25,6 +25,24 @@ body { background: var(--page); color: var(--ink); font-family: var(--sans); fon
 button { font: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bank-loading { --skeleton: #e8ebf0; }
+.bank-skeleton-block { position: relative; display: block; overflow: hidden; border-radius: 6px; background: var(--skeleton); }
+.bank-skeleton-block::after { position: absolute; inset: 0; content: ""; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.72), transparent); animation: bank-skeleton-shimmer 1.5s ease-in-out infinite; }
+.bank-skeleton-field { display: flex; flex-direction: column; justify-content: center; gap: 7px; min-height: 54px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 10px; }
+.bank-skeleton-value { width: min(145px, 78%); height: 15px; }
+.bank-skeleton-static-value { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bank-skeleton-summary { display: grid; gap: 7px; width: min(320px, 55vw); }
+.bank-skeleton-summary .bank-skeleton-block { height: 13px; }
+.bank-skeleton-rings { display: flex; gap: 22px; flex: 0 0 auto; }
+.bank-skeleton-rings > span { display: grid; justify-items: center; gap: 4px; }
+.bank-skeleton-ring-box { display: grid; width: 96px; height: 96px; place-items: center; }
+.bank-skeleton-ring { position: relative; display: block; width: 86px; height: 86px; border: 9px solid var(--skeleton); border-radius: 50%; }
+.bank-skeleton-ring::after { position: absolute; inset: 9px; content: ""; border-radius: 50%; background: var(--paper); }
+.bank-skeleton-rings small { color: var(--muted); font-size: 12px; }
+@keyframes bank-skeleton-shimmer { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .bank-skeleton-block::after { animation: none; transform: none; background: rgba(255,255,255,.24); } }
+.bank-state { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 24px; background: var(--paper); text-align: center; }
+.bank-state .err { max-width: 48rem; }
 
 code, .mono { font-family: var(--mono); font-size: 0.93em; }
 p code, li code, .rich code { background: var(--code-bg); padding: 0 3px; border-radius: 3px; }
@@ -305,7 +323,7 @@ mark.hl { background: #fff176; color: inherit; border-radius: 2px; padding: 0; }
 .dg { margin-bottom: 18px; font-family: var(--sans); }
 .dg summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 2px 0 6px; }
 .dg-note { font-weight: 400; font-size: 12px; color: var(--muted); margin-left: 6px; }
-.dg-bar { flex-wrap: wrap; max-width: none; }
+.dg-bar { position: static; z-index: auto; flex-wrap: wrap; max-width: none; } /* not sticky: a stuck toolbar covers the top blanks of the diagram */
 .dg-bar .annot-hint { flex-basis: 100%; margin: 2px 0 0; min-height: 16px; }
 .ann-btn[data-dg="pen"] { color: #c62828; }
 .dg-scroll { overflow: auto; max-height: 72vh; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
@@ -633,6 +651,8 @@ kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line-st
 .mp-teaser-go { font-size: 14px; font-weight: 700; color: var(--accent); margin-top: 4px; }
 @media (max-width: 560px) {
   .mp-teaser { flex-direction: column; align-items: flex-start; }
+  .mp-teaser-rings { align-self: center; }
+  .bank-loading-progress .bank-skeleton-rings { align-self: center; }
   .mp-teaser-counts { width: 100%; }
   .mp-teaser-count { flex: 1; min-width: 0; }
 }

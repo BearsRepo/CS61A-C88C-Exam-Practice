@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "fa23m1",
+    "label": "Fall 2023 Midterm 1",
+    "kind": "mt1",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "fa23m1-1": {
+      "exam": "fa23m1",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 6,
+      "code": "cat = 3\ndef dog():\n    return cat\ndef hog():\n    cat = 4\n    print(cat, dog())\ncat = 5"
+    },
+    "fa23m1-2": {
+      "exam": "fa23m1",
+      "number": "2",
+      "title": "An Odd Implementation of Even",
+      "points": 8,
+      "intro": "Complete the environment diagram and answer the labeled blanks. The diagram and the partial implementation are shown as they appear in the exam.",
+      "illustration": {
+        "src": "assets/fa23-mt1-q2-p4.png",
+        "width": 918,
+        "height": 1188,
+        "alt": "From the Fall 2023 exam: an environment diagram for `even(f, n)`, its nested `check(h)` function, and a lambda. Global binds even. Frames f1, f2, and f3 show the parent, f/h/n/check/even bindings, and labeled blanks (a) through (f)."
+      }
+    },
+    "fa23m1-3a": {
+      "exam": "fa23m1",
+      "number": "3(a)",
+      "title": "In Your Prime — smallest_gap",
+      "points": 6,
+      "code": "def smallest_gap(k):\n    p, q = 2, 3\n    while ⟦a⟧:\n        p, q = ⟦b⟧\n        while ⟦c⟧:\n            q = q + 1\n    return p"
+    },
+    "fa23m1-3b": {
+      "exam": "fa23m1",
+      "number": "3(b)",
+      "title": "In Your Prime — plus_one",
+      "points": 5,
+      "code": "def plus_one(a, b):\n    assert a > 0 and b > 0 and a != b\n    if ⟦d⟧:\n        f = ⟦e⟧\n    else:\n        f = ⟦f⟧\n    return f(a, b) + 1"
+    },
+    "fa23m1-4a": {
+      "exam": "fa23m1",
+      "number": "4(a)",
+      "title": "Choose Wisely — only",
+      "points": 9,
+      "code": "def only(n, t):\n    keep = 0\n    while n:\n        n, d = n // 10, n % 10\n        if ⟦a⟧:\n            keep = 10 * keep + ⟦b⟧\n    ⟦c⟧:\n        ⟦d⟧\n    return n"
+    },
+    "fa23m1-4b": {
+      "exam": "fa23m1",
+      "number": "4(b)",
+      "title": "Choose Wisely — every",
+      "points": 6,
+      "code": "def every(t):\n    def digit(n):\n        assert n > 0\n        while n:\n            if ⟦e⟧:\n                ⟦f⟧\n            n = n // 10\n        return ⟦g⟧\n    return ⟦h⟧"
+    },
+    "fa23m1-4c": {
+      "exam": "fa23m1",
+      "number": "4(c)",
+      "title": "A+ — even_odd",
+      "points": 0,
+      "intro": "This A+ question is not worth regular points. A positive integer `n` has both even and odd digits. Return whether all odd digits are larger than the last (right-most) even digit.",
+      "code": "def even_odd(n):\n    return ⟦a⟧"
+    }
+  },
+  "questions": [
+    {
+      "id": "fa23m1-1a",
+      "problem": "fa23m1-1",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "`dog(cat)`",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "Function",
+        "Error"
+      ]
+    },
+    {
+      "id": "fa23m1-1b",
+      "problem": "fa23m1-1",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "`dog()`",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "Function",
+        "Error"
+      ]
+    },
+    {
+      "id": "fa23m1-1c",
+      "problem": "fa23m1-1",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "hof",
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What does `print((lambda dog: print(dog()))(lambda: 6))` display?"
+    },
+    {
+      "id": "fa23m1-1d",
+      "problem": "fa23m1-1",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "What does `hog()` display?"
+    },
+    {
+      "id": "fa23m1-2a",
+      "problem": "fa23m1-2",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "env",
+        "hof"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (a).",
+      "choices": [
+        "func lambda(m) <line 11> [parent=Global]",
+        "func lambda(m) <line 11> [parent=f1]",
+        "func lambda(m, n) <line 11> [parent=Global]",
+        "func lambda(m, n) <line 11> [parent=f1]"
+      ]
+    },
+    {
+      "id": "fa23m1-2b",
+      "problem": "fa23m1-2",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (b).",
+      "choices": [
+        "func check(f) [parent=Global]",
+        "func check(f) [parent=f1]",
+        "func check(h) [parent=Global]",
+        "func check(h) [parent=f1]"
+      ]
+    },
+    {
+      "id": "fa23m1-2c",
+      "problem": "fa23m1-2",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What value fills blank (c)?",
+      "choices": [
+        "None",
+        "A function named check",
+        "True",
+        "False",
+        "Blank: an error occurs before a value is returned."
+      ]
+    },
+    {
+      "id": "fa23m1-2d",
+      "problem": "fa23m1-2",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "env",
+        "hof"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What does blank (d) bind?",
+      "choices": [
+        "f is bound to a lambda function.",
+        "h is bound to a lambda function.",
+        "f is bound to a number.",
+        "h is bound to a number."
+      ]
+    },
+    {
+      "id": "fa23m1-2e",
+      "problem": "fa23m1-2",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What does blank (e) bind?",
+      "choices": [
+        "n is bound to a number.",
+        "m is bound to a number.",
+        "check is bound to True",
+        "check is bound to False",
+        "even is bound to True",
+        "even is bound to False",
+        "Blank: there is no name-value binding here."
+      ]
+    },
+    {
+      "id": "fa23m1-2f",
+      "problem": "fa23m1-2",
+      "label": "(f)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (f).",
+      "choices": [
+        "2",
+        "4",
+        "6",
+        "8",
+        "Blank: an error occurs before a value is returned."
+      ]
+    },
+    {
+      "id": "fa23m1-2g",
+      "problem": "fa23m1-2",
+      "label": "(g)",
+      "points": 2,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "hard",
+      "type": "multi_select",
+      "prompt": "What problems are in the `even` implementation?",
+      "choices": [
+        "It does not call f on n for its original arguments f and n.",
+        "It does not correctly test whether f(n) is an even number.",
+        "It always stops without returning due to an error.",
+        "It always returns False regardless of the value of f(n).",
+        "None of the above, but there is some other error.",
+        "None of the above because there is no error."
+      ]
+    },
+    {
+      "id": "fa23m1-3a-a",
+      "problem": "fa23m1-3a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (a).",
+      "choices": [
+        "q - p == k",
+        "q - p != k",
+        "q - p >= k",
+        "q - p <= k",
+        "q - p > k",
+        "q - p < k"
+      ]
+    },
+    {
+      "id": "fa23m1-3a-b",
+      "problem": "fa23m1-3a",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill blank (b)."
+    },
+    {
+      "id": "fa23m1-3a-c",
+      "problem": "fa23m1-3a",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill blank (c). You may not use `and` or `or`."
+    },
+    {
+      "id": "fa23m1-3b-a",
+      "problem": "fa23m1-3b",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill blank (d)."
+    },
+    {
+      "id": "fa23m1-3b-b",
+      "problem": "fa23m1-3b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "hof",
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (e).",
+      "choices": [
+        "max",
+        "min",
+        "max()",
+        "min()",
+        "max(a, b)",
+        "min(a, b)"
+      ]
+    },
+    {
+      "id": "fa23m1-3b-c",
+      "problem": "fa23m1-3b",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "short_answer",
+      "prompt": "Fill blank (f)."
+    },
+    {
+      "id": "fa23m1-4a-a",
+      "problem": "fa23m1-4a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill blank (a)."
+    },
+    {
+      "id": "fa23m1-4a-b",
+      "problem": "fa23m1-4a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (b).",
+      "choices": [
+        "d",
+        "d // 10",
+        "n",
+        "n % 10",
+        "keep",
+        "keep % 10",
+        "keep // 10"
+      ]
+    },
+    {
+      "id": "fa23m1-4a-c",
+      "problem": "fa23m1-4a",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (c).",
+      "choices": [
+        "if True",
+        "if n",
+        "if keep",
+        "if n > keep",
+        "if keep > n",
+        "while True",
+        "while n",
+        "while keep",
+        "while n > keep",
+        "while keep > n"
+      ]
+    },
+    {
+      "id": "fa23m1-4a-d",
+      "problem": "fa23m1-4a",
+      "label": "iv.",
+      "points": 4,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "hard",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill blank (d) with an assignment statement; assigning to multiple names is allowed."
+    },
+    {
+      "id": "fa23m1-4b-a",
+      "problem": "fa23m1-4b",
+      "label": "i.",
+      "points": 3,
+      "topics": [
+        "fundamentals",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill blank (e)."
+    },
+    {
+      "id": "fa23m1-4b-b",
+      "problem": "fa23m1-4b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "short_answer",
+      "prompt": "Fill blank (f)."
+    },
+    {
+      "id": "fa23m1-4b-c",
+      "problem": "fa23m1-4b",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "fundamentals",
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "g",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (g).",
+      "choices": [
+        "every",
+        "digit",
+        "True",
+        "False",
+        "n > 0"
+      ]
+    },
+    {
+      "id": "fa23m1-4b-d",
+      "problem": "fa23m1-4b",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "h",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (h).",
+      "choices": [
+        "digit",
+        "digit()",
+        "digit(n)",
+        "lambda n: digit"
+      ]
+    },
+    {
+      "id": "fa23m1-4c-a",
+      "problem": "fa23m1-4c",
+      "label": "i.",
+      "points": 0,
+      "topics": [
+        "fundamentals",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill the blank with one return expression."
+    }
+  ],
+  "answer_key": {
+    "fa23m1-1a": {
+      "correct": 4
+    },
+    "fa23m1-1b": {
+      "correct": 2
+    },
+    "fa23m1-1c": {
+      "accepted": [
+        "6\nNone",
+        "6\\nNone"
+      ]
+    },
+    "fa23m1-1d": {
+      "accepted": [
+        "4 5"
+      ]
+    },
+    "fa23m1-2a": {
+      "correct": 0
+    },
+    "fa23m1-2b": {
+      "correct": 3
+    },
+    "fa23m1-2c": {
+      "correct": 3
+    },
+    "fa23m1-2d": {
+      "correct": 1
+    },
+    "fa23m1-2e": {
+      "correct": 4
+    },
+    "fa23m1-2f": {
+      "correct": 2
+    },
+    "fa23m1-2g": {
+      "correct": [
+        3
+      ]
+    },
+    "fa23m1-3a-a": {
+      "correct": 5
+    },
+    "fa23m1-3a-b": {
+      "accepted": [
+        "q, q + 1"
+      ]
+    },
+    "fa23m1-3a-c": {
+      "accepted": [
+        "not is_prime(q)"
+      ]
+    },
+    "fa23m1-3b-a": {
+      "accepted": [
+        "is_prime(max(a, b))"
+      ]
+    },
+    "fa23m1-3b-b": {
+      "correct": 1
+    },
+    "fa23m1-3b-c": {
+      "accepted": [
+        "lambda a, b: (a+b)/2",
+        "lambda a, b: (a + b) / 2"
+      ]
+    },
+    "fa23m1-4a-a": {
+      "accepted": [
+        "t(d)",
+        "t(d)"
+      ]
+    },
+    "fa23m1-4a-b": {
+      "correct": 0
+    },
+    "fa23m1-4a-c": {
+      "correct": 7
+    },
+    "fa23m1-4a-d": {
+      "accepted": [
+        "n, keep = n * 10 + keep % 10, keep // 10"
+      ]
+    },
+    "fa23m1-4b-a": {
+      "accepted": [
+        "not t(n % 10)"
+      ]
+    },
+    "fa23m1-4b-b": {
+      "accepted": [
+        "return False"
+      ]
+    },
+    "fa23m1-4b-c": {
+      "correct": 2
+    },
+    "fa23m1-4b-d": {
+      "correct": 0
+    },
+    "fa23m1-4c-a": {
+      "accepted": [
+        "every(lambda d: d % 2 == 0 or d > only(n, lambda d: d % 2 == 0) % 10)(n)",
+        "every(lambda d: d > only(n, lambda d: d % 2 == 0) % 10)(only(n, lambda d: d % 2 == 1))"
+      ]
+    }
+  }
+}

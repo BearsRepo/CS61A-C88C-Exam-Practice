@@ -13,7 +13,7 @@ const ok = (c, m) => { console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`); if (!c) fail
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 global.window = {};
-require(path.join(__dirname, '..', '..', 'app', 'data', 'questions.js'));
+require(path.join(__dirname, '..', 'load_json_banks.js'))();
 const B = window.CS61A_BANK;
 const idsOf = (pid) => B.QUESTIONS.filter((q) => q.problem === pid).map((q) => q.id);
 // The text an intro showed before store v5 (bold around code kept its **), as highlights counted it.

@@ -1,0 +1,581 @@
+{
+  "schema_version": 1,
+  "language": "gleam",
+  "source": {
+    "id": "gl-ep12",
+    "label": "Exam Prep Week 12: Gleam",
+    "short": "Exam Prep 12",
+    "url": "https://cs61a.org/",
+    "kind": "exam-prep"
+  },
+  "problems": {
+    "gl-ep12-2": {
+      "exam": "gl-ep12",
+      "number": "2",
+      "title": "No More Folders!!",
+      "points": 4,
+      "intro": "*Level: Regular*\n\nAn `Entry` value is either a `File` containing its name or a `Folder` containing a list of entries. Implement `list_files`, which takes in a list of `Entry` records `entries` and returns a list of strings which are the file names of every file in `entries`.",
+      "code": "import gleam/list\n\npub type Entry {\n  File(name: String)\n  Folder(contents: List(Entry))\n}\n\npub fn list_files(entries: List(Entry)) -> List(String) {\n  case entries {\n    [] -> []\n    [Folder(contents), ..rest] ->\n      list.append(⟦a⟧, ⟦b⟧)\n    [File(name), ..rest] ->\n      [⟦c⟧, ..⟦d⟧]\n  }\n}\n\nlet entry_list0 = [\n  Folder([File(\"Hello.txt\")]),\n  File(\"World.txt\")\n]\n\nassert list_files(entry_list0) == [\"Hello.txt\", \"World.txt\"]\n\nlet entry_list1 = [\n  Folder([Folder([File(\"a.txt\")]), File(\"b.txt\"), File(\"c.txt\")]),\n  File(\"d.txt\"),\n  Folder([File(\"e.txt\"), Folder([File(\"f.txt\")])])\n]\n\nassert list_files(entry_list1) == [\"a.txt\", \"b.txt\", \"c.txt\", \"d.txt\", \"e.txt\", \"f.txt\"]\n\nlet entry_list2 = [\n  Folder([File(\"a.txt\"), Folder([File(\"b.txt\"), File(\"c.txt\")])]),\n  Folder([]),\n  File(\"d.txt\")\n]\n\nassert list_files(entry_list2) == [\"a.txt\", \"b.txt\", \"c.txt\", \"d.txt\"]"
+    },
+    "gl-ep12-3": {
+      "exam": "gl-ep12",
+      "number": "3",
+      "title": "Online Learning Site",
+      "points": 11,
+      "intro": "*Adapted from Spring 2021 Midterm 2, Question 5 · Level: Regular-Hard*\n\nAn online learning site is described by the `LearningSite` record, which keeps track of the following information:\n\n- `catalog`: a dictionary of the published content, keyed by title\n- `watched`: a list of `Content` records that students have opened, in the order they opened them. The first element is the first content viewed.\n- `missing`: a list of titles that students asked for but could not be found. The most recently searched title should be at the front of the list.\n\nBoth exercises and videos have a title and an author, so they share a `Details` record. Additionally, the `watched` and `missing` lists may contain duplicates if content is viewed or searched more than once.\n\nImplement the following functions for the online learning site:\n\n- `publish(s, content)`: adds `content` to the `LearningSite` catalog\n- `view(s, title)`: a student views the content with `title`. If the catalog has this content, add the content object to the end of the `watched` list. If not, add the title to the front of the `missing` list.\n- `watch_list(s)`: return the description of each watched content, in the order watched.\n- `count_videos(s)`: return how many of the watched contents are videos. A video that was watched twice counts twice.",
+      "code": "import gleam/dict.{type Dict}\nimport gleam/int\nimport gleam/list\n\npub type Details {\n  Details(title: String, author: String)\n}\n\npub type Content {\n  Exercise(details: Details, num_questions: Int)\n  Video(details: Details, num_seconds: Int)\n}\n\npub type LearningSite {\n  LearningSite(\n    catalog: Dict(String, Content),\n    watched: List(Content),\n    missing: List(String),\n  )\n}\n\npub fn description(content: Content) -> String {\n  case content {\n    Exercise(details, _) -> details.title <> \" by \" <> details.author\n    Video(details, seconds) ->\n      details.title <> \" by \" <> details.author\n      <> \" (\" <> int.to_string(seconds) <> \" seconds)\"\n  }\n}\n\npub fn publish(s: LearningSite, content: Content) -> LearningSite {\n  LearningSite(..s, catalog: ⟦a⟧)\n}\n\npub fn view(s: LearningSite, title: String) -> LearningSite {\n  case ⟦b⟧ {\n    Ok(content) -> ⟦c⟧\n    Error(Nil) -> ⟦d⟧\n  }\n}\n\npub fn watch_list(s: LearningSite) -> List(String) {\n  ⟦e⟧\n}\n\npub fn count_videos(s: LearningSite) -> Int {\n  list.length(\n    list.⟦f⟧(⟦g⟧, ⟦h⟧ {\n      case ⟦i⟧ {\n        ⟦j⟧\n        ⟦k⟧\n      }\n    }),\n  )\n}\n\nlet cs61a = LearningSite(dict.new(), [], [])\nlet recursion = Exercise(Details(\"Recursion\", \"Chris D\"), 5)\nlet efficiency = Video(Details(\"Efficiency\", \"Kay O\"), 881)\n\nlet cs61a = publish(cs61a, recursion)\nlet cs61a = publish(cs61a, efficiency)\nassert dict.get(cs61a.catalog, \"Recursion\") == Ok(recursion)\n\nlet cs61a = view(cs61a, \"Efficiency\")\nlet cs61a = view(cs61a, \"LinkedLists\")\nlet cs61a = view(cs61a, \"Efficiency\")\nlet cs61a = view(cs61a, \"Recursion\")\nlet cs61a = view(cs61a, \"Mutability\")\nlet cs61a = view(cs61a, \"Efficiency\")\nassert cs61a.watched == [efficiency, efficiency, recursion, efficiency]\nassert cs61a.missing == [\"Mutability\", \"LinkedLists\"]\n\nassert watch_list(cs61a)\n  == [\n    \"Efficiency by Kay O (881 seconds)\",\n    \"Efficiency by Kay O (881 seconds)\",\n    \"Recursion by Chris D\",\n    \"Efficiency by Kay O (881 seconds)\",\n  ]\n\nassert count_videos(cs61a) == 3"
+    },
+    "gl-ep12-4": {
+      "exam": "gl-ep12",
+      "number": "4",
+      "title": "Making Pen Friends!",
+      "points": 6,
+      "intro": "*Adapted from Spring 2026 Midterm 2, Question 5 · Level: Challenge*\n\nA `Pen` has a name and a dict that maps each animal's name to its `Animal` record. An `Animal` has a unique name and a list of the names of its friends. Two animals may only become friends if they are in the same pen. When they do, each one's name is added to the front of the other's list of friends.\n\nImplement `add_animal`, which returns a new pen that also holds an animal named `name` with no friends. Then implement `befriend`, which returns `Ok` of a new pen in which the animals named `a` and `b` are friends, or an `Error` if either animal is not in `pen`.",
+      "code": "import gleam/dict.{type Dict}\n\npub type Animal {\n  Animal(name: String, friends: List(String))\n}\n\npub type Pen {\n  Pen(name: String, animals: Dict(String, Animal))\n}\n\npub fn add_animal(pen: Pen, name: String) -> Pen {\n  Pen(..pen, animals: ⟦a⟧)\n}\n\npub fn befriend(pen: Pen, a: String, b: String) -> Result(Pen, String) {\n  case ⟦b⟧, ⟦c⟧ {\n    Ok(x), Ok(y) -> {\n      let new_x = Animal(..x, friends: ⟦d⟧)\n      let new_y = Animal(..y, friends: [a, ..y.friends])\n      Ok(Pen(..pen, animals: ⟦e⟧))\n    }\n    _, _ -> Error(\"Cannot befriend an animal that doesn't share a pen!\")\n  }\n}\n\nlet my_pen = add_animal(add_animal(Pen(\"coop\", dict.new()), \"Alice\"), \"Clarice\")\nlet other_pen = add_animal(Pen(\"barn\", dict.new()), \"Bob\")\n\nassert dict.get(other_pen.animals, \"Bob\") == Ok(Animal(\"Bob\", []))\n\nassert befriend(my_pen, \"Clarice\", \"Bob\")\n  == Error(\"Cannot befriend an animal that doesn't share a pen!\")\n\nassert befriend(my_pen, \"Clarice\", \"Alice\")\n  == Ok(Pen(\"coop\", dict.from_list([\n    #(\"Alice\", Animal(\"Alice\", [\"Clarice\"])),\n    #(\"Clarice\", Animal(\"Clarice\", [\"Alice\"])),\n  ])))"
+    },
+    "gl-ep12-5": {
+      "exam": "gl-ep12",
+      "number": "5",
+      "title": "What Would Gleam Do?",
+      "points": 1,
+      "intro": "*Level: Challenge*\n\nAssume the following code has been evaluated:",
+      "code": "pub fn shrink(k: Int, t: List(Int)) -> fn(List(Int)) -> List(Int) {\n  fn(s) {\n    case s {\n      [] -> t\n      [first, ..rest] if first == k -> {\n        let next = shrink(k + 1, t)\n        next(rest)\n      }\n      [first, ..rest] -> {\n        let next = shrink(k, [first, ..t])\n        next(rest)\n      }\n    }\n  }\n}"
+    }
+  },
+  "questions": [
+    {
+      "id": "gl-ep12-2a",
+      "problem": "gl-ep12-2",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "gl-types",
+        "gl-recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a). *(On the worksheet, blanks (a) and (b) are asked together.)*"
+    },
+    {
+      "id": "gl-ep12-2b",
+      "problem": "gl-ep12-2",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "gl-recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "gl-ep12-2c",
+      "problem": "gl-ep12-2",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "gl-types",
+        "gl-lists"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c). *(On the worksheet, blanks (c) and (d) are asked together.)*"
+    },
+    {
+      "id": "gl-ep12-2d",
+      "problem": "gl-ep12-2",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "gl-recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "gl-ep12-3a",
+      "problem": "gl-ep12-3",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "gl-dicts",
+        "gl-types"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "gl-ep12-3b",
+      "problem": "gl-ep12-3",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "gl-dicts",
+        "gl-result"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "gl-ep12-3c",
+      "problem": "gl-ep12-3",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "gl-types",
+        "gl-immutable"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "gl-ep12-3d",
+      "problem": "gl-ep12-3",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "gl-types",
+        "gl-immutable"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "gl-ep12-3e",
+      "problem": "gl-ep12-3",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "gl-hof"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "gl-ep12-3f",
+      "problem": "gl-ep12-3",
+      "label": "(f)",
+      "points": 1,
+      "topics": [
+        "gl-hof"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "short_answer",
+      "prompt": "Fill in blank (f). *(On the worksheet, blanks (f), (g) and (h) are asked together.)*"
+    },
+    {
+      "id": "gl-ep12-3g",
+      "problem": "gl-ep12-3",
+      "label": "(g)",
+      "points": 1,
+      "topics": [
+        "gl-hof"
+      ],
+      "difficulty": "easy",
+      "blank": "g",
+      "type": "short_answer",
+      "prompt": "Fill in blank (g)."
+    },
+    {
+      "id": "gl-ep12-3h",
+      "problem": "gl-ep12-3",
+      "label": "(h)",
+      "points": 1,
+      "topics": [
+        "gl-hof"
+      ],
+      "difficulty": "medium",
+      "blank": "h",
+      "type": "short_answer",
+      "prompt": "Fill in blank (h)."
+    },
+    {
+      "id": "gl-ep12-3i",
+      "problem": "gl-ep12-3",
+      "label": "(i)",
+      "points": 1,
+      "topics": [
+        "gl-types"
+      ],
+      "difficulty": "easy",
+      "blank": "i",
+      "type": "short_answer",
+      "prompt": "Fill in blank (i)."
+    },
+    {
+      "id": "gl-ep12-3j",
+      "problem": "gl-ep12-3",
+      "label": "(j)",
+      "points": 1,
+      "topics": [
+        "gl-types"
+      ],
+      "difficulty": "medium",
+      "blank": "j",
+      "type": "short_answer",
+      "prompt": "Fill in blank (j). *(On the worksheet, blanks (j) and (k) are asked together.)*"
+    },
+    {
+      "id": "gl-ep12-3k",
+      "problem": "gl-ep12-3",
+      "label": "(k)",
+      "points": 1,
+      "topics": [
+        "gl-types"
+      ],
+      "difficulty": "easy",
+      "blank": "k",
+      "type": "short_answer",
+      "prompt": "Fill in blank (k)."
+    },
+    {
+      "id": "gl-ep12-4a",
+      "problem": "gl-ep12-4",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "gl-dicts",
+        "gl-types"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "gl-ep12-4b",
+      "problem": "gl-ep12-4",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "gl-dicts",
+        "gl-result"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b). *(On the worksheet, blanks (b) and (c) are asked together.)*"
+    },
+    {
+      "id": "gl-ep12-4c",
+      "problem": "gl-ep12-4",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "gl-dicts",
+        "gl-result"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "gl-ep12-4d",
+      "problem": "gl-ep12-4",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "gl-lists",
+        "gl-types"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "gl-ep12-4e",
+      "problem": "gl-ep12-4",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "gl-dicts",
+        "gl-immutable"
+      ],
+      "difficulty": "hard",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "gl-ep12-4f",
+      "problem": "gl-ep12-4",
+      "label": "Q4.5",
+      "points": 1,
+      "topics": [
+        "gl-immutable",
+        "gl-dicts"
+      ],
+      "difficulty": "medium",
+      "blank": null,
+      "type": "short_answer",
+      "prompt": "After `befriend(my_pen, \"Clarice\", \"Alice\")` in the asserts above, what does `dict.get(my_pen.animals, \"Alice\")` evaluate to?"
+    },
+    {
+      "id": "gl-ep12-5a",
+      "problem": "gl-ep12-5",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "gl-hof",
+        "gl-recursion"
+      ],
+      "difficulty": "hard",
+      "blank": null,
+      "type": "short_answer",
+      "prompt": "What does the final expression evaluate to?\n\n```\nlet run = shrink(3, [])\nrun([3, 1, 4, 1, 5, 9, 2, 6])\n```"
+    }
+  ],
+  "answer_key": {
+    "gl-ep12-2a": {
+      "accepted": [
+        "list_files(contents)"
+      ],
+      "explanation": "A folder contributes the files inside it, found by the same function."
+    },
+    "gl-ep12-2b": {
+      "accepted": [
+        "list_files(rest)"
+      ],
+      "explanation": "Then the files in the rest of the entries."
+    },
+    "gl-ep12-2c": {
+      "accepted": [
+        "name"
+      ],
+      "explanation": "A file contributes its name..."
+    },
+    "gl-ep12-2d": {
+      "accepted": [
+        "list_files(rest)"
+      ],
+      "explanation": "...followed by the files in the rest of the entries."
+    },
+    "gl-ep12-3a": {
+      "accepted": [
+        "dict.insert(s.catalog, content.details.title, content)"
+      ],
+      "explanation": "`dict.insert` returns a new dict with the key added, keyed by title. Every `Content` variant has `details` in the same position, so `content.details` works without a `case`."
+    },
+    "gl-ep12-3b": {
+      "accepted": [
+        "dict.get(s.catalog, title)"
+      ],
+      "explanation": "`dict.get` returns `Ok(content)` when the title is in the catalog and `Error(Nil)` when it is not; the two arms handle each."
+    },
+    "gl-ep12-3c": {
+      "accepted": [
+        "LearningSite(..s, watched: list.append(s.watched, [content]))"
+      ],
+      "explanation": "A record update makes a new site with only `watched` changed. The content goes at the end of the list, so `list.append` with a one-item list."
+    },
+    "gl-ep12-3d": {
+      "accepted": [
+        "LearningSite(..s, missing: [title, ..s.missing])"
+      ],
+      "explanation": "The most recent title goes on the front of `missing`."
+    },
+    "gl-ep12-3e": {
+      "accepted": [
+        "list.map(s.watched, description)",
+        "list.map(s.watched, fn(content) { description(content) })",
+        "list.map(s.watched, fn(c) { description(c) })"
+      ],
+      "explanation": "`description` is a function value, so it can be passed to `list.map` directly."
+    },
+    "gl-ep12-3f": {
+      "accepted": [
+        "filter"
+      ],
+      "explanation": "Keep only the videos, then count them with `list.length`."
+    },
+    "gl-ep12-3g": {
+      "accepted": [
+        "s.watched"
+      ],
+      "explanation": "Filter the watched list (watching a video twice counts twice)."
+    },
+    "gl-ep12-3h": {
+      "accepted": [
+        "fn(content)"
+      ],
+      "explanation": "An anonymous function starts with `fn` and its parameter; its body is the `{ ... }` that follows on the template."
+    },
+    "gl-ep12-3i": {
+      "accepted": [
+        "content"
+      ],
+      "explanation": "Match on the content passed to the function."
+    },
+    "gl-ep12-3j": {
+      "accepted": [
+        "Video(_, _) -> True",
+        "Video(..) -> True"
+      ],
+      "explanation": "Keep videos. `_` ignores a field; `Video(..)` ignores all of them."
+    },
+    "gl-ep12-3k": {
+      "accepted": [
+        "Exercise(_, _) -> False",
+        "Exercise(..) -> False",
+        "_ -> False"
+      ],
+      "explanation": "Drop exercises. A `case` must cover every variant, so this arm is required."
+    },
+    "gl-ep12-4a": {
+      "accepted": [
+        "dict.insert(pen.animals, name, Animal(name, []))"
+      ],
+      "explanation": "A new animal has no friends, and is keyed by its name."
+    },
+    "gl-ep12-4b": {
+      "accepted": [
+        "dict.get(pen.animals, a)"
+      ],
+      "explanation": "Both animals must be in this pen: look each one up. Only `Ok(x), Ok(y)` continues."
+    },
+    "gl-ep12-4c": {
+      "accepted": [
+        "dict.get(pen.animals, b)"
+      ],
+      "explanation": "Look up the second animal."
+    },
+    "gl-ep12-4d": {
+      "accepted": [
+        "[b, ..x.friends]"
+      ],
+      "explanation": "`b` goes on the front of `a`'s friends, just as the next line puts `a` on the front of `b`'s."
+    },
+    "gl-ep12-4e": {
+      "accepted": [
+        "dict.insert(dict.insert(pen.animals, a, new_x), b, new_y)"
+      ],
+      "explanation": "Each `dict.insert` returns a new dict, so the second insert must use the result of the first. Inserting with an existing key replaces its value."
+    },
+    "gl-ep12-4f": {
+      "accepted": [
+        "Ok(Animal(\"Alice\", []))",
+        "Ok(Animal(name: \"Alice\", friends: []))"
+      ],
+      "explanation": "Gleam records are immutable, so `my_pen` is unchanged by the `befriend` call, which returned a new pen. Alice still has no friends in `my_pen`."
+    },
+    "gl-ep12-5a": {
+      "accepted": [
+        "[2, 9, 1, 1]"
+      ],
+      "explanation": "`shrink(k, t)` returns a function that looks for `k`, then `k + 1`, and so on. A match moves on to the next number; any other item is put on the front of `t`. In `[3, 1, 4, 1, 5, 9, 2, 6]`, 3, 4, 5 and 6 match in order, and 1, 1, 9, 2 are added to the front of `t`, giving `[2, 9, 1, 1]`."
+    }
+  },
+  "tests": {
+    "gl-ep12-2": {
+      "cases": [
+        {
+          "name": "assert list_files([Folder([File(\"Hello.txt\")]), File(\"World.txt\")]) ==",
+          "origin": "given",
+          "input": "assert list_files([Folder([File(\"Hello.txt\")]), File(\"World.txt\")])\n  == [\"Hello.txt\", \"World.txt\"]"
+        },
+        {
+          "name": "assert list_files([ Folder([Folder([File(\"a.txt\")]), File(\"b.txt\"), Fi",
+          "origin": "given",
+          "input": "assert list_files([\n  Folder([Folder([File(\"a.txt\")]), File(\"b.txt\"), File(\"c.txt\")]),\n  File(\"d.txt\"),\n  Folder([File(\"e.txt\"), Folder([File(\"f.txt\")])]),\n]) == [\"a.txt\", \"b.txt\", \"c.txt\", \"d.txt\", \"e.txt\", \"f.txt\"]"
+        },
+        {
+          "name": "assert list_files([ Folder([File(\"a.txt\"), Folder([File(\"b.txt\"), File",
+          "origin": "given",
+          "input": "assert list_files([\n  Folder([File(\"a.txt\"), Folder([File(\"b.txt\"), File(\"c.txt\")])]),\n  Folder([]),\n  File(\"d.txt\"),\n]) == [\"a.txt\", \"b.txt\", \"c.txt\", \"d.txt\"]"
+        },
+        {
+          "name": "assert list_files([]) == []",
+          "origin": "added",
+          "input": "assert list_files([]) == []"
+        },
+        {
+          "name": "assert list_files([Folder([]), Folder([Folder([])])]) == []",
+          "origin": "added",
+          "input": "assert list_files([Folder([]), Folder([Folder([])])]) == []"
+        }
+      ]
+    },
+    "gl-ep12-3": {
+      "cases": [
+        {
+          "name": "publish adds content to the catalog, keyed by title",
+          "origin": "given",
+          "input": "let site = publish(publish(LearningSite(dict.new(), [], []), Exercise(Details(\"Recursion\", \"Chris D\"), 5)), Video(Details(\"Efficiency\", \"Kay O\"), 881))\nassert dict.get(site.catalog, \"Recursion\") == Ok(Exercise(Details(\"Recursion\", \"Chris D\"), 5))"
+        },
+        {
+          "name": "view updates watched (at the end) and missing (at the front)",
+          "origin": "given",
+          "input": "let recursion = Exercise(Details(\"Recursion\", \"Chris D\"), 5)\nlet efficiency = Video(Details(\"Efficiency\", \"Kay O\"), 881)\nlet site = publish(publish(LearningSite(dict.new(), [], []), recursion), efficiency)\nlet site = view(view(view(view(view(view(site, \"Efficiency\"), \"LinkedLists\"), \"Efficiency\"), \"Recursion\"), \"Mutability\"), \"Efficiency\")\nassert site.watched == [efficiency, efficiency, recursion, efficiency]\nassert site.missing == [\"Mutability\", \"LinkedLists\"]"
+        },
+        {
+          "name": "watch_list describes each watched content in order",
+          "origin": "given",
+          "input": "let recursion = Exercise(Details(\"Recursion\", \"Chris D\"), 5)\nlet efficiency = Video(Details(\"Efficiency\", \"Kay O\"), 881)\nlet site = LearningSite(dict.new(), [efficiency, efficiency, recursion, efficiency], [])\nassert watch_list(site) == [\"Efficiency by Kay O (881 seconds)\", \"Efficiency by Kay O (881 seconds)\", \"Recursion by Chris D\", \"Efficiency by Kay O (881 seconds)\"]"
+        },
+        {
+          "name": "count_videos counts repeated videos",
+          "origin": "given",
+          "input": "let recursion = Exercise(Details(\"Recursion\", \"Chris D\"), 5)\nlet efficiency = Video(Details(\"Efficiency\", \"Kay O\"), 881)\nassert count_videos(LearningSite(dict.new(), [efficiency, efficiency, recursion, efficiency], [])) == 3"
+        },
+        {
+          "name": "view of a missing title leaves watched unchanged",
+          "origin": "added",
+          "input": "let site = view(LearningSite(dict.new(), [], []), \"Nothing\")\nassert site.watched == []\nassert site.missing == [\"Nothing\"]"
+        },
+        {
+          "name": "nothing watched",
+          "origin": "added",
+          "input": "assert count_videos(LearningSite(dict.new(), [], [])) == 0\nassert watch_list(LearningSite(dict.new(), [], [])) == []"
+        }
+      ]
+    },
+    "gl-ep12-4": {
+      "cases": [
+        {
+          "name": "add_animal adds an animal with no friends",
+          "origin": "given",
+          "input": "let other_pen = add_animal(Pen(\"barn\", dict.new()), \"Bob\")\nassert dict.get(other_pen.animals, \"Bob\") == Ok(Animal(\"Bob\", []))"
+        },
+        {
+          "name": "befriend fails when an animal is not in the pen",
+          "origin": "given",
+          "input": "let my_pen = add_animal(add_animal(Pen(\"coop\", dict.new()), \"Alice\"), \"Clarice\")\nassert befriend(my_pen, \"Clarice\", \"Bob\")\n  == Error(\"Cannot befriend an animal that doesn't share a pen!\")"
+        },
+        {
+          "name": "befriend adds each name to the other's friends",
+          "origin": "given",
+          "input": "let my_pen = add_animal(add_animal(Pen(\"coop\", dict.new()), \"Alice\"), \"Clarice\")\nassert befriend(my_pen, \"Clarice\", \"Alice\")\n  == Ok(Pen(\"coop\", dict.from_list([\n    #(\"Alice\", Animal(\"Alice\", [\"Clarice\"])),\n    #(\"Clarice\", Animal(\"Clarice\", [\"Alice\"])),\n  ])))"
+        },
+        {
+          "name": "newest friend goes on the front",
+          "origin": "added",
+          "input": "let pen = add_animal(add_animal(add_animal(Pen(\"p\", dict.new()), \"A\"), \"B\"), \"C\")\nlet assert Ok(pen) = befriend(pen, \"A\", \"B\")\nlet assert Ok(pen) = befriend(pen, \"A\", \"C\")\nassert dict.get(pen.animals, \"A\") == Ok(Animal(\"A\", [\"C\", \"B\"]))\nassert dict.get(pen.animals, \"B\") == Ok(Animal(\"B\", [\"A\"]))"
+        },
+        {
+          "name": "first animal missing",
+          "origin": "added",
+          "input": "let pen = add_animal(Pen(\"p\", dict.new()), \"A\")\nassert befriend(pen, \"Z\", \"A\") == Error(\"Cannot befriend an animal that doesn't share a pen!\")"
+        }
+      ]
+    }
+  },
+  "files": {}
+}

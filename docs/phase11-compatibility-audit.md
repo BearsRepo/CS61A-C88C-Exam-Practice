@@ -40,7 +40,7 @@ Phase 11C fixed the three findings approved for it: **B-1**, **B-2** and **N-4**
   - the inline renderer (B-1);
   - store version 5 and the one-time highlight move (B-1);
   - the answer comparison (N-4).
-- `app/data/questions.js`: Spring 2025 Q2 header points, with a comment (B-2).
+- Legacy JavaScript bank (since replaced by `app/data/exams/` JSON banks): Spring 2025 Q2 header points, with a comment (B-2).
 - `tests/e2e/phase11c_fixes.test.js`: new, 25 checks.
 - `tests/e2e/phase3_exam_mode.test.js` and `tests/e2e/session_isolation.test.js`: now expect store version 5.
 

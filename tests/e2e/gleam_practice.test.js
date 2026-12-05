@@ -3,7 +3,7 @@
 // question's tests), the Practice Summary without walkthrough videos, and Exam Mode never showing Gleam questions.
 // The Gleam compiler is vendored (app/vendor/gleam), so no internet connection is needed.
 const puppeteer = require('puppeteer-core');
-const { APP_URL, CHROME, skipTour } = require('./config');
+const { APP_URL, CHROME, skipTour, welcomeScreen } = require('./config');
 const KEY = 'cs61a-practice:v1';
 let fails = 0;
 const ok = (c, m) => { console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`); if (!c) fails++; };
@@ -242,7 +242,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await click('#mode-exam');
   ok(!(await has('.lang-row')), 'Exam Mode has no Language picker');
   const examIds = await page.$$eval('input[name="exam-id"]', (els) => els.map((e) => e.value));
-  ok(examIds.length === Object.values(P.EXAMS).filter((e) => e.kind === 'mt2').length && examIds.every((id) => P.EXAMS[id] && P.EXAMS[id].kind === 'mt2'), 'the full-exam list holds only the Python midterms (Midterm 2 is the default kind)');
+  ok(examIds.length === Object.values(P.EXAMS).filter((e) => e.kind === 'mt2').length && examIds.every((id) => P.EXAMS[id] && P.EXAMS[id].kind === 'mt2'), 'the default full-exam list holds only the Midterm 2 exams');
   await click('#exam-kind-custom');
   await page.waitForSelector('#pick-list');
   const chips = await page.$$eval('.exam-setup [data-action="xtopic"]', (els) => els.map((e) => ({ id: e.dataset.id, t: e.textContent })));
@@ -291,10 +291,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // ── Tutorial: the Run Code tip is worded for the question's language ──
   const runTip = async (pid) => {
     const tp = await browser.newPage();
+    await welcomeScreen(tp); // menu.html skips the welcome screen unless data-page is dropped, same as the other suites
     await tp.setViewport({ width: 1400, height: 900 });
     const bank = pid.startsWith('gl-') ? G : P;
     const ids = bank.QUESTIONS.filter((q) => q.problem === pid).map((q) => q.id);
-    const seen = Object.fromEntries(['modes', 'directions-practice', 'directions-exam', 'scope', 'annotate', 'notes', 'blanks', 'tutor', 'mark', 'dg-icons', 'dg-value', 'dg-list', 'dg-arrow', 'insights'].map((k) => [k, true]));
+    const seen = Object.fromEntries(['course', 'modes', 'directions-practice', 'directions-exam', 'scope', 'annotate', 'notes', 'blanks', 'tutor', 'mark', 'dg-icons', 'dg-value', 'dg-list', 'dg-arrow', 'insights'].map((k) => [k, true]));
     await tp.evaluateOnNewDocument((ids, seen) => {
       if (sessionStorage.getItem('seeded')) return;
       sessionStorage.setItem('seeded', '1');

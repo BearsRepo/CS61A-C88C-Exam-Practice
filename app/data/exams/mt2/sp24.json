@@ -1,0 +1,815 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "sp24",
+    "label": "Spring 2024 Midterm 2",
+    "kind": "mt2",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "sp24-1": {
+      "exam": "sp24",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 7,
+      "intro": "Assume the following code has been executed. The `Link` class appears on the midterm 2 study guide (page 2, left side).",
+      "code": "def shake(it):\n    if it is not Link.empty and it.rest is not Link.empty:\n        if it.first + 1 < it.rest.first:\n            it.rest = Link(it.rest.first-1, it.rest)\n            shake(it)\n        else:\n            shake(it.rest)\nit = Link(2, Link(5, Link(7)))\noff = Link(1, it.rest)\nshake(it)\n\ndef cruel(summer):\n    while summer is not Link.empty:\n        yield summer.first\n        summer = summer.rest\n        if summer is not Link.empty:\n            summer = summer.rest\nsummer = Link(1, Link(2, Link(3, Link(4))))",
+      "outro": "Write the output printed for each expression below or *Error* if an error occurs."
+    },
+    "sp24-2": {
+      "exam": "sp24",
+      "number": "2",
+      "title": "Spin Cycle",
+      "points": 6,
+      "intro": "Complete the environment diagram below and then answer the questions that follow. Do not add frames for calls to built-in functions (such as `print`).",
+      "figure": {
+        "src": "assets/sp24-mt2-q2.png",
+        "width": 663,
+        "height": 251,
+        "alt": "From the exam: the code with line numbers 1 to 13, and an environment diagram to complete. The Global frame binds cycle to func cycle(a) [parent=Global] and has a blank binding for c. Frame f1: cycle [parent=Global] has blank bindings for a and b, binds f to func f(rest) [parent=f1], and shows Return value None. Frame f2: f [parent=f1] has a blank binding for rest and a blank Return value.",
+        "slots": [
+          [
+            391,
+            45,
+            44
+          ],
+          [
+            391,
+            98,
+            44
+          ],
+          [
+            391,
+            142,
+            44
+          ],
+          [
+            391,
+            219,
+            44
+          ],
+          [
+            391,
+            242,
+            43
+          ]
+        ]
+      },
+      "code": "def cycle(a):\n    def f(rest):\n        rest.append(a.pop())\n        return [rest.append(a)]\n    b = []\n    a = f(b)\n    b = b + [5]\n    print(a)\n    print(b)\n\nc = [2, 3, 4]\ncycle(c)\nprint(c)",
+      "lineNumbers": true
+    },
+    "sp24-3": {
+      "exam": "sp24",
+      "number": "3",
+      "title": "Fearless",
+      "points": 8,
+      "intro": "If you sing lyrics into a mic, every connected speaker repeats them.\n\nA `Mic` instance has a dictionary `speakers` containing `Speaker` instances as values, each with its location (`str`) as its key. Its `sing` method takes a string `lyrics` and invokes the `repeat` method of each `Speaker` instance connected to it.\n\nA `Speaker` takes a `transform` function that takes and returns a string. To `connect` a `Speaker` instance to `m` (`Mic`) in a `location` (`str`), add that instance to the `speakers` dictionary of `m` in that `location`. To `repeat` a signal `s` (`str`), return the result of calling the speaker’s `transform` function on `s`.\n\nEvery `Mic` starts connected to a `Speaker` in the `Front` location that repeats the exact same signal it receives.\n\nImplement the `Mic` and `Speaker` classes to match the doctests. The `str.lower` and `str.upper` functions return lowercased and uppercased versions of a string, respectively.",
+      "code": "class Mic:\n    \"\"\"A microphone connected to speakers.\n\n    >>> m = Mic()  # Front is connected automatically\n    >>> m.sing('Is this thing on?')\n    Front - Is this thing on?\n    >>> Speaker(str.lower).connect(m, 'Left Side')\n    >>> Speaker(str.upper).connect(m, 'Right Side')\n    >>> m.sing(\"You belong with me.\")\n    Front - You belong with me.\n    Left Side - you belong with me.\n    Right Side - YOU BELONG WITH ME.\n    \"\"\"\n    def __init__(self):\n        self.speakers = ⟦a⟧\n\n    def sing(self, lyrics):\n        for k in self.speakers.keys():  # iterate over the keys of a dictionary\n            print(k, '-', ⟦b⟧.repeat(lyrics))\n\nclass Speaker:\n    def __init__(self, transform):\n        self.transform = transform\n\n    def connect(self, m, location):\n        ⟦c⟧\n\n    def repeat(self, s):\n        return ⟦d⟧"
+    },
+    "sp24-4a": {
+      "exam": "sp24",
+      "number": "4(a)",
+      "title": "Who’s counting? — is_strip",
+      "points": 4,
+      "intro": "**Definition.** A *strip* is a list of integers in which each integer is one more than the last. For example, `[3, 4, 5, 6]` is a strip. Empty and one-element lists are strips.\n\nImplement `is_strip`, which takes a list of integers `s` and returns whether it is a strip.",
+      "code": "def is_strip(s):\n    \"\"\"Return whether list s is a strip.\n\n    >>> is_strip([3, 4, 5, 6])\n    True\n    >>> is_strip([3, 3, 3])        # 3 after 3\n    False\n    >>> is_strip([3, 4, 5, 4, 6])  # 4 after 5\n    False\n    >>> is_strip([3, 4, 5, 5, 6])  # 5 after 5\n    False\n    >>> is_strip([3, 4, 5, 6, 8])  # 8 after 6\n    False\n    >>> is_strip([5])\n    True\n    >>> is_strip([])\n    True\n    \"\"\"\n    assert type(s) == list\n    return ⟦a⟧ or s == list(range(⟦b⟧, ⟦c⟧))"
+    },
+    "sp24-4b": {
+      "exam": "sp24",
+      "number": "4(b)",
+      "title": "Who’s counting? — drip",
+      "points": 7,
+      "intro": "**Definition.** A *strip* is a list of integers in which each integer is one more than the last. For example, `[3, 4, 5, 6]` is a strip. Empty and one-element lists are strips.\n\nImplement `drip`, which takes two non-empty lists of integers `s` and `t`. It returns `True` if there is a strip containing all and only the elements of `s` and `t` **starting with `s[0]`** in which the elements of `s` appear in order and the elements of `t` appear in order. It returns `False` otherwise.",
+      "code": "def drip(s, t):\n    \"\"\"Return whether there is a strip made out of interleaving s and t.\n\n    >>> drip([1, 3, 5], [2, 4, 6])     # 1 2 3 4 5 6\n    True\n    >>> drip([1, 4, 5], [2, 3, 6])     # 1 2 3 4 5 6\n    True\n    >>> drip([1, 2, 3], [4, 5, 6])     # 1 2 3 4 5 6\n    True\n    >>> drip([2, 4, 5], [1, 3, 6])     # No strip starting with 2 can contain 1\n    False\n    >>> drip([1, 2, 4, 5], [1, 3, 6])  # No strip can contain 1 and 1\n    False\n    >>> drip([1, 4, 5], [2, 3, 7])     # No strip can contain 5 and 7 but no 6\n    False\n    >>> drip([1, 5, 4], [2, 3, 6])     # No strip can contain 5 before 4\n    False\n    >>> drip([2], [3, 4, 5])           # 2 3 4 5\n    True\n    >>> drip([1], [2, 3, 5])           # No strip can contain 3 and 5 but no 4\n    False\n    \"\"\"\n    while s and t:\n        if s[0] + 1 == t[0]:\n            s, t = ⟦a⟧  # The next element of the strip is in t\n        elif ⟦b⟧:\n            s = s[1:]        # The next element of the strip is in s\n        else:\n            return ⟦c⟧\n    return ⟦d⟧"
+    },
+    "sp24-4c": {
+      "exam": "sp24",
+      "number": "4(c)",
+      "title": "Who’s counting? — longest",
+      "points": 6,
+      "intro": "**Definition.** A *strip* is a list of integers in which each integer is one more than the last. For example, `[3, 4, 5, 6]` is a strip. Empty and one-element lists are strips.\n\nImplement `longest`, which takes a list of integers `s`. It returns the longest strip whose elements appear in `s` in order. If two such strips exist, return the one that starts earlier in `s`. **Hint:** `s[-1]` is the last element in list `s`.",
+      "code": "def longest(s):\n    \"\"\"Return the longest strip whose elements appear in s in order.\n    >>> longest([4, 2, 3, 5, 6, 4, 6, 5])  # 2 3 4 5 is the longest strip in s\n    [2, 3, 4, 5]\n    >>> longest([4, 2, 3, 5, 6, 4])  # 4 5 6 is as long as 2 3 4 and is earlier\n    [4, 5, 6]\n    >>> longest([2, 4, 6])\n    [2]\n    \"\"\"\n    if len(s) == 0:\n        return []\n    return max([longest_with_s0(s), ⟦a⟧], key=⟦b⟧)\n\ndef longest_with_s0(s):\n    \"\"\"Return the longest strip in s that starts with s[0].\"\"\"\n    result = ⟦c⟧\n    for k in s[1:]:\n        if ⟦d⟧:\n            result.append(k)\n    return result"
+    },
+    "sp24-4d": {
+      "exam": "sp24",
+      "number": "4(d)",
+      "title": "Who’s counting? — has_strip",
+      "points": 5,
+      "intro": "**Definition.** A *strip* is a list of integers in which each integer is one more than the last. For example, `[3, 4, 5, 6]` is a strip. Empty and one-element lists are strips.\n\nImplement `has_strip`, which takes a `Tree` of integers `t`. It returns whether there is a strip containing the labels along some path from the root to a leaf of `t`. The `Tree` class is on the midterm 2 study guide (page 2 left side).",
+      "code": "def has_strip(t):\n    \"\"\"Return whether the elements of some root-to-leaf path form a strip.\n\n    >>> has_strip(Tree(1, [Tree(3, [Tree(4)]), Tree(2, [Tree(2), Tree(3)])]))  # 1, 2, 3\n    True\n    >>> has_strip(Tree(1, [Tree(3, [Tree(4)]), Tree(2, [Tree(2, [Tree(3)])])]))\n    False\n    >>> has_strip(Tree(1, [Tree(3, [Tree(4)]), Tree(2, [Tree(2)])]))\n    False\n    >>> has_strip(Tree(1, [Tree(2, [Tree(4)]), Tree(3, [Tree(3)])]))\n    False\n    \"\"\"\n    if t.is_leaf():\n        return ⟦a⟧\n    for b in t.branches:\n        if ⟦b⟧:\n            return True\n    return ⟦c⟧"
+    },
+    "sp24-4e": {
+      "exam": "sp24",
+      "number": "4(e)",
+      "title": "Who’s counting? — strips",
+      "points": 7,
+      "intro": "**Definition.** A *strip* is a list of integers in which each integer is one more than the last. For example, `[3, 4, 5, 6]` is a strip. Empty and one-element lists are strips.\n\nImplement `strips`, a generator function that takes a `Tree` of integers `t`. It yields all strips that contain the labels along a path from the root to a leaf of `t`.",
+      "code": "def strips(t):\n    \"\"\"Yield the paths from the root to a leaf of Tree t that form strips.\n\n    >>> list(strips(Tree(1, [Tree(3, [Tree(4)]), Tree(2, [Tree(2), Tree(3)])])))\n    [[1, 2, 3]]\n    >>> list(strips(Tree(1, [Tree(2), Tree(2, [Tree(2), Tree(3, [Tree(4)]), Tree(3)])])))\n    [[1, 2], [1, 2, 3, 4], [1, 2, 3]]\n    \"\"\"\n    if t.is_leaf():\n        yield ⟦a⟧\n\n    for b in t.branches:\n        if ⟦b⟧:\n\n            for s in ⟦c⟧:\n\n                yield ⟦d⟧"
+    },
+    "sp24-4aplus": {
+      "exam": "sp24",
+      "number": "4(e) v",
+      "title": "Who’s counting? — A+ question",
+      "points": 0,
+      "intro": "**This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+. Finish the rest of the exam first!**\n\nFill in the blank of `only_strips`, which takes a Tree of integers `t`. It removes all nodes that are **not** on a *strip path*. A *strip path* is a path from the root to a leaf whose labels form a strip. You may use functions implemented earlier in this question.",
+      "code": "def test_only_strips(t):\n    \"\"\"Call only_strips(t) and then return t. Assume has_strip(t) is True.\n\n    >>> test_only_strips(Tree(1, [Tree(2), Tree(2, [Tree(2), Tree(3, [Tree(4)]), Tree(3)])]))\n    Tree(1, [Tree(2), Tree(2, [Tree(3, [Tree(4)]), Tree(3)])])\n    >>> test_only_strips(Tree(5, [Tree(6), Tree(6, [Tree(7, [Tree(9)])]), Tree(7)]))\n    Tree(5, [Tree(6)])\n    \"\"\"\n    only_strips(t)\n    return t\n\ndef only_strips(t):\n    \"\"\"Remove all nodes of Tree t that are not on a path from the root to a leaf\n    whose labels form a strip. Assume has_strip(t) is True.\n    \"\"\"\n    t.branches = [b for b in t.branches if ⟦A+⟧]"
+    }
+  },
+  "questions": [
+    {
+      "id": "sp24-1a",
+      "problem": "sp24-1",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "links",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "`print(it)`",
+      "choices": [
+        "<2 5 7>",
+        "<2 4 5 7>",
+        "<2 4 5 6 7>",
+        "<2 3 4 5 7>",
+        "<2 4 3 5 7>",
+        "<2 3 4 5 6 7>",
+        "<2 4 3 5 6 7>"
+      ]
+    },
+    {
+      "id": "sp24-1b",
+      "problem": "sp24-1",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "links"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "`print(off)`"
+    },
+    {
+      "id": "sp24-1c",
+      "problem": "sp24-1",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "generators",
+        "links"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "`print([x*x for x in cruel(summer)])`"
+    },
+    {
+      "id": "sp24-1d",
+      "problem": "sp24-1",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "efficiency"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "What is the order of growth of the time it takes to evaluate `shake(Link(1, Link(n)))` in terms of `n`?",
+      "choices": [
+        "exponential",
+        "quadratic",
+        "linear",
+        "constant"
+      ]
+    },
+    {
+      "id": "sp24-2a",
+      "problem": "sp24-2",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "env",
+        "lists",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "What would be printed by the expression `print(a)` on line 8?"
+    },
+    {
+      "id": "sp24-2b",
+      "problem": "sp24-2",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "env",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What would be printed by the expression `print(b)` on line 9?"
+    },
+    {
+      "id": "sp24-2c",
+      "problem": "sp24-2",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "env",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What would be printed by the expression `print(c)` on line 13?"
+    },
+    {
+      "id": "sp24-3a",
+      "problem": "sp24-3",
+      "label": "(a)",
+      "points": 3,
+      "topics": [
+        "oop",
+        "fundamentals",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "sp24-3b",
+      "problem": "sp24-3",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "oop",
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "self",
+        "self.speaker",
+        "self.speakers",
+        "self.speakers[k]",
+        "self.speakers[k].self",
+        "speaker",
+        "speakers",
+        "speakers[k]",
+        "speakers[k].self"
+      ]
+    },
+    {
+      "id": "sp24-3c",
+      "problem": "sp24-3",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "oop",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "sp24-3d",
+      "problem": "sp24-3",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "s",
+        "lyrics",
+        "transform",
+        "transform(s)",
+        "transform(lyrics)",
+        "self.transform",
+        "self.transform(s)",
+        "self.transform(lyrics)"
+      ]
+    },
+    {
+      "id": "sp24-4a-a",
+      "problem": "sp24-4a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "len(s) == 0",
+        "s[0] + 1 == s[1]",
+        "s[0] + 1 in s",
+        "s[0] + 1 in s[1:]"
+      ]
+    },
+    {
+      "id": "sp24-4a-b",
+      "problem": "sp24-4a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "sp24-4a-c",
+      "problem": "sp24-4a",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "s",
+        "s[0]",
+        "s[1]",
+        "s[0] + 1",
+        "s[0] + len(s)",
+        "s[len(s) - 1]",
+        "s[1] - s[0]"
+      ]
+    },
+    {
+      "id": "sp24-4b-a",
+      "problem": "sp24-4b",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "t, s",
+        "t, s[1:]",
+        "t[1:], s"
+      ]
+    },
+    {
+      "id": "sp24-4b-b",
+      "problem": "sp24-4b",
+      "label": "ii.",
+      "points": 3,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "hard",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "sp24-4b-c",
+      "problem": "sp24-4b",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "False",
+        "s[0] != t[0]",
+        "is_strip(s) or is_strip(t)",
+        "not (is_strip(s) or is_strip(t))",
+        "is_strip(s) and is_strip(t)",
+        "not (is_strip(s) and is_strip(t))"
+      ]
+    },
+    {
+      "id": "sp24-4b-d",
+      "problem": "sp24-4b",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "True",
+        "is_strip(s)",
+        "is_strip(t)",
+        "is_strip(s) or is_strip(t)",
+        "not (is_strip(s) or is_strip(t))",
+        "is_strip(s) and is_strip(t)",
+        "not (is_strip(s) and is_strip(t))"
+      ]
+    },
+    {
+      "id": "sp24-4c-a",
+      "problem": "sp24-4c",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "sp24-4c-b",
+      "problem": "sp24-4c",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "len",
+        "len(s)",
+        "s[0]",
+        "lambda i: s[i]"
+      ]
+    },
+    {
+      "id": "sp24-4c-c",
+      "problem": "sp24-4c",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "[]",
+        "[s]",
+        "s[0]",
+        "s[:1]"
+      ]
+    },
+    {
+      "id": "sp24-4c-d",
+      "problem": "sp24-4c",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "sp24-4d-a",
+      "problem": "sp24-4d",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "True",
+        "False",
+        "t",
+        "t.label",
+        "t.label == t + 1",
+        "t + 1 == t.label"
+      ]
+    },
+    {
+      "id": "sp24-4d-b",
+      "problem": "sp24-4d",
+      "label": "ii.",
+      "points": 3,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "sp24-4d-c",
+      "problem": "sp24-4d",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "True",
+        "False",
+        "t",
+        "t.label",
+        "t.label == t + 1",
+        "t + 1 == t.label"
+      ]
+    },
+    {
+      "id": "sp24-4e-a",
+      "problem": "sp24-4e",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "generators",
+        "trees"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "None",
+        "t",
+        "t.label",
+        "[t]",
+        "[t.label]"
+      ]
+    },
+    {
+      "id": "sp24-4e-b",
+      "problem": "sp24-4e",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "generators",
+        "trees"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "t.label == b.label + 1",
+        "b.label == t.label + 1",
+        "t.label == b.label + 1 and is_strip(b)",
+        "b.label == t.label + 1 and is_strip(b)"
+      ]
+    },
+    {
+      "id": "sp24-4e-c",
+      "problem": "sp24-4e",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "generators",
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "strips(t)",
+        "strips(b)",
+        "t.branches",
+        "b.branches",
+        "range(len(t.branches))",
+        "range(len(b.branches))"
+      ]
+    },
+    {
+      "id": "sp24-4e-d",
+      "problem": "sp24-4e",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "generators",
+        "trees",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "s",
+        "t",
+        "t + s",
+        "t.label + s",
+        "[t] + s",
+        "[t.label] + s",
+        "[t] + [s]",
+        "[t.label] + [s]"
+      ]
+    },
+    {
+      "id": "sp24-4aplus",
+      "problem": "sp24-4aplus",
+      "label": "v.",
+      "points": 0,
+      "topics": [
+        "trees",
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "hard",
+      "blank": "A+",
+      "type": "code",
+      "prompt": "Fill in the blank."
+    }
+  ],
+  "answer_key": {
+    "sp24-1a": {
+      "correct": 5,
+      "explanation": "`shake` inserts the missing numbers: between 2 and 5 it adds 4 and then 3 (each time re-checking the same node), and between 5 and 7 it adds 6."
+    },
+    "sp24-1b": {
+      "accepted": [
+        "<1 5 6 7>"
+      ],
+      "explanation": "`off` shares the original `Link(5, Link(7))` node with `it`. `shake` changes that node’s `rest` to start with 6, which `off` sees too. The 3 and 4 were inserted before the 5 node, so `off` does not see them."
+    },
+    "sp24-1c": {
+      "accepted": [
+        "[1, 9]"
+      ],
+      "explanation": "`cruel` yields every other element, 1 and 3, so the squares are 1 and 9."
+    },
+    "sp24-1d": {
+      "correct": 2,
+      "explanation": "Each call inserts one number or moves one step forward, and there are about n numbers to insert, so the number of calls grows linearly."
+    },
+    "sp24-2a": {
+      "accepted": [
+        "[None]"
+      ],
+      "explanation": "`f` returns a list containing the result of `rest.append(a)`, and `append` returns `None`."
+    },
+    "sp24-2b": {
+      "accepted": [
+        "[4, [2, 3], 5]"
+      ],
+      "explanation": "Inside `f`, `b` gets the popped 4 and then the list `a` (which is `c`, now `[2, 3]`). `b + [5]` makes a new list with 5 at the end."
+    },
+    "sp24-2c": {
+      "accepted": [
+        "[2, 3]"
+      ],
+      "explanation": "`a.pop()` removed 4 from `c`. Rebinding `a` inside `cycle` does not change `c`."
+    },
+    "sp24-3a": {
+      "accepted": [
+        "{'Front': Speaker(lambda x: x)}",
+        "{'Front': Speaker(lambda s: s)}"
+      ],
+      "explanation": "Each `Mic` gets its own new dictionary, with a `Front` speaker whose transform returns its input unchanged."
+    },
+    "sp24-3b": {
+      "correct": 3
+    },
+    "sp24-3c": {
+      "accepted": [
+        "m.speakers[location] = self"
+      ]
+    },
+    "sp24-3d": {
+      "correct": 6
+    },
+    "sp24-4a-a": {
+      "correct": 0,
+      "explanation": "Check the empty list first: the other options index `s[0]` or `s[1]`, which fails for short lists."
+    },
+    "sp24-4a-b": {
+      "accepted": [
+        "s[0]"
+      ]
+    },
+    "sp24-4a-c": {
+      "correct": 4,
+      "explanation": "A strip of length `len(s)` that starts at `s[0]` is `range(s[0], s[0] + len(s))`."
+    },
+    "sp24-4b-a": {
+      "correct": 1,
+      "explanation": "After using `s[0]`, the strip continues with `t[0]`, so swap the roles: `t` becomes the list whose first element comes next."
+    },
+    "sp24-4b-b": {
+      "accepted": [
+        "len(s) > 1 and s[0] + 1 == s[1]",
+        "len(s) > 1 and s[1] == s[0] + 1",
+        "len(s) >= 2 and s[0] + 1 == s[1]"
+      ],
+      "explanation": "Otherwise the next number must be the next element of `s`. Check the length first so `s[1]` exists."
+    },
+    "sp24-4b-c": {
+      "correct": 0
+    },
+    "sp24-4b-d": {
+      "correct": 5,
+      "explanation": "When one list is used up, what is left of the other must continue the strip by itself."
+    },
+    "sp24-4c-a": {
+      "accepted": [
+        "longest(s[1:])"
+      ]
+    },
+    "sp24-4c-b": {
+      "correct": 0,
+      "explanation": "`max` returns the first of equal-length strips, which is the one that starts earlier in `s`."
+    },
+    "sp24-4c-c": {
+      "correct": 3,
+      "explanation": "`s[:1]` is a new one-element list starting the strip, and it supports `append`."
+    },
+    "sp24-4c-d": {
+      "accepted": [
+        "k == result[-1] + 1",
+        "result[-1] + 1 == k"
+      ]
+    },
+    "sp24-4d-a": {
+      "correct": 0,
+      "explanation": "A path with one label is a strip."
+    },
+    "sp24-4d-b": {
+      "accepted": [
+        "b.label == t.label + 1 and has_strip(b)",
+        "t.label + 1 == b.label and has_strip(b)"
+      ],
+      "explanation": "A path through `b` is a strip if `b`’s label is one more than `t`’s and `b` has a strip path of its own."
+    },
+    "sp24-4d-c": {
+      "correct": 1
+    },
+    "sp24-4e-a": {
+      "correct": 4
+    },
+    "sp24-4e-b": {
+      "correct": 1
+    },
+    "sp24-4e-c": {
+      "correct": 1
+    },
+    "sp24-4e-d": {
+      "correct": 5
+    },
+    "sp24-4aplus": {
+      "accepted": [
+        "has_strip(b) and (only_strips(b) or t.label + 1 == b.label)"
+      ]
+    }
+  }
+}

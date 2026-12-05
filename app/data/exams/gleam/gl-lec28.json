@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "language": "gleam",
+  "source": {
+    "id": "gl-lec28",
+    "label": "Lecture 28: Algebraic Data Types",
+    "short": "Lecture 28",
+    "url": "https://cs61a.org/",
+    "kind": "lecture"
+  },
+  "problems": {
+    "gl-lec28-8": {
+      "exam": "gl-lec28",
+      "number": "8",
+      "title": "Example: Alternating Lists",
+      "intro": "Return whether a list `s` contains a pair of alternating items `[x, y, x, y, x, ...]`.\n\n*Gleam feature:* two values of the same type can always be compared using `==` and `!=`. (There is no equivalent of Python's `is` in Gleam because all values are immutable.)\n\n*Gleam syntax:* the equivalent of Python's `and` is `&&`, `or` is `||`, `not` is `!`.",
+      "code": "fn alternating(s: List(a)) -> Bool {\n  case s {\n    ⟦a⟧ -> True\n    ⟦b⟧ if ⟦c⟧ -> False\n    ⟦d⟧ -> alternating(rest)\n  }\n}\n\nassert alternating([])\nassert alternating([1, 2, 1, 2, 1])\nassert alternating([\"a\", \"b\", \"a\", \"b\"])\nassert !alternating([1, 2, 1, 3])\nassert !alternating([1, 2, 2, 1])"
+    },
+    "gl-lec28-10": {
+      "exam": "gl-lec28",
+      "number": "10",
+      "title": "Example: Repeating Lists",
+      "intro": "Return whether a list `s` is `n` values repeated; for `n == 3`: `[x, y, z, x, y, z, x, y, z, x, ...]`.\n\n`repeating` is written for you. Finish `nth_equals`, which it calls.",
+      "code": "pub fn repeating(s: List(a), n: Int) -> Bool {\n  case s {\n    [] -> True\n    [first, ..rest] -> nth_equals(first, s, n) && repeating(rest, n)\n  }\n}\n\n/// Return True if s is shorter than n or s[n] == expected\npub fn nth_equals(expected: a, s: List(a), n: Int) -> Bool {\n  case s {\n    [] -> True\n    ⟦a⟧\n  }\n}"
+    },
+    "gl-lec28-12": {
+      "exam": "gl-lec28",
+      "number": "12",
+      "title": "Example: Matching Lists",
+      "intro": "Lists `s` and `t` match if they are equal or one is a prefix of the other.\n\n*Gleam syntax:* a `case` expression can have multiple subjects. The pattern `_, _` matches any value of `s` and any value of `t`.\n\n*This example is also in Lecture 29.*",
+      "code": "fn matches(s: List(a), t: List(a)) -> Bool {\n  case s, t {\n    ⟦a⟧\n    _, _ -> True\n  }\n}\n\nassert matches([1, 2, 3], [1, 2, 3])\nassert matches([1, 2, 1, 2], [1, 2])\nassert matches([1, 2], [1, 2, 3, 4])\nassert matches([], [1, 2])\nassert !matches([1, 2, 3], [1, 3])"
+    },
+    "gl-lec28-14": {
+      "exam": "gl-lec28",
+      "number": "14",
+      "title": "Example: Repeating Lists Using Matching",
+      "intro": "Return whether a list `s` is `n` values repeated; for `n == 3`: `[x, y, z, x, y, z, x, y, z, x, ...]`.\n\nThis time, use `matches` from the Matching Lists example (included below): a list is `n` values repeated exactly when it matches itself with its first `n` items removed. Name and write the helper function, including its `///` comment.\n\n*This example is also in Lecture 29.*",
+      "code": "pub fn repeating(s: List(a), n: Int) -> Bool {\n  matches(s, ⟦a⟧(s, n))\n}\n\n/// ⟦b⟧\nfn ⟦c⟧(s: List(a), n: Int) -> List(a) {\n  ⟦d⟧\n}\n\n/// Lists s and t match if they are equal or one is a prefix of the other\nfn matches(s: List(a), t: List(a)) -> Bool {\n  case s, t {\n    [x, ..s_rest], [y, ..t_rest] -> x == y && matches(s_rest, t_rest)\n    _, _ -> True\n  }\n}"
+    },
+    "gl-lec28-20a": {
+      "exam": "gl-lec28",
+      "number": "20",
+      "title": "Nested Lists (recursion)",
+      "intro": "A nested list of integers is a list containing integers and nested lists of integers. Sum a nested list of integers.\n\n*From the slide's \"Type Examples\" section; the same slide also asks for a `list.map` version (the next question).*",
+      "code": "pub type NestedList(a) =\n  List(Nested(a))\n\npub type Nested(a) {\n  Sublist(NestedList(a))\n  Item(a)\n}\n\n// Sum a nested list of integers\npub fn sum_nested(s: NestedList(Int)) -> Int {\n  case s {\n    [] -> 0\n    [first, ..rest] ->\n      ⟦a⟧\n      + sum_nested(rest)\n  }\n}"
+    },
+    "gl-lec28-20b": {
+      "exam": "gl-lec28",
+      "number": "20",
+      "title": "Nested Lists (list.map)",
+      "intro": "A nested list of integers is a list containing integers and nested lists of integers. Sum a nested list of integers, this time with `list.map`.\n\n`int.sum(s)` returns the sum of a list of integers.\n\n*From the slide's \"Type Examples\" section; the same slide also asks for a recursive version (the previous question).*",
+      "code": "import gleam/int\nimport gleam/list\n\npub type NestedList(a) =\n  List(Nested(a))\n\npub type Nested(a) {\n  Sublist(NestedList(a))\n  Item(a)\n}\n\n// Sum a nested list of integers with list.map\npub fn sum_nested(s: NestedList(Int)) -> Int {\n  int.sum(\n    ⟦a⟧\n  )\n}"
+    }
+  },
+  "questions": [
+    {
+      "id": "gl-lec28-8a",
+      "problem": "gl-lec28-8",
+      "label": "(a)",
+      "points": null,
+      "topics": [
+        "gl-lists"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a): the pattern for lists that are alternating because they are too short to break the pattern."
+    },
+    {
+      "id": "gl-lec28-8b",
+      "problem": "gl-lec28-8",
+      "label": "(b)",
+      "points": null,
+      "topics": [
+        "gl-lists"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "gl-lec28-8c",
+      "problem": "gl-lec28-8",
+      "label": "(c)",
+      "points": null,
+      "topics": [
+        "gl-lists"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "gl-lec28-8d",
+      "problem": "gl-lec28-8",
+      "label": "(d)",
+      "points": null,
+      "topics": [
+        "gl-lists",
+        "gl-recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "gl-lec28-10a",
+      "problem": "gl-lec28-10",
+      "label": "(a)",
+      "points": null,
+      "topics": [
+        "gl-lists",
+        "gl-recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill in the rest of `nth_equals`: the case for a non-empty list. You can write it on several lines."
+    },
+    {
+      "id": "gl-lec28-12a",
+      "problem": "gl-lec28-12",
+      "label": "(a)",
+      "points": null,
+      "topics": [
+        "gl-lists",
+        "gl-recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a): one pattern line, with the expression it evaluates to."
+    },
+    {
+      "id": "gl-lec28-14a",
+      "problem": "gl-lec28-14",
+      "label": "(a)",
+      "points": null,
+      "topics": [
+        "gl-recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a): the name of the helper function."
+    },
+    {
+      "id": "gl-lec28-14b",
+      "problem": "gl-lec28-14",
+      "label": "(b)",
+      "points": null,
+      "topics": [
+        "gl-recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b): the helper's `///` comment, describing what it returns."
+    },
+    {
+      "id": "gl-lec28-14c",
+      "problem": "gl-lec28-14",
+      "label": "(c)",
+      "points": null,
+      "topics": [
+        "gl-recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "gl-lec28-14d",
+      "problem": "gl-lec28-14",
+      "label": "(d)",
+      "points": null,
+      "topics": [
+        "gl-recursion",
+        "gl-lists"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "code",
+      "prompt": "Fill in blank (d): the body of the helper. You can write it on several lines."
+    },
+    {
+      "id": "gl-lec28-20a",
+      "problem": "gl-lec28-20a",
+      "label": "(a)",
+      "points": null,
+      "topics": [
+        "gl-types",
+        "gl-recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill in blank (a): the value contributed by `first`. You can write it on several lines."
+    },
+    {
+      "id": "gl-lec28-20b",
+      "problem": "gl-lec28-20b",
+      "label": "(a)",
+      "points": null,
+      "topics": [
+        "gl-types",
+        "gl-hof"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill in blank (a): the list that `int.sum` adds up. You can write it on several lines."
+    }
+  ],
+  "answer_key": {
+    "gl-lec28-8a": {
+      "accepted": [
+        "[] | [_] | [_, _]",
+        "[_, _] | [_] | []",
+        "[] | [_]",
+        "[]"
+      ],
+      "explanation": "A list with fewer than three items can't contain a broken pair. `|` lets one arm match several patterns. (Just `[]` also works: a one- or two-item list reaches `[]` through the last arm.)"
+    },
+    "gl-lec28-8b": {
+      "accepted": [
+        "[x, _, z, ..]",
+        "[x, _, z, .._]",
+        "[x, _, z, ..rest]"
+      ],
+      "explanation": "Name the first and third items; `..` matches the rest of the list, whatever its length."
+    },
+    "gl-lec28-8c": {
+      "accepted": [
+        "x != z"
+      ],
+      "explanation": "The guard: items two apart must be equal, so a difference means the list isn't alternating."
+    },
+    "gl-lec28-8d": {
+      "accepted": [
+        "[_, ..rest]"
+      ],
+      "explanation": "Otherwise, check from the second item on. The body uses `rest`, so the pattern must name it."
+    },
+    "gl-lec28-10a": {
+      "accepted": [
+        "[first, ..rest] ->\n  case n {\n    0 -> first == expected\n    _ -> nth_equals(expected, rest, n - 1)\n  }"
+      ],
+      "explanation": "When `n` is 0, compare the first item with `expected`. Otherwise move one item along with `n - 1`. Running out of items (`[] -> True`) means `s` is shorter than `n`."
+    },
+    "gl-lec28-12a": {
+      "accepted": [
+        "[x, ..s_rest], [y, ..t_rest] -> x == y && matches(s_rest, t_rest)"
+      ],
+      "explanation": "When both lists are non-empty, their first items must be equal and the rests must match. Once either list is empty, one is a prefix of the other, so `_, _ -> True`."
+    },
+    "gl-lec28-14a": {
+      "accepted": [
+        "drop"
+      ],
+      "explanation": "The helper drops the first `n` items. A list is `n` values repeated when it matches itself shifted by `n`."
+    },
+    "gl-lec28-14b": {
+      "accepted": [
+        "Remove up to the first n items of s"
+      ],
+      "explanation": "The slide's comment. Any description of what it returns is fine: mark it yourself."
+    },
+    "gl-lec28-14c": {
+      "accepted": [
+        "drop"
+      ],
+      "explanation": "The same name as in blank (a)."
+    },
+    "gl-lec28-14d": {
+      "accepted": [
+        "case n {\n  0 -> s\n  _ ->\n    case s {\n      [] -> []\n      [_, ..rest] -> drop(rest, n - 1)\n    }\n}"
+      ],
+      "explanation": "Dropping 0 items leaves `s`. Otherwise drop the first item and `n - 1` more; an empty list has nothing left to drop."
+    },
+    "gl-lec28-20a": {
+      "accepted": [
+        "case first {\n  Sublist(t) -> sum_nested(t)\n  Item(a) -> a\n}"
+      ],
+      "explanation": "A `case` on the variant: a sublist contributes its own sum (recursively), an item contributes its value. The `case` is an expression, so `+ sum_nested(rest)` adds the rest."
+    },
+    "gl-lec28-20b": {
+      "accepted": [
+        "list.map(s, fn(x) {\n  case x {\n    Sublist(t) -> sum_nested(t)\n    Item(a) -> a\n  }\n})"
+      ],
+      "explanation": "Map each element to its sum (the same `case` as the recursive version), then `int.sum` adds them up."
+    }
+  },
+  "tests": {
+    "gl-lec28-8": {
+      "cases": [
+        {
+          "name": "assert alternating([])",
+          "origin": "given",
+          "input": "assert alternating([])"
+        },
+        {
+          "name": "assert alternating([1, 2, 1, 2, 1])",
+          "origin": "given",
+          "input": "assert alternating([1, 2, 1, 2, 1])"
+        },
+        {
+          "name": "assert alternating([\"a\", \"b\", \"a\", \"b\"])",
+          "origin": "given",
+          "input": "assert alternating([\"a\", \"b\", \"a\", \"b\"])"
+        },
+        {
+          "name": "assert !alternating([1, 2, 1, 3])",
+          "origin": "given",
+          "input": "assert !alternating([1, 2, 1, 3])"
+        },
+        {
+          "name": "assert !alternating([1, 2, 2, 1])",
+          "origin": "given",
+          "input": "assert !alternating([1, 2, 2, 1])"
+        },
+        {
+          "name": "assert alternating([7])",
+          "origin": "added",
+          "input": "assert alternating([7])"
+        },
+        {
+          "name": "assert alternating([1, 2])",
+          "origin": "added",
+          "input": "assert alternating([1, 2])"
+        },
+        {
+          "name": "assert !alternating([1, 2, 1, 2, 1, 2, 2])",
+          "origin": "added",
+          "input": "assert !alternating([1, 2, 1, 2, 1, 2, 2])"
+        },
+        {
+          "name": "assert !alternating([1, 2, 3, 2, 3])",
+          "origin": "added",
+          "input": "assert !alternating([1, 2, 3, 2, 3])"
+        }
+      ]
+    },
+    "gl-lec28-10": {
+      "cases": [
+        {
+          "name": "assert repeating([1, 2, 3, 1, 2, 3, 1], 3)",
+          "origin": "added",
+          "input": "assert repeating([1, 2, 3, 1, 2, 3, 1], 3)"
+        },
+        {
+          "name": "assert !repeating([1, 2, 3, 1, 3], 3)",
+          "origin": "added",
+          "input": "assert !repeating([1, 2, 3, 1, 3], 3)"
+        },
+        {
+          "name": "assert repeating([], 2)",
+          "origin": "added",
+          "input": "assert repeating([], 2)"
+        },
+        {
+          "name": "assert repeating([5, 5, 5], 1)",
+          "origin": "added",
+          "input": "assert repeating([5, 5, 5], 1)"
+        },
+        {
+          "name": "assert nth_equals(4, [1, 2, 4], 2)",
+          "origin": "added",
+          "input": "assert nth_equals(4, [1, 2, 4], 2)"
+        },
+        {
+          "name": "assert !nth_equals(3, [1, 2, 4], 2)",
+          "origin": "added",
+          "input": "assert !nth_equals(3, [1, 2, 4], 2)"
+        },
+        {
+          "name": "assert nth_equals(9, [1, 2], 5)",
+          "origin": "added",
+          "input": "assert nth_equals(9, [1, 2], 5)"
+        }
+      ]
+    },
+    "gl-lec28-12": {
+      "cases": [
+        {
+          "name": "assert matches([1, 2, 3], [1, 2, 3])",
+          "origin": "given",
+          "input": "assert matches([1, 2, 3], [1, 2, 3])"
+        },
+        {
+          "name": "assert matches([1, 2, 1, 2], [1, 2])",
+          "origin": "given",
+          "input": "assert matches([1, 2, 1, 2], [1, 2])"
+        },
+        {
+          "name": "assert matches([1, 2], [1, 2, 3, 4])",
+          "origin": "given",
+          "input": "assert matches([1, 2], [1, 2, 3, 4])"
+        },
+        {
+          "name": "assert matches([], [1, 2])",
+          "origin": "given",
+          "input": "assert matches([], [1, 2])"
+        },
+        {
+          "name": "assert !matches([1, 2, 3], [1, 3])",
+          "origin": "given",
+          "input": "assert !matches([1, 2, 3], [1, 3])"
+        },
+        {
+          "name": "assert !matches([2, 1], [1, 2])",
+          "origin": "added",
+          "input": "assert !matches([2, 1], [1, 2])"
+        }
+      ]
+    },
+    "gl-lec28-14": {
+      "cases": [
+        {
+          "name": "assert repeating([1, 2, 3, 1, 2, 3, 1], 3)",
+          "origin": "added",
+          "input": "assert repeating([1, 2, 3, 1, 2, 3, 1], 3)"
+        },
+        {
+          "name": "assert !repeating([1, 2, 3, 1, 3], 3)",
+          "origin": "added",
+          "input": "assert !repeating([1, 2, 3, 1, 3], 3)"
+        },
+        {
+          "name": "assert repeating([], 2)",
+          "origin": "added",
+          "input": "assert repeating([], 2)"
+        },
+        {
+          "name": "assert repeating([7], 4)",
+          "origin": "added",
+          "input": "assert repeating([7], 4)"
+        },
+        {
+          "name": "assert !repeating([1, 1, 2], 1)",
+          "origin": "added",
+          "input": "assert !repeating([1, 1, 2], 1)"
+        }
+      ]
+    },
+    "gl-lec28-20a": {
+      "cases": [
+        {
+          "name": "assert sum_nested([Item(1), Sublist([Item(2), Sublist([Item(3)])]), It",
+          "origin": "added",
+          "input": "assert sum_nested([Item(1), Sublist([Item(2), Sublist([Item(3)])]), Item(4)]) == 10"
+        },
+        {
+          "name": "assert sum_nested([]) == 0",
+          "origin": "added",
+          "input": "assert sum_nested([]) == 0"
+        },
+        {
+          "name": "assert sum_nested([Sublist([]), Sublist([Sublist([])])]) == 0",
+          "origin": "added",
+          "input": "assert sum_nested([Sublist([]), Sublist([Sublist([])])]) == 0"
+        },
+        {
+          "name": "assert sum_nested([Item(-5), Item(5), Sublist([Item(7)])]) == 7",
+          "origin": "added",
+          "input": "assert sum_nested([Item(-5), Item(5), Sublist([Item(7)])]) == 7"
+        }
+      ]
+    },
+    "gl-lec28-20b": {
+      "cases": [
+        {
+          "name": "assert sum_nested([Item(1), Sublist([Item(2), Sublist([Item(3)])]), It",
+          "origin": "added",
+          "input": "assert sum_nested([Item(1), Sublist([Item(2), Sublist([Item(3)])]), Item(4)]) == 10"
+        },
+        {
+          "name": "assert sum_nested([]) == 0",
+          "origin": "added",
+          "input": "assert sum_nested([]) == 0"
+        },
+        {
+          "name": "assert sum_nested([Sublist([]), Sublist([Sublist([])])]) == 0",
+          "origin": "added",
+          "input": "assert sum_nested([Sublist([]), Sublist([Sublist([])])]) == 0"
+        },
+        {
+          "name": "assert sum_nested([Item(-5), Item(5), Sublist([Item(7)])]) == 7",
+          "origin": "added",
+          "input": "assert sum_nested([Item(-5), Item(5), Sublist([Item(7)])]) == 7"
+        }
+      ]
+    }
+  },
+  "files": {}
+}

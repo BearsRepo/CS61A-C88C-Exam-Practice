@@ -1,0 +1,917 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "fa22",
+    "label": "Fall 2022 Midterm 2",
+    "kind": "mt2",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "fa22-1": {
+      "exam": "fa22",
+      "number": "1",
+      "title": "What would Python Python?",
+      "points": 7,
+      "intro": "Assume the code below has been executed.",
+      "code": "class Snake:\n    legs = 0\n    def __init__(self, name):\n        self.name = name\n    def __str__(self):\n        return self.name\n    def run(self, s):\n        print(\"Snakes don't run\")\n        return self.crawl()\n    def crawl(self):\n        print(f\"{self} crawled\")\n    def eat(self, s):\n        self.run(s)\n        print(\"Nom nom\")\n\nclass Python(Snake):\n    def run(self, s):\n        print(eval(s))  # eval(s) evaluates string s as a Python expression\n\nsnek = Snake(\"atari\")\nsolidsnake = Snake(\"David\")\nsolidsnake.legs = 2\nsolidsnake.run = lambda s: print(\"He ran\")\npython = Python(\"pypy\")",
+      "outro": "For each expression below, write the output **displayed by the interactive Python interpreter** when the expression is evaluated.\n\n• If an output has multiple lines, write each line separately.\n\n• If an error occurs, write “Error”, but include all output displayed before the error.\n\n• If evaluation would run forever, write “Forever”.\n\n• To display a function value, write “Function”.\n\nEach expression below should be evaluated independently of previously-evaluated expressions."
+    },
+    "fa22-2": {
+      "exam": "fa22",
+      "number": "2",
+      "title": "Environmental Disaster",
+      "points": 6,
+      "intro": "Your friend asks you to help debug their program below, which doesn’t print what they expect. Complete the environment diagram, then answer questions about it. The diagram itself will not be scored; only the questions based on it.",
+      "figure": {
+        "src": "assets/fa22-mt2-q2.png",
+        "width": 685,
+        "height": 311,
+        "alt": "From the exam: the code and an environment diagram to complete. The Global frame binds of to func of(us) [parent=Global] and surround to func surround(n, f) [parent=Global], and has a blank value for result. Frame f1: of [parent=Global] has a box for us labeled (a), and last and its Return value point to func last(k) [parent=f1]. Frame f2: surround [parent=Global] binds n to 3 and has boxes labeled (b) for f, (c) for result and (d) for its Return value. Frame f3: last has a blank parent, and blank values for k and its Return value.",
+        "slots": [
+          [
+            377,
+            64,
+            37
+          ],
+          [
+            379,
+            102,
+            33
+          ],
+          [
+            379,
+            199,
+            33
+          ],
+          [
+            379,
+            221,
+            33
+          ],
+          [
+            379,
+            242,
+            33
+          ],
+          [
+            350,
+            266,
+            52
+          ],
+          [
+            377,
+            284,
+            37
+          ],
+          [
+            377,
+            303,
+            37
+          ]
+        ]
+      },
+      "code": "def of(us):\n    def last(k):\n        \"The last k items of us\"\n        while k > 0:\n            result.append(us.pop())\n            k = k - 1\n        return result\n    return last\n\ndef surround(n, f):\n    \"n is the first and last item of f(2)\"\n    result = [n]\n    result = f(2)\n    result[0] = [n]\n    return result.append(n)\n\nresult = [1]\nsurround(3, of([4, 5, 6]))\nprint(result)"
+    },
+    "fa22-3a": {
+      "exam": "fa22",
+      "number": "3(a)",
+      "title": "Hog Revisited — make_test_dice",
+      "points": 3,
+      "intro": "In Project 1, we created a simulator for the game of Hog without using lists or iterators. Let’s revise the implementation, but instead of representing dice as zero-argument functions, **we’ll represent dice as iterators over outcomes**.\n\nImplement `make_test_dice`, which takes a list of `outcomes`. It returns an infinite iterator that repeatedly cycles through the outcomes.",
+      "code": "def make_test_dice(outcomes):\n    \"\"\"Return an infinite iterator that cycles through the elements of outcomes.\n\n    >>> dice = make_test_dice([1, 2, 3])\n    >>> next(dice)\n    1\n    >>> next(dice)\n    2\n    >>> next(dice)\n    3\n    >>> next(dice)\n    1\n    >>> next(dice)\n    2\n    >>> next(dice)\n    3\n    >>> next(dice)\n    1\n    >>> next(dice)\n    2\n    \"\"\"\n    outcomes = list(outcomes)\n    while True:\n        for i in ⟦a⟧:\n            ⟦b⟧"
+    },
+    "fa22-3b": {
+      "exam": "fa22",
+      "number": "3(b)",
+      "title": "Hog Revisited — roll_dice",
+      "points": 5,
+      "intro": "In Project 1, we created a simulator for the game of Hog without using lists or iterators. Let’s revise the implementation, but instead of representing dice as zero-argument functions, **we’ll represent dice as iterators over outcomes**.\n\nImplement `roll_dice`, which takes two arguments: a positive integer called `num_rolls` giving the number of dice to roll and a `dice` iterator that provides outcomes. It returns the number of points scored by rolling the `dice` `num_rolls` times in a turn. The points scored are either the sum of the dice outcomes or 1 (Sow Sad).\n\n• Sow Sad. If any of the dice outcomes is a 1, the current player’s score for the turn is 1.",
+      "code": "def roll_dice(num_rolls, dice):\n    \"\"\"Return the number of points scored by rolling dice num_rolls times.\n\n    >>> dice = make_test_dice([6, 6, 6, 6, 6, 1])\n    >>> roll_dice(5, dice) # 6, 6, 6, 6, 6\n    30\n    >>> roll_dice(5, dice) # 1, 6, 6, 6, 6\n    1\n    >>> roll_dice(2, dice) # 6, 1\n    1\n    >>> roll_dice(10,  make_test_dice([2, 4, 3])) # 2, 4, 3, 2, 4, 3, 2, 4, 3, 2\n    29\n    \"\"\"\n    rolls = ⟦a⟧\n    if ⟦b⟧:\n        return 1\n    ⟦c⟧"
+    },
+    "fa22-4a": {
+      "exam": "fa22",
+      "number": "4(a)",
+      "title": "The Lambdanean Hydra — is_hydra",
+      "points": 4,
+      "intro": "Heracles is fighting the Lambdanean Hydra, a many-headed monster, where two heads regrow when one head gets chopped off. A hydra is represented by a tree, each head is represented by a leaf labeled 1, and each non-leaf node has two branches and is labeled with the number of leaves among its descendants. Here’s a six-headed hydra named `lerna`:\n\n```\nlerna=Tree(6,[Tree(4,[Tree(2,[Tree(1),Tree(1)]),Tree(2,[Tree(1),Tree(1)])]),Tree(2,[Tree(1),Tree(1)])]\n```\n\nImplement `is_hydra`, which takes in as input a Tree instance `t` and determines if `t` represents a valid hydra.",
+      "illustration": {
+        "src": "assets/fa22-mt2-q4a.png",
+        "width": 797,
+        "height": 313,
+        "alt": "From the exam: a drawing of the six-headed hydra lerna, and the same tree drawn with circles: root 6 with branches 4 and 2; 4 has two branches labeled 2, each with two leaves labeled 1; 2 has two leaves labeled 1."
+      },
+      "code": "def is_hydra(t):\n    \"\"\"Return True if Tree instance t properly represents a hydra and False otherwise.\n\n    >>> is_hydra(Tree(1))\n    True\n    >>> is_hydra(Tree(2, [Tree(1), Tree(1)]))\n    True\n    >>> is_hydra(Tree(3, [Tree(1), Tree(2)]))  # Wrong leaf label\n    False\n    >>> is_hydra(Tree(3, [Tree(1), Tree(1)]))  # Wrong root label\n    False\n    >>> is_hydra(Tree(3, [Tree(3, [Tree(1), Tree(1)]), Tree(1)]))  # Wrong node label below root\n    False\n    >>>is_hydra(lerna)  # lerna the six-headed hydra is defined above\n    True\n    \"\"\"\n    if t.is_leaf():\n        return t.label == 1\n    if len(t.branches) != 2:\n        return False\n    return (t.label == ⟦a⟧) and ⟦b⟧"
+    },
+    "fa22-4b": {
+      "exam": "fa22",
+      "number": "4(b)",
+      "title": "The Lambdanean Hydra — chop_head",
+      "points": 5,
+      "intro": "If Heracles cuts off the second head from the left, two new heads appear there, and all ancestor labels are updated.\n\nImplement `chop_head(hydra, n)`, which takes as input a Tree instance `hydra` representing a hydra and a positive integer `n`. It mutates `hydra` by chopping off the `n`th head from the left (adding two new adjacent heads in its place).",
+      "illustration": {
+        "src": "assets/fa22-mt2-q4b.png",
+        "width": 883,
+        "height": 217,
+        "alt": "From the exam: the six-headed hydra before and after its second head from the left is chopped off. Before: root 6 with branches 4 and 2, and the second leaf (labeled 1) outlined. After: root 7 with branches 5 and 2; 5 has branches 3 and 2; 3 has a leaf 1 and a new node 2 with two new leaves labeled 1, outlined."
+      },
+      "code": "def chop_head(hydra, n):\n    \"\"\"\n    >>> lerna = Tree(1)\n    >>> chop_head(lerna, 1)  # Note that n is 1-indexed\n    >>> chop_head(lerna, 1)\n    >>> chop_head(lerna, 3)\n    >>> chop_head(lerna, 1)\n    >>> chop_head(lerna, 3)\n    >>> lerna                # Now lerna is a six-headed hydra (above left)\n    Tree(6,[Tree(4,[Tree(2,[Tree(1),Tree(1)]),Tree(2,[Tree(1),Tree(1)])]),\n            Tree(2,[Tree(1),Tree(1)])])\n    >>> chop_head(lerna, 2)\n    >>> lerna                # The mutated lerna now has seven heads (above right)\n    Tree(7,[Tree(5,[Tree(3,[Tree(1),Tree(2,[Tree(1),Tree(1)])]),Tree(2,[Tree(1),Tree(1)])]),\n            Tree(2,[Tree(1),Tree(1)])])\n    \"\"\"\n    assert is_hydra(hydra)\n    assert n > 0 and n <= hydra.label\n    if hydra.is_leaf():\n        ⟦a⟧  # This blank may be filled with multiple lines of code\n        return\n    ⟦b⟧\n    left, right = hydra.branches\n    if ⟦c⟧:\n        chop_head(right, ⟦d⟧)\n    else:\n        chop_head(left, n)",
+      "outro": "The options for blank (a), part i:\n\n```\nOption 1:  hydra = Tree(2,[Tree(1), Tree(1)])\n\nOption 2:  for _ in range(2):\n               hydra.branches.append(Tree(1))\n               hydra.label = 2\n\nOption 3:  hydra.label = Tree(2)\n           hydra.branches = [Tree(1),Tree(1)]\n\nOption 4:  hydra.label = 2\n           hydra.branches = [Tree(1), Tree(1)]\n\nOption 5:  hydra.label = 2\n           hydra.branches = [Tree(1)] * 2\n```"
+    },
+    "fa22-5a": {
+      "exam": "fa22",
+      "number": "5",
+      "title": "Aim for 100 — count_subsets",
+      "points": 6,
+      "intro": "The function `count_subsets` takes as input a list of positive integers `s`. It returns the number of lists that sum to 100 and contain a subset of the elements of `s` in order.\n\n(a) Complete the following implementation of `count_subsets`.",
+      "code": "def count_subsets(s):\n    \"\"\"\n    >>> count_subsets([25, 50, 75, 100, 125, 150])  # [25, 75], [100]\n    2\n    >>> count_subsets([25, 50, 25, 75])  # [25, 75] (first 25), [25, 75] (second 25), [25, 50, 25]\n    3\n    >>> count_subsets(list(range(1,10000)))\n    444793\n    \"\"\"\n\ndef count_subsets(s):\n    def helper(sum_so_far, index):\n        if ⟦a⟧:\n            if ⟦b⟧:\n                return 1\n            return 0\n        return ⟦c⟧ + ⟦d⟧\n    return helper(0,0)"
+    },
+    "fa22-5b-ii": {
+      "exam": "fa22",
+      "number": "5(b) ii",
+      "title": "Aim for 100 — order of growth",
+      "points": 1,
+      "intro": "We decide to rewrite `count_subsets`, following a different approach:",
+      "code": "def count_subsets(s):\n    values = [1]+[0]*100\n    for i in s:\n        for j in reversed(range(100-i+1)):\n            values[j+i]+=values[j]\n    return values[100]"
+    },
+    "fa22-6a": {
+      "exam": "fa22",
+      "number": "6(a)",
+      "title": "Point A to Point B — destinations",
+      "points": 2,
+      "intro": "A *graph* is a structure consisting of two parts:\n\n• A set of n nodes, which are labeled from 0 to n-1.\n\n• A set of directed edges, which go from one node (the source node) to another node (the destination).\n\nThe above is an example of a graph with 6 nodes, with edges represented as arrows. Note that a graph can have:\n\n• Nodes that have no edges to/from them (Node 3)\n\n• Two edges between the same two nodes, with source and destination reversed (The edges between Nodes 0 and 2)\n\n• An edge from a node to itself (Node 5)\n\nHowever, a graph cannot have two distinct edges from one node to another. For example, we cannot have a graph where two edges go from Node 0 to Node 1.\n\nWe say that a Node j is a **destination** of Node i if there is a directed edge from Node i to Node j. Thus, in the above example, Node 0 has two destinations (Nodes 1 and 2), and Node 1 has one destination (Node 4). Note that Node 0 is not considered a destination of Node 1.\n\nWe say that there is a **path** from Node i to Node j if either `i==j`, or we can go from Node i to Node j by following a sequence of edges in the graph. For example, we can get from Node 1 to Node 0 by following the edges `1->4`, then `4->2`, then `2->0`.\n\nGraphs are often used to represent transportation maps, where nodes represent individual locations, and edges represent a path you can take to go from one node to another.\n\nA `Graph` instance is constructed from a number of nodes and begins with no edges. Edges are added, and then the `destinations` method lists destinations for a node and the `has_path` method determines if a path exists between two nodes.\n\n```\n>>> g = Graph(6)       # A graph with 6 nodes and no edges.\n>>> g.add_edge(0, 2)  # Add an edge from node 0 (source) to node 2 (destination)\n>>> g.add_edge(2, 0)  # Add an edge from node 2 (source) to node 0 (destination)\n>>> g.add_edge(0, 1)\n>>> g.add_edge(1, 4)\n>>> g.add_edge(4, 2)\n>>> g.add_edge(5, 4)\n>>> g.add_edge(5, 5)\n>>> g.destinations(0)\n[1, 2]\n>>> g.destinations(5)\n[4, 5]\n>>> g.destinations(3)\n[]\n>>> g.has_path(0,2)  # 0 -> 2\nTrue\n>>> g.has_path(5,1)  # 5 -> 4 -> 2 -> 0 -> 1\nTrue\n>>> g.has_path(3,3)  # 3\nTrue\n>>> g.has_path(1,5)  # No path exists\nFalse\n```\n\nImplement the `destinations` method of the `Graph` class.",
+      "illustration": {
+        "src": "assets/fa22-mt2-q6.png",
+        "width": 241,
+        "height": 212,
+        "alt": "From the exam: a graph of nodes 0 to 5 with edges 0 to 1, 0 to 2, 2 to 0, 1 to 4, 4 to 2, 5 to 4 and 5 to 5. Node 3 has no edges."
+      },
+      "code": "class Graph:\n    \"A graph.\"\n\n    def __init__(self, nodes):\n        self.nodes = nodes\n        self.edges = []\n\n    def add_edge(self, source, destination):\n        \"Add an edge from source to destination.\"\n        if source >= 0 and source < self.nodes:\n            if destination >= 0 and destination < self.nodes:\n                if (source, destination) not in self.edges:\n                    self.edges.append((source, destination))\n\n    def destinations(self, source):\n        \"Returns a list of all destinations of the given node.\"\n        assert source >= 0 and source < self.nodes\n        return ⟦a⟧\n\n    def has_path(self, source, destination):\n        \"Returns True if a path exists from source to destination, and False otherwise.\"\n        ... # The implementation of this method is omitted, but assume it works."
+    },
+    "fa22-6b": {
+      "exam": "fa22",
+      "number": "6(b)",
+      "title": "Point A to Point B — compose_path",
+      "points": 6,
+      "intro": "The function `compose_path` takes in a list of functions `funcs` and three non-negative integers, `x`, `y`, and `maxval`. It returns whether there exists a list of numbers `s` such that:\n\n• `s` begins with `x` and ends with `y`.\n\n• `s[i+1] = f(s[i])` for some `f` in `funcs`, for every adjacent pair of elements `s[i]` and `s[i+1]`.\n\n• `0 <= s[i]` and `s[i] < maxval` for all elements `s[i]`.\n\nAssume `x` and `y` are less than `maxval` and that all elements of `funcs` are one-argument functions that take in an integer and output an integer. Complete the implementation of `compose_path`. (**Hint**: Treat each function call f(x) as “moving” from x to f(x).)",
+      "code": "def compose_path(funcs, x, y, maxval):\n    \"\"\"\n    >>> f, g, h = lambda x: 2*x-1, lambda x: x*x+1, lambda x: x-4\n    >>> #3->10->6->11->122->118->114->110->106->102->98\n    >>> # g   h  f  g   h   h   h   h   h   h\n    >>> compose_path([f, g, h], 3, 98, 1000)\n    True\n    >>> #The above path hits 122, and no other path exists to get from 3 to 98\n    >>> compose_path([f, g, h], 3, 98, 122)\n    False\n    >>> [i for i in range(100) if compose_path([h], 10, i, 100)]\n    [2, 6, 10]\n    \"\"\"\n    g = Graph(⟦a⟧)\n    for f in funcs:\n        ⟦b⟧:\n            ⟦c⟧\n    ⟦d⟧"
+    },
+    "fa22-7": {
+      "exam": "fa22",
+      "number": "7",
+      "title": "A+ Question 2: Deforestation",
+      "points": 0,
+      "intro": "**This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+. Finish the rest of the exam first!**\n\nImplement the function `tree_to_graph`, which takes as input a Tree instance. It returns a Graph instance (defined in the previous question) corresponding to the tree, with nodes ordered in pre-order starting with 0. Pre-order is defined as:\n\n• The root node is assigned the lowest value unassigned.\n\n• After this, the first branch of the tree is assigned values according to pre-order.\n\n• Then, the second branch of the tree is assigned values, and so on.\n\nFor example, calling `tree_to_graph` on this Tree instance to the left should create this Graph instance to the right.",
+      "illustration": {
+        "src": "assets/fa22-mt2-q7.png",
+        "width": 817,
+        "height": 247,
+        "alt": "From the exam: on the left, the hydra tree with root 6, branches 4 and 2, and leaves labeled 1; on the right, the same shape as a graph with nodes numbered in pre-order: 0 at the root, 1 to 7 down the left branch (1, then 2 with 3 and 4, then 5 with 6 and 7), and 8 with 9 and 10 on the right."
+      },
+      "code": "def tree_to_graph(tree):\n    def helper(tree, op1, op2):\n        a = op1()\n        return op2(a, [helper(b, op1, op2) for b in tree.branches]) or a\n    num_nodes = helper(tree, ⟦a⟧, ⟦b⟧)\n    g = Graph(num_nodes)\n    b = iter(range(num_nodes))\n    helper(tree, ⟦c⟧,⟦d⟧)\n    return g"
+    },
+    "fa22-8": {
+      "exam": "fa22",
+      "number": "8",
+      "title": "OPTIONAL",
+      "points": 0,
+      "intro": "",
+      "code": ""
+    }
+  },
+  "questions": [
+    {
+      "id": "fa22-1a",
+      "problem": "fa22-1",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "`[snek.legs, Snake.legs]`"
+    },
+    {
+      "id": "fa22-1b",
+      "problem": "fa22-1",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "oop",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "`solidsnake.eat(\"python\")`"
+    },
+    {
+      "id": "fa22-1c",
+      "problem": "fa22-1",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "`python.eat(\"snek\")`"
+    },
+    {
+      "id": "fa22-1d",
+      "problem": "fa22-1",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "`Snake.run(python, python)`"
+    },
+    {
+      "id": "fa22-2a",
+      "problem": "fa22-2",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "env",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "*Blank (a)*: What is the name `us` bound to in f1?",
+      "choices": [
+        "A list [4, 5, 6]",
+        "A list [4, 5]",
+        "A list [4]"
+      ]
+    },
+    {
+      "id": "fa22-2b",
+      "problem": "fa22-2",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "env",
+        "hof"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "*Blank (b)*: What is the name `f` bound to in frame `f2`?",
+      "choices": [
+        "func of(us) [parent=Global]",
+        "func last(k) [parent=f1]",
+        "None of the above"
+      ]
+    },
+    {
+      "id": "fa22-2c",
+      "problem": "fa22-2",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "env",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "*Blank (c)*: What is the name `result` bound to in frame `f2`?",
+      "choices": [
+        "The same list bound to the name result in the Global frame",
+        "A list that is not bound to any name in the Global frame"
+      ]
+    },
+    {
+      "id": "fa22-2d",
+      "problem": "fa22-2",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "env",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "*Blank (d)*: What is the return value of frame `f2`?",
+      "choices": [
+        "The same list bound to the name result in f2",
+        "A list that is one element longer than the one bound to the name result in f2",
+        "None of the above"
+      ]
+    },
+    {
+      "id": "fa22-2e",
+      "problem": "fa22-2",
+      "label": "(e)",
+      "points": 2,
+      "topics": [
+        "env",
+        "lists"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "What is displayed by the last line, `print(result)`?"
+    },
+    {
+      "id": "fa22-3a-a",
+      "problem": "fa22-3a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "iterators",
+        "generators"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (a)? Select **all** that apply.",
+      "choices": [
+        "outcomes",
+        "outcomes + make_test_dice(outcomes)",
+        "outcomes.extend(make_test_dice(outcomes))",
+        "outcomes[0] + make_test_dice(outcomes[1:])",
+        "make_test_dice(outcomes) + make_test_dice(outcomes)",
+        "make_test_dice(outcomes[0]) + make_test_dice(outcomes[1:])"
+      ]
+    },
+    {
+      "id": "fa22-3a-b",
+      "problem": "fa22-3a",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "generators"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa22-3b-a",
+      "problem": "fa22-3b",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "iterators",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa22-3b-b",
+      "problem": "fa22-3b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa22-3b-c",
+      "problem": "fa22-3b",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "fa22-4a-a",
+      "problem": "fa22-4a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "trees",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa22-4a-b",
+      "problem": "fa22-4a",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa22-4b-a",
+      "problem": "fa22-4b",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "hard",
+      "blank": "a",
+      "type": "multi_select",
+      "prompt": "Select **all** options that could fit in blank (a), which may have multiple lines.",
+      "choices": [
+        "Option 1",
+        "Option 2",
+        "Option 3",
+        "Option 4",
+        "Option 5"
+      ]
+    },
+    {
+      "id": "fa22-4b-b",
+      "problem": "fa22-4b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa22-4b-c",
+      "problem": "fa22-4b",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "fa22-4b-d",
+      "problem": "fa22-4b",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "fa22-5a-a",
+      "problem": "fa22-5a",
+      "label": "(a) i.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "index == s",
+        "index == len(s)",
+        "sum_so_far == 100",
+        "sum_so_far != 100"
+      ]
+    },
+    {
+      "id": "fa22-5a-b",
+      "problem": "fa22-5a",
+      "label": "(a) ii.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "index == s",
+        "index == len(s)",
+        "sum_so_far == 100",
+        "sum_so_far != 100"
+      ]
+    },
+    {
+      "id": "fa22-5a-c",
+      "problem": "fa22-5a",
+      "label": "(a) iii.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "count_subsets(s[index:])",
+        "count_subsets(s[1:])",
+        "helper(sum_so_far, index)",
+        "helper(sum_so_far, index + 1)"
+      ]
+    },
+    {
+      "id": "fa22-5a-d",
+      "problem": "fa22-5a",
+      "label": "(a) iv.",
+      "points": 2,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "fa22-5b-i",
+      "problem": "fa22-5a",
+      "label": "(b) i.",
+      "points": 1,
+      "topics": [
+        "efficiency"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What is the order of growth of the time required to evaluate `count_subsets`, in terms of the length of `s`?",
+      "choices": [
+        "Exponential",
+        "Quadratic",
+        "Linear",
+        "Logarithmic",
+        "Constant"
+      ]
+    },
+    {
+      "id": "fa22-5b-ii",
+      "problem": "fa22-5b-ii",
+      "label": "(b) ii.",
+      "points": 1,
+      "topics": [
+        "efficiency"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "What is the order of growth of the time required to evaluate the new version of `count_subsets`, in terms of the length of `s`?",
+      "choices": [
+        "Exponential",
+        "Quadratic",
+        "Linear",
+        "Logarithmic",
+        "Constant"
+      ]
+    },
+    {
+      "id": "fa22-6a-a",
+      "problem": "fa22-6a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "oop",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa22-6b-a",
+      "problem": "fa22-6b",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "oop",
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa22-6b-b",
+      "problem": "fa22-6b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "oop",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa22-6b-c",
+      "problem": "fa22-6b",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "oop",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "fa22-6b-d",
+      "problem": "fa22-6b",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "fa22-7a",
+      "problem": "fa22-7",
+      "label": "(a)",
+      "points": 0,
+      "topics": [
+        "trees",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa22-7b",
+      "problem": "fa22-7",
+      "label": "(b)",
+      "points": 0,
+      "topics": [
+        "trees",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa22-7c",
+      "problem": "fa22-7",
+      "label": "(c)",
+      "points": 0,
+      "topics": [
+        "trees",
+        "hof",
+        "iterators"
+      ],
+      "difficulty": "hard",
+      "blank": "c",
+      "type": "code",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "fa22-7d",
+      "problem": "fa22-7",
+      "label": "(d)",
+      "points": 0,
+      "topics": [
+        "trees",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "d",
+      "type": "code",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "fa22-8a",
+      "problem": "fa22-8",
+      "label": "(a)",
+      "points": 0,
+      "topics": [],
+      "difficulty": "easy",
+      "type": "code",
+      "prompt": "Draw a picture related to CS 61A or write a program about CS 61A."
+    }
+  ],
+  "answer_key": {
+    "fa22-1a": {
+      "accepted": [
+        "[0, 0]"
+      ],
+      "explanation": "`legs` is a class attribute. Only `solidsnake` got its own `legs`, so `snek.legs` finds the class value 0."
+    },
+    "fa22-1b": {
+      "accepted": [
+        "He ran\nNom nom"
+      ],
+      "explanation": "`solidsnake.run` is an instance attribute: a plain function (not a bound method) that prints “He ran”. `eat` calls it, then prints “Nom nom”."
+    },
+    "fa22-1c": {
+      "accepted": [
+        "atari\nNom nom"
+      ],
+      "explanation": "`Python.run` prints `eval(\"snek\")`, the global `snek`, and printing it uses `__str__`, its name."
+    },
+    "fa22-1d": {
+      "accepted": [
+        "Snakes don't run\npypy crawled",
+        "Snakes don’t run\npypy crawled"
+      ],
+      "explanation": "Calling through the class runs `Snake.run` with `self` bound to `python`, so `self.crawl()` prints the `pypy` name. The returned `None` is not displayed."
+    },
+    "fa22-2a": {
+      "correct": 2,
+      "explanation": "`last(2)` pops two elements from `us` (6, then 5), leaving `[4]`."
+    },
+    "fa22-2b": {
+      "correct": 1
+    },
+    "fa22-2c": {
+      "correct": 0,
+      "explanation": "`last` appends to and returns the global `result` (its own frame has no `result`), so `f(2)` returns the global list."
+    },
+    "fa22-2d": {
+      "correct": 2,
+      "explanation": "`result.append(n)` returns `None`, so the frame returns `None`."
+    },
+    "fa22-2e": {
+      "accepted": [
+        "[[3], 6, 5, 3]"
+      ],
+      "explanation": "The global list starts as `[1]`, gets 6 and 5 from `last`, has its first element replaced by `[3]`, and then 3 appended."
+    },
+    "fa22-3a-a": {
+      "correct": [
+        0
+      ]
+    },
+    "fa22-3a-b": {
+      "accepted": [
+        "yield i"
+      ]
+    },
+    "fa22-3b-a": {
+      "accepted": [
+        "[next(dice) for _ in range(num_rolls)]",
+        "[next(dice) for i in range(num_rolls)]",
+        "[next(dice) for x in range(num_rolls)]"
+      ]
+    },
+    "fa22-3b-b": {
+      "accepted": [
+        "1 in rolls"
+      ]
+    },
+    "fa22-3b-c": {
+      "accepted": [
+        "return sum(rolls)"
+      ]
+    },
+    "fa22-4a-a": {
+      "accepted": [
+        "sum([b.label for b in t.branches])",
+        "sum(b.label for b in t.branches)",
+        "t.branches[0].label + t.branches[1].label"
+      ]
+    },
+    "fa22-4a-b": {
+      "accepted": [
+        "is_hydra(t.branches[0]) and is_hydra(t.branches[1])",
+        "all([is_hydra(b) for b in t.branches])"
+      ]
+    },
+    "fa22-4b-a": {
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Options 2 and 4 change the leaf itself into a two-headed node. Option 1 only rebinds the local name, Option 3 sets the label to a Tree, and Option 5 uses the same Tree object twice."
+    },
+    "fa22-4b-b": {
+      "accepted": [
+        "hydra.label += 1",
+        "hydra.label = hydra.label + 1"
+      ],
+      "explanation": "Chopping one head adds one leaf below this node."
+    },
+    "fa22-4b-c": {
+      "accepted": [
+        "n > left.label",
+        "left.label < n"
+      ],
+      "explanation": "The left branch holds the first `left.label` heads."
+    },
+    "fa22-4b-d": {
+      "accepted": [
+        "n - left.label"
+      ]
+    },
+    "fa22-5a-a": {
+      "correct": 1
+    },
+    "fa22-5a-b": {
+      "correct": 2
+    },
+    "fa22-5a-c": {
+      "correct": 3,
+      "explanation": "Skip `s[index]`."
+    },
+    "fa22-5a-d": {
+      "accepted": [
+        "helper(sum_so_far+s[index], index + 1)",
+        "helper(s[index] + sum_so_far, index + 1)"
+      ],
+      "explanation": "Use `s[index]`."
+    },
+    "fa22-5b-i": {
+      "correct": 0,
+      "explanation": "Every element is either used or skipped, so the calls double with each element of `s`."
+    },
+    "fa22-5b-ii": {
+      "correct": 2,
+      "explanation": "The inner loop runs at most 100 times, a constant, for each element of `s`."
+    },
+    "fa22-6a-a": {
+      "accepted": [
+        "[i[1] for i in self.edges if i[0] == source]",
+        "[e[1] for e in self.edges if e[0] == source]"
+      ]
+    },
+    "fa22-6b-a": {
+      "accepted": [
+        "maxval"
+      ]
+    },
+    "fa22-6b-b": {
+      "accepted": [
+        "for j in range(maxval)"
+      ]
+    },
+    "fa22-6b-c": {
+      "accepted": [
+        "g.add_edge(j, f(j))"
+      ],
+      "explanation": "`add_edge` ignores edges whose destination is outside the graph, so values of `f(j)` at or above `maxval` are dropped."
+    },
+    "fa22-6b-d": {
+      "accepted": [
+        "return g.has_path(x, y)"
+      ],
+      "explanation": "The graph contains all allowed transitions j → f(j) after iterating through all `f` and all `j`, so `has_path` says whether a sequence of allowed transitions exists."
+    },
+    "fa22-7a": {
+      "accepted": [
+        "lambda: 1"
+      ]
+    },
+    "fa22-7b": {
+      "accepted": [
+        "lambda a, b: a+sum(b)"
+      ]
+    },
+    "fa22-7c": {
+      "accepted": [
+        "lambda: next(b)"
+      ]
+    },
+    "fa22-7d": {
+      "accepted": [
+        "lambda a, b: any([g.add_edge(a,i) for i in b])"
+      ]
+    }
+  }
+}

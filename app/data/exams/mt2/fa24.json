@@ -1,0 +1,832 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "fa24",
+    "label": "Fall 2024 Midterm 2",
+    "kind": "mt2",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "fa24-1": {
+      "exam": "fa24",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 5,
+      "intro": "Assume the following code has been executed. The `Tree` class appears on the midterm 2 study guide (page 2, left side).",
+      "code": "scare = Tree(0, [Tree(4), Tree(5, [Tree(10)]), Tree(2)])\ncrow = Tree(9, [scare, Tree(7, [Tree(6)])])\n\ndef climb(t, f):\n    if t.is_leaf():\n        return [t.label]\n    return [t.label] + climb(max(t.branches, key=f), f)\n\ndef run(t):\n    if t.is_leaf():\n        return t.label\n    else:\n        return max(map(run, t.branches))\n\ndef hide(t):\n    return t.label\n\njump = {(2 * x - 1): x for x in range(50)}",
+      "outro": "Write the value of each expression below or *Error* if an error occurs."
+    },
+    "fa24-2": {
+      "exam": "fa24",
+      "number": "2",
+      "title": "Pizza by the Slice",
+      "points": 5,
+      "intro": "Answer the questions about the code below. You are encouraged to draw an environment diagram, but the diagram itself will not be scored.",
+      "figure": {
+        "src": "assets/fa24-mt2-q2.png",
+        "width": 683,
+        "height": 216,
+        "alt": "From the exam: the code with line numbers 1 to 12, and a blank environment diagram. The Global frame binds slice_up to func slice_up(s) [parent=Global] and has one more blank binding. Frame f1: slice_up [parent=Global] has three blank bindings and a blank Return value.",
+        "slots": [
+          [
+            294,
+            44,
+            86
+          ],
+          [
+            391,
+            44,
+            44
+          ],
+          [
+            295,
+            97,
+            85
+          ],
+          [
+            391,
+            97,
+            44
+          ],
+          [
+            295,
+            120,
+            85
+          ],
+          [
+            391,
+            120,
+            44
+          ],
+          [
+            295,
+            141,
+            85
+          ],
+          [
+            391,
+            141,
+            44
+          ],
+          [
+            391,
+            167,
+            44
+          ]
+        ]
+      },
+      "code": "def slice_up(s):\n    copy = s\n    t = [copy]\n    while len(s) > 1:\n        t.append(s[:len(s)-1])\n        s.pop()\n        s[0] = len(s)\n    return t\n\nt = [3, 4, 5]\nprint(slice_up(t))\nprint(t)",
+      "lineNumbers": true
+    },
+    "fa24-3": {
+      "exam": "fa24",
+      "number": "3",
+      "title": "CS 61A Software Store",
+      "points": 6,
+      "intro": "A `Store` instance has a list of `branches`, and each branch is also a `Store` instance, forming a tree of stores. Each `Store` instance also has a list of programs (strings) called its `inventory`. For a `Store`:\n\n• The `copies(s)` method returns the number of times `s` appears in the inventories of all nodes in its tree of stores.\n\n• The `add_to(k)` method returns a function that takes a string and appends it to the `inventory` of its `k`th branch. Assume that `k` is non-negative and less than the number of branches.",
+      "code": "class Store:\n    \"\"\"A Store selling programs has branches forming a tree of Stores.\n    >>> north, south = Store(['Cats', 'Ants']), Store(['Cats', 'Cats', 'Hog'])\n    >>> east, west = Store(['Cats', 'Hog', 'Hog'], [north, south]), Store(['Cats', 'Cats', 'Ants'])\n    >>> main = Store(['Ants', 'Ants', 'Hog'], [east, west])\n    >>> east.copies('Cats')  # 1 in north, 2 in south, 1 in east\n    4\n    >>> main.copies('Ants')  # 2 in main, 1 in north, 1 in west\n    4\n    >>> main.add_to(1)('Ants') # Add 'Ants' to the inventory of west, the branch of main at index 1\n    >>> [main.copies('Ants'), west.copies('Ants')]  # increased copies in both main and west\n    [5, 2]\n    \"\"\"\n    def __init__(self, programs, branches=[]):\n        assert all([isinstance(b, Store) for b in branches])\n        self.branches = branches\n        self.inventory = programs\n\n    def copies(self, s):\n        \"\"\"Return the number of times s (string) appears in all inventories of this tree.\"\"\"\n        return sum([⟦a⟧ for p in self.inventory if p == s] + [⟦b⟧ for b in self.branches])\n\n    def add_to(self, k):\n        \"\"\"Return a function that appends a string to the inventory of the branch at index k.\"\"\"\n        return ⟦c⟧"
+    },
+    "fa24-4a": {
+      "exam": "fa24",
+      "number": "4(a)",
+      "title": "Almost a Perfect Question — semiperfect",
+      "points": 6,
+      "intro": "**Definition.** A *proper divisor* of an integer `n` is an integer `d` less than `n` that evenly divides `n`, and so `n` divided by `d` has no remainder. A *semiperfect* number is a positive integer that is the sum of some (or all) of its proper divisors. For example, 24 = 2 + 4 + 6 + 12 and so it is semiperfect. The sum of divisors cannot contain repeated numbers.\n\nImplement `semiperfect`, which takes a positive integer `n`. It returns `True` if `n` is semiperfect and `False` otherwise.",
+      "code": "def semiperfect(n):\n    \"\"\"Return whether positive integer n is a sum of some (or all) of its proper divisors.\n    >>> [k for k in range(1, 40) if semiperfect(k)]\n    [6, 12, 18, 20, 24, 28, 30, 36]\n    \"\"\"\n    def f(s, d):\n        if ⟦a⟧:\n            return True\n        if d >= n:\n            return False\n        if ⟦b⟧ and f(⟦c⟧, d + 1):\n            return True\n        return ⟦d⟧\n    return f(n, 1)"
+    },
+    "fa24-4b": {
+      "exam": "fa24",
+      "number": "4(b)",
+      "title": "Almost a Perfect Question — subsums",
+      "points": 6,
+      "intro": "Implement `subsums`, a generator function that takes a list of **unique** (no repeats) positive integers `s` and a positive integer `n`. It yields all sublists of `s` that sum to `n`. A sublist of `s` is a list containing some of the elements of `s` in order. The `subsums` function should not yield the same list twice. The lists may appear in any order.",
+      "code": "def subsums(s, n):\n    \"\"\"Yield all sublists of s that sum to n.\n    >>> list(subsums([1, 2, 3, 6, 9], 18))\n    [[1, 2, 6, 9], [3, 6, 9]]\n    >>> list(subsums([1, 2, 3, 4, 6], 16))\n    [[1, 2, 3, 4, 6]]\n    >>> list(subsums([1, 2, 3, 4, 6, 8, 12], 12))\n    [[1, 2, 3, 6], [1, 3, 8], [2, 4, 6], [4, 8], [12]]\n    \"\"\"\n    if s:\n        if ⟦e⟧:\n            yield [n]\n        for t in ⟦f⟧:\n            yield ⟦g⟧\n        yield from ⟦h⟧"
+    },
+    "fa24-4c": {
+      "exam": "fa24",
+      "number": "4(c)",
+      "title": "Almost a Perfect Question — semisums",
+      "points": 6,
+      "intro": "**Definition.** A *proper divisor* of an integer `n` is an integer `d` less than `n` that evenly divides `n`, and so `n` divided by `d` has no remainder. A *semiperfect* number is a positive integer that is the sum of some (or all) of its proper divisors. For example, 24 = 2 + 4 + 6 + 12 and so it is semiperfect. The sum of divisors cannot contain repeated numbers.\n\nImplement `semisums`, which takes a positive integer `n`. It returns a list of all lists of unique (no repeats) proper divisors of `n` that sum to `n`. You may call `semiperfect` and `subsums`.",
+      "code": "def semisums(n):\n    \"\"\"Return a list of all lists (with no repeats) of\n    proper divisors of n that sum to n.\n\n    >>> semisums(22)  # 22 is not semiperfect, so there are no sums.\n    []\n    >>> semisums(30)  # 30 is semiperfect. It has three different sums.\n    [[1, 3, 5, 6, 15], [2, 3, 10, 15], [5, 10, 15]]\n    \"\"\"\n    return list(⟦i⟧([k for k in range(1, n) if ⟦j⟧], ⟦k⟧))\n\ndef primitive_semiperfect(n):\n    \"\"\"Return whether n is semiperfect and has no semiperfect proper divisors.\n\n    >>> [k for k in range(1, 300) if primitive_semiperfect(k)]\n    [6, 20, 28, 88, 104, 272]\n    \"\"\"\n    return semiperfect(n) and not any(map(semiperfect, filter(⟦l⟧)))"
+    },
+    "fa24-5a": {
+      "exam": "fa24",
+      "number": "5(a)",
+      "title": "How Long is this Exam? — longer",
+      "points": 5,
+      "intro": "Implement `longer`, which takes two linked lists of numbers `s` and `t`. It returns the longer of the two. If they have the same length, it returns `s`.\n\nA linked list is either a `Link` instance or `Link.empty`. The `Link` class is on page 2 of the midterm 2 study guide.",
+      "code": "def longer(s, t):\n    \"\"\"Return the longer linked list, s or t. (Same length? return s.)\n\n    >>> longer(Link(2, Link(3)), Link.empty)\n    Link(2, Link(3))\n    >>> longer(Link(2, Link(3)), Link(4, Link(5)))\n    Link(2, Link(3))\n    >>> longer(Link(2, Link(3)), Link(4, Link(5, Link(6, Link(7)))))\n    Link(4, Link(5, Link(6, Link(7))))\n    >>> longer(Link.empty, Link.empty) is Link.empty\n    True\n    \"\"\"\n    a, b = s, t\n\n    while b is not Link.empty:\n\n        if ⟦a⟧:\n\n            return ⟦b⟧\n\n        ⟦c⟧\n\n    return ⟦d⟧"
+    },
+    "fa24-5b": {
+      "exam": "fa24",
+      "number": "5(b)",
+      "title": "How Long is this Exam? — longest",
+      "points": 6,
+      "intro": "Implement `longest`, which takes a linked list of postive integers `s` and a positive integer `n`. It returns the longest sublist of `s` with elements that sum to a number less than or equal to `n`. **Do not mutate `s`.** In case of a tie, return any of the longest sublists whose sum is `n` or less. Assume `longer` is implemented correctly.\n\nA sublist of a linked list `s` is a linked list with some (or none or all) of the elements of `s` in order.\n\nAssume the sum of the elements of `Link.empty` is 0. `Link.empty` is a sublist of any linked list.",
+      "code": "def longest(s, n):\n    \"\"\"Return the longest sublist of s that sums to n or less.\n\n    >>> longest(Link(5, Link(1, Link(3, Link(4, Link(2, Link(7)))))), 7)\n    Link(1, Link(3, Link(2)))\n    >>> longest(Link(5, Link(1, Link(3, Link(4, Link(2, Link(7)))))), 70)\n    Link(5, Link(1, Link(3, Link(4, Link(2, Link(7))))))\n    >>> longest(Link(3, Link(4, Link(5))), 2) is Link.empty\n    True\n    \"\"\"\n    if s is Link.empty:\n        return s\n\n    t = ⟦e⟧\n\n    if ⟦f⟧:\n\n        return longer(⟦g⟧, t)\n    else:\n        return t"
+    },
+    "fa24-6": {
+      "exam": "fa24",
+      "number": "6",
+      "title": "Nice Path! — A+ question",
+      "points": 0,
+      "intro": "**This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+. Finish the rest of the exam first!**\n\nFill in the blank of `max_path`, which takes a Tree of integers `t` and a function `g`. It returns a list `s` containing the labels along the path from the root of `t` to a leaf for which `g(s)` is as large or larger than for any other path. In case of a tie, return any path with a maximum `g(s)` value.",
+      "code": "def climb(t, f):\n    if t.is_leaf():\n        return [t.label]\n    return [t.label] + climb(max(t.branches, key=f), f)\n\ndef max_path(t, g):\n    \"\"\"Return the path s from the root of t to a leaf for which g(s) is largest.\n\n    >>> scare = Tree(0, [Tree(4), Tree(5, [Tree(10)]), Tree(2)])\n    >>> crow = Tree(4, [Tree(5), Tree(9, [scare, Tree(7, [Tree(6)])]), Tree(8)])\n    >>> max_path(crow, lambda p: -p[-1])             # The path to the smallest leaf\n    [4, 9, 0, 2]\n    >>> max_path(crow, len)                          # The longest path\n    [4, 9, 0, 5, 10]\n    >>> max_path(crow, lambda p: -abs(p[0]-p[-1]))  # To the leaf closest in value to the root\n    [4, 9, 0, 4]\n    \"\"\"\n\n    x = [t.label]  # You can use x instead of [t.label] to shorten your answer!\n\n    return climb(t, lambda b: ⟦A+⟧)"
+    }
+  },
+  "questions": [
+    {
+      "id": "fa24-1a",
+      "problem": "fa24-1",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "`crow.branches[0].label`"
+    },
+    {
+      "id": "fa24-1b",
+      "problem": "fa24-1",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "trees",
+        "lists"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "`[hide(b) for b in scare.branches]`"
+    },
+    {
+      "id": "fa24-1c",
+      "problem": "fa24-1",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "trees",
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "`climb(crow, hide)`"
+    },
+    {
+      "id": "fa24-1d",
+      "problem": "fa24-1",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "trees",
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "`climb(crow, run)`"
+    },
+    {
+      "id": "fa24-1e",
+      "problem": "fa24-1",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "`jump[jump[13]]`"
+    },
+    {
+      "id": "fa24-2a",
+      "problem": "fa24-2",
+      "label": "(a)",
+      "points": 3,
+      "topics": [
+        "env",
+        "lists"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "What would be printed by the expression `print(slice_up(t))` on line 11?"
+    },
+    {
+      "id": "fa24-2b",
+      "problem": "fa24-2",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "env",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What would be printed by the expression `print(t)` on line 12?",
+      "choices": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[1, 4]",
+        "[2, 4]",
+        "[3, 4]",
+        "[1, 4, 5]",
+        "[2, 4, 5]",
+        "[3, 4, 5]"
+      ]
+    },
+    {
+      "id": "fa24-2c",
+      "problem": "fa24-2",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "efficiency"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What is the order of growth of the time it takes to evaluate `list(list(q))` for a list of numbers `q` in terms of the length of `q`. Assume that creating a list with one element takes constant time, and making a copy of a list takes linear time in the length of the list.",
+      "choices": [
+        "exponential",
+        "quadratic",
+        "linear",
+        "logarithmic",
+        "constant"
+      ]
+    },
+    {
+      "id": "fa24-3a",
+      "problem": "fa24-3",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "1",
+        "p",
+        "len(p)",
+        "len(self.inventory)"
+      ]
+    },
+    {
+      "id": "fa24-3b",
+      "problem": "fa24-3",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "oop",
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa24-3c",
+      "problem": "fa24-3",
+      "label": "(c)",
+      "points": 3,
+      "topics": [
+        "oop",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "fa24-4a",
+      "problem": "fa24-4a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "n == 0",
+        "s == 0",
+        "s == d",
+        "n == d"
+      ]
+    },
+    {
+      "id": "fa24-4b",
+      "problem": "fa24-4a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "n % d == 0",
+        "s % d == 0",
+        "n % d > 0",
+        "s % d > 0"
+      ]
+    },
+    {
+      "id": "fa24-4c",
+      "problem": "fa24-4a",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "fa24-4d",
+      "problem": "fa24-4a",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "fa24-4e",
+      "problem": "fa24-4b",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "generators",
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (e).",
+      "choices": [
+        "n == s",
+        "n == s[0]",
+        "n in s",
+        "[n] == s"
+      ]
+    },
+    {
+      "id": "fa24-4f",
+      "problem": "fa24-4b",
+      "label": "ii.",
+      "points": 3,
+      "topics": [
+        "generators",
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "hard",
+      "blank": "f",
+      "type": "short_answer",
+      "prompt": "Fill in blank (f)."
+    },
+    {
+      "id": "fa24-4g",
+      "problem": "fa24-4b",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "generators",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "g",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (g).",
+      "choices": [
+        "s + t",
+        "[s] + t",
+        "s[1:] + t",
+        "s[:1] + t"
+      ]
+    },
+    {
+      "id": "fa24-4h",
+      "problem": "fa24-4b",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "generators",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "h",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (h).",
+      "choices": [
+        "subsums(s, n)",
+        "subsums(s[1:], n)",
+        "subsums(s, n - 1)",
+        "subsums(s[1:], n - 1)"
+      ]
+    },
+    {
+      "id": "fa24-4i",
+      "problem": "fa24-4c",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "generators",
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "i",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (i).",
+      "choices": [
+        "map",
+        "filter",
+        "sorted",
+        "subsums",
+        "semiperfect"
+      ]
+    },
+    {
+      "id": "fa24-4j",
+      "problem": "fa24-4c",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "j",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (j).",
+      "choices": [
+        "semiperfect(n)",
+        "semiperfect(k)",
+        "semiperfect(n) or semiperfect(k)",
+        "n % k == 0"
+      ]
+    },
+    {
+      "id": "fa24-4k",
+      "problem": "fa24-4c",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "generators"
+      ],
+      "difficulty": "easy",
+      "blank": "k",
+      "type": "short_answer",
+      "prompt": "Fill in blank (k)."
+    },
+    {
+      "id": "fa24-4l",
+      "problem": "fa24-4c",
+      "label": "iv.",
+      "points": 3,
+      "topics": [
+        "hof",
+        "iterators"
+      ],
+      "difficulty": "hard",
+      "blank": "l",
+      "type": "short_answer",
+      "prompt": "Fill in blank (l) of `primitive_semiperfect`, a function that takes a positive integer `n`. It returns `True` if `n` is semiperfect and no smaller semiperfect number is a divisor of `n`. Your answer should have two expressions separated by a comma."
+    },
+    {
+      "id": "fa24-5a",
+      "problem": "fa24-5a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "links"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa24-5b",
+      "problem": "fa24-5a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "links"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "a",
+        "b",
+        "s",
+        "t",
+        "longer(a, b)",
+        "longer(s, t)"
+      ]
+    },
+    {
+      "id": "fa24-5c",
+      "problem": "fa24-5a",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "links"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "a = a.rest",
+        "a = s.rest",
+        "b = b.rest",
+        "b = t.rest",
+        "a, b = a.rest, b.rest",
+        "a, b = s.rest, t.rest"
+      ]
+    },
+    {
+      "id": "fa24-5d",
+      "problem": "fa24-5a",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "links"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "a",
+        "b",
+        "s",
+        "t",
+        "longer(a, b)",
+        "longer(s, t)"
+      ]
+    },
+    {
+      "id": "fa24-5e",
+      "problem": "fa24-5b",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "links",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (e).",
+      "choices": [
+        "longest(s, n)",
+        "longest(s, n - s.first)",
+        "longest(s.rest, n)",
+        "longest(s.rest, n - s.first)"
+      ]
+    },
+    {
+      "id": "fa24-5f",
+      "problem": "fa24-5b",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "links",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "short_answer",
+      "prompt": "Fill in blank (f)."
+    },
+    {
+      "id": "fa24-5g",
+      "problem": "fa24-5b",
+      "label": "iii.",
+      "points": 3,
+      "topics": [
+        "links",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "g",
+      "type": "short_answer",
+      "prompt": "Fill in blank (g)."
+    },
+    {
+      "id": "fa24-6a",
+      "problem": "fa24-6",
+      "label": "(a)",
+      "points": 0,
+      "topics": [
+        "trees",
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "A+",
+      "type": "code",
+      "prompt": "Fill in the blank."
+    }
+  ],
+  "answer_key": {
+    "fa24-1a": {
+      "accepted": [
+        "0"
+      ],
+      "explanation": "`crow.branches[0]` is `scare`, whose label is 0."
+    },
+    "fa24-1b": {
+      "accepted": [
+        "[4, 5, 2]"
+      ],
+      "explanation": "`hide` returns a tree’s label, so this lists the labels of `scare`’s branches in order."
+    },
+    "fa24-1c": {
+      "accepted": [
+        "[9, 7, 6]"
+      ],
+      "explanation": "With `key=hide`, `climb` follows the branch with the largest label: from 9 it picks 7 (over `scare`, labeled 0), then the leaf 6."
+    },
+    "fa24-1d": {
+      "accepted": [
+        "[9, 0, 5, 10]"
+      ],
+      "explanation": "`run(t)` is the largest leaf label below `t`. `run(scare)` is 10 and `run(Tree(7, ...))` is 6, so `climb` goes to `scare` (0), then to `Tree(5, [Tree(10)])` (largest leaf 10), then to the leaf 10."
+    },
+    "fa24-1e": {
+      "accepted": [
+        "4"
+      ],
+      "explanation": "`jump` maps `2 * x - 1` to `x`. `jump[13]` is 7, and `jump[7]` is 4."
+    },
+    "fa24-2a": {
+      "accepted": [
+        "[[1], [3, 4], [2]]"
+      ],
+      "explanation": "`s` and `copy` are the global list `t`, and the local `t` starts as a list holding that same list. Each loop iteration appends a slice (a new list), pops the last element, then sets `s[0]`. The slices are `[3, 4]` and then `[2]`. By the end the original list is `[1]`, and since the first element of the result *is* that list, it prints as `[1]`."
+    },
+    "fa24-2b": {
+      "correct": 0,
+      "explanation": "The global `t` is the same list `slice_up` mutated: after the second pop it is `[2]`, and `s[0] = len(s)` makes it `[1]`."
+    },
+    "fa24-2c": {
+      "correct": 2,
+      "explanation": "Each `list(...)` copies a list of length n once. Two copies is still linear."
+    },
+    "fa24-3a": {
+      "correct": 0,
+      "explanation": "The comprehension already keeps only the matching programs, so count 1 for each."
+    },
+    "fa24-3b": {
+      "accepted": [
+        "b.copies(s)",
+        "Store.copies(b, s)"
+      ],
+      "explanation": "Each branch is itself a `Store`, so it counts the copies in its own tree recursively."
+    },
+    "fa24-3c": {
+      "accepted": [
+        "self.branches[k].inventory.append",
+        "lambda s: self.branches[k].inventory.append(s)",
+        "lambda x: self.branches[k].inventory.append(x)",
+        "lambda p: self.branches[k].inventory.append(p)"
+      ],
+      "explanation": "The bound method `append` of the branch’s inventory list is already a function that takes a string and appends it."
+    },
+    "fa24-4a": {
+      "correct": 1,
+      "explanation": "`s` is how much of the sum is still left to make. Reaching exactly 0 means the chosen divisors add up to `n`."
+    },
+    "fa24-4b": {
+      "correct": 0,
+      "explanation": "Only proper divisors of `n` may be used, so `d` has to divide `n`."
+    },
+    "fa24-4c": {
+      "accepted": [
+        "s - d"
+      ],
+      "explanation": "Using `d` leaves `s - d` still to make, using only larger candidates (`d + 1` onward), so no divisor repeats."
+    },
+    "fa24-4d": {
+      "accepted": [
+        "f(s, d + 1)"
+      ],
+      "explanation": "Skip `d` and try the next candidate with the same amount left."
+    },
+    "fa24-4e": {
+      "correct": 1,
+      "explanation": "If the first element alone equals `n`, the one-element sublist `[n]` works."
+    },
+    "fa24-4f": {
+      "accepted": [
+        "subsums(s[1:], n-s[0])"
+      ],
+      "explanation": "Sublists that use `s[0]`: the rest must come from `s[1:]` and sum to `n - s[0]`."
+    },
+    "fa24-4g": {
+      "correct": 3,
+      "explanation": "`s[:1]` is the list `[s[0]]`, so this puts the first element in front of each sublist `t` from the rest."
+    },
+    "fa24-4h": {
+      "correct": 1,
+      "explanation": "Sublists that skip `s[0]` come from `s[1:]` and still sum to `n`."
+    },
+    "fa24-4i": {
+      "correct": 3
+    },
+    "fa24-4j": {
+      "correct": 3,
+      "explanation": "Keep only the proper divisors of `n`. `subsums` then finds the groups of them that sum to `n`."
+    },
+    "fa24-4k": {
+      "accepted": [
+        "n"
+      ]
+    },
+    "fa24-4l": {
+      "accepted": [
+        "lambda k: n % k == 0, range(1, n)",
+        "lambda d: n % d == 0, range(1, n)",
+        "lambda x: n % x == 0, range(1, n)"
+      ],
+      "explanation": "`filter` takes a function and an iterable: keep each `k` in `1 .. n-1` that divides `n`, then check whether any of them is semiperfect."
+    },
+    "fa24-5a": {
+      "accepted": [
+        "a is Link.empty",
+        "a == Link.empty"
+      ],
+      "explanation": "`a` and `b` move forward together. If `a` runs out while `b` still has elements, `t` is longer."
+    },
+    "fa24-5b": {
+      "correct": 3
+    },
+    "fa24-5c": {
+      "correct": 4
+    },
+    "fa24-5d": {
+      "correct": 2,
+      "explanation": "The loop ended because `b` ran out, so `s` is at least as long as `t`, and ties return `s`."
+    },
+    "fa24-5e": {
+      "correct": 2,
+      "explanation": "`t` is the best sublist that leaves out `s.first`."
+    },
+    "fa24-5f": {
+      "accepted": [
+        "s.first <= n",
+        "n >= s.first"
+      ],
+      "explanation": "`s.first` can only be included if it fits within the limit."
+    },
+    "fa24-5g": {
+      "accepted": [
+        "Link(s.first, longest(s.rest, n - s.first))"
+      ],
+      "explanation": "The best sublist that includes `s.first` is a new `Link` (so `s` is not mutated) in front of the longest sublist of the rest that fits in what is left, `n - s.first`."
+    },
+    "fa24-6a": {
+      "accepted": [
+        "g(x + max_path(b, lambda p: g(x + p)))"
+      ]
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "exams": [
+    {
+      "id": "fa26m1",
+      "file": "fa26m1.json",
+      "label": "Fall 2026 Midterm 1",
+      "kind": "mt1",
+      "complete": true
+    },
+    {
+      "id": "fa25m1",
+      "file": "fa25m1.json",
+      "label": "Fall 2025 Midterm 1",
+      "kind": "mt1",
+      "complete": true
+    },
+    {
+      "id": "sp25m1",
+      "file": "sp25m1.json",
+      "label": "Spring 2025 Midterm 1",
+      "kind": "mt1",
+      "complete": true
+    },
+    {
+      "id": "fa24m1",
+      "file": "fa24m1.json",
+      "label": "Fall 2024 Midterm 1",
+      "kind": "mt1",
+      "complete": true
+    },
+    {
+      "id": "sp24m1",
+      "file": "sp24m1.json",
+      "label": "Spring 2024 Midterm 1",
+      "kind": "mt1",
+      "complete": true
+    },
+    {
+      "id": "fa23m1",
+      "file": "fa23m1.json",
+      "label": "Fall 2023 Midterm 1",
+      "kind": "mt1",
+      "complete": true
+    },
+    {
+      "id": "sp23m1",
+      "file": "sp23m1.json",
+      "label": "Spring 2023 Midterm 1",
+      "kind": "mt1",
+      "complete": true
+    },
+    {
+      "id": "fa22m1",
+      "file": "fa22m1.json",
+      "label": "Fall 2022 Midterm 1",
+      "kind": "mt1",
+      "complete": true
+    },
+    {
+      "id": "sp22m1",
+      "file": "sp22m1.json",
+      "label": "Spring 2022 Midterm 1",
+      "kind": "mt1",
+      "complete": true
+    },
+    {
+      "id": "fa21m1",
+      "file": "fa21m1.json",
+      "label": "Fall 2021 Midterm 1",
+      "kind": "mt1",
+      "complete": true
+    },
+    {
+      "id": "sp21m1",
+      "file": "sp21m1.json",
+      "label": "Spring 2021 Midterm 1",
+      "kind": "mt1",
+      "complete": true
+    },
+    {
+      "id": "fa20m1",
+      "file": "fa20m1.json",
+      "label": "Fall 2020 Midterm 1",
+      "kind": "mt1",
+      "complete": true
+    }
+  ]
+}

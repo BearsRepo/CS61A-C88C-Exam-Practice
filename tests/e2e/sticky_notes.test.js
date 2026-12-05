@@ -415,8 +415,9 @@ const PREFS = { mode: 'practice', exams: ALL, examsKnown: ALL, topics: [], diffi
   const stroke = await page.$eval(`${o1} .snote-ink path`, (pth) => { const r = pth.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
   await dragFrom([stroke[0] - 30, stroke[1]], 60, 0);
   ok(!(await noteOf('n1')).ink && await page.$$eval(`${o1} .snote-ink path`, (l) => l.length) === 0, 'the eraser removes a stroke on a note');
-  const mk = await box(`${o1} .snote-mirror mark`);
-  await page.mouse.click(mk.x + 10, mk.y + mk.h / 2); await wait(150);
+  // A wrapped highlight's bounding box has a gap between its lines. Click a real line, not that gap.
+  const mk = await page.$eval(`${o1} .snote-mirror mark`, (m) => { const r = m.getClientRects()[0]; return { x: r.left + Math.min(8, r.width / 2), y: r.top + r.height / 2 }; });
+  await page.mouse.click(mk.x, mk.y); await wait(150);
   ok(!(await textOf('n1')).hls && !(await page.$(`${o1} .snote-mirror mark`)), 'it removes highlighted words');
   ok((await textOf('n1')).text.startsWith('IDEA: base case'), 'the words themselves stay');
   await tool(o2, 'eraser');

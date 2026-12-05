@@ -15,11 +15,9 @@ const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..');
 const sandbox = { window: {} };
+const { python: B } = require('./load_json_banks')(sandbox.window);
 vm.createContext(sandbox);
-for (const f of ['questions.js', 'final_questions.js', 'sql_tests.js']) {
-  vm.runInContext(fs.readFileSync(path.join(ROOT, 'app', 'data', f), 'utf8'), sandbox, { filename: f });
-}
-const B = sandbox.window.CS61A_BANK;
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'app', 'data', 'sql_tests.js'), 'utf8'), sandbox, { filename: 'sql_tests.js' });
 const SUITES = sandbox.window.CS61A_SQL_TESTS.suites;
 const { sqlCore } = require(path.join(ROOT, 'app', 'sql_runner.js'));
 const CORE = sqlCore();
