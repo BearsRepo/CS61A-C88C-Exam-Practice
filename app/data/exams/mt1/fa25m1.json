@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "fa25m1",
+    "label": "Fall 2025 Midterm 1",
+    "kind": "mt1",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "fa25m1-1": {
+      "exam": "fa25m1",
+      "number": "1",
+      "title": "What Would Python Do(ot)?",
+      "points": 6,
+      "intro": "Assume the code below has been executed, and no errors occurred.",
+      "code": "about = 6 - 7\nabout, face = 6, about * 7\ndef make_something(f):\n    if f(about):\n        f = lambda k: about\n    def something(about):\n        return print(f(about) or print(about))\n    return something\nf = lambda x: 10 * x"
+    },
+    "fa25m1-2": {
+      "exam": "fa25m1",
+      "number": "2",
+      "title": "Silksong",
+      "points": 5,
+      "intro": "Complete the environment diagram below to answer the questions about calls to `print`. Only the questions are scored. Each call to `print` is evaluated once and no errors occur.",
+      "code": "def use(silk):\n    a = 2\n    print(lace(silk), a)       # (a)\n\ndef lace(pin):\n    a = print(pin())           # (b)\n    return a\n\na = 1\nthread = lambda x: a + x\na = 3\nneedle = lambda: thread(a * 10)\n\nuse(needle)\nprint(a)                       # (c)",
+      "lineNumbers": true,
+      "illustration": {
+        "src": "assets/fa25m1-q2-04.png",
+        "width": 1020,
+        "height": 1320,
+        "alt": "Fall 2025 Midterm 1, Question 2: Silksong code and blank environment diagram."
+      }
+    },
+    "fa25m1-3": {
+      "exam": "fa25m1",
+      "number": "3",
+      "title": "Saja Boys",
+      "points": 8,
+      "intro": "A positive integer is patterned if every odd digit has a larger even digit somewhere before it.",
+      "code": "def patterned(n):\n    \"\"\"Return whether every odd digit has a larger even digit somewhere before it.\"\"\"\n    odd = 0\n    while n:\n        n, last = n // 10, n % 10\n        if last % 2 == 1:\n            ⟦a⟧\n        elif ⟦b⟧:\n            ⟦c⟧\n    return ⟦d⟧"
+    },
+    "fa25m1-4a": {
+      "exam": "fa25m1",
+      "number": "4(a)",
+      "title": "We’re Going Up — sum_sequence",
+      "points": 6,
+      "intro": "Implement `sum_sequence`, which sums the terms of a finite up-sequence encoded by a next function `f`.",
+      "code": "def sum_sequence(f):\n    t = ⟦a⟧\n    total = 0\n    while t:\n        t, total = ⟦b⟧, ⟦c⟧\n    return total"
+    },
+    "fa25m1-4b": {
+      "exam": "fa25m1",
+      "number": "4(b)",
+      "title": "We’re Going Up — cap",
+      "points": 6,
+      "intro": "Implement `cap`, which returns a next function for the finite up-sequence containing terms of `f` that are at most `n`.",
+      "code": "def cap(f, n):\n    def capped(t):\n        if ⟦d⟧:\n            ⟦e⟧\n        else:\n            return ⟦f⟧\n    return capped"
+    },
+    "fa25m1-4c": {
+      "exam": "fa25m1",
+      "number": "4(c)",
+      "title": "We’re Going Up — reverse",
+      "points": 4,
+      "intro": "Implement `reverse(f)`, which returns the previous function for the finite up-sequence encoded by `f`. You may call `max_term`.",
+      "code": "def reverse(f):\n    def previous(t):\n        if t == 0:\n            return ⟦g⟧\n        x = t - 1\n        while x > 0 and ⟦h⟧:\n            x = x - 1\n        return x\n    return previous"
+    },
+    "fa25m1-4d": {
+      "exam": "fa25m1",
+      "number": "4(d)",
+      "title": "We’re Going Up — sum_below",
+      "points": 0,
+      "intro": "A+ part: implement `sum_below(f, n)` without `cap`, `max_term`, or `reverse`, and do not use `if`, `else`, `[` or `]`.",
+      "code": "def sum_below(f, n):\n    assert f(n), 'n is not a term'\n    return sum_sequence(⟦i⟧)"
+    }
+  },
+  "questions": [
+    {
+      "id": "fa25m1-1a",
+      "problem": "fa25m1-1",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "hof",
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is displayed by `print(print(face))`?"
+    },
+    {
+      "id": "fa25m1-1b",
+      "problem": "fa25m1-1",
+      "label": "(b)",
+      "points": 4,
+      "topics": [
+        "hof",
+        "env"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "What is displayed by `make_something(print)(8)`?"
+    },
+    {
+      "id": "fa25m1-2a",
+      "problem": "fa25m1-2",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is displayed by the call to `print` on line 3?"
+    },
+    {
+      "id": "fa25m1-2b",
+      "problem": "fa25m1-2",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "What is displayed by the call to `print` on line 6?",
+      "choices": [
+        "21",
+        "22",
+        "23",
+        "31",
+        "32",
+        "33"
+      ]
+    },
+    {
+      "id": "fa25m1-2c",
+      "problem": "fa25m1-2",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What is displayed by the call to `print` on line 15?",
+      "choices": [
+        "2",
+        "3",
+        "None"
+      ]
+    },
+    {
+      "id": "fa25m1-3a",
+      "problem": "fa25m1-3",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "return False",
+        "return max(n) > last",
+        "return n % 10 > last",
+        "return n % 2 == 0 and n % 10 > last",
+        "odd = 0",
+        "odd = last",
+        "odd = n % 10",
+        "odd = max(n % 10, last)",
+        "odd = max(odd, last)"
+      ]
+    },
+    {
+      "id": "fa25m1-3b",
+      "problem": "fa25m1-3",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill in blank (b). You may not use `str`, `len`, `[` or `]`."
+    },
+    {
+      "id": "fa25m1-3c",
+      "problem": "fa25m1-3",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "return False",
+        "return max(n) > last",
+        "return n % 10 > last",
+        "return n % 2 == 0 and n % 10 > last",
+        "odd = 0",
+        "odd = last",
+        "odd = n % 10",
+        "odd = max(n % 10, last)",
+        "odd = max(odd, last)"
+      ]
+    },
+    {
+      "id": "fa25m1-3d",
+      "problem": "fa25m1-3",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "True",
+        "False",
+        "odd == 0",
+        "odd > 0",
+        "last == 0",
+        "last > 0",
+        "last % 2 == 0",
+        "last % 2 == 1"
+      ]
+    },
+    {
+      "id": "fa25m1-4a-a",
+      "problem": "fa25m1-4a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa25m1-4a-b",
+      "problem": "fa25m1-4a",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa25m1-4a-c",
+      "problem": "fa25m1-4a",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "total + 1",
+        "total + t",
+        "total + f",
+        "total + fifty_evens",
+        "total + f(t)",
+        "total + fifty_evens(t)"
+      ]
+    },
+    {
+      "id": "fa25m1-4b-d",
+      "problem": "fa25m1-4b",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "code",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "fa25m1-4b-e",
+      "problem": "fa25m1-4b",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (e).",
+      "choices": [
+        "t = 0",
+        "n += 1",
+        "n -= 1",
+        "t += 1",
+        "t -= 1",
+        "t = f(t)",
+        "t = next_square(t)",
+        "return n",
+        "return t",
+        "return 0"
+      ]
+    },
+    {
+      "id": "fa25m1-4b-f",
+      "problem": "fa25m1-4b",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (f).",
+      "choices": [
+        "n",
+        "t",
+        "f",
+        "f(t)",
+        "next_square",
+        "next_square(t)"
+      ]
+    },
+    {
+      "id": "fa25m1-4c-g",
+      "problem": "fa25m1-4c",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "g",
+      "type": "code",
+      "prompt": "Fill in blank (g)."
+    },
+    {
+      "id": "fa25m1-4c-h",
+      "problem": "fa25m1-4c",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "h",
+      "type": "code",
+      "prompt": "Fill in blank (h)."
+    },
+    {
+      "id": "fa25m1-4d-i",
+      "problem": "fa25m1-4d",
+      "label": "A+",
+      "points": 0,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "i",
+      "type": "code",
+      "prompt": "Fill in blank (i)."
+    }
+  ],
+  "answer_key": {
+    "fa25m1-1a": {
+      "accepted": [
+        "-7\nNone",
+        "-7\nNone"
+      ]
+    },
+    "fa25m1-1b": {
+      "accepted": [
+        "6\n8\n8\nNone"
+      ]
+    },
+    "fa25m1-2a": {
+      "accepted": [
+        "None 2"
+      ]
+    },
+    "fa25m1-2b": {
+      "correct": 5
+    },
+    "fa25m1-2c": {
+      "correct": 1
+    },
+    "fa25m1-3a": {
+      "correct": 8
+    },
+    "fa25m1-3b": {
+      "accepted": [
+        "last > odd"
+      ]
+    },
+    "fa25m1-3c": {
+      "correct": 4
+    },
+    "fa25m1-3d": {
+      "correct": 2
+    },
+    "fa25m1-4a-a": {
+      "accepted": [
+        "f(0)"
+      ]
+    },
+    "fa25m1-4a-b": {
+      "accepted": [
+        "f(t)"
+      ]
+    },
+    "fa25m1-4a-c": {
+      "correct": 1
+    },
+    "fa25m1-4b-d": {
+      "accepted": [
+        "f(t) > n"
+      ]
+    },
+    "fa25m1-4b-e": {
+      "correct": 9
+    },
+    "fa25m1-4b-f": {
+      "correct": 3
+    },
+    "fa25m1-4c-g": {
+      "accepted": [
+        "max_term(f)"
+      ]
+    },
+    "fa25m1-4c-h": {
+      "accepted": [
+        "f(x) != t"
+      ]
+    },
+    "fa25m1-4d-i": {
+      "accepted": [
+        "lambda u: (f(u) < n and f(u)) or 0",
+        "lambda t: int(f(t) < n)*f(t)",
+        "lambda u: f(u) - n and f(u)"
+      ]
+    }
+  }
+}

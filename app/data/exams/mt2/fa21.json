@@ -1,0 +1,907 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "fa21",
+    "label": "Fall 2021 Midterm 2",
+    "kind": "mt2",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "fa21-1": {
+      "exam": "fa21",
+      "number": "1",
+      "title": "Hawkeye",
+      "points": 7,
+      "intro": "The box-and-pointer diagram for the value of `s` is shown after each line of the program below. Fill in the blanks to match the diagrams.",
+      "illustration": {
+        "src": "assets/fa21-mt2-q1.png",
+        "width": 395,
+        "height": 664,
+        "alt": "From the exam: box-and-pointer diagrams of s after each line. After line 1: s is the list [3, 4]. After line 2: a third element points to a new one-element list whose element points back to s. After line 3: that inner list has three elements: a pointer to s, 4, and a pointer to itself. After line 4: s[2] points to a new one-element list whose element points to the inner list, which now holds a pointer to s and 4."
+      },
+      "code": "s = [3, 4]\n\ns.append(⟦a⟧)\n\n⟦b⟧.⟦c⟧(⟦d⟧)\n\ns[2] = ⟦e⟧"
+    },
+    "fa21-2a": {
+      "exam": "fa21",
+      "number": "2(a)",
+      "title": "Doctor Change — change",
+      "points": 6,
+      "intro": "Implement `change`, a function that takes an integer `n` and a list of positive integers `coins`. It returns whether there is a subset of the values in `coins` that sums to `n`. As a side effect, `change` modifies `coins`.",
+      "code": "def change(n, coins):\n    \"\"\"Return whether a subset of coins adds up to n.\n\n    >>> change(10, [2, 7, 1, 8, 2])  # e.g., 2 + 8\n    True\n    >>> change(20, [2, 7, 1, 8, 2])  # e.g., 2 + 7 + 1 + 8 + 2\n    True\n    >>> change(6, [2, 7, 1, 8, 2])   # Impossible; only two 2's in coins\n    False\n    \"\"\"\n    if n == 0:\n        return True\n    elif ⟦a⟧:\n        return False\n    coin = coins.pop()  # remove the end of coins and name it \"coin\"\n    return change(n, ⟦b⟧) ⟦c⟧ change(⟦d⟧, ⟦e⟧)"
+    },
+    "fa21-2b": {
+      "exam": "fa21",
+      "number": "2(b)",
+      "title": "Doctor Change — amounts",
+      "points": 5,
+      "intro": "Implement `amounts`, which takes a list of positive integers `coins`. It returns a sorted list of all unique non-negative integers `n` for which `change(n, coins)` returns `True`. You **may not** call `change`.",
+      "code": "def amounts(coins):\n    \"\"\"List all unique n such that change(n, coins) returns True (in sorted order).\n\n    >>> amounts([2, 5, 3])\n    [0, 2, 3, 5, 7, 8, 10]\n    >>> amounts([2, 7, 1, 8, 2])\n    [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20]\n    \"\"\"\n    if not coins:\n        return ⟦a⟧\n    coin = coins[0]\n    rest = amounts(⟦b⟧)\n    return sorted(⟦c⟧ + [k + coin for ⟦d⟧])"
+    },
+    "fa21-3a": {
+      "exam": "fa21",
+      "number": "3(a)",
+      "title": "Shang-Chi — Valet and Garage",
+      "points": 6,
+      "intro": "Implement the `Valet` and `Garage` classes.\n\nA `Valet` instance has two instance attributes: their total `tips` and the `garage` where they work (a `Garage` instance).\n\n• The `park` method takes a string `car` and parks it in the `Garage` where they work.\n\n• The `wash` method takes a string `car` that has been parked in their garage and a number `tip`. The `Valet` who washed the car and the `Valet` who **most recently** parked the car split the tip.\n\nThe `Garage` constructor takes a list of the `Valet`s who work in that `Garage`. Assume that `park` and `wash` are only invoked on a `Valet` that already has a `Garage`.",
+      "code": "class Valet:\n    \"\"\"A valet is tipped after they wash a car,\n    or after one of their parked cars is washed.\n\n    >>> shaun = Valet()\n    >>> katy = Valet()\n    >>> g = Garage([shaun, katy])\n    >>> shaun.park('Benz')\n    >>> katy.park('BMW')\n    >>> shaun.wash('Benz', 1)   # $1.0 to Shaun\n    >>> katy.wash('Benz', 2)    # $1.0 to Katy, $1.0 to Shaun\n\n    >>> shaun.park('Rolls')\n    >>> katy.park('Rolls')\n    >>> katy.wash('BMW', 2)     # $2.0 to Katy\n    >>> shaun.wash('Rolls', 2)  # $1.0 to Shaun, $1.0 to Katy\n    >>> [shaun.tips, katy.tips]\n    [3.0, 4.0]\n    \"\"\"\n    def __init__(self):\n        self.tips = 0\n        self.garage = None\n\n    def park(self, car):\n        ⟦a⟧\n\n    def wash(self, car, tip):\n        self.tips += tip / 2\n        ⟦b⟧ += tip / 2\n\nclass Garage:\n    \"\"\"A garage holds cars parked by the valets who work there.\"\"\"\n    def __init__(self, valets):\n        self.cars = {}\n        for valet in valets:\n            ⟦c⟧ = ⟦d⟧"
+    },
+    "fa21-3b": {
+      "exam": "fa21",
+      "number": "3(b)",
+      "title": "Shang-Chi — ring",
+      "points": 2,
+      "intro": "**Definition.** An *infinite* iterator `t` is one for which `next(t)` can be called any number of times and always returns a value.\n\nImplement `ring`, a generator function that takes a non-empty list `s`. It returns an infinite generator that repeatedly yields the values of `s` in the order they appear in `s`.",
+      "code": "def ring(s):\n    \"\"\"Yield all values of non-empty s in order, repeatedly.\n\n    >>> t = ring([2, 5, 3])\n    >>> [next(t), next(t), next(t), next(t), next(t), next(t), next(t)]\n    [2, 5, 3, 2, 5, 3, 2]\n    \"\"\"\n    ⟦a⟧:\n        ⟦b⟧"
+    },
+    "fa21-3c": {
+      "exam": "fa21",
+      "number": "3(c)",
+      "title": "Shang-Chi — fork",
+      "points": 5,
+      "intro": "**Definition.** An *infinite* iterator `t` is one for which `next(t)` can be called any number of times and always returns a value.\n\nImplement `fork`, a function that takes an infinite iterator `t`. It returns two infinite iterators that each iterate over the contents of `t`.",
+      "code": "def fork(t):\n    \"\"\"Return two iterators with the same contents as infinite iterator t.\n\n    >>> a, b = fork(ring([1, 2, 3]))\n    >>> [next(a), [next(b), next(b), next(b)], next(a), [next(b), next(b), next(b)], next(a)]\n    [1, [1, 2, 3], 2, [1, 2, 3], 3]\n    \"\"\"\n    s = []\n    def copy():\n        i = 0\n        while True:\n            if ⟦a⟧:\n                s.append(⟦b⟧)\n            yield ⟦c⟧\n            i += 1\n    return ⟦d⟧"
+    },
+    "fa21-4a": {
+      "exam": "fa21",
+      "number": "4(a)",
+      "title": "Thanos — snap",
+      "points": 4,
+      "intro": "*Hint*: you may call built-in sequence functions: `sum`, `max`, `min`, `all`, `any`, `map`, `filter`, `zip`, and `reversed`.\n\nImplement `snap`, which takes a one-argument function `f`, a one-argument function `g`, and a sequence `s`. It returns a list of `(x, f(x))` pairs (two-element tuples) for all `x` in `s` for which `g(f(x))` is a true value. The implementation of `snap` only calls `f` once per element of `s`; never twice.\n\n**Important:** For full credit, your implementation may only call `f` **once** on each element of `s`.",
+      "code": "def snap(f, g, s):\n    \"\"\"Return a list of (x, f(x)) pairs for each x in s such that g(f(x)) is a true value.\n\n    >>> snap(lambda x: x * x, lambda x: x < 10, range(5))\n    [(0, 0), (1, 1), (2, 4), (3, 9)]\n    >>> snap(lambda x: x * x, lambda x: x > 10, range(5))\n    [(4, 16)]\n    >>> snap(lambda x: x * x, lambda x: x and x - 9, range(5))\n    [(1, 1), (2, 4), (4, 16)]\n    \"\"\"\n    return [(x, ⟦a⟧) for ⟦b⟧ in ⟦c⟧ if ⟦d⟧]"
+    },
+    "fa21-4b": {
+      "exam": "fa21",
+      "number": "4(b)",
+      "title": "Thanos — max_diff",
+      "points": 4,
+      "intro": "*Hint*: you may call built-in sequence functions: `sum`, `max`, `min`, `all`, `any`, `map`, `filter`, `zip`, and `reversed`.\n\nImplement `max_diff`, which takes a non-empty sequence `s` and a one-argument function `f`. It returns a pair of elements `(v, w)` in `s` for which `f(v) - f(w)` is largest. `v` and `w` may be the same or different elements of `s`. Also, describe the order of growth of the run time of `max_diff`.",
+      "code": "def max_diff(s, f):\n    \"\"\"Return two elements (v, w) of s for which f(v) - f(w) is largest.\n\n    >>> max_diff(range(-7, 4), lambda x: x * x)  # (-7 * -7) - (0 * 0) = 49\n    (-7, 0)\n    >>> max_diff(['what', 'a', 'great', 'film'], len)  # len('great') - len('a')\n    ('great', 'a')\n    \"\"\"\n    assert s, 's cannot be empty'\n    v, w = None, None\n    for x in s:\n        for y in s:\n            if v is None or ⟦a⟧:\n                ⟦b⟧\n    return v, w"
+    },
+    "fa21-4c": {
+      "exam": "fa21",
+      "number": "4(c)",
+      "title": "Thanos — max_diff_fast",
+      "points": 2,
+      "intro": "*Hint*: you may call built-in sequence functions: `sum`, `max`, `min`, `all`, `any`, `map`, `filter`, `zip`, and `reversed`.\n\nImplement `max_diff_fast`, which has the same signature and behavior as `max_diff`, but has a faster order of growth of its run time.\n\n**Important.** You may **not** use a list comprehension in your solution.",
+      "code": "def max_diff_fast(s, f):\n\n    return ⟦a⟧ , ⟦b⟧"
+    },
+    "fa21-5a": {
+      "exam": "fa21",
+      "number": "5(a)",
+      "title": "Groot — twig",
+      "points": 4,
+      "intro": "**Definition.** A *twig* is a tree that is not a leaf but whose branches are all leaves.\n\nThe `Tree` and `Link` classes appear on your midterm 2 study guide. Assume they are defined.\n\nImplement `twig`, which takes a `Tree` instance t. It returns `True` if `t` is a twig and `False` otherwise.",
+      "code": "def twig(t):\n    \"\"\"Return True if Tree t is a twig and False otherwise.\n\n    >>> twig(Tree(1))\n    False\n    >>> twig(Tree(1, [Tree(2), Tree(3)]))\n    True\n    >>> twig(Tree(1, [Tree(2), Tree(3, [Tree(4)])]))\n    False\n    \"\"\"\n    return ⟦a⟧ and ⟦b⟧"
+    },
+    "fa21-5b": {
+      "exam": "fa21",
+      "number": "5(b)",
+      "title": "Groot — twigs",
+      "points": 5,
+      "intro": "**Definition.** A *twig* is a tree that is not a leaf but whose branches are all leaves.\n\nThe `Tree` and `Link` classes appear on your midterm 2 study guide. Assume they are defined.\n\nImplement `twigs`, which takes a `Tree` instance `t`. It returns a linked list (either a `Link` instance or `Link.empty`) containing all of the labels of the twigs in `t`. Labels should be in the same order as they appear in `repr(t)`.",
+      "code": "def twigs(t):\n    \"\"\"Return a linked list of the labels of the twigs in t.\n\n    >>> t = Tree(1, [Tree(2), Tree(3, [Tree(4)]), Tree(5, [Tree(6, [Tree(7), Tree(8)])])])\n    >>> print(twigs(t))\n    <3 6>\n    >>> print(twigs(Tree(0, [t, t, t])))\n    <3 6 3 6 3 6>\n    >>> twigs(Tree(0)) is Link.empty\n    True\n    \"\"\"\n\n    def add_twigs(t, rest):\n\n        if twig(t):\n\n            return ⟦a⟧\n\n        for b in reversed(t.branches):\n\n            rest = ⟦b⟧\n\n        return rest\n\n    return add_twigs(t, ⟦c⟧)"
+    }
+  },
+  "questions": [
+    {
+      "id": "fa21-1a",
+      "problem": "fa21-1",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (a)? Check all that apply.",
+      "choices": [
+        "s",
+        "s[:]",
+        "s[0]",
+        "[s]",
+        "[s[:]]",
+        "[s[0]]",
+        "list(s)",
+        "list(s[:])",
+        "list(s[0])"
+      ]
+    },
+    {
+      "id": "fa21-1b",
+      "problem": "fa21-1",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa21-1c",
+      "problem": "fa21-1",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "fa21-1d",
+      "problem": "fa21-1",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (d)? (Select one.)",
+      "choices": [
+        "s[1]",
+        "s[1:]",
+        "s[1:2]",
+        "[s[1]]",
+        "[s[1:]]",
+        "[s[1:2]]",
+        "[s[1], s]",
+        "[s[1]] + s"
+      ]
+    },
+    {
+      "id": "fa21-1e",
+      "problem": "fa21-1",
+      "label": "(e)",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "hard",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "fa21-2a-a",
+      "problem": "fa21-2a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa21-2a-b",
+      "problem": "fa21-2a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa21-2a-c",
+      "problem": "fa21-2a",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "fa21-2a-d",
+      "problem": "fa21-2a",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (d)? (Select one.)",
+      "choices": [
+        "n - coin",
+        "n - coins[0]",
+        "n - coins[1]",
+        "n - coins.pop()"
+      ]
+    },
+    {
+      "id": "fa21-2a-e",
+      "problem": "fa21-2a",
+      "label": "v.",
+      "points": 1,
+      "topics": [
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "fa21-2b-a",
+      "problem": "fa21-2b",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa21-2b-b",
+      "problem": "fa21-2b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa21-2b-c",
+      "problem": "fa21-2b",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (c)? (Select one.)",
+      "choices": [
+        "rest",
+        "rest[1:]",
+        "amounts(rest)",
+        "amounts(rest[1:])",
+        "[k + coin for k in rest]",
+        "[k + coin for k in rest[1:]]"
+      ]
+    },
+    {
+      "id": "fa21-2b-d",
+      "problem": "fa21-2b",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "hard",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "fa21-3a-a",
+      "problem": "fa21-3a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "oop",
+        "fundamentals"
+      ],
+      "difficulty": "hard",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa21-3a-b",
+      "problem": "fa21-3a",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "oop",
+        "fundamentals"
+      ],
+      "difficulty": "hard",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa21-3a-c",
+      "problem": "fa21-3a",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "fa21-3a-d",
+      "problem": "fa21-3a",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (d)? (Select one.)",
+      "choices": [
+        "Garage",
+        "valet",
+        "valets",
+        "garage",
+        "self.valet",
+        "self.valets",
+        "self.garage",
+        "self"
+      ]
+    },
+    {
+      "id": "fa21-3b-a",
+      "problem": "fa21-3b",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "generators"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (a)? (Select one.)",
+      "choices": [
+        "while True",
+        "while s",
+        "for x in s",
+        "for x in ring(s)"
+      ]
+    },
+    {
+      "id": "fa21-3b-b",
+      "problem": "fa21-3b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "generators"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa21-3c-a",
+      "problem": "fa21-3c",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "generators",
+        "iterators"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa21-3c-b",
+      "problem": "fa21-3c",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "iterators"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa21-3c-c",
+      "problem": "fa21-3c",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "generators"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (c)? (Select one.)",
+      "choices": [
+        "from s",
+        "from t",
+        "s[0]",
+        "s[i]",
+        "next(t)"
+      ]
+    },
+    {
+      "id": "fa21-3c-d",
+      "problem": "fa21-3c",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "generators"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "fa21-4a-a",
+      "problem": "fa21-4a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "lists",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa21-4a-b",
+      "problem": "fa21-4a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (b)? (Select one.)",
+      "choices": [
+        "x",
+        "x, y",
+        "y",
+        "y, z"
+      ]
+    },
+    {
+      "id": "fa21-4a-c",
+      "problem": "fa21-4a",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "hof",
+        "iterators",
+        "lists"
+      ],
+      "difficulty": "hard",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "fa21-4a-d",
+      "problem": "fa21-4a",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "fa21-4b-a",
+      "problem": "fa21-4b",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "hof",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa21-4b-b",
+      "problem": "fa21-4b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa21-4b-iii",
+      "problem": "fa21-4b",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "efficiency"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What is the order of growth of the time required to evaluate `max_diff(s, f)` for a sequence `s` of length *n* and a function `f` that requires constant time to evaluate.",
+      "choices": [
+        "Exponential, Θ(bⁿ)",
+        "Quadratic, Θ(n²)",
+        "Linear, Θ(n)",
+        "Logarithmic, Θ(log₂ n)",
+        "Constant, Θ(1)"
+      ]
+    },
+    {
+      "id": "fa21-4c-a",
+      "problem": "fa21-4c",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a), but do not use a comprehension."
+    },
+    {
+      "id": "fa21-4c-b",
+      "problem": "fa21-4c",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b), but do not use a comprehension."
+    },
+    {
+      "id": "fa21-5a-a",
+      "problem": "fa21-5a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (a)? Check all that apply. *Hint*: The `bool` function returns `True` for a true value and `False` for a false value.",
+      "choices": [
+        "t",
+        "bool(t)",
+        "t.is_leaf()",
+        "not t.is_leaf()",
+        "t.branches",
+        "bool(t.branches)",
+        "len(t.branches)",
+        "len(t.branches) > 0",
+        "len(t.branches) >= 0"
+      ]
+    },
+    {
+      "id": "fa21-5a-b",
+      "problem": "fa21-5a",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "trees",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa21-5b-a",
+      "problem": "fa21-5b",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "trees",
+        "links"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "fa21-5b-b",
+      "problem": "fa21-5b",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "trees",
+        "links",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "fa21-5b-c",
+      "problem": "fa21-5b",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "links"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    }
+  ],
+  "answer_key": {
+    "fa21-1a": {
+      "correct": [
+        3
+      ],
+      "explanation": "After line 2, `s[2]` is a new one-element list whose element is `s` itself, which is `[s]`. Copies of `s` would point to a different list."
+    },
+    "fa21-1b": {
+      "accepted": [
+        "s[2]"
+      ]
+    },
+    "fa21-1c": {
+      "accepted": [
+        "extend"
+      ]
+    },
+    "fa21-1d": {
+      "correct": 1,
+      "explanation": "Extending the inner list by `s[1:]` adds 4 and a pointer to the inner list itself (`s[2]`)."
+    },
+    "fa21-1e": {
+      "accepted": [
+        "[s[2].pop()]"
+      ],
+      "explanation": "`s[2].pop()` removes the inner list’s self-pointer and returns the inner list; wrapping it in a new list gives the final picture."
+    },
+    "fa21-2a-a": {
+      "accepted": [
+        "n < 0 or not coins",
+        "not coins"
+      ],
+      "explanation": "With no coins left, a nonzero `n` can’t be made. The official solution accepts either form."
+    },
+    "fa21-2a-b": {
+      "accepted": [
+        "list(coins)",
+        "coins[:]"
+      ],
+      "explanation": "The official solution notes that at least one of blanks (b) and (e) must copy `coins`, because `change` modifies the list it is given."
+    },
+    "fa21-2a-c": {
+      "accepted": [
+        "or"
+      ]
+    },
+    "fa21-2a-d": {
+      "correct": 0
+    },
+    "fa21-2a-e": {
+      "accepted": [
+        "list(coins)",
+        "coins[:]"
+      ]
+    },
+    "fa21-2b-a": {
+      "accepted": [
+        "[0]"
+      ],
+      "explanation": "With no coins, only 0 can be made."
+    },
+    "fa21-2b-b": {
+      "accepted": [
+        "coins[1:]"
+      ]
+    },
+    "fa21-2b-c": {
+      "correct": 0
+    },
+    "fa21-2b-d": {
+      "accepted": [
+        "k in rest if k + coin not in rest"
+      ],
+      "explanation": "Add `coin` to each amount the rest can make, skipping sums already in `rest` so the result has no repeats."
+    },
+    "fa21-3a-a": {
+      "accepted": [
+        "self.garage.cars[car] = self"
+      ]
+    },
+    "fa21-3a-b": {
+      "accepted": [
+        "self.garage.cars[car].tips"
+      ],
+      "explanation": "The garage remembers the valet who most recently parked each car."
+    },
+    "fa21-3a-c": {
+      "accepted": [
+        "valet.garage"
+      ]
+    },
+    "fa21-3a-d": {
+      "correct": 7
+    },
+    "fa21-3b-a": {
+      "correct": 0
+    },
+    "fa21-3b-b": {
+      "accepted": [
+        "yield from s"
+      ]
+    },
+    "fa21-3c-a": {
+      "accepted": [
+        "len(s) == i",
+        "i == len(s)"
+      ],
+      "explanation": "Only take a new value from `t` when this copy has caught up with everything seen so far."
+    },
+    "fa21-3c-b": {
+      "accepted": [
+        "next(t)"
+      ]
+    },
+    "fa21-3c-c": {
+      "correct": 3
+    },
+    "fa21-3c-d": {
+      "accepted": [
+        "copy(), copy()"
+      ]
+    },
+    "fa21-4a-a": {
+      "accepted": [
+        "y"
+      ]
+    },
+    "fa21-4a-b": {
+      "correct": 1
+    },
+    "fa21-4a-c": {
+      "accepted": [
+        "zip(s, map(f, s))",
+        "[(z, f(z)) for z in s]"
+      ],
+      "explanation": "Pair each `x` with `f(x)` once, so `f` is never called twice on the same element."
+    },
+    "fa21-4a-d": {
+      "accepted": [
+        "g(y)"
+      ]
+    },
+    "fa21-4b-a": {
+      "accepted": [
+        "f(x) - f(y) > f(v) - f(w)"
+      ]
+    },
+    "fa21-4b-b": {
+      "accepted": [
+        "v, w = x, y"
+      ]
+    },
+    "fa21-4b-iii": {
+      "correct": 1,
+      "explanation": "Two nested loops over `s`, each step constant time."
+    },
+    "fa21-4c-a": {
+      "accepted": [
+        "max(s, key=f)"
+      ]
+    },
+    "fa21-4c-b": {
+      "accepted": [
+        "min(s, key=f)"
+      ],
+      "explanation": "The largest difference pairs the element with the largest `f` value with the one with the smallest."
+    },
+    "fa21-5a-a": {
+      "correct": [
+        3,
+        5,
+        7
+      ],
+      "explanation": "Each of these is true exactly when `t` has branches. `t` and `bool(t)` are always true, and `len(t.branches)` makes a leaf return 0 instead of `False`."
+    },
+    "fa21-5a-b": {
+      "accepted": [
+        "all([b.is_leaf() for b in t.branches])",
+        "all(b.is_leaf() for b in t.branches)"
+      ]
+    },
+    "fa21-5b-a": {
+      "accepted": [
+        "Link(t.label, rest)"
+      ]
+    },
+    "fa21-5b-b": {
+      "accepted": [
+        "add_twigs(b, rest)"
+      ],
+      "explanation": "Going through the branches in reverse builds the linked list from the end, so labels come out in `repr` order."
+    },
+    "fa21-5b-c": {
+      "accepted": [
+        "Link.empty"
+      ]
+    }
+  }
+}

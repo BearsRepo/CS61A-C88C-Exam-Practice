@@ -38,8 +38,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'readable at phone width (no sideways scrolling)');
   await page.setViewport({ width: 1300, height: 850 });
   await Promise.all([page.waitForNavigation(), page.click('.policy-back a')]);
+  await page.waitForSelector('#startBtn');
+  ok(/\/index\.html$/.test(page.url()), 'back link returns to the site');
+  await Promise.all([page.waitForNavigation(), page.click('#startBtn')]);
   await page.waitForSelector('.landing');
-  ok(true, 'back link returns to the site');
 
   // Home page note
   await page.$eval('[data-action="enter"]', (b) => b.click()); await page.waitForSelector('.disclaimer');

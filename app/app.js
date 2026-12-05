@@ -7,16 +7,17 @@
 (function () {
   'use strict';
 
-  // Python bank. TOPICS, EXAMS, PROBLEMS and QUESTIONS below are Python only: Exam Mode lists and builds exams from
-  // them, so it never sees a Gleam question.
+  // The JSON loader supplies catalog summaries first, then merges full bank records into these same objects on demand.
+  // Python bank. Exam Mode lists and builds full exams from these Python-only records.
   const { TOPICS, EXAMS, PROBLEMS, BUBBLE_NOTE } = window.CS61A_BANK;
   const ALL_QUESTIONS = window.CS61A_BANK.QUESTIONS;
-  // Gleam bank (data/gleam_questions.js), Practice Mode only. Its entries are merged into the id lookups below
+  // Gleam bank (data/exams/gleam/*.json), Practice Mode only. Its entries are merged into the id lookups below
   // (PMAP, SRC, QMAP, ANSWER_KEY, topic names), which work the same for both languages.
   const GL = Object.assign({ TOPICS: [], SOURCES: {}, PROBLEMS: {}, QUESTIONS: [], ANSWER_KEY: {}, TESTS: {}, FILES: {}, RUN_LIMITS: {} }, window.CS61A_GLEAM_BANK || {});
   const PMAP = Object.assign({}, PROBLEMS, GL.PROBLEMS);    // problem id -> problem (either language)
   const SRC = Object.assign({}, EXAMS, GL.SOURCES);         // problem.exam -> its exam or Gleam source
   const ANSWER_KEY = Object.assign({}, window.CS61A_BANK.ANSWER_KEY, GL.ANSWER_KEY);
+  window.CS61A_BANK_LOADER.onLoaded = () => Object.assign(ANSWER_KEY, window.CS61A_BANK.ANSWER_KEY, GL.ANSWER_KEY);
   const ALL_TOPICS = TOPICS.concat(GL.TOPICS);
   const topicById = (id) => ALL_TOPICS.find((t) => t.id === id);
   const isGleam = (pid) => Object.prototype.hasOwnProperty.call(GL.PROBLEMS, pid);
@@ -50,7 +51,7 @@
   const SQL_SOURCES = Object.keys(EXAMS).filter((id) => Object.keys(PROBLEMS).some((pid) => isSql(pid) && PROBLEMS[pid].exam === id));
   const EVERY_QUESTION = ALL_QUESTIONS.concat(GL.QUESTIONS); // id lookups and blank links, both languages
   // Exam Mode: the Python bank, plus the Gleam exam-prep worksheets in topic-based exams only (the "Gleam" chip).
-  // Full past exams stay Python midterms. Gleam lecture examples are Practice Mode only.
+  // Full past exams stay Python (and SQL for finals). Gleam lecture examples are Practice Mode only.
   const isExamPrep = (pid) => isGleam(pid) && GL.SOURCES[GL.PROBLEMS[pid].exam].kind === 'exam-prep';
   const EXAM_QUESTIONS = QUESTIONS.concat(GL_QUESTIONS.filter((q) => isExamPrep(q.problem)));
   const EXAM_PIDS = Object.keys(PROBLEMS).concat(Object.keys(GL.PROBLEMS).filter(isExamPrep));
@@ -82,15 +83,22 @@
   // The exam PDFs don't state a time limit, so exams start from an editable default (labeled as such in the UI):
   // 120 minutes for a midterm, 180 for a final.
   const EXAM_KINDS = [
+    { id: 'mt1', name: 'Midterm 1', minutes: 120 },
     { id: 'mt2', name: 'Midterm 2', minutes: 120 },
     { id: 'final', name: 'Final', minutes: 180 },
   ];
-  const examKindOf = (examId) => (EXAMS[examId] && EXAMS[examId].kind === 'final' ? 'final' : 'mt2');
-  const examsOfKind = (kind) => Object.keys(EXAMS).filter((id) => examKindOf(id) === kind);
+  const examKindOf = (examId) => {
+    const kind = EXAMS[examId] && EXAMS[examId].kind;
+    return EXAM_KINDS.some((x) => x.id === kind) ? kind : 'mt2';
+  };
+  const examYear = (exam) => Number((exam.label.match(/20\d{2}/) || [0])[0]);
+  const examSeason = (exam) => exam.label.startsWith('Fall') ? 2 : exam.label.startsWith('Spring') ? 1 : 0;
+  const compareExams = (a, b) => examYear(b) - examYear(a) || examSeason(b) - examSeason(a) || a.label.localeCompare(b.label);
+  const examsOfKind = (kind) => Object.keys(EXAMS).filter((id) => examKindOf(id) === kind).sort((a, b) => compareExams(EXAMS[a], EXAMS[b]));
   const kindMinutes = (kind) => EXAM_KINDS.find((k) => k.id === kind).minutes;
   const EXAM_DEFAULT_MINUTES = kindMinutes('mt2');
   const EXAM_MAX_MINUTES = 300;
-  // examKind: which past exams the Full past exam step lists ('mt2' or 'final'); examId is one of them.
+  // examKind: which past exams the Full past exam step lists; examId is one of them.
   const DEFAULT_EXAM_PREFS = { kind: 'full', examKind: 'mt2', examId: examsOfKind('mt2')[0], topics: [], picked: [], timerOn: true, minutes: EXAM_DEFAULT_MINUTES };
   const STORE_VERSION = 5; // v1: prefs/session/notes/annotations; v2: + exam, attempts, examPrefs; v3: + reviews, frozen grades;
                            // v4: practice notes/annotations move onto the practice session (no longer shared across sessions)
@@ -316,7 +324,7 @@
     }));
   }
   if (!EXAMS[store.examPrefs.examId]) store.examPrefs.examId = DEFAULT_EXAM_PREFS.examId;
-  // Saves from before finals have no examKind: it follows the saved exam (a midterm).
+  // Saves from before exam kinds were selectable infer the kind from their saved exam.
   if (!EXAM_KINDS.some((k) => k.id === store.examPrefs.examKind)) store.examPrefs.examKind = examKindOf(store.examPrefs.examId);
   if (examKindOf(store.examPrefs.examId) !== store.examPrefs.examKind) store.examPrefs.examId = examsOfKind(store.examPrefs.examKind)[0];
   // Set size is any whole number of question groups (up to how many match; see sizeMax). Older saves could hold
@@ -377,6 +385,24 @@
   function announce(msg) {
     live.textContent = '';
     setTimeout(() => { live.textContent = msg; }, 30);
+  }
+  let questionLoads = 0;
+  async function loadQuestionData(button, task) {
+    questionLoads++;
+    app.inert = true;
+    if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+    announce('Loading question data.');
+    try {
+      await task();
+    } catch (error) {
+      console.error('Question bank load failed:', error);
+      announce('Question data could not be loaded. Please retry.');
+      window.alert(`Question data could not be loaded. Please try again.\n\n${error.message}`);
+    } finally {
+      if (button && button.isConnected) { button.disabled = false; button.removeAttribute('aria-busy'); }
+      questionLoads--;
+      app.inert = questionLoads > 0;
+    }
   }
 
   // ───────────────────────────── Text rendering (escaped) ─────────────────────────────
@@ -486,7 +512,9 @@
   }
   const hasPoints = (q) => typeof q.points === 'number';
   // Gradable here at all (by question type, whatever the answer): choices, and short answers with accepted answers.
-  const autoGradable = (q) => isMC(q) || (q.type === 'short_answer' && !!(ANSWER_KEY[q.id] && ANSWER_KEY[q.id].accepted && ANSWER_KEY[q.id].accepted.length));
+  const autoGradable = (q) => isMC(q) || (q.type === 'short_answer' &&
+    (!!(ANSWER_KEY[q.id] && ANSWER_KEY[q.id].accepted && ANSWER_KEY[q.id].accepted.length) ||
+      window.CS61A_BANK.AUTO_GRADABLE.has(q.id) || GL.AUTO_GRADABLE.has(q.id)));
   // Grades are computed once, at submission, and stored on the attempt (graded + score), so later changes
   // to the question bank or answer key never silently change an old attempt's result.
   function gradeAttempt(a) {
@@ -522,13 +550,19 @@
   const TOKEN_RE = /⟦([^⟧]+)⟧/g;
   const editors = {}; // problemId -> { pid, wrap, cm, blanks, hl, current } — kept alive across re-renders
 
+  // Some questions (environment diagrams, a phrase, an A+ line) have no code template.
+  function problemCode(pid) {
+    const code = PMAP[pid] && PMAP[pid].code;
+    return typeof code === 'string' ? code : '';
+  }
   function fileName(pid) {
     if (isSql(pid)) return 'query.sql';
+    const code = problemCode(pid);
     if (isGleam(pid)) {
-      const g = PMAP[pid].code.match(/^(?:pub\s+)?fn\s+(\w+)/m);
+      const g = code.match(/^(?:pub\s+)?fn\s+(\w+)/m);
       return `${g ? g[1] : 'your_code'}.gleam`;
     }
-    const m = PMAP[pid].code.match(/^(?:def|class)\s+(\w+)/m);
+    const m = code.match(/^(?:def|class)\s+(\w+)/m);
     return m ? `${m[1]}.py` : `problem_${PMAP[pid].number.replace(/\W+/g, '')}.py`;
   }
   // The code a problem's editor starts from (and resets to): the exam template, or in a review workspace
@@ -536,7 +570,7 @@
   function notesBase(pid) {
     const s = cur();
     const a = isReview(s) && attemptById(s.reviewOf);
-    return a && a.notes[pid] !== undefined ? a.notes[pid] : PMAP[pid].code;
+    return a && a.notes[pid] !== undefined ? a.notes[pid] : problemCode(pid);
   }
   function editedNotes(pid) {
     const notes = notesOf();
@@ -2838,11 +2872,11 @@
   // them. Source ids can repeat (a final is a source of both Python and SQL), so each section checks its own sources.
   const LANG_SECTIONS = {
     python: (p) => ({ id: 'python', name: 'Python', questions: PY_QUESTIONS, topicList: PY_TOPICS.filter((t) => !OUT_TOPICS.has(t.id)), topics: p.topics, topicsPref: 'topics',
-      sourceList: Object.values(EXAMS), sources: p.exams, sourcesPref: 'exams', byKind: true }),
+      sourceList: Object.values(EXAMS).slice().sort(compareExams), sources: p.exams, sourcesPref: 'exams', byKind: true }),
     gleam: (p) => ({ id: 'gleam', name: 'Gleam', questions: GL_QUESTIONS, topicList: GL.TOPICS, topics: p.glTopics, topicsPref: 'glTopics',
       sourceList: Object.values(GL.SOURCES), sources: p.glSources, sourcesPref: 'glSources' }),
     sql: (p) => ({ id: 'sql', name: 'SQL', questions: SQL_QUESTIONS, topicList: SQL_TOPICS.filter((t) => !OUT_TOPICS.has(t.id)), topics: p.sqlTopics, topicsPref: 'sqlTopics',
-      sourceList: SQL_SOURCES.map((id) => EXAMS[id]), sources: p.sqlSources, sourcesPref: 'sqlSources' }),
+      sourceList: SQL_SOURCES.map((id) => EXAMS[id]).sort(compareExams), sources: p.sqlSources, sourcesPref: 'sqlSources' }),
   };
   const LANG_ORDER = ['python', 'gleam', 'sql'].filter((id) => !LANGS.find((l) => l.id === id).soon);
   function langView(prefs) {
@@ -2878,22 +2912,27 @@
     store.session = null;
   }
   // Open a set from the practice history: a finished set shows its summary, an unfinished one continues.
-  function openPracticeSet(id) {
+  async function openPracticeSet(id) {
+    const target = store.session && store.session.id === id ? store.session : store.practice.find((x) => x.id === id);
+    if (!target) return;
+    await window.CS61A_BANK_LOADER.ensureProblems(target.groups.map((g) => g.pid));
     if (!store.session || store.session.id !== id) {
       const i = store.practice.findIndex((x) => x.id === id);
       if (i < 0) return;
-      const target = store.practice.splice(i, 1)[0];
+      const selected = store.practice.splice(i, 1)[0];
       shelveSession();
-      store.session = target;
+      store.session = selected;
     }
     const s = store.session;
     setView('practice');
     ui.menu = null;
-    if (s.finished) { ui.screen = 'results'; window.scrollTo(0, 0); return; }
+    if (s.finished) { ui.screen = 'results'; window.scrollTo(0, 0); save(); render(); return; }
     ui.screen = 'practice';
     const t = s.timer; // restart a timer that was paused when the set was left
     if (t && t.pausedByExit) { delete t.pausedByExit; if (t.remainingMs > 0) t.runningSince = Date.now(); }
     if (ANALYTICS) ANALYTICS.activity(s); // continuing a set from My History counts as activity, like Resume
+    save();
+    render();
   }
   function newSession(ids, title) {
     const p = store.prefs;
@@ -2924,12 +2963,14 @@
   }
   // A problem is picked if any of its parts matches the filters; then all of its parts come along, so multi-part
   // questions always stay together.
-  function startFromPrefs() {
+  async function startFromPrefs() {
     const p = store.prefs;
     if (ui.sizeDraft != null) commitSize(ui.sizeDraft);
     const pids = problemsOf(filtered(p));
     const n = setSize();
     const chosen = new Set(pids.slice().sort(() => Math.random() - 0.5).slice(0, n));
+    if (!chosen.size) return;
+    await window.CS61A_BANK_LOADER.ensureProblems([...chosen]);
     const v = langView(p);
     const ids = v.questions.filter((q) => chosen.has(q.problem) && v.sourceOk(q))
       .sort((a, b) => ORDER[a.id] - ORDER[b.id]).map((q) => q.id);
@@ -3015,10 +3056,11 @@
     render();
     announce(`Exam started: ${store.exam.title}. ${store.exam.groups.length} question${store.exam.groups.length === 1 ? '' : 's'}.`);
   }
-  function startExamFromPrefs() {
+  async function startExamFromPrefs() {
     const p = store.examPrefs;
     const pids = p.kind === 'full' ? examGroups(p.examId) : p.picked.slice();
     if (!pids.length) return;
+    await window.CS61A_BANK_LOADER.ensureProblems(pids);
     createExam(p.kind, p.kind === 'full' ? p.examId : null, pids, p.timerOn ? p.minutes : null);
   }
   function saveAndLeave() {
@@ -3186,7 +3228,7 @@
         return optRow('checkbox', sec.topicsPref, t.id, t.name, sec.topics.includes(t.id), count ? String(count) : 'soon', !count);
       }).join('')}</div>`).join('')}
       <p class="hint">Numbers are questions (each may have several parts). Leave everything unchecked to include all topics.</p>`;
-    // Python's exams are listed under Midterm 2 and Final, each with its own Select all / Clear.
+    // Python's exams are listed by kind, each with its own Select all / Clear.
     const sourceRows = (sec, list) => `<div class="dd-list">${list.map((e) => optRow('checkbox', sec.sourcesPref, e.id, e.label, sec.sources.includes(e.id))).join('')}</div>`;
     // Other sections (SQL's exams, Gleam's sources) get one Select all / Clear row for the whole list.
     const sourceTools = (sec) => `<div class="dd-tools"><button class="link" data-action="sources-all" data-pref="${sec.sourcesPref}" data-on="1" aria-label="Select all ${esc(sec.name)} ${sec.id === 'gleam' ? 'sources' : 'exams'}">Select all</button><button class="link" data-action="sources-all" data-pref="${sec.sourcesPref}" data-on="" aria-label="Clear ${esc(sec.name)} ${sec.id === 'gleam' ? 'sources' : 'exams'}">Clear</button></div>`;
@@ -3243,7 +3285,7 @@
       <div class="feedback-row"><a class="btn btn-sm btn-home btn-feedback" href="${FEEDBACK_URL}" target="_blank" rel="noopener noreferrer">${icon('msg')}Give Feedback</a><span class="feedback-note">Your feedback can make this platform better!</span></div>
       <div class="notice">No account needed. Your answers, code notes and annotations are saved in <b>this browser on this device</b> and are gone if you clear site data.</div>
       <p class="disclaimer">Privacy: this site uses Cloudflare Web Analytics for aggregate visit counts, without cookies. When you start practicing, Supabase gives this browser an anonymous ID (no name, email or password), and the site records usage summaries under it: which questions you practice, automatic grades and your self-grades, Check counts, solutions opened, Run Code and other feature use, estimated active time and active days. Your answers, code, notes and exam history stay in your browser’s localStorage and are never sent anywhere, unless you choose Python Tutor on a question, which opens pythontutor.com with that question’s code. <a href="privacy.html">Privacy Policy</a></p>
-      <p class="disclaimer">Independent student project, not an official UC Berkeley / CS 61A service. Questions and answers are transcribed from CS 61A Midterm 2 (Fall 2025, Spring 2025, Fall 2024, Spring 2024, Fall 2023, Spring 2023, Fall 2022 and Fall 2021), the Finals of Fall 2025, Spring 2025, Fall 2024, Spring 2024, Fall 2023, Spring 2023, Fall 2022, Fall 2021 and Fall 2020 (including their SQL questions) and, for Gleam, from this semester’s exam-prep worksheets and lecture examples, and credited on each question. Explanations were written for this prototype and are not official.</p>
+      <p class="disclaimer">Independent student project, not an official UC Berkeley / CS 61A service. Questions and answers are transcribed from CS 61A Midterm 1, Midterm 2, and Final exams, and, for Gleam, from this semester’s exam-prep worksheets and lecture examples, and credited on each question. Explanations were written for this prototype and are not official.</p>
     </main>`;
   }
 
@@ -3314,9 +3356,9 @@
       <span class="kind-txt"><b>${title}</b><small>${sub}</small></span>${extra || ''}</label>`;
     let config;
     if (p.kind === 'full') {
-      // Midterm 2 or Final first, then that kind's past exams. Past exams come from semesters without Gleam.
-      config = `<div class="kind-note" role="note"><b>No Gleam questions in this mode.</b> Full past exams are from semesters before Gleam was taught. For Gleam practice, use Practice Mode or a Topic-based exam.</div>
-        <div class="kind-row exam-kind-row" role="radiogroup" aria-label="Midterm 2 or Final">${EXAM_KINDS.map((k) => {
+      // Choose an exam kind first, then one of that kind's past exams.
+      config = `<div class="kind-note" role="note"><b>No Gleam questions in this mode.</b> For Gleam practice, use Practice Mode or a Topic-based exam.</div>
+        <div class="kind-row exam-kind-row" role="radiogroup" aria-label="Exam kind">${EXAM_KINDS.map((k) => {
           const n = examsOfKind(k.id).length;
           return opt('exam-type', 'examKind', k.id, p.examKind === k.id, esc(k.name), `${n} past exam${n === 1 ? '' : 's'}`);
         }).join('')}</div>
@@ -3345,7 +3387,7 @@
         <label><input type="radio" id="exam-timer-on" name="exam-timer" data-xpref="timerOn" value="on" ${p.timerOn ? 'checked' : ''}> Countdown</label>
         <label><input type="number" id="exam-min" min="1" max="${EXAM_MAX_MINUTES}" step="1" value="${esc(p.minutes)}" ${p.timerOn ? '' : 'disabled'} aria-label="Minutes (1 to ${EXAM_MAX_MINUTES})"> min</label>
       </div>
-      ${examMinutesOk(p) ? `<p class="hint">${p.kind === 'full' && p.examKind === 'final' ? `${kindMinutes('final')} minutes is this site's suggested default for a final` : `${EXAM_DEFAULT_MINUTES} minutes is this site's suggested default`}, <b>not</b> an official time limit (the exams' limits aren't recorded here). Use any whole number from 1 to ${EXAM_MAX_MINUTES}. The timer pauses only when you Save &amp; Leave, and the exam is submitted automatically at 0:00.</p>`
+      ${examMinutesOk(p) ? `<p class="hint">${p.kind === 'full' ? `${kindMinutes(p.examKind)} minutes is this site's suggested default for a ${p.examKind === 'final' ? 'final' : 'midterm'}` : `${EXAM_DEFAULT_MINUTES} minutes is this site's suggested default`}, <b>not</b> an official time limit (the exams' limits aren't recorded here). Use any whole number from 1 to ${EXAM_MAX_MINUTES}. The timer pauses only when you Save &amp; Leave, and the exam is submitted automatically at 0:00.</p>`
         : `<p class="err" role="alert">Enter a whole number from 1 to ${EXAM_MAX_MINUTES}.</p>`}`;
     return `<section class="setup-card exam-setup" aria-label="Exam setup">
       <div class="step"><h3><span class="step-n">1</span>Exam type</h3><div class="kind-row" role="radiogroup" aria-label="Exam type">
@@ -3533,11 +3575,12 @@
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
     return pool.slice(0, 5);
   }
-  function startTopicReview(topic) {
+  async function startTopicReview(topic) {
     const t = sideById(topic) || topicById(topic);
     const pids = t && topicReviewPids(topic);
     if (!pids || !pids.length) return;
     if (store.exam && !confirm(`You have an unfinished exam (${store.exam.title}). Starting a new exam discards it. Continue?`)) return;
+    await window.CS61A_BANK_LOADER.ensureProblems(pids);
     const n = (store.autoCounts[topic] || 0) + 1;
     store.autoCounts[topic] = n;
     createExam('custom', null, pids, null, { title: `${t.name} Review #${n}`, auto: { topic, n } });
@@ -3771,8 +3814,8 @@
   // Learning feedback only: running never changes answers, grades, scores or attempts, and run output is kept
   // in memory (never saved). Available in Practice and in the editable Review; not during a live exam, which
   // shows no feedback until submission (and real exams have no interpreter).
-  // Gleam questions run with gleam_runner.js instead (same API and result shape), with their own tests from
-  // data/gleam_questions.js.
+  // Gleam questions run with gleam_runner.js instead (same API and result shape), with their tests loaded from
+  // the selected JSON source bank.
   // SQL questions run with sql_runner.js (SQLite in the browser), with tests from data/sql_tests.js.
   const RUNNER = window.CS61A_RUNNER || null;
   const GLEAM_RUNNER = window.CS61A_GLEAM_RUNNER || null;
@@ -3804,7 +3847,7 @@
   }
   // The verified suite for a problem, or null. Only an explicit, verified suite with a verification record and
   // well-formed doctest cases counts; anything else means Console Output only, never a made-up test summary.
-  // Gleam problems: their test cases in data/gleam_questions.js, checked by tests/verify_gleam_bank.js; each input
+  // Gleam problems: their test cases in the source JSON bank, checked by tests/verify_gleam_bank.js; each input
   // is Gleam code (usually one assert).
   function suiteFor(pid) {
     // SQL problems: their cases in data/sql_tests.js, checked by tests/verify_sql_bank.js.
@@ -4931,7 +4974,7 @@
       case 'topics-all': langView(p).sections.forEach((sec) => { p[sec.topicsPref] = sec.topicList.filter((t) => sec.questions.some((x) => x.topics.includes(t.id))).map((t) => t.id); }); break;
       case 'topics-none': langView(p).sections.forEach((sec) => { p[sec.topicsPref] = []; }); break;
       case 'lang': p.lang = btn.dataset.v; ui.sizeDraft = null; break;
-      case 'sources-kind': { // Exams menu: select or clear every Midterm 2 / Final exam of one language
+      case 'sources-kind': { // Exams menu: select or clear every exam of one kind and language
         const ids = examsOfKind(btn.dataset.kind);
         const pref = btn.dataset.pref;
         p[pref] = btn.dataset.on ? Object.keys(EXAMS).filter((id) => p[pref].includes(id) || ids.includes(id)) : p[pref].filter((id) => !ids.includes(id));
@@ -4951,7 +4994,7 @@
       }
       case 'start':
         ui.menu = null;
-        startFromPrefs(); return;
+        return loadQuestionData(btn, startFromPrefs);
       case 'resume': {
         setView('practice'); ui.screen = 'practice'; ui.menu = null;
         const t = store.session && store.session.timer; // restart a timer that Exit paused
@@ -4976,10 +5019,11 @@
       case 'new-set': // Practice Summary: home, with the practice setup showing
         p.mode = 'practice'; setView('practice'); ui.screen = 'home'; window.scrollTo(0, 0); break;
       case 'discard': shelveSession(); break; // Start Over: the unfinished set moves to the practice history
-      case 'open-set': openPracticeSet(btn.dataset.id); break;
+      case 'open-set': return loadQuestionData(btn, () => openPracticeSet(btn.dataset.id));
       case 'progress': ui.screen = 'progress'; ui.menu = null; ui.trDrawn = null; window.scrollTo(0, 0); break;
       case 'hfilter-clear': ui.hFilter = { type: [], status: [], year: [] }; break;
-      case 'topic-exam': startTopicReview(btn.dataset.topic); return;
+      case 'topic-exam': return loadQuestionData(btn, () => startTopicReview(btn.dataset.topic));
+      case 'tr-lang': ui.trLang = btn.dataset.v; break; // Topics to Review: All, Python, Gleam or SQL
       case 'delete-attempt': {
         const a = attemptById(btn.dataset.id);
         if (!a || !confirm(`Delete "${a.title}" from My History? Its answers, results and review notes are removed for good.`)) return;
@@ -5003,7 +5047,7 @@
       case 'pick-clear': xp.picked = []; save(); refreshPicker(); announce('Selection cleared.'); return;
       case 'start-exam':
         if (store.exam && !confirm(`You have an unfinished exam (${store.exam.title}). Starting a new exam discards it. Continue?`)) return;
-        startExamFromPrefs(); return;
+        return loadQuestionData(btn, startExamFromPrefs);
       case 'resume-exam': resumeExam(); return;
       case 'discard-exam':
         if (!confirm('Discard your unfinished exam? Its answers will be lost. Submitted exams in My History are kept.')) return;
@@ -5013,19 +5057,24 @@
       case 'save-leave': saveAndLeave(); return;
       case 'submit-exam': if (!store.exam || !confirmSubmit()) return; submitExam(false); return;
       case 'exam-results': ui.screen = 'exam-results'; ui.navOpen = false; ui.dirOpen = false; window.scrollTo(0, 0); break;
-      case 'exam-review': { // opens the attempt's review workspace (never the attempt itself)
+      case 'exam-review': return loadQuestionData(btn, async () => { // opens the attempt's review workspace (never the attempt itself)
+        const attempt = attemptById(ui.attemptId);
+        if (!attempt) return;
+        await window.CS61A_BANK_LOADER.ensureProblems(attempt.groups.map((g) => g.pid));
         const w = workspaceFor(ui.attemptId);
         if (ANALYTICS) ANALYTICS.feature('review_open', { session: attemptById(ui.attemptId) });
         ui.screen = 'practice';
         w.index = Number(btn.dataset.i);
         save(); render();
         if (btn.dataset.q) {
-          focusPart(null, btn.dataset.q);
-          const panel = document.getElementById(`rv-${btn.dataset.q}`);
-          if (panel) panel.scrollIntoView({ block: 'start' });
+          const qid = btn.dataset.q;
+          requestAnimationFrame(() => {
+            focusPart(null, qid);
+            const panel = document.getElementById(`rv-${qid}`);
+            if (panel) panel.scrollIntoView({ block: 'start' });
+          });
         }
-        return;
-      }
+      });
       case 'run-code': runCode(); return;
       case 'open-tutor': openTutor(curGroup().pid); return;
       case 'goto-insights': {
@@ -5043,20 +5092,21 @@
         announce(`Part ${QMAP[id].label} reset to your submitted answer.`);
         break;
       }
-      case 'practice-group': { // recommendation: a new practice set with just this question group (all its parts)
+      case 'practice-group': return loadQuestionData(btn, async () => { // recommendation: a new practice set with just this question group (all its parts)
         const pid = btn.dataset.pid;
         if (!PMAP[pid]) return;
+        await window.CS61A_BANK_LOADER.ensureProblems([pid]);
         const pr = PMAP[pid];
         p.mode = 'practice';
         newSession(partsOf(pid).map((q) => q.id), `Practice: ${pr.title} (${shortExam(pr.exam)} Q${pr.number})`);
-        return;
-      }
-      case 'retake': {
+      });
+      case 'retake': return loadQuestionData(btn, async () => {
         const at = attemptById(ui.attemptId);
         if (store.exam && !confirm(`You have an unfinished exam (${store.exam.title}). Retaking discards it. Continue?`)) return;
+        if (!at) return;
+        await window.CS61A_BANK_LOADER.ensureProblems(at.groups.map((g) => g.pid));
         createExam(at.kind, at.examId, at.groups.map((g) => g.pid), at.timer ? at.timer.durationMs / 60000 : null, at.auto ? { title: at.title, auto: at.auto } : null);
-        return;
-      }
+      });
       // practice
       case 'home':
         // Leaving a practice set (its "save and leave"): pause a running timer; Resume restarts it.
@@ -5203,7 +5253,7 @@
     if (xpref) { // exam setup radios
       const xp = store.examPrefs;
       if (xpref === 'timerOn') xp.timerOn = el.value === 'on';
-      else if (xpref === 'examKind') { // Midterm 2 / Final: pick that kind's first exam and its default time
+      else if (xpref === 'examKind') { // Pick that kind's first exam and its default time
         const was = xp.examKind;
         xp.examKind = el.value;
         if (examKindOf(xp.examId) !== xp.examKind) xp.examId = examsOfKind(xp.examKind)[0];

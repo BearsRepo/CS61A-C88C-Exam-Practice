@@ -1,5 +1,5 @@
 // Walkthrough videos: one official CS 61A YouTube playlist per past exam, keyed by the exam ids in
-// questions.js (EXAMS). A question's playlist is found from its problem's exam (PROBLEMS[pid].exam), never from
+// exams/catalog.json (EXAMS). A question's playlist is found from its problem's exam (PROBLEMS[pid].exam), never from
 // where it appears in a practice set or exam, so every question of an exam opens the same playlist.
 //
 // Only playlists the project owner has verified belong here. An exam without one simply shows no Walkthrough

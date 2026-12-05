@@ -2,7 +2,7 @@
 //   CHROME=/path/to/chrome   APP_URL=http://localhost:8000/   (a URL ending in "/" gets the app page added)
 const fs = require('fs');
 const path = require('path');
-const { pathToFileURL } = require('url');
+const puppeteer = require('puppeteer-core');
 
 const DEFAULT_CHROME = {
   darwin: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -14,6 +14,40 @@ const DEFAULT_CHROME = {
 // (body data-page="menu") and app/index.html is the landing page; before that, the app is app/index.html.
 const APP_PAGE = fs.existsSync(path.join(__dirname, '..', '..', 'app', 'menu.html')) ? 'menu.html' : 'index.html';
 const envURL = process.env.APP_URL;
+
+async function preloadBanksForLegacyTests(page) {
+  if (process.env.CS61A_TEST_LAZY_BANKS === '1') return;
+  await page.evaluate(async () => {
+    if (!window.CS61A_APP_READY || !window.CS61A_BANK_LOADER) return;
+    await window.CS61A_APP_READY;
+    await window.CS61A_BANK_LOADER.ensureProblems([
+      ...Object.keys(window.CS61A_BANK.PROBLEMS),
+      ...Object.keys(window.CS61A_GLEAM_BANK.PROBLEMS),
+    ]);
+  });
+}
+
+if (!puppeteer.Page.prototype.__cs61aBankPreload) {
+  const goto = puppeteer.Page.prototype.goto;
+  puppeteer.Page.prototype.goto = async function (...args) {
+    const response = await goto.apply(this, args);
+    await preloadBanksForLegacyTests(this);
+    if (!this.__cs61aBankReloadPreload) {
+      const reload = this.reload.bind(this);
+      Object.defineProperty(this, 'reload', {
+        configurable: true,
+        value: async (...reloadArgs) => {
+          const result = await reload(...reloadArgs);
+          await preloadBanksForLegacyTests(this);
+          return result;
+        },
+      });
+      this.__cs61aBankReloadPreload = true;
+    }
+    return response;
+  };
+  puppeteer.Page.prototype.__cs61aBankPreload = true;
+}
 
 // menu.html opens the app straight on Home. The suites start from the app's own welcome screen and click
 // Enter (`[data-action="enter"]`), so this drops data-page="menu" before app.js reads it: the app then starts
@@ -30,7 +64,7 @@ const welcomeScreen = (page) => page.evaluateOnNewDocument(() => {
 module.exports = {
   APP_PAGE,
   APP_URL: envURL ? (envURL.endsWith('/') ? envURL + APP_PAGE : envURL)
-    : pathToFileURL(path.join(__dirname, '..', '..', 'app', APP_PAGE)).href,
+    : `http://localhost:8000/${APP_PAGE}`,
   CHROME: process.env.CHROME || DEFAULT_CHROME,
   welcomeScreen,
   // The first-visit tour (app/tour.js) would cover the page and hold timers, so other suites start with it

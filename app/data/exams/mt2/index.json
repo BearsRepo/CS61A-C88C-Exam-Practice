@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "exams": [
+    {
+      "id": "fa25",
+      "file": "fa25.json",
+      "label": "Fall 2025 Midterm 2",
+      "kind": "mt2",
+      "complete": true
+    },
+    {
+      "id": "sp25",
+      "file": "sp25.json",
+      "label": "Spring 2025 Midterm 2",
+      "kind": "mt2",
+      "complete": true
+    },
+    {
+      "id": "fa24",
+      "file": "fa24.json",
+      "label": "Fall 2024 Midterm 2",
+      "kind": "mt2",
+      "complete": true
+    },
+    {
+      "id": "sp24",
+      "file": "sp24.json",
+      "label": "Spring 2024 Midterm 2",
+      "kind": "mt2",
+      "complete": true
+    },
+    {
+      "id": "fa23",
+      "file": "fa23.json",
+      "label": "Fall 2023 Midterm 2",
+      "kind": "mt2",
+      "complete": true
+    },
+    {
+      "id": "sp23",
+      "file": "sp23.json",
+      "label": "Spring 2023 Midterm 2",
+      "kind": "mt2",
+      "complete": true
+    },
+    {
+      "id": "fa22",
+      "file": "fa22.json",
+      "label": "Fall 2022 Midterm 2",
+      "kind": "mt2",
+      "complete": true
+    },
+    {
+      "id": "fa21",
+      "file": "fa21.json",
+      "label": "Fall 2021 Midterm 2",
+      "kind": "mt2",
+      "complete": true
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Verifies the Gleam bank (app/data/gleam_questions.js) with the same compiler and runtime as the browser
+// Verifies the JSON Gleam banks with the same compiler and runtime as the browser
 // (tests/gleam_harness.js). For every problem:
 //   - with every blank filled with its official answer, the code compiles, its own top-level asserts pass, and every
 //     Run Code test case passes;
@@ -8,14 +8,9 @@
 //   - parts without a blank (What Would Gleam Do?) are checked by evaluating the official answer (VALUE_CHECKS).
 //
 //   node tests/verify_gleam_bank.js
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
 const harness = require('./gleam_harness');
 
-const sandbox = { window: {} };
-vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'app', 'data', 'gleam_questions.js'), 'utf8'), sandbox);
-const B = sandbox.window.CS61A_GLEAM_BANK;
+const B = require('./load_json_banks')({}).gleam;
 
 // Plausible wrong answers, by part. Each must be caught.
 const WRONG = {

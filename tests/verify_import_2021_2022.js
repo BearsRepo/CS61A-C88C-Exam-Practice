@@ -5,7 +5,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 global.window = {};
-require(path.join(__dirname, '..', 'app', 'data', 'questions.js'));
+require('./load_json_banks')();
 const B = window.CS61A_BANK;
 const partsOf = (pid) => B.QUESTIONS.filter((q) => q.problem === pid && q.blank);
 // The text an official answer puts in its blank. Select-all blanks with several correct options take the one named.
@@ -160,7 +160,7 @@ results.forEach((r, i) => {
 });
 console.log(`      ${alternatives.length} accepted alternative answers rerun with the same examples`);
 const covered = new Set(jobs.map((j) => j.pid));
-const runnable = Object.keys(B.PROBLEMS).filter((pid) => /^(fa22|fa21)/.test(pid) && partsOf(pid).length && !['fa22-1', 'fa22-2', 'fa21-1'].includes(pid));
+const runnable = Object.keys(B.PROBLEMS).filter((pid) => /^(fa22|fa21)-/.test(pid) && partsOf(pid).length && !['fa22-1', 'fa22-2', 'fa21-1'].includes(pid));
 const missing = runnable.filter((pid) => !covered.has(pid));
 if (missing.length) { failed++; console.log(`FAIL  not checked: ${missing.join(', ')}`); }
 console.log(failed ? `\n${failed} problem(s)` : `\nAll ${jobs.length} Fall 2022 / Fall 2021 code problems run with their official and accepted answers`);

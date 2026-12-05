@@ -1,0 +1,138 @@
+// Verifies JSON banks and catalog consistency.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.join(__dirname, '..');
+const DATA = path.join(ROOT, 'app', 'data');
+const BANKS = path.join(DATA, 'exams');
+const catalog = JSON.parse(fs.readFileSync(path.join(BANKS, 'catalog.json'), 'utf8'));
+const without = (record, keys) => Object.fromEntries(Object.entries(record).filter(([key]) => !keys.includes(key)));
+
+function readKind(kind, language) {
+  const directory = path.join(BANKS, kind);
+  const index = JSON.parse(fs.readFileSync(path.join(directory, 'index.json'), 'utf8'));
+  const entries = kind === 'gleam' ? index.sources : index.exams;
+  assert.equal(index.schema_version, 1, `${kind} index schema`);
+  assert.ok(Array.isArray(entries), `${kind} index entries`);
+  const files = fs.readdirSync(directory).filter((file) => file.endsWith('.json') && file !== 'index.json');
+  assert.deepEqual([...entries.map((entry) => entry.file)].sort(), [...files].sort(), `${kind} index file coverage`);
+  const banks = entries.map((entry) => {
+    const bank = JSON.parse(fs.readFileSync(path.join(directory, entry.file), 'utf8'));
+    const source = kind === 'gleam' ? bank.source : bank.exam;
+    assert.equal(bank.schema_version, 1, `${entry.id} schema`);
+    assert.equal(bank.language, language, `${entry.id} language`);
+    assert.equal(source.id, entry.id, `${entry.id} metadata id`);
+    if (kind !== 'gleam') assert.equal(source.kind, kind, `${entry.id} source kind`);
+    assert.equal(path.basename(entry.file, '.json'), entry.id, `${entry.id} file name`);
+    assert.ok(bank.problems && Array.isArray(bank.questions) && bank.answer_key, `${entry.id} bank shape`);
+    const ids = new Set(bank.questions.map((question) => question.id));
+    assert.equal(ids.size, bank.questions.length, `${entry.id} question ids are unique`);
+    for (const question of bank.questions) {
+      assert.ok(bank.problems[question.problem], `${question.id} refers to an existing problem`);
+      assert.ok(!bank.problems[question.problem].exam || bank.problems[question.problem].exam === entry.id,
+        `${question.id} belongs to ${entry.id}`);
+    }
+    for (const questionId of Object.keys(bank.answer_key)) {
+      assert.ok(ids.has(questionId), `${entry.id} answer key ${questionId} refers to a question`);
+    }
+    assert.deepEqual(
+      { id: entry.id, file: entry.file, label: source.label, kind: source.kind, ...(source.complete === undefined ? {} : { complete: source.complete }) },
+      entry,
+      `${entry.id} index metadata`,
+    );
+    return { bank, source };
+  });
+  return { entries, banks };
+}
+
+function recordsById(records, label) {
+  const result = {};
+  for (const record of records) {
+    assert.ok(!Object.hasOwn(result, record.id), `${label} id ${record.id} is unique`);
+    result[record.id] = record;
+  }
+  return result;
+}
+
+function mergedRecords(banks, field, label) {
+  const result = {};
+  for (const { bank } of banks) {
+    for (const [id, record] of Object.entries(bank[field])) {
+      assert.ok(!Object.hasOwn(result, id), `${label} id ${id} is unique`);
+      result[id] = record;
+    }
+  }
+  return result;
+}
+
+function summaries(banks) {
+  const questions = banks.flatMap(({ bank }) => bank.questions.map((question) => without(question, ['prompt', 'choices'])));
+  return {
+    questions: recordsById(questions, 'question'),
+    problems: mergedRecords(banks, 'problems', 'problem'),
+  };
+}
+
+function verifyCatalogQuestions(actual, expected, label) {
+  const byId = recordsById(actual, `${label} catalog question`);
+  assert.deepEqual(Object.keys(byId).sort(), Object.keys(expected).sort(), `${label} catalog question coverage`);
+  for (const [id, record] of Object.entries(expected)) assert.deepEqual(byId[id], record, `${label} catalog question ${id}`);
+}
+
+function verifyTopics(topics, label) {
+  assert.ok(Array.isArray(topics), `${label} topics are an array`);
+  const topicIds = new Set(topics.map((topic) => topic.id));
+  assert.equal(topicIds.size, topics.length, `${label} topic ids are unique`);
+}
+
+function autoGradable(catalogQuestions, banks) {
+  const questions = new Map(banks.flatMap(({ bank }) => bank.questions.map((question) => [question.id, question])));
+  const answers = Object.assign({}, ...banks.map(({ bank }) => bank.answer_key));
+  return catalogQuestions.filter(({ id }) => {
+    const question = questions.get(id);
+    const answer = answers[id];
+    return question.type === 'single_choice' || question.type === 'multi_select' ||
+      (question.type === 'short_answer' && answer && Array.isArray(answer.accepted) && answer.accepted.length > 0);
+  }).map(({ id }) => id);
+}
+
+assert.equal(catalog.schema_version, 1);
+const pythonKinds = ['mt1', 'mt2', 'final'].map((kind) => readKind(kind, 'python'));
+const gleamKind = readKind('gleam', 'gleam');
+const pythonBanks = pythonKinds.flatMap(({ banks }) => banks);
+const gleamBanks = gleamKind.banks;
+
+for (const [kindIndex, kind] of ['mt1', 'mt2', 'final'].entries()) {
+  const { entries, banks } = pythonKinds[kindIndex];
+  const sorted = [...banks].sort((a, b) => {
+    const year = (exam) => Number((exam.label.match(/20\d{2}/) || [0])[0]);
+    const season = (exam) => exam.label.startsWith('Fall') ? 2 : exam.label.startsWith('Spring') ? 1 : 0;
+    return year(b.source) - year(a.source) || season(b.source) - season(a.source) || a.source.label.localeCompare(b.source.label);
+  });
+  assert.deepEqual(entries.map((entry) => entry.id), sorted.map(({ source }) => source.id), `${kind} newest-first index order`);
+}
+
+const pythonSummary = summaries(pythonBanks);
+const gleamSummary = summaries(gleamBanks);
+const pythonExams = Object.fromEntries(pythonBanks.map(({ source }) => [source.id, source]));
+const gleamSources = Object.fromEntries(gleamBanks.map(({ source }) => [source.id, source]));
+assert.deepEqual(catalog.python.exams, pythonExams, 'Python exam catalog');
+assert.deepEqual(catalog.python.problems, Object.fromEntries(Object.entries(pythonSummary.problems).map(([id, problem]) => [id, without(problem, ['code'])])), 'Python problem catalog');
+verifyCatalogQuestions(catalog.python.questions, pythonSummary.questions, 'Python');
+assert.ok(Object.hasOwn(catalog.python, 'bubble_note'), 'Python bubble note is present');
+verifyTopics(catalog.python.topics, 'Python');
+assert.deepEqual(catalog.python.auto_gradable, autoGradable(catalog.python.questions, pythonBanks), 'Python auto-gradable parts');
+
+assert.deepEqual(catalog.gleam.sources, gleamSources, 'Gleam source catalog');
+assert.deepEqual(catalog.gleam.problems, Object.fromEntries(Object.entries(gleamSummary.problems).map(([id, problem]) => [id, without(problem, ['code'])])), 'Gleam problem catalog');
+verifyCatalogQuestions(catalog.gleam.questions, gleamSummary.questions, 'Gleam');
+verifyTopics(catalog.gleam.topics, 'Gleam');
+assert.deepEqual(catalog.gleam.auto_gradable, autoGradable(catalog.gleam.questions, gleamBanks), 'Gleam auto-gradable parts');
+assert.ok(catalog.gleam.run_limits && typeof catalog.gleam.run_limits === 'object', 'Gleam run limits are present');
+for (const [problemId, limit] of Object.entries(catalog.gleam.run_limits)) {
+  assert.ok(catalog.gleam.problems[problemId], `run limit refers to known Gleam problem ${problemId}`);
+  assert.ok(Number.isFinite(limit) && limit > 0, `${problemId} run limit is positive`);
+}
+
+console.log(`Verified ${pythonBanks.length} Python exam banks and ${gleamBanks.length} Gleam sources.`);

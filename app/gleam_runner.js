@@ -360,7 +360,7 @@
       const onPhase = (opts && opts.onPhase) || (() => {});
       const tests = opts && opts.tests && Array.isArray(opts.tests.cases) && opts.tests.cases.length ? opts.tests : null;
       const files = opts && opts.files && typeof opts.files === 'object' ? opts.files : {};
-      // timeoutMs: a longer limit for one problem whose intended program is slow (data/gleam_questions.js RUN_LIMITS)
+      // timeoutMs: a longer limit for one problem whose intended program is slow (catalog.json run_limits)
       const runMs = opts && Number.isFinite(opts.timeoutMs) && opts.timeoutMs > 0 ? opts.timeoutMs : config.RUN_TIMEOUT_MS;
       const p = chain.then(() => execute(String(code), onPhase, tests, files, runMs));
       chain = p.catch(() => {});

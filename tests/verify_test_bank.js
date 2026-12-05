@@ -14,8 +14,7 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
 global.window = {};
-require(path.join(ROOT, 'app', 'data', 'questions.js'));
-require(path.join(ROOT, 'app', 'data', 'final_questions.js'));
+require('./load_json_banks')();
 require(path.join(ROOT, 'app', 'data', 'test_suites.js'));
 const B = window.CS61A_BANK;
 // ONLY=<regex> checks just the matching suites (e.g. ONLY=fa25f); PROGRESS=1 prints each version's time to stderr.
