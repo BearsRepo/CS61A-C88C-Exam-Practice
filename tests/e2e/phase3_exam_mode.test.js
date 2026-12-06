@@ -1,5 +1,5 @@
 const puppeteer = require('puppeteer-core');
-const { APP_URL, CHROME, skipTour, fullBank } = require('./config');
+const { APP_URL, CHROME, skipTour, fullBank, only61a } = require('./config');
 const URL = APP_URL;
 const OUT = require('os').tmpdir();
 const KEY = 'cs61a-practice:v1';
@@ -21,7 +21,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   page.on('dialog', (d) => { lastDialog = d.message(); dialogAnswer ? d.accept() : d.dismiss(); });
 
   const st = async () => { await wait(60); return page.evaluate((k) => JSON.parse(localStorage.getItem(k)), KEY); };
-  const bank = () => page.evaluate(() => window.CS61A_BANK);
+  const bank = async () => only61a(await page.evaluate(() => window.CS61A_BANK));
   // Write storage, then reload without the app's beforeunload save overwriting it.
   const inject = async (fn, arg) => {
     await page.evaluate((k, src, arg) => { const s = JSON.parse(localStorage.getItem(k)) || {}; const out = new Function('s', 'arg', src)(s, arg) || s; localStorage.setItem(k, JSON.stringify(out)); Storage.prototype.setItem = function () {}; }, KEY, fn, arg);

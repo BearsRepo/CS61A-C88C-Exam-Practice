@@ -1,0 +1,635 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "c88c-fa22m1",
+    "label": "Fall 2022 Midterm 1",
+    "kind": "mt1",
+    "from": "fa22m1",
+    "source": "CS 61A Fall 2022 Midterm 1",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "c88c-fa22m1-1": {
+      "exam": "c88c-fa22m1",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 4,
+      "code": "bear = -1\noski = lambda print: print(bear)\nbear = -2\ns = \"Knock\"",
+      "from": "fa22m1-1"
+    },
+    "c88c-fa22m1-2": {
+      "exam": "c88c-fa22m1",
+      "number": "2",
+      "title": "Don’t Call Me, I’ll Call You",
+      "points": 12,
+      "intro": "Complete the environment diagram through the second call to `f` and explain the error. The diagram is shown as it appears in the exam.",
+      "code": "def f(x):\n    y = max(x * x, 3 * x)\n    def zero(t):\n        if t(x) > 0:\n            return y\n        return 0\n    return zero\n\ny = 1\nwhile y < 10:\n    if f(y)(lambda z: z - y + 10):\n        max = y\n    y = y + 1",
+      "illustration": {
+        "src": "assets/fa22-mt1-q2-p3.png",
+        "width": 918,
+        "height": 1188,
+        "alt": "From the Fall 2022 exam: the `f`/`zero` code and an environment diagram. Global has blanks for f, y, and max; f1 and f2 show blanks for x, y, zero, Return values, and lambdas; f3 and f4 show the second call and stop before completion."
+      },
+      "from": "fa22m1-2"
+    },
+    "c88c-fa22m1-3a": {
+      "exam": "c88c-fa22m1",
+      "number": "3(a)",
+      "title": "It’s Perfect — classify",
+      "points": 4,
+      "code": "def classify(n):\n    total, k = 0, 1\n    while __<BLANK 1>__:\n        if __<BLANK 2>__:\n            __<BLANK 3>__\n        k = k + 1\n    if total == n:\n        return 'perfect'\n    elif __<BLANK 4>__:\n        return 'deficient'\n    else:\n        return 'abundant'",
+      "from": "fa22m1-3a"
+    },
+    "c88c-fa22m1-3b": {
+      "exam": "c88c-fa22m1",
+      "number": "3(b)",
+      "title": "It’s Perfect — nearest_perfect",
+      "points": 6,
+      "code": "def nearest_perfect(n):\n    k = 0\n    while True:\n        if __<BLANK 5>__:\n            __<BLANK 6>__\n        if __<BLANK 7>__:\n            k = -k\n        else:\n            __<BLANK 8>__",
+      "from": "fa22m1-3b"
+    },
+    "c88c-fa22m1-4": {
+      "exam": "c88c-fa22m1",
+      "number": "4",
+      "title": "Super Powers",
+      "points": 4,
+      "intro": "`power` means repeated application: `f^2(x) = f(f(x))`.",
+      "from": "fa22m1-4"
+    },
+    "c88c-fa22m1-5": {
+      "exam": "c88c-fa22m1",
+      "number": "5",
+      "title": "A+ Question 1: Busy Beaver",
+      "points": 0,
+      "intro": "This is an A+ question and is not worth regular points.",
+      "code": "def b(f):\n    \"\"\"Evaluate f() 64 times.\"\"\"\n    (lambda g: g(g(g(g(g(g(⟦a⟧)))))))(⟦b⟧)⟦c⟧",
+      "from": "fa22m1-5"
+    }
+  },
+  "questions": [
+    {
+      "id": "c88c-fa22m1-1a",
+      "problem": "c88c-fa22m1-1",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "`(3 and 4) - 5`",
+      "choices": [
+        "-2",
+        "-1",
+        "1",
+        "2",
+        "Error"
+      ],
+      "from": "fa22m1-1a"
+    },
+    {
+      "id": "c88c-fa22m1-1b",
+      "problem": "c88c-fa22m1-1",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "`oski(abs)`",
+      "choices": [
+        "-2",
+        "-1",
+        "1",
+        "2",
+        "Function",
+        "Error"
+      ],
+      "from": "fa22m1-1b"
+    },
+    {
+      "id": "c88c-fa22m1-1c",
+      "problem": "c88c-fa22m1-1",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "fundamentals",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What does `print(print(print(s, s) or print(\"Who's There?\")), \"Who?\")` display?",
+      "from": "fa22m1-1c"
+    },
+    {
+      "id": "c88c-fa22m1-2a",
+      "problem": "c88c-fa22m1-2",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Fill blank (a).",
+      "from": "fa22m1-2a"
+    },
+    {
+      "id": "c88c-fa22m1-2b",
+      "problem": "c88c-fa22m1-2",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Fill blank (b).",
+      "from": "fa22m1-2b"
+    },
+    {
+      "id": "c88c-fa22m1-2c",
+      "problem": "c88c-fa22m1-2",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which parent could fill blank (c)?",
+      "choices": [
+        "Global",
+        "f",
+        "f1"
+      ],
+      "from": "fa22m1-2c"
+    },
+    {
+      "id": "c88c-fa22m1-2d",
+      "problem": "c88c-fa22m1-2",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which parent could fill blank (d)?",
+      "choices": [
+        "Global",
+        "f",
+        "f1"
+      ],
+      "from": "fa22m1-2d"
+    },
+    {
+      "id": "c88c-fa22m1-2e",
+      "problem": "c88c-fa22m1-2",
+      "label": "(e)",
+      "points": 2,
+      "topics": [
+        "env",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "Fill blank (e).",
+      "from": "fa22m1-2e"
+    },
+    {
+      "id": "c88c-fa22m1-2f",
+      "problem": "c88c-fa22m1-2",
+      "label": "(f)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Fill blank (f).",
+      "from": "fa22m1-2f"
+    },
+    {
+      "id": "c88c-fa22m1-2g",
+      "problem": "c88c-fa22m1-2",
+      "label": "(g)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which parent could fill blank (g)?",
+      "choices": [
+        "Global",
+        "f",
+        "zero",
+        "f1",
+        "f2"
+      ],
+      "from": "fa22m1-2g"
+    },
+    {
+      "id": "c88c-fa22m1-2h",
+      "problem": "c88c-fa22m1-2",
+      "label": "(h)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Fill blank (h).",
+      "from": "fa22m1-2h"
+    },
+    {
+      "id": "c88c-fa22m1-2i",
+      "problem": "c88c-fa22m1-2",
+      "label": "(i)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Fill blank (i).",
+      "from": "fa22m1-2i"
+    },
+    {
+      "id": "c88c-fa22m1-2j",
+      "problem": "c88c-fa22m1-2",
+      "label": "(j)",
+      "points": 2,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "Explain in 10 words or less why the `int` object is not callable error occurred.",
+      "from": "fa22m1-2j"
+    },
+    {
+      "id": "c88c-fa22m1-3a-a",
+      "problem": "c88c-fa22m1-3a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill BLANK 1.",
+      "choices": [
+        "k < n",
+        "k <= n",
+        "k < total",
+        "k <= total"
+      ],
+      "from": "fa22m1-3a-a"
+    },
+    {
+      "id": "c88c-fa22m1-3a-b",
+      "problem": "c88c-fa22m1-3a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Fill BLANK 2.",
+      "from": "fa22m1-3a-b"
+    },
+    {
+      "id": "c88c-fa22m1-3a-c",
+      "problem": "c88c-fa22m1-3a",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Fill BLANK 3.",
+      "from": "fa22m1-3a-c"
+    },
+    {
+      "id": "c88c-fa22m1-3a-d",
+      "problem": "c88c-fa22m1-3a",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Fill BLANK 4.",
+      "from": "fa22m1-3a-d"
+    },
+    {
+      "id": "c88c-fa22m1-3b-a",
+      "problem": "c88c-fa22m1-3b",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "fundamentals",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "Fill BLANK 5.",
+      "from": "fa22m1-3b-a"
+    },
+    {
+      "id": "c88c-fa22m1-3b-b",
+      "problem": "c88c-fa22m1-3b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill BLANK 6.",
+      "choices": [
+        "n = n + k",
+        "n = n + 1",
+        "n = n - k",
+        "n = n - 1",
+        "return n + k",
+        "return n",
+        "return k"
+      ],
+      "from": "fa22m1-3b-b"
+    },
+    {
+      "id": "c88c-fa22m1-3b-c",
+      "problem": "c88c-fa22m1-3b",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "Fill BLANK 7.",
+      "from": "fa22m1-3b-c"
+    },
+    {
+      "id": "c88c-fa22m1-3b-d",
+      "problem": "c88c-fa22m1-3b",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "Fill BLANK 8.",
+      "from": "fa22m1-3b-d"
+    },
+    {
+      "id": "c88c-fa22m1-4a",
+      "problem": "c88c-fa22m1-4",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Choose all correct implementations of `funsquare`.",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "from": "fa22m1-4a"
+    },
+    {
+      "id": "c88c-fa22m1-4b",
+      "problem": "c88c-fa22m1-4",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Fill BLANK 1 to define `quadruple`.",
+      "from": "fa22m1-4b"
+    },
+    {
+      "id": "c88c-fa22m1-4c",
+      "problem": "c88c-fa22m1-4",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "Fill BLANK 2 to define `funfourth` without a lambda.",
+      "from": "fa22m1-4c"
+    },
+    {
+      "id": "c88c-fa22m1-5a",
+      "problem": "c88c-fa22m1-5",
+      "label": "(a)",
+      "points": 0,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill BLANK 1.",
+      "choices": [
+        "f",
+        "g",
+        "f()",
+        "g()"
+      ],
+      "from": "fa22m1-5a"
+    },
+    {
+      "id": "c88c-fa22m1-5b",
+      "problem": "c88c-fa22m1-5",
+      "label": "(b)",
+      "points": 0,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill BLANK 2; your answer may be at most 50 characters ignoring whitespace.",
+      "from": "fa22m1-5b"
+    },
+    {
+      "id": "c88c-fa22m1-5c",
+      "problem": "c88c-fa22m1-5",
+      "label": "(c)",
+      "points": 0,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill BLANK 3.",
+      "choices": [
+        "()",
+        "(f)",
+        "(g)"
+      ],
+      "from": "fa22m1-5c"
+    }
+  ],
+  "answer_key": {
+    "c88c-fa22m1-1a": {
+      "correct": 1
+    },
+    "c88c-fa22m1-1b": {
+      "correct": 3
+    },
+    "c88c-fa22m1-1c": {
+      "accepted": [
+        "Knock Knock\nWho's There?\nNone\nNone Who?",
+        "Knock Knock\nWho’s There?\nNone\nNone Who?"
+      ]
+    },
+    "c88c-fa22m1-2a": {
+      "accepted": [
+        "2"
+      ]
+    },
+    "c88c-fa22m1-2b": {
+      "accepted": [
+        "1"
+      ]
+    },
+    "c88c-fa22m1-2c": {
+      "correct": 2
+    },
+    "c88c-fa22m1-2d": {
+      "correct": 2
+    },
+    "c88c-fa22m1-2e": {
+      "accepted": [
+        "func lambda(z) <line 17> [parent=Global]",
+        "func λ(z) <line 17> [parent=Global]"
+      ]
+    },
+    "c88c-fa22m1-2f": {
+      "accepted": [
+        "3"
+      ]
+    },
+    "c88c-fa22m1-2g": {
+      "correct": 0
+    },
+    "c88c-fa22m1-2h": {
+      "accepted": [
+        "1"
+      ]
+    },
+    "c88c-fa22m1-2i": {
+      "accepted": [
+        "10"
+      ]
+    },
+    "c88c-fa22m1-2j": {
+      "accepted": [
+        "Global max was reassigned to an integer",
+        "Global max was reassigned to 1",
+        "The name max was reassigned to an integer"
+      ]
+    },
+    "c88c-fa22m1-3a-a": {
+      "correct": 0
+    },
+    "c88c-fa22m1-3a-b": {
+      "accepted": [
+        "n % k == 0"
+      ]
+    },
+    "c88c-fa22m1-3a-c": {
+      "accepted": [
+        "total += k",
+        "total = total + k"
+      ]
+    },
+    "c88c-fa22m1-3a-d": {
+      "accepted": [
+        "total < n"
+      ]
+    },
+    "c88c-fa22m1-3b-a": {
+      "accepted": [
+        "classify(n+k) == \"perfect\"",
+        "classify(n+k) == 'perfect'"
+      ]
+    },
+    "c88c-fa22m1-3b-b": {
+      "correct": 4
+    },
+    "c88c-fa22m1-3b-c": {
+      "accepted": [
+        "k > 0",
+        "classify(n-k) == \"perfect\"",
+        "classify(n-k) == 'perfect'"
+      ]
+    },
+    "c88c-fa22m1-3b-d": {
+      "accepted": [
+        "k = -k + 1",
+        "k = k + 1"
+      ]
+    },
+    "c88c-fa22m1-4a": {
+      "correct": [
+        3,
+        5
+      ]
+    },
+    "c88c-fa22m1-4b": {
+      "accepted": [
+        "lambda x: 2 * x"
+      ]
+    },
+    "c88c-fa22m1-4c": {
+      "accepted": [
+        "funsquare(funsquare)"
+      ]
+    },
+    "c88c-fa22m1-5a": {
+      "correct": 0
+    },
+    "c88c-fa22m1-5b": {
+      "accepted": [
+        "lambda f: lambda: f() or f()"
+      ]
+    },
+    "c88c-fa22m1-5c": {
+      "correct": 0
+    }
+  }
+}

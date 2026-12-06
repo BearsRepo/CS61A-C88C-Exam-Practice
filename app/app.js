@@ -32,25 +32,36 @@
     { id: 'gleam', name: 'Gleam' },
     { id: 'sql', name: 'SQL', soon: !Object.keys(PROBLEMS).some(isSql) },
   ];
-  // Courses. The question bank above is CS 61A's; C88C has no past exams yet (bank: false), so its Home shows the same
-  // setup with no topics or exams and nothing to start. Each course lists the languages it teaches (C88C has no Gleam).
-  // The course picked last is remembered (prefs.course). Practice sets and exams are tagged with the course they were
-  // started in, so the resume banners, My Progress and My History show only the chosen course's work. Records from
-  // before courses existed are CS 61A's.
+  // Courses. Each has its own question bank (data/exams/cs61a/ and data/exams/c88c/, both loaded by bank_loader.js,
+  // which tags every exam and source with its `course`). A course with no bank yet (bank: false) shows the same setup
+  // with no topics or exams and nothing to start. Each course lists the languages it teaches (C88C has no Gleam) and
+  // its exam kinds. The course picked last is remembered (prefs.course). Practice sets and exams are tagged with the
+  // course they were started in, so the resume banners, My Progress and My History show only the chosen course's
+  // work. Records from before courses existed are CS 61A's.
   const COURSES = [
-    { id: 'cs61a', name: 'CS 61A', langs: ['all', 'python', 'gleam', 'sql'], bank: true },
-    { id: 'c88c', name: 'C88C', langs: ['all', 'python', 'sql'], bank: false },
+    { id: 'cs61a', name: 'CS 61A', langs: ['all', 'python', 'gleam', 'sql'], kinds: ['mt1', 'mt2', 'final'], bank: true },
+    { id: 'c88c', name: 'C88C', langs: ['all', 'python', 'sql'], kinds: ['mt1', 'mt2'], bank: true },
   ];
   const DEFAULT_COURSE = 'cs61a';
   const courseById = (id) => COURSES.find((c) => c.id === id) || COURSES[0];
   const curCourse = () => courseById(store.prefs.course);
   const inCourse = (r) => !!r && (r.course || DEFAULT_COURSE) === curCourse().id; // r: a practice set or an exam
+  // Which course an exam / Gleam source, or a problem, belongs to.
+  const courseOfSource = (id) => (SRC[id] && SRC[id].course) || DEFAULT_COURSE;
+  const courseOfPid = (pid) => (PMAP[pid] ? courseOfSource(PMAP[pid].exam) : DEFAULT_COURSE);
+  // C88C's copies of CS 61A questions record the 61A id they were copied from (`from`). Data kept by 61A id (Run Code
+  // test suites, Python Tutor settings, scope rules, diagram slots) applies to the copy through it.
+  const ORIGIN_PID = Object.fromEntries(Object.entries(PMAP).filter(([, x]) => x.from).map(([id, x]) => [id, x.from]));
+  const ORIGIN_QID = Object.fromEntries(ALL_QUESTIONS.concat(GL.QUESTIONS).filter((q) => q.from).map((q) => [q.id, q.from]));
+  const originPid = (pid) => ORIGIN_PID[pid] || pid;
   // Scope for this semester (data/in_scope.js). Out-of-scope parts stay in the bank, so saved sessions and past
   // attempts that include them still load (QMAP and ORDER cover every part); they are only left out of new
   // practice sets and exams, which are all built from QUESTIONS.
   const SCOPE = window.CS61A_SCOPE || {};
   const OUT_TOPICS = new Set(SCOPE.outOfScopeTopics || []);
-  const scopeEntry = (map, id) => (SCOPE[map] && Object.prototype.hasOwnProperty.call(SCOPE[map], id) ? SCOPE[map][id] : null);
+  const ownScopeEntry = (map, id) => (SCOPE[map] && Object.prototype.hasOwnProperty.call(SCOPE[map], id) ? SCOPE[map][id] : null);
+  // A C88C copy follows its own entry if it has one, otherwise its CS 61A original's (C88C's scope is 61A's).
+  const scopeEntry = (map, id) => ownScopeEntry(map, id) || ((map === 'problems' ? ORIGIN_PID : ORIGIN_QID)[id] ? ownScopeEntry(map, (map === 'problems' ? ORIGIN_PID : ORIGIN_QID)[id]) : null);
   function inScope(q) {
     const p = scopeEntry('problems', q.problem), own = scopeEntry('questions', q.id);
     if ((p && p.status === 'out') || (own && own.status === 'out')) return false;
@@ -68,6 +79,24 @@
   const isExamPrep = (pid) => isGleam(pid) && GL.SOURCES[GL.PROBLEMS[pid].exam].kind === 'exam-prep';
   const EXAM_QUESTIONS = QUESTIONS.concat(GL_QUESTIONS.filter((q) => isExamPrep(q.problem)));
   const EXAM_PIDS = Object.keys(PROBLEMS).concat(Object.keys(GL.PROBLEMS).filter(isExamPrep));
+  // The chosen course's share of the lists above (every course's questions stay in the id lookups, so saved work from
+  // another course still opens). Rebuilt when the course changes; see useCourse.
+  function courseLists(id) {
+    const mine = (q) => courseOfPid(q.problem) === id;
+    const exams = Object.fromEntries(Object.entries(EXAMS).filter(([eid]) => courseOfSource(eid) === id));
+    return {
+      EXAMS: exams,
+      QUESTIONS: QUESTIONS.filter(mine),
+      PY_QUESTIONS: PY_QUESTIONS.filter(mine),
+      SQL_QUESTIONS: SQL_QUESTIONS.filter(mine),
+      GL_QUESTIONS: GL_QUESTIONS.filter(mine),
+      GL_SOURCES: Object.fromEntries(Object.entries(GL.SOURCES).filter(([sid]) => courseOfSource(sid) === id)),
+      SQL_SOURCES: SQL_SOURCES.filter((eid) => exams[eid]),
+      EXAM_PIDS: EXAM_PIDS.filter((pid) => courseOfPid(pid) === id),
+      PIDS: Object.keys(PROBLEMS).filter((pid) => courseOfPid(pid) === id),
+    };
+  }
+  let CV = courseLists(DEFAULT_COURSE); // set from the saved course once the store is loaded
   const GLEAM_CHIP = 'gleam'; // the topic-based exam filter chip for Gleam questions (kept with the topic chips)
   const SQL_CHIP = 'sql';     // the same for SQL questions
   const scopeNote = (map, id) => { const e = scopeEntry(map, id); return e && e.status === 'note' && e.note ? e.note : ''; };
@@ -107,12 +136,14 @@
   const examYear = (exam) => Number((exam.label.match(/20\d{2}/) || [0])[0]);
   const examSeason = (exam) => exam.label.startsWith('Fall') ? 2 : exam.label.startsWith('Spring') ? 1 : 0;
   const compareExams = (a, b) => examYear(b) - examYear(a) || examSeason(b) - examSeason(a) || a.label.localeCompare(b.label);
-  const examsOfKind = (kind) => Object.keys(EXAMS).filter((id) => examKindOf(id) === kind).sort((a, b) => compareExams(EXAMS[a], EXAMS[b]));
+  const examsOfKind = (kind, course) => Object.keys(EXAMS).filter((id) => examKindOf(id) === kind && courseOfSource(id) === (course || curCourse().id))
+    .sort((a, b) => compareExams(EXAMS[a], EXAMS[b]));
+  const courseKinds = () => EXAM_KINDS.filter((k) => curCourse().kinds.includes(k.id) && examsOfKind(k.id).length);
   const kindMinutes = (kind) => EXAM_KINDS.find((k) => k.id === kind).minutes;
   const EXAM_DEFAULT_MINUTES = kindMinutes('mt2');
   const EXAM_MAX_MINUTES = 300;
   // examKind: which past exams the Full past exam step lists; examId is one of them.
-  const DEFAULT_EXAM_PREFS = { kind: 'full', examKind: 'mt2', examId: examsOfKind('mt2')[0], topics: [], picked: [], timerOn: true, minutes: EXAM_DEFAULT_MINUTES };
+  const DEFAULT_EXAM_PREFS = { kind: 'full', examKind: 'mt2', examId: examsOfKind('mt2', DEFAULT_COURSE)[0], topics: [], picked: [], timerOn: true, minutes: EXAM_DEFAULT_MINUTES };
   const STORE_VERSION = 5; // v1: prefs/session/notes/annotations; v2: + exam, attempts, examPrefs; v3: + reviews, frozen grades;
                            // v4: practice notes/annotations move onto the practice session (no longer shared across sessions)
                            // v5: bold around code renders as bold, so text highlights in that prose are moved to match
@@ -137,7 +168,7 @@
   const savedInk = new Map(); // session -> its handwriting as last saved (undefined: none saved yet)
   let inkFull = false;
   const inkSnapshot = (hw) => hw && Object.fromEntries(Object.entries(hw).map(([k, v]) => [k, v.slice()]));
-  const inkOwners = () => [store.exam, store.session, ...(store.practice || []), ...Object.values(store.reviews || {})].filter(isObj);
+  const inkOwners = () => [store.exam, store.session, ...(store.practice || []), ...(store.otherExams || []), ...Object.values(store.reviews || {})].filter(isObj);
   const snapshotInk = () => { savedInk.clear(); inkOwners().forEach((o) => savedInk.set(o, inkSnapshot(o.handwriting))); };
   function save() {
     if (staleTab) return;
@@ -272,8 +303,9 @@
     // Topic Review exams started from My Progress, numbered per topic ("Recursion Review #2"). Never goes down, so a
     // deleted exam's number is not reused.
     autoCounts: isObj(saved && saved.autoCounts) ? saved.autoCounts : {},
+    // Unfinished exams of the courses not chosen right now (each course has its own exam in progress; see swapCourseWork).
+    otherExams: (Array.isArray(saved && saved.otherExams) ? saved.otherExams : []).map(migrateAttempt).filter((x) => x && !x.submitted),
   };
-  if (!COURSES.some((c) => c.id === store.prefs.course)) store.prefs.course = DEFAULT_COURSE;
   snapshotInk(); // what storage holds now (see save)
   // Scratch code and annotations belong to the session they were made in. Before v4, practice kept them in
   // store-wide maps keyed by problem, so they leaked into every later set with the same question. A saved
@@ -337,10 +369,13 @@
       });
     }));
   }
+  if (!COURSES.some((c) => c.id === store.prefs.course)) store.prefs.course = DEFAULT_COURSE;
+  useCourse(store.prefs.course);
+  swapCourseWork(store.prefs.course);
   if (!EXAMS[store.examPrefs.examId]) store.examPrefs.examId = DEFAULT_EXAM_PREFS.examId;
   // Saves from before exam kinds were selectable infer the kind from their saved exam.
   if (!EXAM_KINDS.some((k) => k.id === store.examPrefs.examKind)) store.examPrefs.examKind = examKindOf(store.examPrefs.examId);
-  if (examKindOf(store.examPrefs.examId) !== store.examPrefs.examKind) store.examPrefs.examId = examsOfKind(store.examPrefs.examKind)[0];
+  fitExamPrefs();
   // Set size is any whole number of question groups (up to how many match; see sizeMax). Older saves could hold
   // 'all' from the former dropdown, which now starts again from the default. The former Question Types filter is gone,
   // so a saved selection of types is dropped and never narrows a new set.
@@ -2885,17 +2920,18 @@
   // (Gleam ones start with gl-, SQL ones with sql-), so no topic chosen in any section means every topic of all of
   // them. Source ids can repeat (a final is a source of both Python and SQL), so each section checks its own sources.
   const LANG_SECTIONS = {
-    python: (p) => ({ id: 'python', name: 'Python', questions: PY_QUESTIONS, topicList: PY_TOPICS.filter((t) => !OUT_TOPICS.has(t.id)), topics: p.topics, topicsPref: 'topics',
-      sourceList: Object.values(EXAMS).slice().sort(compareExams), sources: p.exams, sourcesPref: 'exams', byKind: true }),
-    gleam: (p) => ({ id: 'gleam', name: 'Gleam', questions: GL_QUESTIONS, topicList: GL.TOPICS, topics: p.glTopics, topicsPref: 'glTopics',
-      sourceList: Object.values(GL.SOURCES), sources: p.glSources, sourcesPref: 'glSources' }),
-    sql: (p) => ({ id: 'sql', name: 'SQL', questions: SQL_QUESTIONS, topicList: SQL_TOPICS.filter((t) => !OUT_TOPICS.has(t.id)), topics: p.sqlTopics, topicsPref: 'sqlTopics',
-      sourceList: SQL_SOURCES.map((id) => EXAMS[id]).sort(compareExams), sources: p.sqlSources, sourcesPref: 'sqlSources' }),
+    python: (p) => ({ id: 'python', name: 'Python', questions: CV.PY_QUESTIONS, topicList: PY_TOPICS.filter((t) => !OUT_TOPICS.has(t.id)), topics: p.topics, topicsPref: 'topics',
+      sourceList: Object.values(CV.EXAMS).sort(compareExams), sources: p.exams.filter((id) => CV.EXAMS[id]), sourcesPref: 'exams', byKind: true }),
+    gleam: (p) => ({ id: 'gleam', name: 'Gleam', questions: CV.GL_QUESTIONS, topicList: GL.TOPICS, topics: p.glTopics, topicsPref: 'glTopics',
+      sourceList: Object.values(CV.GL_SOURCES), sources: p.glSources.filter((id) => CV.GL_SOURCES[id]), sourcesPref: 'glSources' }),
+    sql: (p) => ({ id: 'sql', name: 'SQL', questions: CV.SQL_QUESTIONS, topicList: SQL_TOPICS.filter((t) => !OUT_TOPICS.has(t.id)), topics: p.sqlTopics, topicsPref: 'sqlTopics',
+      sourceList: CV.SQL_SOURCES.map((id) => EXAMS[id]).sort(compareExams), sources: p.sqlSources.filter((id) => CV.SQL_SOURCES.includes(id)), sourcesPref: 'sqlSources' }),
   };
   const LANG_ORDER = ['python', 'gleam', 'sql'].filter((id) => !LANGS.find((l) => l.id === id).soon);
+  const langEmpty = (id) => ({ python: CV.PY_QUESTIONS, gleam: CV.GL_QUESTIONS, sql: CV.SQL_QUESTIONS })[id] ? !({ python: CV.PY_QUESTIONS, gleam: CV.GL_QUESTIONS, sql: CV.SQL_QUESTIONS })[id].length : false;
   function langView(prefs) {
     const langs = courseById(prefs.course).langs;
-    const order = LANG_ORDER.filter((id) => langs.includes(id));
+    const order = LANG_ORDER.filter((id) => langs.includes(id) && !langEmpty(id));
     const all = prefs.lang === 'all' || !langs.includes(prefs.lang);
     const sections = (all ? order : [order.includes(prefs.lang) ? prefs.lang : 'python']).map((id) => LANG_SECTIONS[id](prefs));
     const cat = (k) => sections.flatMap((s) => s[k]);
@@ -2927,6 +2963,31 @@
     if (s.timer && s.timer.runningSince) { pauseTimer(s.timer); s.timer.pausedByExit = true; }
     store.practice.push(s);
     store.session = null;
+  }
+  // Each course keeps its own open practice set and its own exam in progress, but the store holds one of each. When the
+  // course changes, the other course's open set goes to My History (paused, like Exit) and its exam in progress is set
+  // aside (paused, like Save & Leave); this course's ones come back. Only sets put away by a course change come back
+  // on their own: a set left with Start Over stays in My History.
+  function swapCourseWork(id) {
+    const mine = (r) => (r.course || DEFAULT_COURSE) === id;
+    if (store.session && !mine(store.session)) { store.session.awayForCourse = true; shelveSession(); }
+    if (!store.session) {
+      let i = -1;
+      store.practice.forEach((x, j) => { if (mine(x) && x.awayForCourse) i = j; });
+      if (i >= 0) { store.session = store.practice.splice(i, 1)[0]; delete store.session.awayForCourse; }
+    }
+    if (store.exam && !mine(store.exam)) {
+      const ex = store.exam;
+      pauseTimer(ex.timer);
+      stopActive(ex);
+      if (!ex.leftAt) ex.leftAt = Date.now();
+      store.otherExams.push(ex);
+      store.exam = null;
+    }
+    if (!store.exam) {
+      const i = store.otherExams.findIndex(mine);
+      if (i >= 0) store.exam = store.otherExams.splice(i, 1)[0];
+    }
   }
   // Open a set from the practice history: a finished set shows its summary, an unfinished one continues.
   async function openPracticeSet(id) {
@@ -3218,6 +3279,17 @@
     if (unit) unit.textContent = Number(ui.sizeDraft) === 1 ? 'question' : 'questions';
   }
 
+  // Switch the course-scoped lists (CV) to a course. Called at startup and when the course picker changes.
+  function useCourse(id) { CV = courseLists(id); }
+  // Exam Mode's Full past exam choice must be one of this course's exams, of a kind it has; picked questions too.
+  function fitExamPrefs() {
+    const xp = store.examPrefs;
+    const kinds = courseKinds();
+    if (!kinds.length) return;
+    if (!kinds.some((k) => k.id === xp.examKind)) xp.examKind = kinds.some((k) => k.id === examKindOf(xp.examId)) && courseOfSource(xp.examId) === curCourse().id ? examKindOf(xp.examId) : kinds[0].id;
+    if (courseOfSource(xp.examId) !== curCourse().id || examKindOf(xp.examId) !== xp.examKind) xp.examId = examsOfKind(xp.examKind)[0];
+    xp.picked = xp.picked.filter((pid) => courseOfPid(pid) === curCourse().id);
+  }
   // Home's course picker (top right, left of Import / Export): shows the course in use; opens a list of the courses.
   // It is a .dd like the setup dropdowns, so a click elsewhere or Escape closes it.
   function courseMenuHTML() {
@@ -3278,7 +3350,7 @@
     const course = curCourse();
     const langRow = `<div class="lang-row" role="radiogroup" aria-label="Language">
         <span class="lang-label" aria-hidden="true">Language</span>
-        ${LANGS.filter((l) => course.langs.includes(l.id)).map((l) => (l.soon
+        ${LANGS.filter((l) => course.langs.includes(l.id)).map((l) => (l.soon || langEmpty(l.id)
           ? `<button class="lang-opt soon" role="radio" aria-checked="false" aria-disabled="true" disabled title="${esc(l.name)} questions are coming soon">${esc(l.name)}<small>Coming soon</small></button>`
           : `<button class="lang-opt" id="lang-${l.id}" role="radio" data-action="lang" data-v="${l.id}" aria-checked="${v.lang === l.id}">${esc(l.name)}</button>`)).join('')}
       </div>`;
@@ -3355,7 +3427,7 @@
     const q = ui.examQuery.trim().toLowerCase();
     // The Gleam chip matches every Gleam question (the exam-prep worksheets), the SQL chip every SQL question; other
     // chips match Python topics.
-    return EXAM_PIDS.filter((pid) => partsOf(pid).length &&
+    return CV.EXAM_PIDS.filter((pid) => partsOf(pid).length &&
       (!p.topics.length || groupTopics(pid).some((t) => p.topics.includes(t)) || (isGleam(pid) && p.topics.includes(GLEAM_CHIP))
         || (isSql(pid) && p.topics.includes(SQL_CHIP))) &&
       (!q || groupLine(pid).toLowerCase().includes(q)));
@@ -3396,8 +3468,8 @@
     if (!curCourse().bank) config = comingSoonHTML(curCourse());
     else if (p.kind === 'full') {
       // Choose an exam kind first, then one of that kind's past exams.
-      config = `<div class="kind-note" role="note"><b>No Gleam questions in this mode.</b> For Gleam practice, use Practice Mode or a Topic-based exam.</div>
-        <div class="kind-row exam-kind-row" role="radiogroup" aria-label="Exam kind">${EXAM_KINDS.map((k) => {
+      config = `${curCourse().langs.includes('gleam') ? '<div class="kind-note" role="note"><b>No Gleam questions in this mode.</b> For Gleam practice, use Practice Mode or a Topic-based exam.</div>' : ''}
+        <div class="kind-row exam-kind-row" role="radiogroup" aria-label="Exam kind">${courseKinds().map((k) => {
           const n = examsOfKind(k.id).length;
           return opt('exam-type', 'examKind', k.id, p.examKind === k.id, esc(k.name), `${n} past exam${n === 1 ? '' : 's'}`);
         }).join('')}</div>
@@ -3406,12 +3478,13 @@
         const parts = gs.reduce((t, pid) => t + partsOf(pid).length, 0);
         const pts = gs.reduce((t, pid) => t + (groupPoints(pid) || 0), 0);
         const badge = e.complete ? '<span class="tag tag-ok">Complete</span>' : '<span class="tag tag-warn">Incomplete transcription</span>';
-        return opt('exam-id', 'examId', e.id, p.examId === e.id, esc(e.label), `${gs.length} questions · ${parts} parts · ${fmtPts(pts)} points · original order`, badge);
+        // A C88C exam names the CS 61A exam it comes from (Fall 2026 "Midterm 2" is 61A's Midterm 3).
+        return opt('exam-id', 'examId', e.id, p.examId === e.id, esc(e.label), `${e.source ? `${esc(e.source)} · ` : ''}${gs.length} questions · ${parts} parts · ${fmtPts(pts)} points · original order`, badge);
       }).join('')}</div>`;
     } else {
-      const avail = PY_TOPICS.filter((t) => Object.keys(PROBLEMS).some((pid) => groupTopics(pid).includes(t.id)));
-      if (EXAM_PIDS.some(isGleam)) avail.push({ id: GLEAM_CHIP, name: 'Gleam' }); // after the Python topics
-      if (EXAM_PIDS.some((pid) => isSql(pid) && partsOf(pid).length)) avail.push({ id: SQL_CHIP, name: 'SQL' });
+      const avail = PY_TOPICS.filter((t) => CV.PIDS.some((pid) => groupTopics(pid).includes(t.id)));
+      if (CV.EXAM_PIDS.some(isGleam)) avail.push({ id: GLEAM_CHIP, name: 'Gleam' }); // after the Python topics
+      if (CV.EXAM_PIDS.some((pid) => isSql(pid) && partsOf(pid).length)) avail.push({ id: SQL_CHIP, name: 'SQL' });
       config = `<div class="chips" role="group" aria-label="Filter by topic">${avail.map((t) =>
         `<button class="chip" id="xt-${t.id}" data-action="xtopic" data-id="${t.id}" aria-pressed="${p.topics.includes(t.id)}">${esc(t.name)}</button>`).join('')}        ${p.topics.length ? '<button class="link" data-action="xtopics-clear">Clear filters</button>' : ''}</div>
         <input type="search" id="exam-search" class="pick-search" placeholder="Search by name, exam, or question number" value="${esc(ui.examQuery)}" aria-label="Search questions" autocomplete="off">
@@ -3528,7 +3601,7 @@
   }
   const isGleamTopic = (t) => /^gl-/.test(t);
   const isSqlTopic = (t) => /^sql-/.test(t);
-  const TOPIC_POOL = QUESTIONS.concat(GL_QUESTIONS); // every part in this semester's scope
+  const TOPIC_POOL = QUESTIONS.concat(GL_QUESTIONS); // every part in this semester's scope, every course
   // Topics in the picker: Python, Gleam and SQL topics in scope that have questions.
   const PROGRESS_TOPICS = [
     ['Python', TOPICS_IN_SCOPE],
@@ -3610,7 +3683,7 @@
   }
   // Topic Review exam: up to 5 random question groups with this topic, from every past exam in this semester's scope.
   // The questions a topic exam picks from: a topic's, or (My Progress's Gleam and SQL sides) every Gleam / SQL question.
-  const topicPool = (topic) => EXAM_PIDS.filter((pid) => partsOf(pid).length
+  const topicPool = (topic) => CV.EXAM_PIDS.filter((pid) => partsOf(pid).length
     && (topic === 'gleam' ? isGleam(pid) : topic === 'sql' ? isSql(pid) : groupTopics(pid).includes(topic)));
   function topicReviewPids(topic) {
     const pool = topicPool(topic);
@@ -3637,7 +3710,8 @@
     .concat({ id: 'gleam', label: 'Gleam', name: 'Gleam', has: (q) => q.topics.some(isGleamTopic) },
       { id: 'sql', label: 'SQL', name: 'SQL', has: (q) => q.topics.some(isSqlTopic) });
   // The chosen course's sides: none until it has questions; no Gleam side for a course that doesn't teach Gleam.
-  const progressSides = () => (curCourse().bank ? ALL_SIDES.filter((x) => x.id !== 'gleam' || curCourse().langs.includes('gleam')) : []);
+  const progressSides = () => (curCourse().bank ? ALL_SIDES.filter((x) => (x.id !== 'gleam' || curCourse().langs.includes('gleam'))
+    && CV.QUESTIONS.concat(CV.GL_QUESTIONS).some(x.has)) : []);
   const sideById = (id) => progressSides().find((s) => s.id === id);
   // Radar: 0% sits on a small inner circle (not the very centre), so the shape stays a filled area even with 0% topics.
   function radarSVG(sides, values) {
@@ -3839,7 +3913,7 @@
         <div class="src"><span>Source: <a href="${esc(ex.url)}" target="_blank" rel="noopener">${esc(ex.label)}</a>, ${esc(qRef(pr))}</span>${topics}${scopeNoteHTML(scopeNote('problems', g.pid))}</div>
         <h2>${ex.kind === 'lecture' ? '' : `${esc(pr.number)}. `}${typeof pts === 'number' ? `<span class="pts">(${pts.toFixed(1)} points)</span>` : ''}${esc(pr.title)}</h2>
         <div class="annot-text" data-annot="intro"></div>
-        ${FIGURE_SLOT.has(g.pid) ? '<div hidden></div>' : pr.illustration ? `<figure class="exam-figure"><img src="${esc(pr.illustration.src)}" width="${esc(pr.illustration.width)}" height="${esc(pr.illustration.height)}" alt="${esc(pr.illustration.alt)}" draggable="false"><figcaption>Illustration from the exam PDF</figcaption></figure>` : ''}
+        ${FIGURE_SLOT.has(originPid(g.pid)) ? '<div hidden></div>' : pr.illustration ? `<figure class="exam-figure"><img src="${esc(pr.illustration.src)}" width="${esc(pr.illustration.width)}" height="${esc(pr.illustration.height)}" alt="${esc(pr.illustration.alt)}" draggable="false"><figcaption>Illustration from the exam PDF</figcaption></figure>` : ''}
         <div class="editor">
           <div class="editor-head">
             <span class="editor-file">${esc(fileName(g.pid))}</span>
@@ -3899,7 +3973,7 @@
   function suiteFor(pid) {
     // SQL problems: their cases in data/sql_tests.js, checked by tests/verify_sql_bank.js.
     if (isSql(pid)) {
-      const t = window.CS61A_SQL_TESTS && window.CS61A_SQL_TESTS.suites && window.CS61A_SQL_TESTS.suites[pid];
+      const t = window.CS61A_SQL_TESTS && window.CS61A_SQL_TESTS.suites && window.CS61A_SQL_TESTS.suites[originPid(pid)];
       return isObj(t) && Array.isArray(t.cases) && t.cases.length && t.cases.every((c) => isObj(c) && typeof c.input === 'string' && Array.isArray(c.expect)) ? t : null;
     }
     if (isGleam(pid)) {
@@ -3908,7 +3982,7 @@
     }
     const reg = window.CS61A_TEST_SUITES;
     const list = isObj(reg) && Array.isArray(reg.suites) ? reg.suites : [];
-    return list.find((t) => isObj(t) && t.problem === pid && t.verified === true && isObj(t.verification)
+    return list.find((t) => isObj(t) && t.problem === originPid(pid) && t.verified === true && isObj(t.verification)
       && (t.setup == null || typeof t.setup === 'string')
       && Array.isArray(t.cases) && t.cases.length > 0
       && t.cases.every((c) => isObj(c) && typeof c.input === 'string' && c.input.includes('>>>'))) || null;
@@ -3941,7 +4015,7 @@
       return;
     }
     if (ANALYTICS) ANALYTICS.feature('python_tutor', { session: trackedSession(cur()), problem: pid, source: PMAP[pid].exam });
-    const code = window.CS61A_TUTOR.build(pid, runnableCode(pid), window.CS61A_BANK, window.CS61A_TEST_SUITES);
+    const code = window.CS61A_TUTOR.build(originPid(pid), runnableCode(pid), window.CS61A_BANK, window.CS61A_TEST_SUITES);
     window.open(`https://pythontutor.com/cp/composingprograms.html#code=${encodeURIComponent(code)}&cumulative=true&curInstr=0&mode=edit&py=3`, '_blank', 'noopener');
   }
   // Console Output for one run, then Test Results when the problem has a verified suite.
@@ -4734,7 +4808,7 @@
   // deterministic: more parts tagged with the topic first, then question-bank order. A group is never repeated.
   function recommend(topic, a, used, n) {
     const inAttempt = new Set(a.groups.map((g) => g.pid));
-    const rank = EXAM_PIDS
+    const rank = EXAM_PIDS.filter((pid) => courseOfPid(pid) === (a.course || DEFAULT_COURSE))
       .map((pid, i) => ({ pid, i, hits: partsOf(pid).filter((q) => q.topics.includes(topic)).length }))
       .filter((r) => r.hits && !used.has(r.pid))
       .sort((x, y) => x.hits === y.hits ? x.i - y.i : y.hits - x.hits);
@@ -5025,9 +5099,13 @@
         const c = courseById(btn.dataset.v);
         ui.menu = null;
         if (c.id === p.course) break;
-        p.course = c.id; ui.sizeDraft = null; ui.trTopic = 'all';
-        announce(`Course changed to ${c.name}.`);
-        save(); render(); focusEl('course-btn'); return;
+        p.course = c.id; ui.sizeDraft = null; ui.trTopic = 'all'; ui.examQuery = '';
+        useCourse(c.id); fitExamPrefs();
+        swapCourseWork(c.id);
+        save();
+        // the course's own set / exam in progress may need its questions loaded before Resume
+        return loadQuestionData(null, () => window.CS61A_BANK_LOADER.ensureProblems([store.session, store.exam].filter(Boolean).flatMap((x) => x.groups.map((g) => g.pid))))
+          .then(() => { render(); focusEl('course-btn'); announce(`Course changed to ${c.name}.`); });
       }
       case 'sources-kind': { // Exams menu: select or clear every exam of one kind and language
         const ids = examsOfKind(btn.dataset.kind);

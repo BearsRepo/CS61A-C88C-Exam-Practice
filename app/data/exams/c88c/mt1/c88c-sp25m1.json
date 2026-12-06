@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "c88c-sp25m1",
+    "label": "Spring 2025 Midterm 1",
+    "kind": "mt1",
+    "from": "sp25m1",
+    "source": "CS 61A Spring 2025 Midterm 1",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "c88c-sp25m1-1": {
+      "exam": "c88c-sp25m1",
+      "number": "1",
+      "title": "What Would Python Print?",
+      "points": 6,
+      "intro": "Answer the questions about this code. No errors occur.",
+      "code": "def double(x):\n    return 2 * x\ndef square(f):\n    return lambda x: f(x) * f(x)\ndef inc(f):\n    return lambda x: f(x + 1)\ndef triple(f):\n    return lambda x: f(f(f(x)))\ndef put(x):\n    return lambda f: f(x)\none = put(1)\ntriple(print)(5)",
+      "from": "sp25m1-1"
+    },
+    "c88c-sp25m1-1d": {
+      "exam": "c88c-sp25m1",
+      "number": "1(d)",
+      "title": "What Would Python Print? — A+",
+      "points": 0,
+      "intro": "This 0-point A+ part asks for one line written just after `triple(print)(5)` that doubles and adds one to all numbers in the answers to parts (b) and (c). No numbers, arithmetic symbols, or arithmetic functions; no reassignment of `triple` or `square`.",
+      "from": "sp25m1-1d"
+    },
+    "c88c-sp25m1-2": {
+      "exam": "c88c-sp25m1",
+      "number": "2",
+      "title": "Which One",
+      "points": 8,
+      "intro": "Complete the environment diagram below. The calls to `print` are on lines 5, 14, 15, and 17.",
+      "code": "x, y = 1, 2\n\ndef this(x):\n    x = 3\n    print(y)\n    return 4\n\ndef which(x, f):\n    def this(x):\n        x = 5\n        return y\n    y = 6\n    y = f(x)\n    print(this(y))\n    return lambda: (print(x) or y)\n\nprint(which(7, this)())",
+      "lineNumbers": true,
+      "illustration": {
+        "src": "assets/sp25m1-q2-05.png",
+        "width": 1020,
+        "height": 1320,
+        "alt": "Spring 2025 Midterm 1, Question 2: code and blank environment diagram for the calls to print on lines 5, 14, 15, and 17."
+      },
+      "from": "sp25m1-2"
+    },
+    "c88c-sp25m1-3a": {
+      "exam": "c88c-sp25m1",
+      "number": "3(a)",
+      "title": "Legit Digit — all_digits",
+      "points": 4,
+      "intro": "Implement `all_digits`, which returns whether `cond(d)` is true for every digit `d` of positive `n`.",
+      "code": "def all_digits(n, cond):\n    while n:\n        if ⟦a⟧:\n            ⟦b⟧\n        n = n // 10\n    return ⟦c⟧",
+      "from": "sp25m1-3a"
+    },
+    "c88c-sp25m1-3b": {
+      "exam": "c88c-sp25m1",
+      "number": "3(b)",
+      "title": "Legit Digit — prefix_digits",
+      "points": 3,
+      "intro": "Implement `prefix_digits` using `all_digits` and `process`. A prefix is `n // pow(10, p)` for a non-negative `p`.",
+      "code": "def process(n, check):\n    while n:\n        if check(n):\n            return n\n        n = n // 10\n    return 0\n\ndef prefix_digits(n, cond):\n    return process(n, lambda k: ⟦d⟧)",
+      "from": "sp25m1-3b"
+    },
+    "c88c-sp25m1-3c": {
+      "exam": "c88c-sp25m1",
+      "number": "3(c)",
+      "title": "Legit Digit — reimplemented",
+      "points": 6,
+      "intro": "Reimplement `prefix_digits` without calling `all_digits` or `process`.",
+      "code": "def prefix_digits(n, cond):\n    k = 0\n    while n >= ⟦e⟧:\n        if cond(⟦f⟧):\n            k += 1\n        else:\n            n = n // 10\n            ⟦g⟧\n    return n",
+      "from": "sp25m1-3c"
+    },
+    "c88c-sp25m1-4": {
+      "exam": "c88c-sp25m1",
+      "number": "4",
+      "title": "Hailstone Returns",
+      "points": 4,
+      "intro": "Implement `hailstone`, which prints each numbered update in a hailstone sequence.",
+      "code": "def hailstone(n):\n    def f():\n        if n % 2 == 1:\n            m = 3 * n + 1\n        else:\n            m = n // 2\n        ⟦a⟧\n        ⟦b⟧\n    k = 1\n    while n > 1:\n        k, n = k + 1, f()",
+      "from": "sp25m1-4"
+    },
+    "c88c-sp25m1-5": {
+      "exam": "c88c-sp25m1",
+      "number": "5",
+      "title": "It Takes Two",
+      "points": 4,
+      "intro": "Implement `at_least_two`, which returns whether at least two arguments are true values.",
+      "code": "def at_least_two(x, y, z):\n    if ⟦a⟧:\n        return ⟦b⟧\n    else:\n        return ⟦c⟧",
+      "from": "sp25m1-5"
+    }
+  },
+  "questions": [
+    {
+      "id": "c88c-sp25m1-1a",
+      "problem": "c88c-sp25m1-1",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "What is displayed by the last line?",
+      "from": "sp25m1-1a"
+    },
+    {
+      "id": "c88c-sp25m1-1b",
+      "problem": "c88c-sp25m1-1",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is displayed by `print(one(square(double)))`?",
+      "from": "sp25m1-1b"
+    },
+    {
+      "id": "c88c-sp25m1-1c",
+      "problem": "c88c-sp25m1-1",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "What is displayed by `print(inc(put)(1)(triple(double)))`?",
+      "from": "sp25m1-1c"
+    },
+    {
+      "id": "c88c-sp25m1-1d",
+      "problem": "c88c-sp25m1-1d",
+      "label": "A+",
+      "points": 0,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "hard",
+      "type": "code",
+      "prompt": "Write one line of code after `triple(print)(5)` that transforms the answers to (b) and (c).",
+      "from": "sp25m1-1d"
+    },
+    {
+      "id": "c88c-sp25m1-2a",
+      "problem": "c88c-sp25m1-2",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is displayed by the call to `print` on line 5?",
+      "from": "sp25m1-2a"
+    },
+    {
+      "id": "c88c-sp25m1-2b",
+      "problem": "c88c-sp25m1-2",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is displayed by the call to `print` on line 14?",
+      "from": "sp25m1-2b"
+    },
+    {
+      "id": "c88c-sp25m1-2c",
+      "problem": "c88c-sp25m1-2",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is displayed by the call to `print` on line 15?",
+      "from": "sp25m1-2c"
+    },
+    {
+      "id": "c88c-sp25m1-2d",
+      "problem": "c88c-sp25m1-2",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is displayed by the call to `print` on line 17?",
+      "from": "sp25m1-2d"
+    },
+    {
+      "id": "c88c-sp25m1-3a-a",
+      "problem": "c88c-sp25m1-3a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill in blank (a).",
+      "from": "sp25m1-3a-a"
+    },
+    {
+      "id": "c88c-sp25m1-3a-b",
+      "problem": "c88c-sp25m1-3a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "n = n % 10",
+        "n = n * 10",
+        "return True",
+        "return False",
+        "return odd",
+        "return cond"
+      ],
+      "from": "sp25m1-3a-b"
+    },
+    {
+      "id": "c88c-sp25m1-3a-c",
+      "problem": "c88c-sp25m1-3a",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "n",
+        "True",
+        "False",
+        "odd(n)",
+        "cond(n)"
+      ],
+      "from": "sp25m1-3a-c"
+    },
+    {
+      "id": "c88c-sp25m1-3b-d",
+      "problem": "c88c-sp25m1-3b",
+      "label": "i.",
+      "points": 3,
+      "topics": [
+        "hof",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "all_digits(n, cond)",
+        "all_digits(k, cond)",
+        "all_digits(n, cond(n))",
+        "all_digits(k, cond(k))",
+        "lambda cond: all_digits(n, cond)",
+        "lambda cond: all_digits(k, cond)",
+        "lambda cond: all_digits(n, cond(n))",
+        "lambda cond: all_digits(k, cond(k))",
+        "all_digits(n, lambda n: cond)",
+        "all_digits(k, lambda n: cond)",
+        "all_digits(n, cond(lambda n: n))",
+        "all_digits(k, cond(lambda n: k))"
+      ],
+      "from": "sp25m1-3b-d"
+    },
+    {
+      "id": "c88c-sp25m1-3c-e",
+      "problem": "c88c-sp25m1-3c",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (e).",
+      "choices": [
+        "0",
+        "k",
+        "k // 10",
+        "pow(10, k)"
+      ],
+      "from": "sp25m1-3c-e"
+    },
+    {
+      "id": "c88c-sp25m1-3c-f",
+      "problem": "c88c-sp25m1-3c",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (f).",
+      "choices": [
+        "n % 10",
+        "n // 10 % 10",
+        "n % pow(10, k)",
+        "n // pow(10, k)",
+        "n // 10 % pow(10, k)",
+        "n // pow(10, k) % 10"
+      ],
+      "from": "sp25m1-3c-f"
+    },
+    {
+      "id": "c88c-sp25m1-3c-g",
+      "problem": "c88c-sp25m1-3c",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "g",
+      "type": "code",
+      "prompt": "Fill in blank (g). You may not call `all_digits` or `process`.",
+      "from": "sp25m1-3c-g"
+    },
+    {
+      "id": "c88c-sp25m1-4a",
+      "problem": "c88c-sp25m1-4",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "print(k, n, ->, m)",
+        "print(k, n, '->', m)",
+        "print(k - 1, n, ->, m)",
+        "print(k - 1, n, '->', m)",
+        "Impossible"
+      ],
+      "from": "sp25m1-4a"
+    },
+    {
+      "id": "c88c-sp25m1-4b",
+      "problem": "c88c-sp25m1-4",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (b).",
+      "choices": [
+        "Impossible",
+        "return m"
+      ],
+      "from": "sp25m1-4b"
+    },
+    {
+      "id": "c88c-sp25m1-5a",
+      "problem": "c88c-sp25m1-5",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "x",
+        "x == True",
+        "x and y",
+        "x == True and y == True"
+      ],
+      "from": "sp25m1-5a"
+    },
+    {
+      "id": "c88c-sp25m1-5b",
+      "problem": "c88c-sp25m1-5",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Fill in blank (b). Select all correct answers.",
+      "choices": [
+        "y or z",
+        "y and z",
+        "bool(y or z)",
+        "bool(y and z)",
+        "not(y or z)",
+        "not(y and z)"
+      ],
+      "from": "sp25m1-5b"
+    },
+    {
+      "id": "c88c-sp25m1-5c",
+      "problem": "c88c-sp25m1-5",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Fill in blank (c). Select all correct answers.",
+      "choices": [
+        "y or z",
+        "y and z",
+        "bool(y or z)",
+        "bool(y and z)",
+        "not(y or z)",
+        "not(y and z)"
+      ],
+      "from": "sp25m1-5c"
+    }
+  ],
+  "answer_key": {
+    "c88c-sp25m1-1a": {
+      "accepted": [
+        "5\nNone\nNone",
+        "5\nNone\nNone"
+      ]
+    },
+    "c88c-sp25m1-1b": {
+      "accepted": [
+        "4"
+      ]
+    },
+    "c88c-sp25m1-1c": {
+      "accepted": [
+        "16"
+      ]
+    },
+    "c88c-sp25m1-1d": {
+      "accepted": [
+        "print = (lambda f: lambda x: f(double(x)))(inc(print))",
+        "print = (lambda f: lambda x: inc(f)(double(x)))(print)",
+        "f, print = inc(print), lambda x: f(double(x))",
+        "f, print = print, lambda x: inc(f)(double(x))"
+      ]
+    },
+    "c88c-sp25m1-2a": {
+      "accepted": [
+        "2"
+      ]
+    },
+    "c88c-sp25m1-2b": {
+      "accepted": [
+        "4"
+      ]
+    },
+    "c88c-sp25m1-2c": {
+      "accepted": [
+        "7"
+      ]
+    },
+    "c88c-sp25m1-2d": {
+      "accepted": [
+        "4"
+      ]
+    },
+    "c88c-sp25m1-3a-a": {
+      "accepted": [
+        "not cond(n % 10)"
+      ]
+    },
+    "c88c-sp25m1-3a-b": {
+      "correct": 3
+    },
+    "c88c-sp25m1-3a-c": {
+      "correct": 1
+    },
+    "c88c-sp25m1-3b-d": {
+      "correct": 1
+    },
+    "c88c-sp25m1-3c-e": {
+      "correct": 3
+    },
+    "c88c-sp25m1-3c-f": {
+      "correct": 5
+    },
+    "c88c-sp25m1-3c-g": {
+      "accepted": [
+        "k = 0"
+      ]
+    },
+    "c88c-sp25m1-4a": {
+      "correct": 1
+    },
+    "c88c-sp25m1-4b": {
+      "correct": 1
+    },
+    "c88c-sp25m1-5a": {
+      "correct": 0
+    },
+    "c88c-sp25m1-5b": {
+      "correct": [
+        2
+      ]
+    },
+    "c88c-sp25m1-5c": {
+      "correct": [
+        3
+      ]
+    }
+  }
+}

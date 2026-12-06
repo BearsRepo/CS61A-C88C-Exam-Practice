@@ -9,7 +9,8 @@ const vm = require('vm');
 
 const DATA = path.join(__dirname, '..', 'app', 'data');
 const sandbox = { window: {} };
-require('./load_json_banks')(sandbox.window);
+const loadJsonBanks = require('./load_json_banks');
+loadJsonBanks(sandbox.window, Object.keys(loadJsonBanks.COURSES)); // every course: C88C has scope entries too
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(path.join(DATA, 'in_scope.js'), 'utf8'), sandbox, { filename: 'in_scope.js' });
 const { TOPICS, EXAMS, PROBLEMS, QUESTIONS } = sandbox.window.CS61A_BANK;
@@ -50,8 +51,12 @@ Object.entries(problems).forEach(([id, e]) => checkEntry('problems', id, e));
 Object.entries(questions).forEach(([id, e]) => checkEntry('questions', id, e));
 if (failures === before) pass('every entry has a valid status, a reason or note, and a source');
 
-// The same rule the app uses (app.js inScope).
-const listedOut = (q) => (problems[q.problem] && problems[q.problem].status === 'out') || (questions[q.id] && questions[q.id].status === 'out');
+// The same rule the app uses (app.js inScope). A C88C copy of a CS 61A question follows its own entry if it has one,
+// otherwise the entry of the 61A problem / part it was copied from (`from`).
+const entry = (map, id, from) => map[id] || (from && map[from]) || null;
+const pEntry = (q) => entry(problems, q.problem, PROBLEMS[q.problem] && PROBLEMS[q.problem].from);
+const qEntry = (q) => entry(questions, q.id, q.from);
+const listedOut = (q) => (pEntry(q) && pEntry(q).status === 'out') || (qEntry(q) && qEntry(q).status === 'out');
 const topicOut = (q) => q.topics.length > 0 && q.topics.every((t) => outTopics.has(t));
 const inScope = (q) => !listedOut(q) && !topicOut(q);
 

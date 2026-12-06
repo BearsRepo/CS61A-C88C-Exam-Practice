@@ -3,7 +3,7 @@
 // the SQL exam chip, Run Code for SQL with its verified tests, and the scrolling Exams menu grouped by exam kind
 // groups.
 const puppeteer = require('puppeteer-core');
-const { APP_URL, CHROME, skipTour } = require('./config');
+const { APP_URL, CHROME, skipTour, only61a } = require('./config');
 const KEY = 'cs61a-practice:v1';
 let fails = 0;
 const ok = (c, m) => { console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`); if (!c) fails++; };
@@ -53,7 +53,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   };
 
   await page.goto(APP_URL);
-  const B = await page.evaluate(() => window.CS61A_BANK);
+  const B = only61a(await page.evaluate(() => window.CS61A_BANK));
   const SC = await page.evaluate(() => window.CS61A_SCOPE);
   const isSql = (pid) => B.PROBLEMS[pid].lang === 'sql';
   const finals = Object.keys(B.EXAMS).filter((id) => B.EXAMS[id].kind === 'final');
@@ -128,7 +128,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const pyExams = (await st()).prefs.exams.slice();
   await page.click('.dd-panel [data-action="sources-all"][data-pref="sqlSources"][data-on=""]'); await wait(120);
   P = (await st()).prefs;
-  ok(P.sqlSources.length === 0 && JSON.stringify(P.exams) === JSON.stringify(pyExams) && P.glSources.length === glAll.length && (await checked('exams')).length === pyExams.length,
+  ok(P.sqlSources.length === 0 && JSON.stringify(P.exams) === JSON.stringify(pyExams) && P.glSources.length === glAll.length && (await checked('exams')).length === pyExams.filter((id) => !/^c88c-/.test(id)).length, // prefs.exams also keeps C88C's selection
     'with All, SQL → Clear leaves the Python finals (same exam names) and Gleam sources checked');
   await page.click('.dd-panel [data-action="sources-all"][data-pref="sqlSources"][data-on="1"]'); await wait(120);
   await click('[data-action="menu"][data-id="exams"]');

@@ -1,6 +1,6 @@
 // Midterm 1 banks: practice-source grouping, current-scope filtering, and full past-exam setup.
 const puppeteer = require('puppeteer-core');
-const { APP_URL, CHROME, skipTour } = require('./config');
+const { APP_URL, CHROME, skipTour, only61a } = require('./config');
 const KEY = 'cs61a-practice:v1';
 let fails = 0;
 const ok = (c, m) => { console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`); if (!c) fails++; };
@@ -26,7 +26,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   };
 
   await page.goto(APP_URL);
-  const { bank, scope } = await page.evaluate(() => ({ bank: window.CS61A_BANK, scope: window.CS61A_SCOPE }));
+  const { bank: fullBankData, scope } = await page.evaluate(() => ({ bank: window.CS61A_BANK, scope: window.CS61A_SCOPE }));
+  const bank = only61a(fullBankData);
   const exams = Object.values(bank.EXAMS).filter((e) => e.kind === 'mt1');
   const mt1Parts = bank.QUESTIONS.filter((q) => bank.PROBLEMS[q.problem] && bank.EXAMS[bank.PROBLEMS[q.problem].exam]?.kind === 'mt1');
   const topicIds = new Set(bank.TOPICS.map((t) => t.id));

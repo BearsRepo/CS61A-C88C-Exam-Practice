@@ -1,0 +1,616 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "c88c-fa21m1",
+    "label": "Fall 2021 Midterm 1",
+    "kind": "mt1",
+    "from": "fa21m1",
+    "source": "CS 61A Fall 2021 Midterm 1",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "c88c-fa21m1-1": {
+      "exam": "c88c-fa21m1",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 8,
+      "intro": "Answer in the order expressions and code are evaluated.",
+      "code": "def os(ki):\n    t = -1\n    i = 5\n    t = 7\n    while i > 3:\n        t = i - 4 and i + 4\n        os(i - 2)\n        i, j = i - 1, i * 2\n        s = i\n\ndef tik(tok):\n    def insta(gram):\n        print(tok, gram)\n    return insta",
+      "from": "fa21m1-1"
+    },
+    "c88c-fa21m1-2": {
+      "exam": "c88c-fa21m1",
+      "number": "2",
+      "title": "31 Cal Olympians",
+      "points": 5,
+      "intro": "Complete the labeled blanks in the environment diagram; the relevant code needed to fill the blanks is shown in the diagram.",
+      "illustration": {
+        "src": "assets/fa21-mt1-q2-p5.png",
+        "width": 918,
+        "height": 1188,
+        "alt": "From the Fall 2021 exam: an environment diagram with Global bindings olympics = 2020, held = 2021, and the swim, row, and hand functions. Frames f1 through f4 are partly filled, with arrows to functions and blanks labeled (a), (b), (c), (d), and (e)."
+      },
+      "from": "fa21m1-2"
+    },
+    "c88c-fa21m1-3a": {
+      "exam": "c88c-fa21m1",
+      "number": "3(a)",
+      "title": "All Hail the Stone — hail_min",
+      "points": 8,
+      "intro": "A hailstone sequence starts with n and repeatedly uses `next_hail(k)`: even numbers are divided by 2; odd numbers become `3*k+1`. It ends at 1.",
+      "code": "from operator import add, mul\n\ndef next_hail(k):\n    assert k > 1\n    if k % 2 == 0:\n        return k // 2\n    return 3 * k + 1\n\ndef hail_min(n, measure):\n    apple = ⟦a⟧\n    while n > 1:\n        n = next_hail(n)\n        if ⟦b⟧:\n            ⟦c⟧\n    return ⟦d⟧",
+      "from": "fa21m1-3a"
+    },
+    "c88c-fa21m1-3b": {
+      "exam": "c88c-fa21m1",
+      "number": "3(b)",
+      "title": "All Hail the Stone — sum_some",
+      "points": 6,
+      "code": "def sum_some(select):\n    def f(total, k):\n        if ⟦a⟧:\n            return ⟦b⟧(total, k)\n        return ⟦c⟧\n    ⟦d⟧",
+      "from": "fa21m1-3b"
+    },
+    "c88c-fa21m1-3c": {
+      "exam": "c88c-fa21m1",
+      "number": "3(c)",
+      "title": "All Hail the Stone — hail_odd_sum",
+      "points": 5,
+      "intro": "Include `sum_some` in the implementation.",
+      "code": "def hail_odd_sum(n):\n    return ⟦a⟧(⟦b⟧, ⟦c⟧)",
+      "from": "fa21m1-3c"
+    },
+    "c88c-fa21m1-3d": {
+      "exam": "c88c-fa21m1",
+      "number": "3(d)",
+      "title": "All Hail the Stone — hail",
+      "points": 8,
+      "code": "def hail(n):\n    assert n > 1\n    def check(k):\n        if ⟦a⟧:\n            return True\n        if ⟦b⟧:\n            return False\n        return ⟦c⟧\n    return ⟦d⟧",
+      "from": "fa21m1-3d"
+    }
+  },
+  "questions": [
+    {
+      "id": "c88c-fa21m1-1a",
+      "problem": "c88c-fa21m1-1",
+      "label": "(a) i.",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "What value is bound to `i` in the global frame?",
+      "from": "fa21m1-1a"
+    },
+    {
+      "id": "c88c-fa21m1-1b",
+      "problem": "c88c-fa21m1-1",
+      "label": "(a) ii.",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "What value is bound to `j` in the global frame?",
+      "from": "fa21m1-1b"
+    },
+    {
+      "id": "c88c-fa21m1-1c",
+      "problem": "c88c-fa21m1-1",
+      "label": "(a) iii.",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "What value is bound to `s` in the global frame?",
+      "from": "fa21m1-1c"
+    },
+    {
+      "id": "c88c-fa21m1-1d",
+      "problem": "c88c-fa21m1-1",
+      "label": "(a) iv.",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "What value is bound to `t` in the global frame?",
+      "from": "fa21m1-1d"
+    },
+    {
+      "id": "c88c-fa21m1-1e",
+      "problem": "c88c-fa21m1-1",
+      "label": "(b)",
+      "points": 4,
+      "topics": [
+        "hof",
+        "env"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "What does `tik(tik(5)(print(6)))(print(7))` display?",
+      "from": "fa21m1-1e"
+    },
+    {
+      "id": "c88c-fa21m1-2a",
+      "problem": "c88c-fa21m1-2",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Fill blank (a).",
+      "from": "fa21m1-2a"
+    },
+    {
+      "id": "c88c-fa21m1-2b",
+      "problem": "c88c-fa21m1-2",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What is the parent of the function returned in f3?",
+      "choices": [
+        "parent=Global",
+        "parent=f1",
+        "parent=f2",
+        "parent=f3"
+      ],
+      "from": "fa21m1-2b"
+    },
+    {
+      "id": "c88c-fa21m1-2c",
+      "problem": "c88c-fa21m1-2",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (c).",
+      "choices": [
+        "parent=Global",
+        "parent=f1",
+        "parent=f2",
+        "parent=f3"
+      ],
+      "from": "fa21m1-2c"
+    },
+    {
+      "id": "c88c-fa21m1-2d",
+      "problem": "c88c-fa21m1-2",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Fill blank (d).",
+      "from": "fa21m1-2d"
+    },
+    {
+      "id": "c88c-fa21m1-2e",
+      "problem": "c88c-fa21m1-2",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Fill blank (e).",
+      "from": "fa21m1-2e"
+    },
+    {
+      "id": "c88c-fa21m1-3a-a",
+      "problem": "c88c-fa21m1-3a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill blank (a).",
+      "from": "fa21m1-3a-a"
+    },
+    {
+      "id": "c88c-fa21m1-3a-b",
+      "problem": "c88c-fa21m1-3a",
+      "label": "ii.",
+      "points": 3,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill blank (b).",
+      "from": "fa21m1-3a-b"
+    },
+    {
+      "id": "c88c-fa21m1-3a-c",
+      "problem": "c88c-fa21m1-3a",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill blank (c).",
+      "from": "fa21m1-3a-c"
+    },
+    {
+      "id": "c88c-fa21m1-3a-d",
+      "problem": "c88c-fa21m1-3a",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Which could fill blank (d)? Check all that apply.",
+      "choices": [
+        "n",
+        "apple",
+        "measure(n)",
+        "measure(apple)",
+        "min(n, apple)",
+        "min(measure(n), measure(apple))"
+      ],
+      "from": "fa21m1-3a-d"
+    },
+    {
+      "id": "c88c-fa21m1-3a-e",
+      "problem": "c88c-fa21m1-3a",
+      "label": "v.",
+      "points": 2,
+      "topics": [
+        "recursion",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "What element is returned by `hail_min(n, lambda k: 1 - k % 2)` for n > 1?",
+      "choices": [
+        "Always n (the first element)",
+        "Always 1 (the last element)",
+        "The largest odd element",
+        "The largest even element",
+        "The smallest odd element",
+        "The smallest even element",
+        "The first odd element",
+        "The first even element"
+      ],
+      "from": "fa21m1-3a-e"
+    },
+    {
+      "id": "c88c-fa21m1-3b-a",
+      "problem": "c88c-fa21m1-3b",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill blank (a).",
+      "from": "fa21m1-3b-a"
+    },
+    {
+      "id": "c88c-fa21m1-3b-b",
+      "problem": "c88c-fa21m1-3b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Which could fill blank (b)? Check all that apply.",
+      "choices": [
+        "add",
+        "mul",
+        "sum_some",
+        "total",
+        "f",
+        "hail_tally"
+      ],
+      "from": "fa21m1-3b-b"
+    },
+    {
+      "id": "c88c-fa21m1-3b-c",
+      "problem": "c88c-fa21m1-3b",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which could fill blank (c)?",
+      "choices": [
+        "k",
+        "total",
+        "total + k",
+        "hail_tally(k, sum_some)",
+        "hail_tally(total, sum_some)",
+        "hail_tally(total + k, sum_some)"
+      ],
+      "from": "fa21m1-3b-c"
+    },
+    {
+      "id": "c88c-fa21m1-3b-d",
+      "problem": "c88c-fa21m1-3b",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill blank (d).",
+      "from": "fa21m1-3b-d"
+    },
+    {
+      "id": "c88c-fa21m1-3c-a",
+      "problem": "c88c-fa21m1-3c",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill blank (a).",
+      "from": "fa21m1-3c-a"
+    },
+    {
+      "id": "c88c-fa21m1-3c-b",
+      "problem": "c88c-fa21m1-3c",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill blank (b).",
+      "from": "fa21m1-3c-b"
+    },
+    {
+      "id": "c88c-fa21m1-3c-c",
+      "problem": "c88c-fa21m1-3c",
+      "label": "iii.",
+      "points": 3,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill blank (c). Include `sum_some`.",
+      "from": "fa21m1-3c-c"
+    },
+    {
+      "id": "c88c-fa21m1-3d-a",
+      "problem": "c88c-fa21m1-3d",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill blank (a).",
+      "from": "fa21m1-3d-a"
+    },
+    {
+      "id": "c88c-fa21m1-3d-b",
+      "problem": "c88c-fa21m1-3d",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill blank (b).",
+      "from": "fa21m1-3d-b"
+    },
+    {
+      "id": "c88c-fa21m1-3d-c",
+      "problem": "c88c-fa21m1-3d",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill blank (c).",
+      "from": "fa21m1-3d-c"
+    },
+    {
+      "id": "c88c-fa21m1-3d-d",
+      "problem": "c88c-fa21m1-3d",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill blank (d).",
+      "from": "fa21m1-3d-d"
+    }
+  ],
+  "answer_key": {
+    "c88c-fa21m1-1a": {
+      "accepted": [
+        "3"
+      ]
+    },
+    "c88c-fa21m1-1b": {
+      "accepted": [
+        "8"
+      ]
+    },
+    "c88c-fa21m1-1c": {
+      "accepted": [
+        "3"
+      ]
+    },
+    "c88c-fa21m1-1d": {
+      "accepted": [
+        "0"
+      ]
+    },
+    "c88c-fa21m1-1e": {
+      "accepted": [
+        "6\n5 None\n7\nNone None",
+        "6\\n5 None\\n7\\nNone None"
+      ]
+    },
+    "c88c-fa21m1-2a": {
+      "accepted": [
+        "3"
+      ]
+    },
+    "c88c-fa21m1-2b": {
+      "correct": 3
+    },
+    "c88c-fa21m1-2c": {
+      "correct": 3
+    },
+    "c88c-fa21m1-2d": {
+      "accepted": [
+        "2021"
+      ]
+    },
+    "c88c-fa21m1-2e": {
+      "accepted": [
+        "3"
+      ]
+    },
+    "c88c-fa21m1-3a-a": {
+      "accepted": [
+        "n"
+      ]
+    },
+    "c88c-fa21m1-3a-b": {
+      "accepted": [
+        "measure(n) < measure(apple)"
+      ]
+    },
+    "c88c-fa21m1-3a-c": {
+      "accepted": [
+        "apple = n"
+      ]
+    },
+    "c88c-fa21m1-3a-d": {
+      "correct": [
+        1
+      ]
+    },
+    "c88c-fa21m1-3a-e": {
+      "correct": 6
+    },
+    "c88c-fa21m1-3b-a": {
+      "accepted": [
+        "select(k)"
+      ]
+    },
+    "c88c-fa21m1-3b-b": {
+      "correct": [
+        0
+      ]
+    },
+    "c88c-fa21m1-3b-c": {
+      "correct": 1
+    },
+    "c88c-fa21m1-3b-d": {
+      "accepted": [
+        "return f"
+      ]
+    },
+    "c88c-fa21m1-3c-a": {
+      "accepted": [
+        "hail_tally"
+      ]
+    },
+    "c88c-fa21m1-3c-b": {
+      "accepted": [
+        "n"
+      ]
+    },
+    "c88c-fa21m1-3c-c": {
+      "accepted": [
+        "sum_some(lambda k: k % 2 == 1)",
+        "sum_some(lambda k: k % 2)"
+      ]
+    },
+    "c88c-fa21m1-3d-a": {
+      "accepted": [
+        "n == 2 and k == 1"
+      ]
+    },
+    "c88c-fa21m1-3d-b": {
+      "accepted": [
+        "next_hail(n) != k"
+      ]
+    },
+    "c88c-fa21m1-3d-c": {
+      "accepted": [
+        "hail(k)"
+      ]
+    },
+    "c88c-fa21m1-3d-d": {
+      "accepted": [
+        "check"
+      ]
+    }
+  }
+}

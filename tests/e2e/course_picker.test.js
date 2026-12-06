@@ -65,18 +65,41 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // Switch to C88C
   await pick('c88c');
   ok(await course() === 'C88C', 'picking C88C shows it on the button');
-  ok(JSON.stringify(await langs()) === JSON.stringify(['All', 'Python', 'SQL']), 'C88C: no Gleam');
-  ok(!(await has('[data-action="menu"][data-id="topics"]')) && !(await has('[data-action="menu"][data-id="exams"]')), 'C88C: no Topics or Exams dropdowns');
-  ok(await has('.course-soon'), 'C88C: a coming-soon note');
-  ok(await page.$eval('[data-action="start"]', (b) => b.disabled), 'C88C: Start practice is disabled');
+  ok(JSON.stringify(await langs()) === JSON.stringify(['All', 'Python', 'SQLComing soon']), 'C88C: no Gleam; SQL waits for C88C finals');
+  ok(await has('[data-action="menu"][data-id="topics"]') && await has('[data-action="menu"][data-id="exams"]') && !(await has('.course-soon')), 'C88C: Topics and Exams dropdowns, no coming-soon note');
   ok(!(await has('[data-action="resume"]')), 'C88C: the CS 61A set’s banner is not shown');
   ok(await page.$$eval('.mp-teaser-count b', (bs) => bs.map((b) => b.textContent).join()) === '0,0', 'C88C: My Progress starts at zero');
+  // the Exams menu lists C88C's 20 midterms only, all selected
+  await click('[data-action="menu"][data-id="exams"]');
+  const exams = await page.$$eval('.dd-panel input[data-pref="exams"]', (xs) => xs.map((x) => [x.value, x.checked]));
+  ok(exams.length === 20 && exams.every(([id, on]) => id.startsWith('c88c-') && on), `C88C Exams menu: its 20 midterms, all selected (${exams.length})`);
+  ok(/^20 selected$|^All exams$/.test(await page.$eval('[data-action="menu"][data-id="exams"] .dd-val', (x) => x.textContent)), 'C88C Exams menu counts only C88C exams');
+  await page.keyboard.press('Escape'); await wait(80);
+  // Exam Mode: Midterm 1 and Midterm 2 (no Final), each C88C exam naming the CS 61A exam it comes from
   await click('#mode-exam');
-  ok(await has('.exam-setup .course-soon') && await page.$eval('[data-action="start-exam"]', (b) => b.disabled), 'C88C Exam Mode: coming-soon note, Start Exam disabled');
+  const kinds = await page.$$eval('input[name="exam-type"]', (xs) => xs.map((x) => x.value));
+  ok(JSON.stringify(kinds) === JSON.stringify(['mt1', 'mt2']), `C88C Exam Mode: Midterm 1 and Midterm 2 only (${kinds})`);
+  ok(!(await page.$eval('.exam-setup', (x) => x.textContent.includes('No Gleam questions'))), 'C88C Exam Mode: no Gleam note');
+  await click('#exam-type-mt2');
+  const fa26 = await page.$eval('label.kind-opt:has(#exam-id-c88c-fa26m2)', (x) => x.textContent.replace(/\s+/g, ' '));
+  ok(/Fall 2026 Midterm 2/.test(fa26) && /CS 61A Fall 2026 Midterm 3/.test(fa26) && /45 points/.test(fa26), `Fall 2026 Midterm 2 is CS 61A's Midterm 3, 45 points (${fa26.trim().slice(0, 90)})`);
+  const fa20 = await page.$eval('label.kind-opt:has(#exam-id-c88c-fa20m2)', (x) => x.textContent.replace(/\s+/g, ' '));
+  ok(/8 questions/.test(fa20) && /42 points/.test(fa20), `Fall 2020 Midterm 2 without its out-of-scope Q1 (nonlocal): 8 questions, 42 points (${fa20.trim().slice(0, 90)})`);
   await click('#mode-practice');
+  // a C88C practice set: C88C questions, tagged C88C, with Run Code tests carried over from the CS 61A original
+  await page.evaluate(() => { document.querySelectorAll('[data-action="lang"][data-v="python"]').forEach((b) => b.click()); });
+  await click('[data-action="start"]');
+  await page.waitForSelector('#pane-right .part', { timeout: 10000 });
+  const c88 = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).session, KEY);
+  ok(c88 && c88.course === 'c88c' && c88.ids.every((id) => id.startsWith('c88c-')), 'a C88C practice set has only C88C questions and is tagged c88c');
+  await enter();
+  ok(await has('[data-action="resume"]'), 'C88C: its own unfinished set banner shows');
   await click('[data-action="progress"]');
   ok(await page.$eval('.mp-course', (x) => x.textContent) === 'C88C', 'My Progress names the course');
-  ok(!(await has('.rd')) && await has('.mp-empty'), 'C88C My Progress: no radar, empty history');
+  const cards = await page.$$eval('.mh-list > li', (xs) => xs.length);
+  ok(cards === 1, `C88C My History: only the C88C set (${cards})`);
+  const sides = await page.$$eval('.mp-side', (xs) => xs.map((x) => x.dataset.side));
+  ok(sides.length > 0 && !sides.includes('gleam'), `C88C radar: its topics, no Gleam side (${sides.join(', ')})`);
 
   // Remembered after a reload
   await enter();
@@ -88,6 +111,57 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok(JSON.stringify(await langs()) === JSON.stringify(['All', 'Python', 'Gleam', 'SQL']), 'back on CS 61A: Gleam is back');
   await enter();
   ok(await course() === 'CS 61A', 'CS 61A is remembered after a reload');
+
+  // Each course keeps its own exam in progress: starting a C88C exam doesn't discard the CS 61A one
+  const dialogs = [];
+  page.on('dialog', (d) => dialogs.push(d.message()));
+  const startExam = async () => {
+    await click('#mode-exam');
+    await click('[data-action="start-exam"]');
+    await page.waitForSelector('[data-action="save-leave"]', { timeout: 10000 });
+    await click('[data-action="save-leave"]');
+    await page.waitForSelector('.home');
+  };
+  await startExam();
+  const exam61 = await page.$eval('.resume strong', (x) => x.textContent);
+  ok(/Unfinished exam/.test(exam61), `CS 61A: its exam in progress shows (${exam61})`);
+  await pick('c88c');
+  ok(!(await page.$$eval('.resume strong', (xs) => xs.some((x) => /Unfinished exam/.test(x.textContent)))), 'C88C: the CS 61A exam is not shown');
+  await startExam();
+  ok(!dialogs.some((m) => /unfinished exam/i.test(m)), 'starting a C88C exam asks nothing about the CS 61A exam (it is kept)');
+  const exam88 = await page.$eval('.resume strong', (x) => x.textContent);
+  ok(/Unfinished exam: Fall 2026 Midterm 2/.test(exam88), `C88C: its own exam in progress shows (${exam88})`);
+  await pick('cs61a');
+  ok((await page.$eval('.resume strong', (x) => x.textContent)) === exam61, 'back on CS 61A: its exam in progress is back');
+  await enter(); // a reload keeps both
+  await pick('c88c');
+  ok((await page.$eval('.resume strong', (x) => x.textContent)) === exam88, 'after a reload, C88C’s exam in progress is still there');
+  const saved = await page.evaluate((k) => { const s = JSON.parse(localStorage.getItem(k)); return { exam: s.exam && s.exam.course, others: (s.otherExams || []).map((x) => x.course) }; }, KEY);
+  ok(saved.exam === 'c88c' && JSON.stringify(saved.others) === '["cs61a"]', `saved: C88C exam in progress, CS 61A exam set aside (${JSON.stringify(saved)})`);
+
+  // A C88C copy of a CS 61A question keeps the 61A question's verified Run Code tests; C88C exams have walkthroughs
+  const ctx2 = await browser.createBrowserContext();
+  const p2 = await ctx2.newPage();
+  await welcomeScreen(p2);
+  await p2.setViewport({ width: 1400, height: 900 });
+  p2.on('pageerror', (e) => errors.push(String(e)));
+  await p2.evaluateOnNewDocument(() => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    localStorage.setItem('cs61a-practice:tour', JSON.stringify({ asked: true, on: false, seen: {} }));
+    localStorage.setItem('cs61a-practice:v1', JSON.stringify({ version: 5, prefs: { course: 'c88c', mode: 'practice', timerOn: false },
+      session: { course: 'c88c', ids: ['c88c-fa25m2-4a', 'c88c-fa25m2-4b', 'c88c-fa25m2-4c', 'c88c-fa25m2-4d', 'c88c-fa25m2-4e', 'c88c-fa25m2-4f'], index: 0, title: 't', answers: {}, timer: null, startedAt: Date.now(), finished: false } }));
+  });
+  await p2.goto(APP_URL);
+  await p2.$eval('[data-action="enter"]', (b) => b.click());
+  await p2.waitForSelector('.resume [data-action="resume"]');
+  await p2.$eval('.resume [data-action="resume"]', (b) => b.click());
+  await p2.waitForSelector('#run-btn', { timeout: 10000 });
+  const suite = await p2.$eval('#run-suite', (x) => x.textContent).catch(() => '');
+  ok(/verified test/.test(suite), `C88C copy of CS 61A Fall 2025 MT2 Q4 keeps its Run Code tests (${suite})`);
+  const walk = await p2.evaluate(() => ['c88c-fa20m1', 'c88c-fa26m2', 'c88c-fa25m1'].map((id) => window.CS61A_WALKTHROUGHS.getWalkthroughPlaylist(id)));
+  ok(walk.every((u) => /^https:\/\/www\.youtube\.com\/playlist\?list=/.test(u || '')), 'C88C exams have their walkthrough playlists');
+  await ctx2.close();
 
   ok(!errors.length, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
   await browser.close();

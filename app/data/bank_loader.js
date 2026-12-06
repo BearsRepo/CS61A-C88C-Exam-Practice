@@ -1,9 +1,14 @@
-// Loads the shared question catalog first, then fetches an exam/source bank only when needed.
+// Loads the courses' question catalogs first, then fetches an exam/source bank only when needed.
+// Each course has its own folder: data/exams/cs61a/ and data/exams/c88c/ (see tools/build_bank_catalog.mjs). Both
+// catalogs are loaded, so saved work from either course still opens; the app shows only the chosen course's exams.
+// Ids never repeat across courses, so the catalogs merge into one set of lookups, each exam and source tagged with
+// its `course`.
 (function () {
   'use strict';
 
   const STORE_KEY = 'cs61a-practice:v1';
-  const CATALOG_URL = 'data/exams/catalog.json';
+  const COURSES = ['cs61a', 'c88c'];
+  const catalogUrl = (course) => `data/exams/${course}/catalog.json`;
   const loaded = new Map();
   let catalog;
   let storageChanges = 0;
@@ -87,7 +92,7 @@
     const saved = readSavedState();
     const prefs = saved.prefs && typeof saved.prefs === 'object' ? saved.prefs : {};
     const mode = prefs.mode === 'exam' ? 'exam' : 'practice';
-    // The course picker's choice (app.js COURSES): C88C teaches no Gleam and has no past exams yet.
+    // The course picker's choice (app.js COURSES): C88C teaches no Gleam.
     const c88c = prefs.course === 'c88c';
     const langs = c88c ? ['all', 'python', 'sql'] : ['all', 'python', 'gleam', 'sql'];
     const lang = langs.includes(prefs.lang) ? prefs.lang : c88c ? 'all' : 'python';
@@ -121,7 +126,7 @@
           ${langs.map((id) => `<button class="lang-opt" role="radio" data-loading-action="lang" data-loading-value="${id}" aria-checked="${lang === id}">${langName[id]}</button>`).join('')}
         </div>
         <div class="dd-row">
-          ${c88c ? '' : `${field('Topics', '', true)}${field(lang === 'gleam' ? 'Sources' : lang === 'all' ? 'Exams & sources' : 'Exams', '', true)}`}
+          ${field('Topics', '', true)}${field(lang === 'gleam' ? 'Sources' : lang === 'all' ? 'Exams & sources' : 'Exams', '', true)}
           ${field('Difficulty', escapeHtml(difficultyValue))}${field('Set size', escapeHtml(size))}${field('Timer', escapeHtml(timer))}
         </div>
         <div class="start-row">
@@ -191,7 +196,7 @@
     const exam = catalog.python.exams[sourceId];
     const source = catalog.gleam.sources[sourceId];
     if (!exam && !source) throw new Error(`Unknown question bank source: ${sourceId}.`);
-    const url = exam ? `data/exams/${exam.kind}/${sourceId}.json` : `data/exams/gleam/${sourceId}.json`;
+    const url = exam ? `data/exams/${exam.course}/${exam.kind}/${sourceId}.json` : `data/exams/${source.course}/gleam/${sourceId}.json`;
     const expectedLanguage = exam ? 'python' : 'gleam';
     const promise = fetchJson(url).then((bank) => {
       if (bank.schema_version !== 1 || bank.language !== expectedLanguage ||
@@ -245,7 +250,10 @@
     }
     if (!saved || typeof saved !== 'object') return [];
     const ids = [];
-    [saved.session, saved.exam].forEach((session) => {
+    // The open set and exam in progress, and those of the other course (set aside when the course changed; app.js
+    // swapCourseWork brings them back at startup if the saved course is theirs).
+    const away = (Array.isArray(saved.practice) ? saved.practice : []).filter((set) => set && set.awayForCourse);
+    [saved.session, saved.exam, ...away, ...(Array.isArray(saved.otherExams) ? saved.otherExams : [])].forEach((session) => {
       if (session && Array.isArray(session.ids)) ids.push(...session.ids);
     });
     (Array.isArray(saved.attempts) ? saved.attempts : []).forEach((attempt) => {
@@ -285,13 +293,38 @@
     });
   }
 
+  // One catalog for every course: topics from the first (the courses share topic ids), everything else combined.
+  function mergeCatalogs(parts) {
+    const tag = (records, course) => Object.fromEntries(Object.entries(records).map(([id, r]) => [id, Object.assign({}, r, { course })]));
+    const merged = { schema_version: 1,
+      python: { topics: parts[0].python.topics, bubble_note: parts[0].python.bubble_note, exams: {}, problems: {}, questions: [], auto_gradable: [] },
+      gleam: { topics: [], sources: {}, problems: {}, questions: [], auto_gradable: [], run_limits: {} } };
+    parts.forEach((part, i) => {
+      const course = COURSES[i];
+      Object.assign(merged.python.exams, tag(part.python.exams, course));
+      Object.assign(merged.python.problems, part.python.problems);
+      merged.python.questions.push(...part.python.questions);
+      merged.python.auto_gradable.push(...part.python.auto_gradable);
+      merged.gleam.topics.push(...part.gleam.topics);
+      Object.assign(merged.gleam.sources, tag(part.gleam.sources, course));
+      Object.assign(merged.gleam.problems, part.gleam.problems);
+      merged.gleam.questions.push(...part.gleam.questions);
+      merged.gleam.auto_gradable.push(...part.gleam.auto_gradable);
+      Object.assign(merged.gleam.run_limits, part.gleam.run_limits);
+    });
+    return merged;
+  }
+
   async function start() {
     try {
       if (!catalog) {
-        catalog = await fetchJson(CATALOG_URL);
-        if (catalog.schema_version !== 1 || !catalog.python || !catalog.gleam) {
-          throw new Error('The question bank catalog has an unsupported format.');
-        }
+        const parts = await Promise.all(COURSES.map((course) => fetchJson(catalogUrl(course))));
+        parts.forEach((part) => {
+          if (part.schema_version !== 1 || !part.python || !part.gleam) {
+            throw new Error('The question bank catalog has an unsupported format.');
+          }
+        });
+        catalog = mergeCatalogs(parts);
         catalog.questionSource = {};
         for (const question of catalog.python.questions.concat(catalog.gleam.questions)) {
           catalog.questionSource[question.id] = (catalog.python.problems[question.problem] || catalog.gleam.problems[question.problem]).exam;
