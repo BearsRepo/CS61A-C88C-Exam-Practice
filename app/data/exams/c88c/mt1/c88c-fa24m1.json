@@ -246,8 +246,7 @@
       "label": "(a)",
       "points": 2,
       "topics": [
-        "hof",
-        "env"
+        "hof"
       ],
       "difficulty": "medium",
       "type": "single_choice",
@@ -299,7 +298,6 @@
       "label": "(c)",
       "points": 2,
       "topics": [
-        "env",
         "hof"
       ],
       "difficulty": "medium",

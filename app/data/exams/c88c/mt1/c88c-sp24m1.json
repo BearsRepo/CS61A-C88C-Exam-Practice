@@ -179,7 +179,6 @@
       "points": 6,
       "topics": [
         "fundamentals",
-        "env",
         "hof"
       ],
       "difficulty": "hard",
@@ -202,7 +201,6 @@
       "label": "(b)",
       "points": 2,
       "topics": [
-        "env",
         "hof"
       ],
       "difficulty": "hard",

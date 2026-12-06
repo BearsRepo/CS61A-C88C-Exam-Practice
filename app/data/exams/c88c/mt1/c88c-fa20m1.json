@@ -203,8 +203,7 @@
       "label": "ii.",
       "points": 2,
       "topics": [
-        "fundamentals",
-        "hof"
+        "fundamentals"
       ],
       "difficulty": "medium",
       "blank": "i",
@@ -255,8 +254,7 @@
       "label": "(a)",
       "points": 2,
       "topics": [
-        "hof",
-        "env"
+        "hof"
       ],
       "difficulty": "medium",
       "type": "single_choice",

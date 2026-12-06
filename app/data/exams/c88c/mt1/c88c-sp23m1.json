@@ -231,8 +231,7 @@
       "label": "(b)",
       "points": 4,
       "topics": [
-        "fundamentals",
-        "env"
+        "fundamentals"
       ],
       "difficulty": "medium",
       "type": "short_answer",
@@ -400,7 +399,6 @@
       "label": "3(a)i",
       "points": 2,
       "topics": [
-        "recursion",
         "fundamentals"
       ],
       "difficulty": "medium",
@@ -424,7 +422,7 @@
       "label": "3(a)ii",
       "points": 2,
       "topics": [
-        "recursion"
+        "fundamentals"
       ],
       "difficulty": "medium",
       "blank": "b",
@@ -438,7 +436,7 @@
       "label": "3(a)iii",
       "points": 1,
       "topics": [
-        "recursion"
+        "fundamentals"
       ],
       "difficulty": "easy",
       "blank": "c",
@@ -452,7 +450,7 @@
       "label": "3(a)iv",
       "points": 2,
       "topics": [
-        "recursion"
+        "fundamentals"
       ],
       "difficulty": "medium",
       "blank": "d",
@@ -466,7 +464,7 @@
       "label": "3(a)v",
       "points": 1,
       "topics": [
-        "recursion"
+        "fundamentals"
       ],
       "difficulty": "easy",
       "blank": "e",
@@ -487,7 +485,7 @@
       "label": "3(b)i",
       "points": 3,
       "topics": [
-        "recursion"
+        "fundamentals"
       ],
       "difficulty": "medium",
       "blank": "f",
@@ -501,7 +499,7 @@
       "label": "3(b)ii",
       "points": 2,
       "topics": [
-        "recursion"
+        "fundamentals"
       ],
       "difficulty": "medium",
       "blank": "g",
@@ -515,7 +513,7 @@
       "label": "3(b)iii",
       "points": 1,
       "topics": [
-        "recursion"
+        "fundamentals"
       ],
       "difficulty": "easy",
       "blank": "h",

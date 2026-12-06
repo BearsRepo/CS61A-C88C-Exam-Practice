@@ -286,8 +286,7 @@
       "label": "(a)",
       "points": 2,
       "topics": [
-        "hof",
-        "env"
+        "fundamentals"
       ],
       "difficulty": "medium",
       "type": "short_answer",
@@ -300,8 +299,7 @@
       "label": "(b)",
       "points": 4,
       "topics": [
-        "hof",
-        "env"
+        "hof"
       ],
       "difficulty": "hard",
       "type": "short_answer",

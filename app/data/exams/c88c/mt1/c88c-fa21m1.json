@@ -249,7 +249,7 @@
       "label": "(a) i.",
       "points": 1,
       "topics": [
-        "env"
+        "fundamentals"
       ],
       "difficulty": "easy",
       "type": "short_answer",
@@ -262,7 +262,7 @@
       "label": "(a) ii.",
       "points": 1,
       "topics": [
-        "env"
+        "fundamentals"
       ],
       "difficulty": "easy",
       "type": "short_answer",
@@ -275,7 +275,7 @@
       "label": "(a) iii.",
       "points": 1,
       "topics": [
-        "env"
+        "fundamentals"
       ],
       "difficulty": "easy",
       "type": "short_answer",
@@ -288,7 +288,7 @@
       "label": "(a) iv.",
       "points": 1,
       "topics": [
-        "env"
+        "fundamentals"
       ],
       "difficulty": "easy",
       "type": "short_answer",
@@ -301,8 +301,7 @@
       "label": "(b)",
       "points": 4,
       "topics": [
-        "hof",
-        "env"
+        "hof"
       ],
       "difficulty": "hard",
       "type": "short_answer",
@@ -394,7 +393,7 @@
       "label": "i.",
       "points": 1,
       "topics": [
-        "recursion"
+        "fundamentals"
       ],
       "difficulty": "easy",
       "blank": "a",
@@ -408,7 +407,7 @@
       "label": "ii.",
       "points": 3,
       "topics": [
-        "recursion"
+        "fundamentals"
       ],
       "difficulty": "medium",
       "blank": "b",
@@ -422,7 +421,7 @@
       "label": "iii.",
       "points": 1,
       "topics": [
-        "recursion"
+        "fundamentals"
       ],
       "difficulty": "easy",
       "blank": "c",
@@ -436,7 +435,7 @@
       "label": "iv.",
       "points": 1,
       "topics": [
-        "recursion"
+        "fundamentals"
       ],
       "difficulty": "easy",
       "blank": "d",
@@ -459,7 +458,6 @@
       "label": "v.",
       "points": 2,
       "topics": [
-        "recursion",
         "hof"
       ],
       "difficulty": "medium",
@@ -483,8 +481,7 @@
       "label": "i.",
       "points": 2,
       "topics": [
-        "hof",
-        "recursion"
+        "hof"
       ],
       "difficulty": "medium",
       "blank": "a",
@@ -521,8 +518,7 @@
       "label": "iii.",
       "points": 1,
       "topics": [
-        "hof",
-        "recursion"
+        "hof"
       ],
       "difficulty": "easy",
       "blank": "c",
@@ -545,8 +541,7 @@
       "label": "iv.",
       "points": 2,
       "topics": [
-        "hof",
-        "recursion"
+        "hof"
       ],
       "difficulty": "medium",
       "blank": "d",
@@ -560,8 +555,7 @@
       "label": "i.",
       "points": 1,
       "topics": [
-        "hof",
-        "recursion"
+        "hof"
       ],
       "difficulty": "easy",
       "blank": "a",
@@ -575,8 +569,7 @@
       "label": "ii.",
       "points": 1,
       "topics": [
-        "hof",
-        "recursion"
+        "hof"
       ],
       "difficulty": "easy",
       "blank": "b",
@@ -590,8 +583,7 @@
       "label": "iii.",
       "points": 3,
       "topics": [
-        "hof",
-        "recursion"
+        "hof"
       ],
       "difficulty": "hard",
       "blank": "c",
