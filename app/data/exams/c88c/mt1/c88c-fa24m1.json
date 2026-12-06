@@ -25,10 +25,9 @@
       "number": "2",
       "title": "Which One",
       "points": 8,
-      "intro": "Complete the environment diagram below and then answer the questions that follow. One question is associated with each labeled blank. Blanks with no labels are not scored.",
-      "code": "x, y, z = 1, 2, 3\n\ndef switch(x):\n    y = 4\n    if x == y:\n        def which(one):\n            return x + one\n    else:\n        def which(one):\n            return x - one\n    x = which(x)\n    which(x)\n\ndef which(one):\n    return x * one\n\nswitch(x + 1)\nx = 5\nwhich(z)",
+      "intro": "Complete the environment diagram below and then answer the questions that follow. There is one question for each labeled blank in the diagram. The blanks with no labels have no questions associated with them and are not scored.",
+      "code": "x, y, z = 1, 2, 3\n\ndef switch(x):\n    z = 4\n    if x == y:\n        def which(one):\n            return x + one\n    else:\n        def which(one):\n            return x - one\n    x = which(x)\n    which(x)\n\ndef which(one):\n    return x * one\n\nswitch(x+1)\nx = 5\nwhich(z)",
       "lineNumbers": true,
-      "from": "fa24m1-2",
       "figure": {
         "src": "assets/c88c/fa24-mt1-q2.png",
         "width": 680,
@@ -191,15 +190,16 @@
             41
           ]
         ]
-      }
+      },
+      "from": "fa24m1-2"
     },
     "c88c-fa24m1-3": {
       "exam": "c88c-fa24m1",
       "number": "3",
       "title": "Final Digit",
       "points": 6,
-      "intro": "Implement `final_digit`, which takes a non-negative integer `n`. As long as `n` has more than one digit, replace `n` with the sum of its digits. Repeat until `n` is a single digit.",
-      "code": "def final_digit(n):\n    \"\"\"Sum the digits of n repeatedly to reach one digit.\"\"\"\n    while n >= 10:\n        s = ⟦a⟧\n        while n:\n            n, s = n // 10, ⟦c⟧\n        ⟦d⟧\n    return n",
+      "intro": "Implement `final_digit`, which takes a non-negative integer `n`. As long as `n` has more than one digit, replace `n` with the sum of the digits of `n`. This process repeats until `n` becomes a single-digit number, which is returned.",
+      "code": "def final_digit(n):\n    \"\"\"Sum the digits of n repeatedly to reach one digit.\n\n    >>> final_digit(321)        # 3 + 2 + 1 = 6\n    6\n    >>> final_digit(987)        # 9 + 8 + 7 = 24, and 2 + 4 = 6\n    6\n    >>> final_digit(989898989)  # The digit sum is 77, 7 + 7 = 14, and 1 + 4 = 5\n    5\n    \"\"\"\n    while n >= 10:\n        s = ⟦a⟧\n        ⟦b⟧:\n            n, s = n // 10, ⟦c⟧\n        ⟦d⟧\n    return n",
       "from": "fa24m1-3"
     },
     "c88c-fa24m1-4": {
@@ -207,8 +207,8 @@
       "number": "4",
       "title": "Close Enough",
       "points": 8,
-      "intro": "Implement `close`, which takes two non-negative integers `m` and `n`. It returns whether `m` can be changed into `n` by inserting, removing, or changing one digit. Equal numbers are not close.",
-      "code": "def close(m, n):\n    if m < n:\n        m, n = n, m\n    while m or n:\n        if ⟦a⟧:\n            m, n = ⟦b⟧\n        else:\n            return ⟦c⟧ or ⟦d⟧\n    return ⟦e⟧",
+      "intro": "Implement `close`, which takes two non-negative integers `m` and `n`. It returns whether `m` can be changed into `n` by either inserting one digit, removing one digit, or changing one digit. If `m` and `n` are the same number, they are not close.",
+      "code": "def close(m, n):\n    \"\"\"Return whether m can result from starting with n and adding, removing,\n    or changing one digit.\n\n    >>> close(3756, 3456) and close(3456, 346) and close(346, 3456) and close(456, 56)\n    True\n    >>> close(5, 5) or close(3456, 3546) or close(3456, 36) or close(34, 3456) or close(345, 456)\n    False\n    \"\"\"\n    if m < n:\n        m, n = n, m\n    while m or n:\n        if ⟦a⟧:\n            m, n = ⟦b⟧\n        else:\n            return ⟦c⟧ or ⟦d⟧  # Hint: check here that just one change is enough\n    return ⟦e⟧",
       "from": "fa24m1-4"
     },
     "c88c-fa24m1-5a": {
@@ -216,8 +216,8 @@
       "number": "5(a)",
       "title": "Shifty — shift",
       "points": 4,
-      "intro": "Implement `shift`, which takes a number `k` and a one-argument function `f`. It returns a one-argument function `g` such that `g(x)` is `f(x + k)`.",
-      "code": "def shift(k, f):\n    \"\"\"Return a function of x that returns f(x+k).\"\"\"\n    return ⟦a⟧\n\ndef compose(f, g):\n    \"\"\"Return a function that takes x and calls f on g of x.\"\"\"\n    return lambda x: f(g(x))",
+      "intro": "Implement `shift`, which takes a number `k` and a one-argument function `f`. It returns a one-argument function `g` that takes a number `x`. For all numbers `x`, `g(x)` is equal to `f(x + k)`.\n\nPart ii asks for an alternate solution for blank (a). This time, your solution must call `compose` (defined below), and `f` may not be the operator of a call expression. In other words, you can’t write `f(` in your answer. You may not write `[` or `if`.",
+      "code": "def shift(k, f):\n    \"\"\"Return a function of x that returns f(x+k).\n\n    >>> square = lambda x: x * x\n    >>> g = shift(2, square)\n    >>> g(3)     # square(3 + 2)\n    25\n    \"\"\"\n    return ⟦a⟧\n\ndef compose(f, g):\n    \"\"\"Return a function that takes x and calls f on g of x.\"\"\"\n    return lambda x: f(g(x))",
       "from": "fa24m1-5a"
     },
     "c88c-fa24m1-5b": {
@@ -225,8 +225,8 @@
       "number": "5(b)",
       "title": "Shifty — sum_range",
       "points": 6,
-      "intro": "Implement `sum_range(p, q, term)`, which sums `term(p)` through `term(q)`. You may call `shift`, `summation`, and `compose`.",
-      "code": "def summation(n, term):\n    total, k = 0, 1\n    while k <= n:\n        total, k = total + term(k), k + 1\n    return total\n\ndef sum_range(p, q, term):\n    assert p <= q\n    return ⟦a⟧(⟦b⟧, ⟦c⟧)",
+      "intro": "Implement `sum_range`, which takes positive integers `p` and `q` with `p <= q`, as well as a one-argument function `term`. It returns the sum of the return values of `term` called on each consecutive integer starting with `p` and ending with `q` (including both `p` and `q`). You may call `shift`, `summation`, and `compose`. Assume `shift` is implemented correctly.",
+      "code": "def summation(n, term):\n    \"\"\"Sum the first n terms of a sequence: term(1) + term(2) + ... + term(n).\n\n    >>> summation(5, lambda x: x*x) # 1*1 + 2*2 + 3*3 + 4*4 + 5*5\n    55\n    \"\"\"\n    total, k = 0, 1\n    while k <= n:\n        total, k = total + term(k), k + 1\n    return total\n\ndef sum_range(p, q, term):\n    \"\"\"Sum terms p through q of a sequence: term(p) + term(p+1) + ... + term(q).\n\n    >>> sum_range(1, 5, lambda x: x*x)   # 1*1 + 2*2 + 3*3 + 4*4 + 5*5\n    55\n    >>> sum_range(4, 5, lambda x: x*x)   # 4*4 + 5*5\n    41\n    >>> sum_range(5, 5, lambda x: x*x)   # 5*5\n    25\n    \"\"\"\n    assert p <= q\n    return ⟦a⟧(⟦b⟧, ⟦c⟧)",
       "from": "fa24m1-5b"
     },
     "c88c-fa24m1-5c": {
@@ -234,8 +234,8 @@
       "number": "5(c)",
       "title": "Shifty — unshift",
       "points": 0,
-      "intro": "The A+ part. `shifter(k)` is a curried version of `shift`. Implement `unshift`, assuming `shifted` is the result of `shifter(k)` for some `k`. The answer must be a call to `shift`.",
-      "code": "def shifter(k):\n    def shifted(f):\n        return shift(k, f)\n    return shifted\n\ndef unshift(shifted):\n    \"\"\"Assume shifted is shifter(k).\"\"\"\n    return lambda g: ⟦a⟧",
+      "intro": "This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+.\n\nThe `shifter` function below is a curried version of `shift`. Implement `unshift`, which takes the result of `shifter(k)` for some number `k`. It returns a function that takes the result of `shifter(k)(f)` for some function `f` and returns a function equivalent to `f`. That is: `f(x) == unshift(shifter(k))(shifter(k)(f))(x)`.\n\nYour answer must be a single call to `shift`. You may also call any of `compose`, `summation`, or `sum_range`. You can write your answer on multiple lines if it’s long.\n\n*Hint:* If you can compute `k`, then you can shift backward by `k` to undo the original shift.",
+      "code": "def shifter(k):\n    def shifted(f):\n        return shift(k, f)\n    return shifted\n\ndef unshift(shifted):\n    \"\"\"Assume shifted is the return value of shifter(k) for some k.\n\n    >>> cubic = lambda x: x*x*x - 5*x*x + 1   # Some complicated function\n    >>> cubic(2.0)\n    -11.0\n    >>> cubic(9.0)\n    325.0\n    >>> do = shifter(4)\n    >>> do(cubic)(2.0)        # same as cubic(6.0)\n    37.0\n    >>> do(cubic)(9.0)        # same as cubic(13.0)\n    1353.0\n    >>> undo = unshift(do)\n    >>> undo(do(cubic))(2.0)  # same as cubic(2.0)\n    -11.0\n    >>> undo(do(cubic))(9.0)  # same as cubic(9.0)\n    325.0\n    \"\"\"\n    return lambda g: ⟦a⟧",
       "from": "fa24m1-5c"
     }
   },

@@ -16,7 +16,7 @@
       "number": "1",
       "title": "What Would Python Display?",
       "points": 6,
-      "intro": "Complete the interactive interpreter output. For a function value write `FUNCTION`; if an error occurs write `ERROR`.",
+      "intro": "Complete this What Would Python Display example by writing what the interactive interpreter would display on each blank line. For a function value, write `FUNCTION`. If an error occurs, write `ERROR`. There are no score penalties in this question for extra/missing quotation marks or apostrophes.",
       "code": ">>> z = 'but'\n>>> f = lambda g: g(z)\n>>> z = 'so'\n>>> x, y = print(1 or 2), (3 and 0)\n(a)\n>>> print(print(x, '=', y), '+', f(print), '= zero?')\n(b) (c) (d)",
       "from": "fa26m1-1"
     },
@@ -25,9 +25,8 @@
       "number": "2",
       "title": "New Print",
       "points": 4,
-      "intro": "Write what this code displays.",
-      "code": "def new_print(print):\n    def f(x):\n        value = print(x)\n        if value != None:\n            return print('What?')\n        return x\n    return f\nog = print\nprint = new_print(print)\nprint = new_print(print)\nog('print returned', print(2))",
-      "from": "fa26m1-2",
+      "intro": "Your friend hates that `print` returns `None`! They’ve tried to fix it…\n\nWrite what is displayed by this code. It’s recommended, but not required, that you draw an environment diagram. The answer is the same whether it is run in a file or in an interactive interpreter. **This code does not run forever or error.** You may not need all of the frames in the diagram.",
+      "code": "def new_print(print):\n    \"\"\"Return a better print that returns its argument\"\"\"\n    def f(x):\n        value = print(x)\n        if value != None:\n            return print('What?')\n        return x\n    return f\nog = print\nprint = new_print(print)\nprint = new_print(print)\nog('print returned', print(2))",
       "figure": {
         "src": "assets/c88c/fa26-mt1-q2.png",
         "width": 539,
@@ -240,15 +239,16 @@
             53
           ]
         ]
-      }
+      },
+      "from": "fa26m1-2"
     },
     "c88c-fa26m1-3": {
       "exam": "c88c-fa26m1",
       "number": "3",
       "title": "Long Odds",
       "points": 4,
-      "intro": "A group is a consecutive sequence of digits that are either all odd or all even. Implement `num_long_groups` without the restricted characters named in the exam.",
-      "code": "def num_long_groups(n, k):\n    assert n > 0 and k > 0\n    group_size, count = 0, 0\n    while n:\n        group_size += 1\n        if ⟦a⟧:\n            count += 1\n        if ⟦b⟧:\n            group_size = 0\n        n = n // 10\n    return count",
+      "intro": "**Definition.** A *group* is a consecutive sequence of digits that are either all odd or all even.\n\nImplement `num_long_groups`, which takes positive integers `n` and `k`. It returns the number of groups in `n` that have at least `k` digits. A group that is fully within another group is not counted. For example, 15732429999 has three groups: 1573, 242, and 9999. There are 3 groups with at least 3 digits, but only 2 groups with at least 4 digits, and 0 groups with at least 5 digits.\n\n**You may not write `str`, `len`, `if`, `else`, `[`, `]`, `3`, `4`, `5`, `6`, `7`, `8`, or `9` in your answers.**",
+      "code": "def num_long_groups(n, k):\n    \"\"\"Return the number of groups of consecutive digits of n that are either all odd or all even\n    and have at least k digits.\n\n    >>> num_long_groups(15732429999, 3)  # 1573 and 242 and 9999\n    3\n    >>> num_long_groups(15732429999, 4)  # 1573 and 9999\n    2\n    >>> num_long_groups(15732429999, 5)  # No group has 5 digits\n    0\n    >>> num_long_groups(15732429999, 1)  # All 3 groups have at least 1 digit\n    3\n    \"\"\"\n    assert n > 0 and k > 0, 'n and k must be positive.'\n    group_size, count = 0, 0\n    while n:\n        group_size += 1\n        if ⟦a⟧:\n            count += 1\n        if ⟦b⟧:\n            group_size = 0\n        n = n // 10\n    return count",
       "from": "fa26m1-3"
     },
     "c88c-fa26m1-4a": {
@@ -256,8 +256,8 @@
       "number": "4.1",
       "title": "Space Between — gap",
       "points": 4,
-      "intro": "Implement `gap`, which returns the largest absolute difference between consecutive terms `term(1)` through `term(n)`.",
-      "code": "def gap(n, term):\n    k, largest = 1, 0\n    while ⟦a⟧:\n        largest = ⟦b⟧\n        k = k + 1\n    return largest",
+      "intro": "**You may not write `if`, `else`, `[`, `]`, `for`, or `range` in your answers.** You may use built-in functions: `min`, `max`, `pow`, `abs`, etc.\n\nImplement `gap`, which takes an integer `n` larger than 1 and a one-argument function `term`. It returns the largest absolute difference between any two consecutive terms in the sequence created by passing the numbers from 1 up to `n` (including `n`) to `term`.",
+      "code": "def gap(n, term):\n    \"\"\"Return the largest absolute difference between consecutive terms of term(1), term(2), ..., term(n).\n\n    >>> gap(5, lambda x: x * x)  # 1, 4, 9, 16, 25: 25 - 16\n    9\n    >>> gap(6, lambda x: x % 4)  # 1, 2, 3, 0, 1, 2: 3 - 0\n    3\n    >>> gap(4, lambda x: -x)     # -1, -2, -3, -4: every gap is 1\n    1\n    \"\"\"\n    k, largest = 1, 0\n    while ⟦a⟧:\n        largest = ⟦b⟧\n        k = k + 1\n    return largest",
       "from": "fa26m1-4a"
     },
     "c88c-fa26m1-4b": {
@@ -265,8 +265,8 @@
       "number": "4.2",
       "title": "Space Between — odd_gap",
       "points": 2,
-      "intro": "Implement `odd_gap`, which only examines odd inputs to `term` and calls `gap`.",
-      "code": "def odd_gap(n, term):\n    return gap((n + 1) // 2, ⟦c⟧)",
+      "intro": "**You may not write `if`, `else`, `[`, `]`, `for`, or `range` in your answers.**\n\nImplement `odd_gap`, which takes an integer `n` larger than 2 and a one-argument function `term`. It returns the largest absolute difference between any two consecutive terms in the sequence created by passing only the odd numbers from 1 up to `n` (including `n` if `n` is odd) to `term`. The `odd_gap` function calls the `gap` function (from 4.1).",
+      "code": "def odd_gap(n, term):\n    \"\"\"Return the largest absolute difference between consecutive terms of term(1), term(3), term(5), ...\n\n    >>> odd_gap(5, lambda x: x * x)  # term(1) = 1, term(3) = 9, term(5) = 25: 25 - 9\n    16\n    >>> odd_gap(8, lambda x: x % 5)  # term(1) = 1, term(3) = 3, term(5) = 0, term(7) = 2: 3 - 0\n    3\n    \"\"\"\n    return gap((n + 1) // 2, ⟦c⟧)",
       "from": "fa26m1-4b"
     },
     "c88c-fa26m1-4c": {
@@ -274,8 +274,8 @@
       "number": "4.3",
       "title": "Space Between — make_gap",
       "points": 0,
-      "intro": "A+ part: `make_gap(use)` uses `gap` and helper `f` to include only inputs for which `use` is true.",
-      "code": "def f(use, go, then):\n    y, i = 0, 0\n    while go(y, i):\n        i += 1\n        if use(i):\n            y += 1\n    return then(y, i)\n\ndef make_gap(use):\n    return lambda n, term: gap(⟦d⟧)",
+      "intro": "This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+.\n\nImplement `make_gap`, which uses `gap` and the helper function `f` that is implemented below. `make_gap` takes a one-argument function `use` and returns a two-argument function. The returned function takes an integer `n` and a one-argument function `term`, and it returns the largest absolute difference between any two consecutive terms in the sequence created by passing to the `term` function only the numbers 1 up to `n` for which `use` returns a true value. Assume that `use` returns a true value for at least two of those numbers.\n\n**You may not write `for`, `:=`, `[`, `]`, `if`, `else`, `and`, `or`, `map`, `filter`, or `range` in your solution.** If your answer is long, you may write it on multiple lines.\n\n*Hint:* Call `f` twice with different `go` and `then` arguments.",
+      "code": "def f(use, go, then):\n    \"\"\"Helper for make_gap.\"\"\"\n    y, i = 0, 0\n    while go(y, i):\n        i += 1\n        if use(i):\n            y += 1\n    return then(y, i)\n\ndef make_gap(use):\n    \"\"\"Return a gap function that only includes term(i) in the sequence when use(i) is a true value.\n\n    >>> odd = lambda i: i % 2 == 1\n    >>> odd_gap = make_gap(odd)      # this odd_gap has the same behavior as the one you defined before\n    >>> odd_gap(8, lambda x: x % 5)  # 1, 3, 0, 2: 3 - 0\n    3\n    \"\"\"\n    return lambda n, term: gap(⟦d⟧)",
       "from": "fa26m1-4c"
     }
   },
@@ -480,7 +480,7 @@
       ]
     },
     "c88c-fa26m1-3a": {
-      "correct": 3
+      "correct": 4
     },
     "c88c-fa26m1-3b": {
       "accepted": [
