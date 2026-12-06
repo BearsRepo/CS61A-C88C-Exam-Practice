@@ -2,7 +2,10 @@
 //   practice_sessions  one row per practice set / exam attempt (mode, status, counts, times)
 //   question_attempts  one row per session × question part: its result, how often it was checked, solution opened
 //   feature_events     one row per session × problem × feature; Run Code keeps a count of runs
-//   activity_days      "this user did something meaningful on this (Pacific-time) day"
+//   activity_days      "this user did something meaningful on this (Pacific-time) day in this course"
+// Every row names its course ('cs61a' or 'c88c'; see the course picker in app.js and
+// supabase/migrations/20261207000000_course_tracking.sql): a session's course is the one it was started in, and the
+// database gives part rows and feature rows the course of their session.
 // Never sent: answers, code, notes, highlights, drawings, timer ticks. An exam's parts are sent only when it is
 // submitted, as their frozen grades.
 //
@@ -34,6 +37,9 @@ window.CS61A_ANALYTICS = (() => {
   const AUTH = window.CS61A_AUTH || null;
   const cfg = (window.CS61A_CONFIG && window.CS61A_CONFIG.analytics) || {};
   const IDLE_MS = Math.max(1, Number(cfg.idleSeconds) || 60) * 1000;
+  // A set or exam's course: the one it was started in (records from before courses existed are CS 61A's).
+  const DEFAULT_COURSE = 'cs61a';
+  const courseOf = (s) => (s && typeof s.course === 'string' && s.course) || DEFAULT_COURSE;
 
   let app = null;
   let on = false;
@@ -49,10 +55,18 @@ window.CS61A_ANALYTICS = (() => {
 
   // ── storage (its own key; re-read before every change so several tabs cooperate) ──
   // queue: pending items · sent: hash of each row as last queued · open: in-progress session rows (to notice discards)
-  // closed: sessions already finalized or discarded · meta: per-session counters · counts: Run Code totals · day: last day marked
-  const empty = () => ({ v: 1, queue: [], sent: {}, open: {}, closed: {}, meta: {}, counts: {}, day: null });
+  // closed: sessions already finalized or discarded · meta: per-session counters · counts: Run Code totals
+  // days: last day marked active, per course (before courses, one `day` for CS 61A)
+  const empty = () => ({ v: 1, queue: [], sent: {}, open: {}, closed: {}, meta: {}, counts: {}, days: {} });
   function load() {
-    try { const v = JSON.parse(localStorage.getItem(KEY)); return v && v.v === 1 ? Object.assign(empty(), v) : empty(); } catch (e) { return empty(); }
+    try {
+      const v = JSON.parse(localStorage.getItem(KEY));
+      if (!v || v.v !== 1) return empty();
+      const st = Object.assign(empty(), v);
+      if (typeof st.day === 'string' && !st.days[DEFAULT_COURSE]) st.days[DEFAULT_COURSE] = st.day;
+      delete st.day;
+      return st;
+    } catch (e) { return empty(); }
   }
   function write(st) {
     try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* storage full or blocked: tracking just stops */ }
@@ -102,7 +116,7 @@ window.CS61A_ANALYTICS = (() => {
       id: s.aid, mode: exam ? 'exam' : 'practice',
       exam_kind: exam ? (s.kind === 'full' ? 'full' : 'topic') : null,
       exam_id: exam && s.kind === 'full' ? s.examId : null,
-      language: language(s), status: done ? 'completed' : 'in_progress',
+      language: language(s), course: courseOf(s), status: done ? 'completed' : 'in_progress',
       auto_submitted: kind === 'attempt' && !!s.autoSubmitted, timed: !!s.timer,
       question_groups: s.groups.length, parts: s.ids.length,
       started_at: iso(s.startedAt), completed_at: end ? iso(end) : null,
@@ -118,7 +132,7 @@ window.CS61A_ANALYTICS = (() => {
     if (!p) return null;
     const first = m.first[id];
     return {
-      session_id: s.aid, question_id: id, problem_id: p.problem, source_id: p.source, topics: p.topics.slice(0, 8),
+      session_id: s.aid, course: courseOf(s), question_id: id, problem_id: p.problem, source_id: p.source, topics: p.topics.slice(0, 8),
       auto_gradable: p.auto,
       result: kind === 'attempt' ? (EXAM_RESULT[s.graded && s.graded[id]] || 'unanswered') : app.practiceResult(s, id),
       first_check: kind === 'practice' && first ? first[0] : null,
@@ -133,10 +147,13 @@ window.CS61A_ANALYTICS = (() => {
   // Unfinished practice sets in My History (moved there when another set started). They can be continued later, so
   // they stay in progress; one counts as discarded only once it is deleted. Finished ones were finalized when finished.
   const shelved = (S) => (Array.isArray(S.practice) ? S.practice : []).filter((s) => s && !s.finished);
+  // The other course's exam in progress, set aside while this course is chosen (app.js swapCourseWork). It is still
+  // in progress (not discarded) and comes back when that course is chosen again.
+  const setAside = (S) => (Array.isArray(S.otherExams) ? S.otherExams : []).filter((x) => x && !x.submitted);
   function ensureIds() {
     const S = app.getStore();
     let assigned = false;
-    [S.session && !S.session.finished ? S.session : null, ...shelved(S), S.exam].forEach((s) => { if (s && !s.aid) { s.aid = uuid(); assigned = true; } });
+    [S.session && !S.session.finished ? S.session : null, ...shelved(S), S.exam, ...setAside(S)].forEach((s) => { if (s && !s.aid) { s.aid = uuid(); assigned = true; } });
     if (assigned) app.save();
   }
 
@@ -152,9 +169,10 @@ window.CS61A_ANALYTICS = (() => {
       if (S.session && S.session.aid && !st.closed[S.session.aid]) live.push([S.session.finished ? 'done-practice' : 'practice', S.session]);
       shelved(S).forEach((s) => { if (s.aid && !st.closed[s.aid]) live.push(['practice', s]); });
       if (S.exam && S.exam.aid && !st.closed[S.exam.aid]) live.push(['exam', S.exam]);
+      setAside(S).forEach((x) => { if (x.aid && !st.closed[x.aid]) live.push(['exam', x]); });
       (S.attempts || []).forEach((a) => { if (a.aid && !st.closed[a.aid]) live.push(['attempt', a]); });
       const liveIds = new Set(live.map(([, s]) => s.aid));
-      let recent = false; // something meaningful happened in the last minute (answer, Check, start, resume, finish)
+      const recent = new Set(); // courses with something meaningful in the last minute (answer, Check, start, resume, finish)
       live.forEach(([kind, s]) => {
         const m = metaFor(st, s);
         // An answer or self-grade change is activity; only a hash of them is kept, never the answers.
@@ -163,7 +181,7 @@ window.CS61A_ANALYTICS = (() => {
         m.fp = fp;
         const k = kind === 'done-practice' ? 'practice' : kind;
         const row = sessionRow(k, s, m);
-        if (Date.now() - Math.max(m.act, row.completed_at ? Date.parse(row.completed_at) : 0) < 60000) recent = true;
+        if (Date.now() - Math.max(m.act, row.completed_at ? Date.parse(row.completed_at) : 0) < 60000) recent.add(row.course);
         if (row.status === 'completed') {
           // Final snapshot, captured now: the session as completed plus every part, as one finalize call.
           const attempts = s.ids.map((id) => partRow(k, s, m, id)).filter(Boolean);
@@ -192,9 +210,13 @@ window.CS61A_ANALYTICS = (() => {
         forget(st, aid);
       });
       Object.keys(st.meta).forEach((aid) => { if (!liveIds.has(aid)) forget(st, aid); });
-      // One "active" mark per Pacific-time day, with the day it happened (kept if it is sent days later).
+      // One "active" mark per Pacific-time day and course, with the day it happened (kept if it is sent days later).
       const today = pacificDay();
-      if (st.day !== today && recent) { enqueue(st, `d:${today}`, 'activity_days', { day: today }, 'ignore'); st.day = today; }
+      recent.forEach((course) => {
+        if (st.days[course] === today) return;
+        enqueue(st, `d:${today}:${course}`, 'activity_days', { day: today, course }, 'ignore');
+        st.days[course] = today;
+      });
       const old = Date.now() - COUNT_AGE_MS;
       Object.keys(st.counts).forEach((k) => { if (st.counts[k].t < old) delete st.counts[k]; });
       write(st);
@@ -211,7 +233,7 @@ window.CS61A_ANALYTICS = (() => {
   // ── sending ──
   const retryable = (status, error) => !status || status === 401 || status === 408 || status === 429 || status >= 500
     || /fetch|network|timeout/i.test(String((error && error.message) || ''));
-  const CONFLICT = { practice_sessions: 'id', question_attempts: 'session_id,question_id', feature_events: 'user_id,dedupe_key', activity_days: 'user_id,day' };
+  const CONFLICT = { practice_sessions: 'id', question_attempts: 'session_id,question_id', feature_events: 'user_id,dedupe_key', activity_days: 'user_id,day,course' };
   const ORDER = ['practice_sessions', 'question_attempts', 'finalize', 'feature_events', 'activity_days']; // sessions before what refers to them
   const describe = (res) => [res.status && `status ${res.status}`, res.error && (res.error.code || res.error.name), res.error && res.error.message].filter(Boolean).join(' · ');
 
@@ -368,6 +390,8 @@ window.CS61A_ANALYTICS = (() => {
     if (!on || stale() || !EVENTS.has(event)) return;
     try {
       const aid = session && session.aid ? session.aid : null;
+      // the session's course (the database uses it too); with no session, the course chosen on the page
+      const course = session ? courseOf(session) : (app.course && app.course()) || DEFAULT_COURSE;
       const dedupe = [event, aid || (session && session.id) || 'none', problem || source || ''].join(':').slice(0, 160);
       const k = `f:${dedupe}`;
       const st = load();
@@ -377,10 +401,10 @@ window.CS61A_ANALYTICS = (() => {
         const c = st.counts[dedupe] || (st.counts[dedupe] = { id: uuid(), n: 0, t: 0 });
         c.n = Math.min(1000000, c.n + 1);
         c.t = Date.now();
-        enqueue(st, k, 'feature_events', { id: c.id, session_id: aid, event, problem_id: problem, source_id: source, dedupe_key: dedupe, count: c.n }, 'merge');
+        enqueue(st, k, 'feature_events', { id: c.id, session_id: aid, course, event, problem_id: problem, source_id: source, dedupe_key: dedupe, count: c.n }, 'merge');
       } else {
         if (st.sent[k]) return;
-        enqueue(st, k, 'feature_events', { id: uuid(), session_id: aid, event, problem_id: problem, source_id: source, dedupe_key: dedupe, count: 1 }, 'ignore');
+        enqueue(st, k, 'feature_events', { id: uuid(), session_id: aid, course, event, problem_id: problem, source_id: source, dedupe_key: dedupe, count: 1 }, 'ignore');
         st.sent[k] = 'sent'; // recorded once; never queued again
       }
       write(st);

@@ -5555,6 +5555,7 @@
       getStore: () => store,
       save,
       isStale: () => staleTab, // an out-of-date tab (another tab saved since) tracks nothing
+      course: () => curCourse().id, // the course chosen on the page (for feature use outside a set or exam)
       isGleam,
       part(id) {
         const q = QMAP[id];

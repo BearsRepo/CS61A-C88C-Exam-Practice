@@ -21,7 +21,18 @@ Students are told what is collected in three places:
 | `practice_sessions` | practice set or exam attempt | mode, exam kind (full / topic) and exam id, language, status (`in_progress` / `completed` / `discarded`), part and question-group counts, start, finish and last-activity times, engaged seconds, wall-clock seconds, and `finalized_at` (server time) |
 | `question_attempts` | session × question part | part id, question group, exam/worksheet, topics, whether it is auto-gradable, final `result`, the first Check's result, number of Checks, whether the solution was opened |
 | `feature_events` | session × problem (or exam) × feature | `run_code` with `count` (the number of runs), and `python_tutor`, `walkthrough_open`, `review_open`, `diagram_edit` (count 1) |
-| `activity_days` | user × Pacific-time day with meaningful activity | the day |
+| `activity_days` | user × Pacific-time day × course with meaningful activity | the day and the course |
+
+**Courses** (`supabase/migrations/20261207000000_course_tracking.sql`): every table has a `course` column, `cs61a` or
+`c88c`, the same ids as `public.feedback`. Rows from before courses existed are all `cs61a`.
+- `practice_sessions.course`: the course the set or exam was started in (from the course picker). It never changes.
+- `question_attempts.course`: always the course of its session (the trigger sets it; the browser's value is ignored).
+- `feature_events.course`: the course of its session, or of the page when there is no session.
+- `activity_days`: one row per user, day **and course**, so a student active in both courses on a day counts once in
+  each. Use `count(distinct user_id)` for "active in any course".
+
+All metrics below work for one course by adding `where course = 'c88c'` (or `group by course`). C88C's question,
+problem and exam ids start with `c88c-` (C88C practises with copies of CS 61A midterms; see README).
 
 **Identifiers:**
 - **Session id:** a UUID made in the browser and kept on the local set or exam as `aid`.
@@ -237,6 +248,21 @@ anything the REST API can't.
 6. **Deploy the site only after steps 1 to 4 pass.** If the site is deployed first, its writes fail, stay queued, and
    are retried for up to 30 days. Practice works either way.
 
+### Course tracking (after Phase 2)
+
+1. **Run the migration once:** SQL Editor → New query → paste all of
+   `supabase/migrations/20261207000000_course_tracking.sql` → Run. One transaction; existing rows become `cs61a`.
+   No Data API change is needed: the tables and `finalize_session` are already exposed, and the new columns come with
+   them.
+2. **Run the read-only checks:** `supabase/verify/course_tracking_checks.sql`. Expected: the `course` column on all four
+   tables; `activity_days` keyed by `user_id, day, course`; every row `cs61a` before any C88C use; 0 mismatched part
+   and feature rows; `finalize_session` still executable by `authenticated` only.
+3. **Then deploy the site** that sends `course`. Until a browser loads it, that browser's active-day marks are refused
+   (they name the old key) and dropped; everything else keeps working and is filed as `cs61a`.
+
+Rollback: `supabase/rollback/course_tracking_rollback.sql` (deploy the older site first). It restores the Phase 2
+functions and keys and removes the columns; for days active in both courses it keeps the CS 61A row.
+
 ### Real-database test (small)
 
 1. Serve the site locally: `cd app && python3 -m http.server 8000`. Open <http://localhost:8000> in a normal browser
@@ -302,8 +328,28 @@ anything the REST API can't.
 ## Example admin queries (SQL Editor)
 
 ```sql
--- Daily active users, last 30 days
-select day, count(*) as active_users from public.activity_days
+-- Per course: active users per day, last 30 days
+select course, day, count(*) as active_users from public.activity_days
+where day >= (now() at time zone 'America/Los_Angeles')::date - 30 group by course, day order by day, course;
+
+-- Per course: weekly active users (weeks start Monday)
+select date_trunc('week', day)::date as week, course, count(distinct user_id) as active_users
+from public.activity_days group by 1, 2 order by 1, 2;
+
+-- Per course: sessions started and completed
+select course, mode, count(*) as started, count(*) filter (where status = 'completed') as completed
+from public.practice_sessions group by 1, 2 order by 1, 2;
+
+-- Per course: topic accuracy (automatic grades only, completed sessions)
+select a.course, t.topic, count(*) filter (where a.result = 'correct') as correct, count(*) filter (where a.result = 'incorrect') as incorrect
+from public.question_attempts a join public.practice_sessions s on s.id = a.session_id and s.status = 'completed'
+cross join lateral unnest(a.topics) as t (topic)
+where a.auto_gradable and a.result in ('correct', 'incorrect')
+group by 1, 2 order by 1, 2;
+
+-- The queries below cover all courses together.
+-- Daily active users (any course), last 30 days
+select day, count(distinct user_id) as active_users from public.activity_days
 where day >= (now() at time zone 'America/Los_Angeles')::date - 30 group by day order by day;
 
 -- Weekly active users (weeks start Monday)
