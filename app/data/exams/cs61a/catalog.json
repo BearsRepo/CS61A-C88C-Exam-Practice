@@ -1295,26 +1295,26 @@
         "number": "1",
         "title": "Down for the Count",
         "points": 14,
-        "intro": "A digit is a non-negative integer less than 10. Integers contain digits. The examples include 21, 474, 400, -77, and 0. You may call built-in functions that do not require import, and may call functions defined in earlier parts. Restrictions: do not call `str` or `repr` or use `[` or `]`."
+        "intro": "**Definition.** A *digit* is a non-negative integer less than 10. Integers contain digits. For example, the integer 21 contains the digits 1 and 2; 474 contains the digit 4 twice and the digit 7 once; 400 contains the digit 4 once and the digit 0 twice; -77 contains the digit 7 twice; and 0 is a 0-digit number that contains no digits.\n\n**Reminders.** You may call built-in functions that do not require import, such as `min`, `max`, `abs`, and `pow`. You may call functions defined in earlier parts of the question in your implementation for later parts, and you may assume that the functions you call are implemented correctly.\n\n**Restriction.** You may not call `str` or `repr` or use `[` or `]` in any part of this question.\n\n**(a)** Implement `count`, which takes a digit `element` and an integer `box`. It returns the number of times that `element` appears in `box`. Warning: `n % d` and `n // d` may not behave as you expect for negative `n`. For example, `-123 % 10` evaluates to 7 and `-1 // 10` evaluates to -1. You do not need to know how these operators apply to negative `n` in order to solve this problem.\n\n**(b)** Implement `count_nine`, which takes a digit `element` and a non-negative integer `box`. It returns the number of times that `element` appears in `box` and is not adjacent to a 9.\n\n**(c)** Implement `fit`, which takes two non-negative integers `pegs` and `holes`. It returns whether every digit in `pegs` appears at least as many times in `holes` as it does in `pegs`."
       },
       "fa20m1-2": {
         "exam": "fa20m1",
         "number": "2",
         "title": "Mystery Function",
         "points": 8,
-        "intro": "Assume `mystery` is a deterministic pure function that takes one integer argument, returns an integer, and never errors.",
-        "outro": "Two functions have identical behavior if they return equal values or return functions with identical behavior for every argument that does not cause an error."
+        "intro": "Assume `mystery` is a deterministic pure function that takes one integer argument, returns an integer, and never errors. Assume the functions below are also defined.\n\n**Definition.** Two functions `f` and `g` have *identical behavior* if `f(x)` and `g(x)` return equal values or return functions with identical behavior, for every `x` that does not cause an error.",
+        "outro": "Complete each statement so that it is true for all possible deterministic pure `mystery` functions."
       },
       "fa20m1-3": {
         "exam": "fa20m1",
         "number": "3",
         "title": "Please Register to Vote",
         "points": 8,
-        "intro": "Fill in each blank so that the code matches the environment diagram. Each blank may contain only one statement or expression.",
+        "intro": "Fill in each blank in the code example below so that its environment diagram is the one shown.\n\n**Restrictions.** You must use all of the blanks. Each blank can only include one statement or expression.",
         "illustration": {
-          "src": "assets/fa20-mt1-q3-p11.png",
-          "width": 918,
-          "height": 1188,
+          "src": "assets/fa20-mt1-q3.png",
+          "width": 629,
+          "height": 532,
           "alt": "From the Fall 2020 exam: the target environment diagram for `vote`, `register`, and the lambda expressions, plus the first three code blanks. The Global frame binds ty to 3, vote to a function, and register to a lambda. Frames f1, f2, and f3 show their parent, bindings, and blank or known return values."
         }
       },
@@ -1322,26 +1322,199 @@
         "exam": "fa20m1",
         "number": "4",
         "title": "Amazing Job Growth",
-        "points": 10
+        "points": 10,
+        "intro": "**Definition.** A *repeatable function* is a function that returns a repeatable function.\n\n**Reminder.** You may call built-in functions that do not require import, such as `min`, `max`, `abs`, and `pow`.\n\n**(a)** Implement `growth`, which takes a number `baseline` and returns a repeatable function `increase`. When `increase` is called on a number `observed`, it prints the difference between `observed` and the smallest argument passed to `growth` or `increase` so far among the repeated calls.\n\n**(b)** Implement `maxer`, a higher-order function that takes a function `smoke`, which takes a number and returns a number. The `maxer` function returns a repeatable function `fire` that takes a number `y` and prints the largest result of calling `smoke` on any value of `y` passed to `fire` so far among the repeated calls. Assume that `smoke` is a deterministic pure function."
       },
       "fa21m1-1": {
         "exam": "fa21m1",
         "number": "1",
         "title": "What Would Python Display?",
         "points": 8,
-        "intro": "Answer in the order expressions and code are evaluated."
+        "intro": "**(a)** Assume the following code has been executed. Parts i to iv ask what value is bound to a name in the global frame.\n\n**(b)** The function `tik` takes an argument `tok` and returns a function `insta` that takes an argument `gram`. The `insta` function prints `tok` and `gram` on the same line separated by a space and has no return statement. Its implementation has been omitted intentionally. Part (b) asks what the interactive Python interpreter would display upon evaluating `tik(tik(5)(print(6)))(print(7))`."
       },
       "fa21m1-2": {
         "exam": "fa21m1",
         "number": "2",
         "title": "31 Cal Olympians",
         "points": 5,
-        "intro": "Complete the labeled blanks in the environment diagram; the relevant code needed to fill the blanks is shown in the diagram.",
-        "illustration": {
-          "src": "assets/fa21-mt1-q2-p5.png",
-          "width": 918,
-          "height": 1188,
-          "alt": "From the Fall 2021 exam: an environment diagram with Global bindings olympics = 2020, held = 2021, and the swim, row, and hand functions. Frames f1 through f4 are partly filled, with arrows to functions and blanks labeled (a), (b), (c), (d), and (e)."
+        "intro": "The environment diagram shown was generated by code that is only partially provided to the right of the diagram. All of the relevant code needed to fill in the blanks in the environment diagram is shown. Line numbers have been omitted intentionally.",
+        "figure": {
+          "src": "assets/fa21-mt1-q2.png",
+          "width": 680,
+          "height": 720,
+          "alt": "From the Fall 2021 exam: the code that is shown and an environment diagram to complete. The Global frame binds olympics = 2020, held = 2021, swim and hand; frames f1 (swim), f2 (swim), f3 (row) and f4 (λ) are partly filled, with arrows to functions and boxes labeled (a) to (e).",
+          "slots": [
+            [
+              145,
+              40,
+              96
+            ],
+            [
+              253,
+              40,
+              49
+            ],
+            [
+              145,
+              74,
+              96
+            ],
+            [
+              253,
+              74,
+              49
+            ],
+            [
+              146,
+              109,
+              94
+            ],
+            [
+              254,
+              109,
+              47
+            ],
+            [
+              342,
+              134,
+              49
+            ],
+            [
+              145,
+              143,
+              96
+            ],
+            [
+              253,
+              143,
+              49
+            ],
+            [
+              55,
+              204,
+              82
+            ],
+            [
+              204,
+              204,
+              90
+            ],
+            [
+              517,
+              214,
+              50
+            ],
+            [
+              146,
+              237,
+              95
+            ],
+            [
+              254,
+              237,
+              48
+            ],
+            [
+              146,
+              267,
+              95
+            ],
+            [
+              146,
+              295,
+              95
+            ],
+            [
+              254,
+              295,
+              48
+            ],
+            [
+              255,
+              323,
+              47
+            ],
+            [
+              55,
+              372,
+              82
+            ],
+            [
+              204,
+              372,
+              90
+            ],
+            [
+              146,
+              408,
+              95
+            ],
+            [
+              254,
+              408,
+              48
+            ],
+            [
+              146,
+              438,
+              95
+            ],
+            [
+              254,
+              438,
+              48
+            ],
+            [
+              254,
+              470,
+              49
+            ],
+            [
+              55,
+              518,
+              82
+            ],
+            [
+              204,
+              518,
+              90
+            ],
+            [
+              258,
+              552,
+              42
+            ],
+            [
+              146,
+              555,
+              95
+            ],
+            [
+              254,
+              582,
+              49
+            ],
+            [
+              55,
+              634,
+              82
+            ],
+            [
+              204,
+              634,
+              90
+            ],
+            [
+              146,
+              670,
+              96
+            ],
+            [
+              258,
+              696,
+              41
+            ]
+          ]
         }
       },
       "fa21m1-3a": {
@@ -1349,132 +1522,413 @@
         "number": "3(a)",
         "title": "All Hail the Stone — hail_min",
         "points": 8,
-        "intro": "A hailstone sequence starts with n and repeatedly uses `next_hail(k)`: even numbers are divided by 2; odd numbers become `3*k+1`. It ends at 1."
+        "intro": "**Definition:** A *hailstone sequence* begins with a positive integer `n`. If `n` is even, divide it by 2. If `n` is odd, triple it and add 1. Repeat until 1 is reached. For example, the hailstone sequence starting at 3 is 3, 10, 5, 16, 8, 4, 2, 1. Assume all hailstone sequences are finite and end with 1. Assume `next_hail` (below) has been defined.\n\nImplement `hail_min`, which takes a positive integer `n` and a one-argument function `measure`. It returns the element of the hailstone sequence starting with `n` for which calling `measure` on the element returns the smallest value. If more than one element of the sequence has the smallest `measure` value, return the earliest one."
       },
       "fa21m1-3b": {
         "exam": "fa21m1",
         "number": "3(b)",
         "title": "All Hail the Stone — sum_some",
-        "points": 6
+        "points": 6,
+        "intro": "**Definition:** An *accumulator function* is a function that takes two integers and returns an integer. It can serve as the second argument to `hail_tally` below.\n\nImplement `sum_some`, which takes a one-argument function `select` and returns an accumulator function `f`. For positive integer `n`, the call `hail_tally(n, f)` returns the sum of the elements of the hailstone sequence starting with `n` for which calling `select` on the element returns a true value."
       },
       "fa21m1-3c": {
         "exam": "fa21m1",
         "number": "3(c)",
         "title": "All Hail the Stone — hail_odd_sum",
         "points": 5,
-        "intro": "Include `sum_some` in the implementation."
+        "intro": "Implement `hail_odd_sum`, a function that takes a positive integer `n` and returns the sum of all odd elements in the hailstone sequence starting with `n`.\n\n**Important:** Your solution must include `sum_some`. You may also call other functions defined previously in this question."
       },
       "fa21m1-3d": {
         "exam": "fa21m1",
         "number": "3(d)",
         "title": "All Hail the Stone — hail",
-        "points": 8
+        "points": 8,
+        "intro": "**Definition:** To *call a function f repeatedly* on a sequence of values x, y, z means to use `f` in a nested call expression in which each element of the sequence is passed in as a single argument in order: `f(x)(y)(z)`.\n\nImplement `hail`, which takes an integer `n` greater than 1. It returns a function that returns `True` when called repeatedly on all of the remaining elements of the hailstone sequence starting with `n`. It returns `False` when called repeatedly on any sequence that differs from the hailstone sequence starting with `n`.\n\n*Hint:* You may call `next_hail` (and other functions defined previously in this question)."
       },
       "fa22m1-1": {
         "exam": "fa22m1",
         "number": "1",
         "title": "What Would Python Display?",
-        "points": 4
+        "points": 4,
+        "intro": "Assume the following code has been executed.",
+        "outro": "For each expression below, write the output displayed by the interactive Python interpreter when the expression is evaluated. The output may have multiple lines. If an error occurs, write “Error”, but include all output displayed before the error. If evaluation would run forever, write “Forever”. To display a function value, write “Function”. The interactive interpreter displays the value of a successfully evaluated expression, unless it is `None`."
       },
       "fa22m1-2": {
         "exam": "fa22m1",
         "number": "2",
         "title": "Don’t Call Me, I’ll Call You",
         "points": 12,
-        "intro": "Complete the environment diagram through the second call to `f` and explain the error. The diagram is shown as it appears in the exam.",
-        "illustration": {
-          "src": "assets/fa22-mt1-q2-p3.png",
-          "width": 918,
-          "height": 1188,
-          "alt": "From the Fall 2022 exam: the `f`/`zero` code and an environment diagram. Global has blanks for f, y, and max; f1 and f2 show blanks for x, y, zero, Return values, and lambdas; f3 and f4 show the second call and stop before completion."
+        "intro": "When working on a large project, you get the error `'int' object is not callable` in the code below during the second call to `f`. Complete the environment diagram until the error occurs to identify the problem with the code. If a blank contains an arrow to a function, write the function as it would appear in the diagram.",
+        "figure": {
+          "src": "assets/fa22-mt1-q2.png",
+          "width": 680,
+          "height": 619,
+          "alt": "From the Fall 2022 exam: an environment diagram to complete through the second call to f, beside the code. The Global frame binds f, y (a) and max (b); frames f1 (f), f2 (zero), f3 (λ <line 17>) and f4 (f) have boxes labeled (c) to (i).",
+          "slots": [
+            [
+              151,
+              42,
+              97
+            ],
+            [
+              260,
+              42,
+              49
+            ],
+            [
+              151,
+              77,
+              97
+            ],
+            [
+              260,
+              77,
+              49
+            ],
+            [
+              151,
+              112,
+              97
+            ],
+            [
+              261,
+              112,
+              48
+            ],
+            [
+              59,
+              156,
+              84
+            ],
+            [
+              211,
+              156,
+              91
+            ],
+            [
+              152,
+              192,
+              97
+            ],
+            [
+              261,
+              192,
+              49
+            ],
+            [
+              152,
+              220,
+              97
+            ],
+            [
+              261,
+              220,
+              49
+            ],
+            [
+              152,
+              250,
+              97
+            ],
+            [
+              261,
+              250,
+              49
+            ],
+            [
+              573,
+              251,
+              43
+            ],
+            [
+              261,
+              278,
+              49
+            ],
+            [
+              237,
+              320,
+              43
+            ],
+            [
+              59,
+              322,
+              84
+            ],
+            [
+              152,
+              360,
+              97
+            ],
+            [
+              261,
+              360,
+              49
+            ],
+            [
+              261,
+              391,
+              49
+            ],
+            [
+              237,
+              435,
+              43
+            ],
+            [
+              59,
+              436,
+              84
+            ],
+            [
+              265,
+              471,
+              43
+            ],
+            [
+              152,
+              474,
+              97
+            ],
+            [
+              261,
+              502,
+              49
+            ],
+            [
+              59,
+              548,
+              84
+            ],
+            [
+              211,
+              548,
+              91
+            ],
+            [
+              152,
+              578,
+              97
+            ],
+            [
+              261,
+              578,
+              49
+            ]
+          ]
         }
       },
       "fa22m1-3a": {
         "exam": "fa22m1",
         "number": "3(a)",
         "title": "It’s Perfect — classify",
-        "points": 4
+        "points": 4,
+        "intro": "**Definitions.** A *perfect* number is a positive integer `n` whose proper factors (the factors of `n` below `n`) sum to exactly `n`. A number `n` is *abundant* if the sum of `n`’s proper factors is greater than `n` and *deficient* if that sum is less than `n`.\n\nImplement `classify`, a function that takes an integer `n` greater than 1. It returns the string `'deficient'`, `'perfect'`, or `'abundant'` that correctly describes `n`."
       },
       "fa22m1-3b": {
         "exam": "fa22m1",
         "number": "3(b)",
         "title": "It’s Perfect — nearest_perfect",
-        "points": 6
+        "points": 6,
+        "intro": "Implement `nearest_perfect`, which takes an integer `n` above 5. It returns the nearest perfect number to `n`. If two perfect numbers are equally close to `n`, return the larger one. A number `a` is nearer to `n` than another number `b` if `abs(a - n) < abs(b - n)`. Assume `classify` (part (a)) is implemented correctly."
       },
       "fa22m1-4": {
         "exam": "fa22m1",
         "number": "4",
         "title": "Super Powers",
         "points": 4,
-        "intro": "`power` means repeated application: `f^2(x) = f(f(x))`."
+        "intro": "**Definition.** A function power, written fⁿ(x), describes repeated application of a function f to x: f²(x) = f(f(x)), f⁵(x) = f(f(f(f(f(x))))), and so on.\n\n`funsquare` takes a one-argument function `f` and returns a one-argument function `f2` such that `f2(x)` has the same behavior as `f(f(x))` for all `x`. Part (a) asks which of the implementations A to F are correct."
       },
       "fa22m1-5": {
         "exam": "fa22m1",
         "number": "5",
         "title": "A+ Question 1: Busy Beaver",
         "points": 0,
-        "intro": "This is an A+ question and is not worth regular points."
+        "intro": "This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+.\n\nIntroduced by Tibor Radó in 1962, the Busy Beaver Game aims to find the terminating program of a given length that produces the most possible output. Here, we’ll explore one approach to generating a lot of output.\n\nImplement `b`, which takes a zero-argument function `f` that returns `None`. The `b` function calls its argument `f` 64 times and returns `None`.\n\n• You may not use any numbers or strings or any expressions that evaluate to numbers or strings.\n\n• You may not import any functions, but may use built-in functions that do not need to be imported.\n\n• You may not use lists, tuples, or dictionaries.\n\n• Your answer for blank 2 must be no longer than 50 characters, ignoring whitespace."
       },
       "fa23m1-1": {
         "exam": "fa23m1",
         "number": "1",
         "title": "What Would Python Display?",
-        "points": 6
+        "points": 6,
+        "intro": "Assume the following code has been executed already.",
+        "outro": "For each expression below, write the output displayed by the interactive Python interpreter when the expression is evaluated. The output may have multiple lines. If an error occurs, write “Error”, but include all output displayed before the error. To display a function value, write “Function”."
       },
       "fa23m1-2": {
         "exam": "fa23m1",
         "number": "2",
         "title": "An Odd Implementation of Even",
         "points": 8,
-        "intro": "Complete the environment diagram and answer the labeled blanks. The diagram and the partial implementation are shown as they appear in the exam.",
-        "illustration": {
-          "src": "assets/fa23-mt1-q2-p4.png",
-          "width": 918,
-          "height": 1188,
-          "alt": "From the Fall 2023 exam: an environment diagram for `even(f, n)`, its nested `check(h)` function, and a lambda. Global binds even. Frames f1, f2, and f3 show the parent, f/h/n/check/even bindings, and labeled blanks (a) through (f)."
+        "intro": "Complete the environment diagram below and then answer the questions that follow. There is one question for each labeled blank in the diagram. The blanks with no labels have no questions associated with them and are not scored. Some blanks may be empty or unused. If a blank contains an arrow to a function, write the function as it would appear in the diagram. Do not add frames for calls to built-in functions.",
+        "figure": {
+          "src": "assets/fa23-mt1-q2.png",
+          "width": 680,
+          "height": 584,
+          "alt": "From the Fall 2023 exam: an environment diagram to complete, beside the code. The Global frame binds even and n; frame f1 (even), f2 (check) and f3 (λ <line 11>) have blanks and boxes labeled (a) to (f).",
+          "slots": [
+            [
+              279,
+              44,
+              44
+            ],
+            [
+              159,
+              47,
+              100
+            ],
+            [
+              280,
+              81,
+              42
+            ],
+            [
+              158,
+              83,
+              102
+            ],
+            [
+              61,
+              132,
+              88
+            ],
+            [
+              220,
+              132,
+              96
+            ],
+            [
+              278,
+              164,
+              46
+            ],
+            [
+              161,
+              194,
+              45
+            ],
+            [
+              279,
+              194,
+              44
+            ],
+            [
+              162,
+              225,
+              43
+            ],
+            [
+              273,
+              226,
+              53
+            ],
+            [
+              159,
+              256,
+              102
+            ],
+            [
+              278,
+              283,
+              46
+            ],
+            [
+              220,
+              330,
+              97
+            ],
+            [
+              62,
+              331,
+              87
+            ],
+            [
+              273,
+              368,
+              53
+            ],
+            [
+              273,
+              405,
+              53
+            ],
+            [
+              273,
+              438,
+              53
+            ],
+            [
+              249,
+              501,
+              44
+            ],
+            [
+              61,
+              503,
+              88
+            ],
+            [
+              159,
+              541,
+              102
+            ],
+            [
+              273,
+              541,
+              52
+            ],
+            [
+              274,
+              571,
+              51
+            ]
+          ]
         }
       },
       "fa23m1-3a": {
         "exam": "fa23m1",
         "number": "3(a)",
         "title": "In Your Prime — smallest_gap",
-        "points": 6
+        "points": 6,
+        "intro": "**Definition:** The *prime gap* of a prime number `p` is the difference `q-p` between `p` and the next larger prime `q`.\n\nAssume a function `is_prime` is implemented that takes a positive integer and returns `True` if it is prime and `False` otherwise. You may call `is_prime` in your implementations below.\n\nImplement `smallest_gap`, which takes a positive integer `k`. It returns the smallest prime number that has a prime gap greater than or equal to `k`."
       },
       "fa23m1-3b": {
         "exam": "fa23m1",
         "number": "3(b)",
         "title": "In Your Prime — plus_one",
-        "points": 5
+        "points": 5,
+        "intro": "Implement `plus_one`, a function that takes two different positive integers `a` and `b`. If the larger one is prime, it returns one more than the smaller one. Otherwise, it returns one more than the average of `a` and `b`. You may call `is_prime` (from part (a))."
       },
       "fa23m1-4a": {
         "exam": "fa23m1",
         "number": "4(a)",
         "title": "Choose Wisely — only",
-        "points": 9
+        "points": 9,
+        "intro": "**Definition:** A *digit test* is a function that takes a non-negative integer less than 10 and returns `True` or `False`.\n\nImplement `only` which takes a non-negative integer `n` and a digit test `t`. It returns a non-negative integer containing only the digits of `n` for which `t` returns `True` when called on each of those digits. The digits should appear in the same order as they did in `n`. The number 0 has no digits. **You may not use `str` or `repr` or `[` or `]` or `for`.**"
       },
       "fa23m1-4b": {
         "exam": "fa23m1",
         "number": "4(b)",
         "title": "Choose Wisely — every",
-        "points": 6
+        "points": 6,
+        "intro": "A *digit test* is a function that takes a non-negative integer less than 10 and returns `True` or `False` (see part (a)).\n\nImplement `every` which takes a digit test `t` and returns a function `digit` that takes a positive integer `n`. The `digit` function returns whether `t` returns `True` for every digit of `n`."
       },
       "fa23m1-4c": {
         "exam": "fa23m1",
         "number": "4(c)",
         "title": "A+ — even_odd",
         "points": 0,
-        "intro": "This A+ question is not worth regular points. A positive integer `n` has both even and odd digits. Return whether all odd digits are larger than the last (right-most) even digit."
+        "intro": "This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+.\n\nImplement `even_odd`, which takes a positive integer `n` that has both even and odd digits. It returns `True` if all of the odd digits of `n` are larger than the last (right-most) even digit of `n`. Otherwise, it returns `False`. You may call `only` and `every`. **You may not use `str` or `repr` or `[` or `]` or `for`.** You may only write one return expression, but if it’s long you can use multiple lines."
       },
       "sp21m1-1a": {
         "exam": "sp21m1",
         "number": "1(a)",
         "title": "Flow that Yo-Yo",
         "points": 8,
-        "intro": "The following environment diagram was generated by a program. Fill in blanks (a)-(f) in the code below so the execution matches the diagram. You may answer the blanks in any order.",
+        "intro": "The environment diagram shown was generated by a program. In this series of questions, you’ll fill in the blanks of the program that follows so that its execution matches the environment diagram. You may want to fill in the blanks in a different order; feel free to answer the questions in whatever order works for you.",
         "illustration": {
           "src": "assets/sp21-mt1-q1a.png",
-          "width": 564,
-          "height": 745,
+          "width": 615,
+          "height": 726,
           "alt": "From the exam: an environment diagram for Flow that Yo-Yo. The Global frame binds yo_ to func yo_(n, rev) [parent=Global], _yo to func _yo(x, y) [parent=Global], and flo to -16. Frame f1: yo_ [parent=Global] binds n to -2, rev to func lambda(a) [parent=f2], and has an empty Return value. Frame f2: _yo [parent=Global] binds x and y to -2, and has an empty Return value. Frame f3 is a lambda frame with a=3 and a Return value. Frame f4 is a lambda frame with b=5 and Return value -16."
         }
       },
@@ -1483,11 +1937,11 @@
         "number": "1(b)",
         "title": "Radio Ga-Ga",
         "points": 8,
-        "intro": "The following environment diagram was generated by a program. Fill in blanks (a)-(f) in the code below so the execution matches the diagram. You may answer the blanks in any order.",
+        "intro": "The environment diagram shown was generated by a program. In this series of questions, you’ll fill in the blanks of the program that follows so that its execution matches the environment diagram. You may want to fill in the blanks in a different order; feel free to answer the questions in whatever order works for you.",
         "illustration": {
           "src": "assets/sp21-mt1-q1b.png",
-          "width": 564,
-          "height": 745,
+          "width": 668,
+          "height": 729,
           "alt": "From the exam: an environment diagram for Radio Ga-Ga. The Global frame binds ga to func ga(station, radio) [parent=Global], gaa to func gaa(cee, dee) [parent=Global], and queen to 4. Frame f1: ga [parent=Global] binds station=-2 and radio to the Radio Ga-Ga callback, with an empty Return value. Frame f2: gaa [parent=Global] binds cee=-2 and dee=-2, with an empty Return value. Frame f3 is lambda x and frame f4 is lambda y."
         }
       },
@@ -1496,11 +1950,11 @@
         "number": "1(c)",
         "title": "YipYip Book",
         "points": 8,
-        "intro": "The following environment diagram was generated by a program. Fill in blanks (a)-(f) in the code below so the execution matches the diagram. You may answer the blanks in any order.",
+        "intro": "The environment diagram shown was generated by a program. In this series of questions, you’ll fill in the blanks of the program that follows so that its execution matches the environment diagram. You may want to fill in the blanks in a different order; feel free to answer the questions in whatever order works for you.",
         "illustration": {
           "src": "assets/sp21-mt1-q1c.png",
-          "width": 564,
-          "height": 745,
+          "width": 707,
+          "height": 729,
           "alt": "From the exam: an environment diagram for YipYip Book. The Global frame binds yiip to func yiip(signal, bookbook) [parent=Global], yip to func yip(mup, pet) [parent=Global], and yuiop to -40. Frame f1: yiip [parent=Global] binds signal=-2 and bookbook to the YipYip callback, with an empty Return value. Frame f2: yip [parent=Global] binds mup=-2 and pet=-2, with an empty Return value. Frame f3 is lambda al and frame f4 is lambda fal."
         }
       },
@@ -1509,56 +1963,56 @@
         "number": "2",
         "title": "The Case of the Missing Docstring",
         "points": 1,
-        "intro": "Choose the docstring that best describes `mystery`."
+        "intro": "Consider the following function and its doctests. Which docstring would best describe that function?"
       },
       "sp21m1-3": {
         "exam": "sp21m1",
         "number": "3",
         "title": "Magical Test Weaver",
         "points": 2,
-        "intro": "Assuming `a` and `b` are positive integers with the same number of base-10 digits and `c` is a positive integer less than 10, return the number formed by interleaving alternating digits of `a` and `b` only at positions where both digits are at least `c`. Return 0 if there are no such positions."
+        "intro": "Consider the following function signature and docstring. Here is one example of a passing doctest:\n\n```\n>>> magic_weave(345, 987, 3)\n394857\n```\n\nBased on the docstring of that function, which of the choices would be passing doctests?"
       },
       "sp21m1-4": {
         "exam": "sp21m1",
         "number": "4",
         "title": "Domain On the Range",
         "points": 10,
-        "intro": "Implement `restrict_domain`, `restrict_range`, and `restrict_both` with the blanks below."
+        "intro": "The *domain* of a function is the set of all possible argument values, while the *range* of a function is the set of values that it can return. In this question, you will implement higher-order functions to restrict the domain and range of other functions.\n\n**(a)** Implement `restrict_domain`, a function that accepts three parameters (`f`, `low_d`, `high_d`) and returns a higher-order function that returns the same thing as `f` when given an argument between `low_d` and `high_d`, inclusive, and otherwise returns `float(\"-inf\")`.\n\n**(b)** Implement `restrict_range`, a function that accepts three parameters (`f`, `low_r`, `high_r`) and returns a higher-order function that returns the same thing as `f` when that result is between `low_r` and `high_r` (inclusive), and otherwise returns `float(\"-inf\")`.\n\n**(c)** Implement `restrict_both`, a higher-order function that accepts a function `f` and four numeric arguments (`low_d`, `high_d`, `low_r`, `high_r`) and returns the result of applying both `restrict_domain` and `restrict_range` on `f`. Your solution should use `restrict_domain` and `restrict_range` somehow, and assume that those were implemented correctly. You may use one line or multiple lines."
       },
       "sp21m1-5": {
         "exam": "sp21m1",
         "number": "5",
         "title": "Digit replacer",
         "points": 8,
-        "intro": "Implement `digit_replacer(predicate, transformer)` twice: once iteratively and once recursively. The returned function replaces each digit for which `predicate` is true with `transformer(digit)`."
+        "intro": "The function `digit_replacer(predicate, transformer)` should return a function that replaces all the digits in a number where `predicate(digit)` is true with the result of `transformer(digit)`. The returned function should accept a single argument, the number `n`, and return the number with the digits replaced.\n\n**(a)** Use iteration (without recursion) to implement `digit_replacer`.\n\n**(b)** Use a recursive approach to implement `digit_replacer`.\n\nYour solutions should only use numbers, arithmetic expressions, and booleans. They should not use strings, lists, or other data types. Part (a) must not use recursion and part (b) must use recursion. Include the function signature in your answer."
       },
       "sp21m1-6": {
         "exam": "sp21m1",
         "number": "6",
         "title": "Run checker",
         "points": 6,
-        "intro": "Implement `run_checker(condition, result)`, a chain function. For the first call, missing previous arguments are -1."
+        "intro": "Let’s use the term *chain function* to mean a function that takes a single numerical argument and returns another chain function (so that if `h` is a chain function, one can call `h(3)(4)(1)(2)(0)...`, which we’ll call a *chain of calls*).\n\nThe function `run_checker` accepts two functions as arguments (`condition` and `result`) and returns a chain function. Each call in a chain starting with the function returned by `run_checker` first applies `condition` to the two previous arguments in the chain and its own argument. If that returns a false value, it prints “No run!” and otherwise prints the result of `result` applied to the same three arguments. For the first and second calls in the chain, the missing arguments are taken to be -1.\n\nFor the (c) blanks, you can use more or fewer lines than the number suggested."
       },
       "sp21m1-7": {
         "exam": "sp21m1",
         "number": "7",
         "title": "Measure Twice, Cup Once",
         "points": 5,
-        "intro": "Implement `measure_methods`; `cup_sizes` is sorted from smallest to largest and contains powers of 2."
+        "intro": "The function `measure_methods` accepts two arguments (`total_needed`, the total number of grams needed for a recipe, and `cup_sizes`, a list of measuring cup sizes available) and returns the number of possible ways to make exactly `total_needed` using the cup sizes. The `cup_sizes` list is measured in grams, sorted from smallest to largest, and each size is a power of 2. A cup size may be used multiple times in order to come up with `total_needed`. For example, there are 4 possible ways to make a total of 128 grams from the cups `[32, 64, 128]`.\n\nFor the (b) blanks, you can use more or fewer lines than the number suggested, and your code may involve multiple indentation levels."
       },
       "sp21m1-8": {
         "exam": "sp21m1",
         "number": "8",
         "title": "Extra Point",
         "points": 1,
-        "intro": "A nine-letter phrase with two words: “Baked Century”."
+        "intro": "“Baked Century” (nine letters, two words)."
       },
       "sp22m1-1": {
         "exam": "sp22m1",
         "number": "1",
         "title": "What Would Python Dip?",
         "points": 7,
-        "intro": "Assume `dipping` has been executed."
+        "intro": "Assume the following code has been executed. What would the Python interpreter display? If the interpreter would include a new line, please enter a new line in your answer."
       },
       "sp22m1-2": {
         "exam": "sp22m1",
@@ -1566,11 +2020,58 @@
         "title": "Ring My Bell Tower",
         "points": 8,
         "intro": "The following code was used to generate the environment diagram below. Complete the final state of the environment diagram, then answer labeled blanks (a)-(h). Line numbers have been omitted intentionally.",
-        "illustration": {
+        "figure": {
           "src": "assets/sp22-mt1-q2.png",
-          "width": 589,
-          "height": 841,
-          "alt": "From the exam: the final environment diagram for Ring My Bell Tower. The Global frame binds floor=30, bell to a function, tower to a function, and my to a function. Frame f1 is bell [parent=Global], frame f2 is lambda x [parent=f1], frame f3 is tower [parent=Global], frame f4 is lambda steps [parent=f1], with labeled blanks (a)-(h). The code beside the diagram is shown as floor=30, bell(tower, ring), tower(steps), and the calls my=bell(...) and my(38)."
+          "width": 607,
+          "height": 800,
+          "alt": "From the exam: the final environment diagram for Ring My Bell Tower. The Global frame binds floor=30, bell to a function, tower to a function, and my to a function. Frame f1 is bell [parent=Global], frame f2 is lambda x [parent=f1], frame f3 is tower [parent=Global], frame f4 is lambda steps [parent=f1], with labeled blanks (a)-(h). The code beside the diagram is shown as floor=30, bell(tower, ring), tower(steps), and the calls my=bell(...) and my(38).",
+          "slots": [
+            [
+              474,
+              175,
+              32
+            ],
+            [
+              179,
+              244,
+              28
+            ],
+            [
+              179,
+              366,
+              28
+            ],
+            [
+              179,
+              489,
+              27
+            ],
+            [
+              179,
+              526,
+              28
+            ],
+            [
+              179,
+              612,
+              28
+            ],
+            [
+              129,
+              707,
+              32
+            ],
+            [
+              179,
+              746,
+              25
+            ],
+            [
+              179,
+              783,
+              28
+            ]
+          ]
         }
       },
       "sp22m1-3": {
@@ -1578,75 +2079,356 @@
         "number": "3",
         "title": "Doctor Octalpus, Reborn",
         "points": 6,
-        "intro": "Convert a positive octal number to decimal."
+        "intro": "The standard number representation system is the decimal system, where each digit in a number represents a power of ten. The right-most digit is the ones’ place, the next digit is the tens’ place, etc.\n\nIn the *octal* system, each digit in a number represents a power of eight. The right-most digit is still the 1’s place, but the next digit is the 8’s place, the next digit is the 64’s place, etc. Each digit ranges from 0-7, so octal numbers will never contain the digits 8 or 9.\n\nTo convert a number represented in octal to a number represented in decimal, each digit must be multiplied by the appropriate power of eight. For example, 123 is actually (1 * 64) + (2 * 8) + (3 * 1), resulting in a decimal representation of 83.\n\nImplement `convert_to_decimal`, which takes an octal number and returns the decimal equivalent. The octal number will always start with a non-0 digit, and the number will always be positive."
       },
       "sp22m1-4": {
         "exam": "sp22m1",
         "number": "4",
         "title": "Forbidden Digits",
         "points": 6,
-        "intro": "Implement `forbid_digit` and then give a one-line version."
+        "intro": "Implement `forbid_digit`, a higher-order function which takes two arguments, a function `f` and a digit `forbidden`, and returns another function. If the returned function is passed a number where the digit in the 1s place is equal to the `forbidden` digit, it should return the result of calling the given function on the number without that final digit. Otherwise, it should return the result of calling the given function on the number.\n\nPart (e) asks you to rewrite the body of the `forbid_digit` function in a single line of code."
       },
       "sp22m1-5": {
         "exam": "sp22m1",
         "number": "5",
         "title": "The Floor is Lava",
         "points": 7,
-        "intro": "Hops count only successful hops, not backward steps used to avoid lava."
+        "intro": "Implement `lava_hopper`, a function that “hops” from one number to the next computed number and tries to avoid any number detected as “lava”. When it does land on “lava”, it steps backwards by one number until it finds a non-lava number and then keeps hopping.\n\nThe function takes four arguments: `start_number` (the initial number), `goal_number` (the target number), `next_hop` (a function that computes the next number based on the current), and `is_lava` (a function that returns a boolean indicating if a number is lava), and it returns the minimum number of hops required to get from `start_number` to at least `goal_number`. The number of hops does not include steps backwards. If either the `start_number` or `goal_number` spots are lava, it returns the string `'No lava allowed there!'`.\n\nFor example, consider the call `lava_hopper(1, 8, lambda x: x * 2, lambda x: x == 4)`. The function starts from the number 1 and then hops to the numbers 2, 4, realizes that’s lava, steps back to 3, hops to 6, hops to 12, and returns 4 (the number of hops required to get to/past 8).\n\nNote that depending on the functions passed in for `next_hop` and `is_lava`, it is possible for a correct `lava_hopper` implementation to result in an infinite loop. Part (g) asks for a call to `lava_hopper` that would result in an infinite loop."
       },
       "sp22m1-6": {
         "exam": "sp22m1",
         "number": "6",
         "title": "Curry Up Now",
         "points": 6,
-        "intro": "Implement the curried `curry_up_now` function. A successful order should return a 50%-discount reordering curried function."
+        "intro": "The function `order_meal` takes three arguments, `item_price`, `item_quantity`, and `ordered_at`, and either returns the total cost of the meal or reports how many hours should be waited before ordering. Only the doctests are shown below, as the implementation is not necessary for completing the question.\n\nImplement `curry_up_now`, a function that curries `order_meal` into a chain of three functions that each take a single argument. Once the third function is called, it should attempt to order the meal and print out the result. If the meal was successfully ordered during business hours, it should then return another curried function that can re-order the same item with a 50% discount.\n\nPart (e) asks you to rewrite the body of the inner `by` function in a single line of code, such that it behaves the same and passes the same doctests. Note that two calls to `order_meal` with the same parameters will always have the same result."
       },
       "sp23m1-1": {
         "exam": "sp23m1",
         "number": "1",
         "title": "What Would Python Display?",
         "points": 10,
-        "intro": "Write each output. Include lines printed before an error."
+        "intro": "Assume the following code has been executed.",
+        "outro": "For each expression below, write the output displayed by the interactive Python interpreter when the expression is evaluated. The output may have multiple lines. If an error occurs, write “Error”, but include all output displayed before the error. To display a function value, write “Function”."
       },
       "sp23m1-2": {
         "exam": "sp23m1",
         "number": "2",
         "title": "Square the Square",
         "points": 6,
-        "intro": "Complete the environment diagram and answer the labeled blanks."
+        "intro": "Complete the environment diagram below and then answer the questions that follow. There is one question for each labeled blank in the diagram. The blanks with no labels have no questions associated with them and are not scored. **If a blank contains an arrow to a function, write the function as it would appear in the diagram. Do not add frames for calls to built-in functions.**",
+        "figure": {
+          "src": "assets/sp23-mt1-q2.png",
+          "width": 680,
+          "height": 604,
+          "alt": "From the Spring 2023 exam: the code and an environment diagram to complete. The Global frame binds square and is_it to functions; frames f1 (square), f2 (is_it), f3 (square) and f4 have blanks and boxes labeled (a) to (f).",
+          "slots": [
+            [
+              140,
+              34,
+              95
+            ],
+            [
+              140,
+              69,
+              95
+            ],
+            [
+              248,
+              69,
+              48
+            ],
+            [
+              50,
+              112,
+              82
+            ],
+            [
+              199,
+              112,
+              90
+            ],
+            [
+              141,
+              147,
+              95
+            ],
+            [
+              249,
+              147,
+              48
+            ],
+            [
+              403,
+              148,
+              43
+            ],
+            [
+              141,
+              175,
+              95
+            ],
+            [
+              249,
+              175,
+              48
+            ],
+            [
+              141,
+              205,
+              95
+            ],
+            [
+              249,
+              205,
+              48
+            ],
+            [
+              572,
+              206,
+              42
+            ],
+            [
+              249,
+              232,
+              48
+            ],
+            [
+              50,
+              276,
+              82
+            ],
+            [
+              199,
+              276,
+              90
+            ],
+            [
+              141,
+              313,
+              95
+            ],
+            [
+              249,
+              313,
+              48
+            ],
+            [
+              249,
+              344,
+              48
+            ],
+            [
+              225,
+              382,
+              42
+            ],
+            [
+              50,
+              383,
+              82
+            ],
+            [
+              141,
+              420,
+              95
+            ],
+            [
+              249,
+              420,
+              48
+            ],
+            [
+              249,
+              448,
+              48
+            ],
+            [
+              71,
+              485,
+              42
+            ],
+            [
+              225,
+              485,
+              42
+            ],
+            [
+              141,
+              517,
+              95
+            ],
+            [
+              249,
+              517,
+              48
+            ],
+            [
+              141,
+              548,
+              95
+            ],
+            [
+              248,
+              548,
+              49
+            ],
+            [
+              249,
+              585,
+              48
+            ]
+          ]
+        }
       },
       "sp23m1-3": {
         "exam": "sp23m1",
         "number": "3",
         "title": "On Repeat",
         "points": 14,
-        "intro": "Implement `repeating` and `digits` without `str`, `repr`, `[` or `]`, or `for`."
+        "intro": "**Definition:** A positive integer `n` is a *repeating sequence* of positive integer `m` if `n` is written by repeating the digits of `m` one or more times. For example, 616161 is a repeating sequence of 61, but 61616 is not.\n\n*Hint:* `pow(b, n)` raises `b` to the power of `n`. For example, `pow(10, 3)` is 1000, and `654321 % pow(10, 3)` is 321 (the last 3 digits).\n\n**(a)** Implement `repeating` which takes positive integers `t` and `n`. It returns whether `n` is a repeating sequence of some `t`-digit integer.\n\n**(b)** Implement `digits`, which takes a positive integer `n`. It returns the smallest `m` for which `n` is a repeating sequence of `m`. Assume `repeating` is implemented correctly (and you may use it).\n\n**You may not use `str` or `repr` or `[` or `]` or `for`.**"
       },
       "sp23m1-4": {
         "exam": "sp23m1",
         "number": "4",
         "title": "Perfect Ten",
         "points": 10,
-        "intro": "Round non-negative function outputs to the nearest multiple of 10 or 100 and compute absolute distance."
+        "intro": "**Definitions:**\n\n• A *non-negative function* takes one argument and returns a non-negative integer.\n\n• The *nearest multiple of 10* to a non-negative integer `n` is larger than `n` if the last digit of `n` is 5 or more and less than or equal to `n` otherwise. For example, the nearest multiple of 10 to 25 is 30, but the nearest multiple of 10 to 24 is 20.\n\n**(a)** Implement `nearest_ten`, which takes a non-negative function `f`. The function returned by calling `nearest_ten(f)` takes one argument `n` and returns the nearest multiple of 10 to `f(n)`. (In other words, it rounds `f(n)` to the nearest ten.) For blank (a), you may not use `round` or `int` or `//`.\n\n**(b)** Implement `distance`, which takes two arguments: a positive integer function `f` and a positive integer `n`. It returns the absolute difference (a non-negative integer) between `f(n)` and the nearest multiple of 10 to `f(n)`. You may not call `round` or `int` or use `+` or `-`. Assume `nearest_ten` is implemented correctly (and you may use it).\n\n**(c)** This A+ question is not worth any points. Use `nearest_ten` to implement `nearest_hundred`, which takes a positive integer function `f`. The function returned by calling `nearest_hundred(f)` takes a positive integer `n` and returns the nearest multiple of 100 to `f(n)`. Note: The nearest multiple of 100 to `n` is larger than `n` if and only if the tens digit of `n` is 5 or more, so 300 is nearest to 250, but 200 is nearest to 249. You may not call `round` or `int`. You may not use `str` or `repr` or `%`. Assume `nearest_ten` is implemented correctly, and you must use it."
       },
       "sp24m1-1": {
         "exam": "sp24m1",
         "number": "1",
         "title": "What Would Python Display?",
         "points": 8,
-        "intro": "Assume the following code has been executed."
+        "intro": "Assume the following code has been executed already."
       },
       "sp24m1-2": {
         "exam": "sp24m1",
         "number": "2",
         "title": "Silence of the Lambda",
         "points": 8,
-        "intro": "Complete the environment diagram below, then answer labeled blanks (a)-(f). The blanks with no labels have no questions associated with them and are not scored. If a blank contains an arrow to a function, write the function as it would appear in the diagram.",
-        "illustration": {
+        "intro": "Complete the environment diagram below and then answer the questions that follow. There is one question for each labeled blank in the diagram. The blanks with no labels have no questions associated with them and are not scored. If a blank contains an arrow to a function, write the function as it would appear in the diagram.",
+        "figure": {
           "src": "assets/sp24-mt1-q2.png",
-          "width": 525,
-          "height": 846,
-          "alt": "From the exam: the Silence of the Lambda environment diagram and code. The code executes def r(f), k=2, k,m=k,f(k), return m, n=10, g=(lambda n: k*n)(-1), and r(g). The diagram has Global, f1, f2, and f3 frames with labeled blanks (a)-(e) and a print call."
+          "width": 680,
+          "height": 484,
+          "alt": "From the Spring 2024 exam: the code and an environment diagram to complete. The Global frame binds r to a function, n = 10 and g (a); frames f1 (λ <line 6>), f2 (r) and f3 (λ <line 6>) have boxes labeled (b) to (e).",
+          "slots": [
+            [
+              148,
+              34,
+              92
+            ],
+            [
+              254,
+              34,
+              46
+            ],
+            [
+              148,
+              64,
+              93
+            ],
+            [
+              258,
+              90,
+              41
+            ],
+            [
+              147,
+              92,
+              94
+            ],
+            [
+              58,
+              133,
+              81
+            ],
+            [
+              205,
+              133,
+              88
+            ],
+            [
+              258,
+              162,
+              42
+            ],
+            [
+              148,
+              165,
+              94
+            ],
+            [
+              253,
+              194,
+              48
+            ],
+            [
+              58,
+              236,
+              81
+            ],
+            [
+              148,
+              271,
+              94
+            ],
+            [
+              254,
+              271,
+              47
+            ],
+            [
+              258,
+              298,
+              41
+            ],
+            [
+              148,
+              301,
+              94
+            ],
+            [
+              148,
+              329,
+              94
+            ],
+            [
+              254,
+              329,
+              47
+            ],
+            [
+              254,
+              359,
+              47
+            ],
+            [
+              58,
+              399,
+              81
+            ],
+            [
+              205,
+              399,
+              88
+            ],
+            [
+              149,
+              434,
+              92
+            ],
+            [
+              254,
+              434,
+              47
+            ],
+            [
+              253,
+              464,
+              49
+            ]
+          ]
         }
       },
       "sp24m1-3": {
@@ -1654,14 +2436,14 @@
         "number": "3",
         "title": "Nearly Square",
         "points": 8,
-        "intro": "Complete `near_square`, using the provided `solve(b, c)`."
+        "intro": "Implement `near_square`, which takes positive integer `n` and non-negative integer `k`. It returns the largest integer less than or equal to `n` which is the product of two positive integers that differ by `k` or less. You may use `solve`, which is provided."
       },
       "sp24m1-4": {
         "exam": "sp24m1",
         "number": "4",
         "title": "Nice Dice",
         "points": 16,
-        "intro": "Implement `streak`, `changes`, `count_if`, `count_at_least`, and `times`, including the A+ blank."
+        "intro": "A *dice integer* is a positive integer whose digits are all greater than or equal to 1 and all less than or equal to 6.\n\n**(a)** Implement `streak`, which takes a positive integer `n`. It returns `True` if `n` is a dice integer whose digits are all the same and `False` otherwise. Then fill in the blank of `changes`, which takes a dice number `n`. It returns the number of digits of `n` that are different from the digit to their left.\n\n**(b)** Fill in the blank of `count_if`, which takes a one-argument function `f`. It returns a function that takes a positive integer `n` and returns the count of its digits for which `f` returns a true value.\n\n**(c)** Fill in the blank of `count_at_least`, which takes a positive integer `k`. It returns a function that takes a positive integer `n` and returns the count of its digits that are greater than or equal to `k`.\n\n**(d)** Fill in the blank of `times`, which takes a non-negative integer `k`, a positive integer `n`, and a digit `d`. It returns `True` if `n` contains digit `d` exactly `k` times and `False` otherwise. You may use `count_if`.\n\n**(e)** This A+ question is not worth any points. Fill in the blank to implement `streak` using `count_if`. You may not write `else` or `*` or `**`. The expression is long, so you may use multiple lines to write it."
       },
       "fa24m1-1": {
         "exam": "fa24m1",
@@ -1675,13 +2457,170 @@
         "number": "2",
         "title": "Which One",
         "points": 8,
-        "intro": "Complete the environment diagram below and then answer the questions that follow. One question is associated with each labeled blank. Blanks with no labels are not scored.",
+        "intro": "Complete the environment diagram below and then answer the questions that follow. There is one question for each labeled blank in the diagram. The blanks with no labels have no questions associated with them and are not scored.",
         "lineNumbers": true,
-        "illustration": {
-          "src": "assets/fa24m1-q2-04.png",
-          "width": 1020,
-          "height": 1320,
-          "alt": "Fall 2024 Midterm 1, Question 2: code and blank environment diagram, including blanks (a), (b), (c), (d), (e), (f), (g), and (h)."
+        "figure": {
+          "src": "assets/fa24-mt1-q2.png",
+          "width": 680,
+          "height": 572,
+          "alt": "From the Fall 2024 exam: the code and an environment diagram to complete. The Global frame binds switch and which to functions and has boxes for x, y and z; frames f1 (switch) to f4 (which) have boxes labeled (a) to (h).",
+          "slots": [
+            [
+              333,
+              36,
+              37
+            ],
+            [
+              377,
+              36,
+              41
+            ],
+            [
+              334,
+              62,
+              36
+            ],
+            [
+              381,
+              85,
+              39
+            ],
+            [
+              334,
+              87,
+              36
+            ],
+            [
+              381,
+              109,
+              38
+            ],
+            [
+              333,
+              113,
+              37
+            ],
+            [
+              381,
+              135,
+              37
+            ],
+            [
+              333,
+              138,
+              37
+            ],
+            [
+              255,
+              169,
+              39
+            ],
+            [
+              353,
+              169,
+              58
+            ],
+            [
+              381,
+              219,
+              38
+            ],
+            [
+              335,
+              220,
+              35
+            ],
+            [
+              382,
+              245,
+              36
+            ],
+            [
+              334,
+              248,
+              36
+            ],
+            [
+              376,
+              274,
+              43
+            ],
+            [
+              356,
+              306,
+              55
+            ],
+            [
+              254,
+              311,
+              40
+            ],
+            [
+              381,
+              336,
+              37
+            ],
+            [
+              333,
+              339,
+              37
+            ],
+            [
+              377,
+              366,
+              41
+            ],
+            [
+              357,
+              399,
+              53
+            ],
+            [
+              255,
+              404,
+              38
+            ],
+            [
+              381,
+              428,
+              37
+            ],
+            [
+              333,
+              431,
+              37
+            ],
+            [
+              377,
+              458,
+              41
+            ],
+            [
+              356,
+              492,
+              54
+            ],
+            [
+              254,
+              497,
+              40
+            ],
+            [
+              381,
+              521,
+              38
+            ],
+            [
+              334,
+              525,
+              36
+            ],
+            [
+              377,
+              552,
+              41
+            ]
+          ]
         }
       },
       "fa24m1-3": {
@@ -1689,55 +2628,253 @@
         "number": "3",
         "title": "Final Digit",
         "points": 6,
-        "intro": "Implement `final_digit`, which takes a non-negative integer `n`. As long as `n` has more than one digit, replace `n` with the sum of its digits. Repeat until `n` is a single digit."
+        "intro": "Implement `final_digit`, which takes a non-negative integer `n`. As long as `n` has more than one digit, replace `n` with the sum of the digits of `n`. This process repeats until `n` becomes a single-digit number, which is returned."
       },
       "fa24m1-4": {
         "exam": "fa24m1",
         "number": "4",
         "title": "Close Enough",
         "points": 8,
-        "intro": "Implement `close`, which takes two non-negative integers `m` and `n`. It returns whether `m` can be changed into `n` by inserting, removing, or changing one digit. Equal numbers are not close."
+        "intro": "Implement `close`, which takes two non-negative integers `m` and `n`. It returns whether `m` can be changed into `n` by either inserting one digit, removing one digit, or changing one digit. If `m` and `n` are the same number, they are not close."
       },
       "fa24m1-5a": {
         "exam": "fa24m1",
         "number": "5(a)",
         "title": "Shifty — shift",
         "points": 4,
-        "intro": "Implement `shift`, which takes a number `k` and a one-argument function `f`. It returns a one-argument function `g` such that `g(x)` is `f(x + k)`."
+        "intro": "Implement `shift`, which takes a number `k` and a one-argument function `f`. It returns a one-argument function `g` that takes a number `x`. For all numbers `x`, `g(x)` is equal to `f(x + k)`.\n\nPart ii asks for an alternate solution for blank (a). This time, your solution must call `compose` (defined below), and `f` may not be the operator of a call expression. In other words, you can’t write `f(` in your answer. You may not write `[` or `if`."
       },
       "fa24m1-5b": {
         "exam": "fa24m1",
         "number": "5(b)",
         "title": "Shifty — sum_range",
         "points": 6,
-        "intro": "Implement `sum_range(p, q, term)`, which sums `term(p)` through `term(q)`. You may call `shift`, `summation`, and `compose`."
+        "intro": "Implement `sum_range`, which takes positive integers `p` and `q` with `p <= q`, as well as a one-argument function `term`. It returns the sum of the return values of `term` called on each consecutive integer starting with `p` and ending with `q` (including both `p` and `q`). You may call `shift`, `summation`, and `compose`. Assume `shift` is implemented correctly."
       },
       "fa24m1-5c": {
         "exam": "fa24m1",
         "number": "5(c)",
         "title": "Shifty — unshift",
         "points": 0,
-        "intro": "The A+ part. `shifter(k)` is a curried version of `shift`. Implement `unshift`, assuming `shifted` is the result of `shifter(k)` for some `k`. The answer must be a call to `shift`."
+        "intro": "This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+.\n\nThe `shifter` function below is a curried version of `shift`. Implement `unshift`, which takes the result of `shifter(k)` for some number `k`. It returns a function that takes the result of `shifter(k)(f)` for some function `f` and returns a function equivalent to `f`. That is: `f(x) == unshift(shifter(k))(shifter(k)(f))(x)`.\n\nYour answer must be a single call to `shift`. You may also call any of `compose`, `summation`, or `sum_range`. You can write your answer on multiple lines if it’s long.\n\n*Hint:* If you can compute `k`, then you can shift backward by `k` to undo the original shift."
       },
       "fa25m1-1": {
         "exam": "fa25m1",
         "number": "1",
         "title": "What Would Python Do(ot)?",
         "points": 6,
-        "intro": "Assume the code below has been executed, and no errors occurred."
+        "intro": "Assume the code below has been executed, and no errors occurred.",
+        "outro": "Example question: What would be displayed by evaluating `print(5)`? Answer: 5"
       },
       "fa25m1-2": {
         "exam": "fa25m1",
         "number": "2",
         "title": "Silksong",
         "points": 5,
-        "intro": "Complete the environment diagram below to answer the questions about calls to `print`. Only the questions are scored. Each call to `print` is evaluated once and no errors occur.",
+        "intro": "Complete the environment diagram below to answer the questions about the calls to `print`. Only the questions will be scored, not the diagram. Each call to `print` is evaluated once, and there are no errors caused by running this code.",
         "lineNumbers": true,
-        "illustration": {
-          "src": "assets/fa25m1-q2-04.png",
-          "width": 1020,
-          "height": 1320,
-          "alt": "Fall 2025 Midterm 1, Question 2: Silksong code and blank environment diagram."
+        "figure": {
+          "src": "assets/fa25-mt1-q2.png",
+          "width": 680,
+          "height": 520,
+          "alt": "From the Fall 2025 exam: the code and a blank environment diagram. The Global frame binds use and lace to functions and has blank rows; frames f1 to f4 are blank, with blanks for the function name, parent, variables and return value.",
+          "slots": [
+            [
+              369,
+              24,
+              36
+            ],
+            [
+              410,
+              24,
+              41
+            ],
+            [
+              369,
+              43,
+              36
+            ],
+            [
+              410,
+              43,
+              41
+            ],
+            [
+              410,
+              63,
+              41
+            ],
+            [
+              371,
+              64,
+              32
+            ],
+            [
+              410,
+              83,
+              41
+            ],
+            [
+              370,
+              84,
+              34
+            ],
+            [
+              369,
+              104,
+              36
+            ],
+            [
+              410,
+              104,
+              41
+            ],
+            [
+              369,
+              124,
+              36
+            ],
+            [
+              410,
+              124,
+              41
+            ],
+            [
+              294,
+              149,
+              37
+            ],
+            [
+              388,
+              149,
+              55
+            ],
+            [
+              369,
+              170,
+              36
+            ],
+            [
+              410,
+              170,
+              41
+            ],
+            [
+              370,
+              192,
+              34
+            ],
+            [
+              411,
+              192,
+              39
+            ],
+            [
+              410,
+              214,
+              40
+            ],
+            [
+              412,
+              237,
+              38
+            ],
+            [
+              294,
+              265,
+              37
+            ],
+            [
+              388,
+              265,
+              55
+            ],
+            [
+              370,
+              286,
+              34
+            ],
+            [
+              411,
+              286,
+              39
+            ],
+            [
+              369,
+              308,
+              35
+            ],
+            [
+              411,
+              308,
+              39
+            ],
+            [
+              369,
+              330,
+              36
+            ],
+            [
+              411,
+              330,
+              39
+            ],
+            [
+              410,
+              352,
+              41
+            ],
+            [
+              294,
+              385,
+              37
+            ],
+            [
+              388,
+              385,
+              55
+            ],
+            [
+              369,
+              405,
+              36
+            ],
+            [
+              410,
+              405,
+              40
+            ],
+            [
+              411,
+              426,
+              39
+            ],
+            [
+              294,
+              457,
+              37
+            ],
+            [
+              388,
+              457,
+              55
+            ],
+            [
+              410,
+              477,
+              41
+            ],
+            [
+              370,
+              478,
+              34
+            ],
+            [
+              411,
+              499,
+              39
+            ]
+          ]
         }
       },
       "fa25m1-3": {
@@ -1745,62 +2882,229 @@
         "number": "3",
         "title": "Saja Boys",
         "points": 8,
-        "intro": "A positive integer is patterned if every odd digit has a larger even digit somewhere before it."
+        "intro": "**Definition.** A positive integer is *patterned* if every odd digit has a larger even digit somewhere before it. For example, 4123827 is patterned because the odd digit 7 has 8 (which is even and larger than 7) before it, and the 3 and 1 both have 4 before them.\n\nImplement `patterned`, which takes a positive integer `n`. It returns `True` if `n` is patterned and `False` otherwise. Your implementation should iterate through the digits of `n` just once. The name `odd` in the implementation should always be assigned to an integer from 0 to 9 (inclusive)."
       },
       "fa25m1-4a": {
         "exam": "fa25m1",
         "number": "4(a)",
         "title": "We’re Going Up — sum_sequence",
         "points": 6,
-        "intro": "Implement `sum_sequence`, which sums the terms of a finite up-sequence encoded by a next function `f`."
+        "intro": "**Definitions.** An *up-sequence* is a sequence of positive integers in which each term is larger than the last. The *next function* `f` for an up-sequence takes a non-negative integer `t` and encodes the sequence as follows: If `t` is any term of the sequence except the last one, then `f(t)` returns the next term in the sequence after `t`. If `t` is the last term of the sequence or not a term in the sequence, `f(t)` returns 0. Finally, when `t` is 0, then `f(0)` returns the first term of the sequence. For example, `fifty_evens` is a next function for the sequence 2, 4, 6, 8, ..., 98, 100.\n\nImplement `sum_sequence`, which takes a next function `f` for a finite up-sequence. It returns the sum of the terms of that sequence."
       },
       "fa25m1-4b": {
         "exam": "fa25m1",
         "number": "4(b)",
         "title": "We’re Going Up — cap",
         "points": 6,
-        "intro": "Implement `cap`, which returns a next function for the finite up-sequence containing terms of `f` that are at most `n`."
+        "intro": "Up-sequences and next functions are defined in part (a). `next_square` (below) is the next function for the infinite up-sequence of positive perfect squares: 1, 4, 9, 16, 25, ...\n\nImplement `cap`, which takes a next function `f` for an infinite up-sequence and a positive integer `n`. It returns a next function for the finite up-sequence containing the terms of `f` that are less than or equal to `n`. If `n` is a term of the up-sequence for `f`, then it is included in the result’s sequence."
       },
       "fa25m1-4c": {
         "exam": "fa25m1",
         "number": "4(c)",
         "title": "We’re Going Up — reverse",
         "points": 4,
-        "intro": "Implement `reverse(f)`, which returns the previous function for the finite up-sequence encoded by `f`. You may call `max_term`."
+        "intro": "**Definition.** The *previous function* `g` for an up-sequence takes a non-negative integer `t`. If `t` is any other term than the first, `g(t)` is the previous term. If `t` is the first term or not a term at all, `g(t)` returns 0. `g(0)` is the last term.\n\nImplement `reverse`, which takes a next function `f` for a finite up-sequence. It returns the previous function for that same sequence. You may call `max_term`, which is described below, but you don’t need to implement `max_term`."
       },
       "fa25m1-4d": {
         "exam": "fa25m1",
         "number": "4(d)",
         "title": "We’re Going Up — sum_below",
         "points": 0,
-        "intro": "A+ part: implement `sum_below(f, n)` without `cap`, `max_term`, or `reverse`, and do not use `if`, `else`, `[` or `]`."
+        "intro": "This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+.\n\nImplement `sum_below`, which takes a next function `f` for an infinite up-sequence and a positive integer `n` that is a term of the sequence. It returns the sum of the terms of the sequence for `f` that are less than (but not including) `n`.\n\n**You may not use `cap` or `max_term` or `reverse`. You may not use `if` or `else` or `[` or `]`.**"
       },
       "sp25m1-1": {
         "exam": "sp25m1",
         "number": "1",
         "title": "What Would Python Print?",
         "points": 6,
-        "intro": "Answer the questions about this code. No errors occur."
+        "intro": "Answer the questions about this code. No errors occur while it is executed."
       },
       "sp25m1-1d": {
         "exam": "sp25m1",
         "number": "1(d)",
         "title": "What Would Python Print? — A+",
         "points": 0,
-        "intro": "This 0-point A+ part asks for one line written just after `triple(print)(5)` that doubles and adds one to all numbers in the answers to parts (b) and (c). No numbers, arithmetic symbols, or arithmetic functions; no reassignment of `triple` or `square`."
+        "intro": "This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+.\n\nWrite one line of code just after `triple(print)(5)` (the code of Question 1, below) that would double and add one to all numbers in the answers to parts (b) and (c) of Question 1. For example, for an answer containing 100, it would now contain 201 instead.\n\nYou may not use any numbers or arithmetic symbols (such as `+` or `*`) or arithmetic functions (such as `add` or `mul`). You may not reassign `triple` or `square`. You may use multiple assignment: `x, y = ___, ___`"
       },
       "sp25m1-2": {
         "exam": "sp25m1",
         "number": "2",
         "title": "Which One",
         "points": 8,
-        "intro": "Complete the environment diagram below. The calls to `print` are on lines 5, 14, 15, and 17.",
+        "intro": "Complete the environment diagram below to answer the questions about the calls to `print`. Only the questions will be scored, not the diagram. Each call to `print` is evaluated once, and there are no errors caused by running this code.",
         "lineNumbers": true,
-        "illustration": {
-          "src": "assets/sp25m1-q2-05.png",
-          "width": 1020,
-          "height": 1320,
-          "alt": "Spring 2025 Midterm 1, Question 2: code and blank environment diagram for the calls to print on lines 5, 14, 15, and 17."
+        "figure": {
+          "src": "assets/sp25-mt1-q2.png",
+          "width": 680,
+          "height": 445,
+          "alt": "From the Spring 2025 exam: the code and a blank environment diagram. The Global frame binds x, y, this and which (this and which to functions); frames f1 to f4 are blank, with blanks for the function name, parent, variables and return value.",
+          "slots": [
+            [
+              357,
+              29,
+              34
+            ],
+            [
+              397,
+              29,
+              38
+            ],
+            [
+              357,
+              47,
+              34
+            ],
+            [
+              398,
+              48,
+              37
+            ],
+            [
+              357,
+              66,
+              34
+            ],
+            [
+              398,
+              66,
+              36
+            ],
+            [
+              358,
+              84,
+              32
+            ],
+            [
+              285,
+              111,
+              35
+            ],
+            [
+              376,
+              111,
+              52
+            ],
+            [
+              357,
+              131,
+              34
+            ],
+            [
+              397,
+              131,
+              38
+            ],
+            [
+              357,
+              148,
+              34
+            ],
+            [
+              396,
+              148,
+              40
+            ],
+            [
+              357,
+              167,
+              34
+            ],
+            [
+              396,
+              167,
+              39
+            ],
+            [
+              357,
+              186,
+              34
+            ],
+            [
+              396,
+              186,
+              40
+            ],
+            [
+              357,
+              205,
+              34
+            ],
+            [
+              397,
+              205,
+              38
+            ],
+            [
+              397,
+              226,
+              38
+            ],
+            [
+              285,
+              254,
+              35
+            ],
+            [
+              375,
+              254,
+              54
+            ],
+            [
+              398,
+              275,
+              36
+            ],
+            [
+              396,
+              294,
+              39
+            ],
+            [
+              285,
+              321,
+              35
+            ],
+            [
+              375,
+              321,
+              54
+            ],
+            [
+              357,
+              341,
+              34
+            ],
+            [
+              396,
+              341,
+              39
+            ],
+            [
+              396,
+              361,
+              40
+            ],
+            [
+              285,
+              387,
+              35
+            ],
+            [
+              375,
+              387,
+              54
+            ],
+            [
+              357,
+              408,
+              34
+            ],
+            [
+              397,
+              408,
+              39
+            ]
+          ]
         }
       },
       "sp25m1-3a": {
@@ -1808,77 +3112,290 @@
         "number": "3(a)",
         "title": "Legit Digit — all_digits",
         "points": 4,
-        "intro": "Implement `all_digits`, which returns whether `cond(d)` is true for every digit `d` of positive `n`."
+        "intro": "Implement `all_digits`, which takes a positive integer `n` and one-argument function `cond` that always returns `True` or `False`. It returns `True` if `cond(d)` returns `True` when called on every digit `d` in `n`, and `False` otherwise."
       },
       "sp25m1-3b": {
         "exam": "sp25m1",
         "number": "3(b)",
         "title": "Legit Digit — prefix_digits",
         "points": 3,
-        "intro": "Implement `prefix_digits` using `all_digits` and `process`. A prefix is `n // pow(10, p)` for a non-negative `p`."
+        "intro": "**Definition.** A *prefix* of a positive integer `n` is the value of `n//pow(10, p)` for some non-negative integer `p`. For example, 3456 has prefixes 3456, 345, 34, 3, and 0.\n\nImplement `prefix_digits`, which takes a positive integer `n` and a one-argument function `cond` that always returns `True` or `False`. It returns the largest prefix of `n` for which `cond` returns `True` when called on every digit of the prefix. You may call `all_digits` and `process`."
       },
       "sp25m1-3c": {
         "exam": "sp25m1",
         "number": "3(c)",
         "title": "Legit Digit — reimplemented",
         "points": 6,
-        "intro": "Reimplement `prefix_digits` without calling `all_digits` or `process`."
+        "intro": "Re-implement `prefix_digits` (from part (b)), which takes a positive integer `n` and a one-argument function `cond` that always returns `True` or `False`. It returns the largest prefix of `n` for which `cond` returns `True` when called on every digit of the prefix. **You may not call `all_digits` or `process`.**"
       },
       "sp25m1-4": {
         "exam": "sp25m1",
         "number": "4",
         "title": "Hailstone Returns",
         "points": 4,
-        "intro": "Implement `hailstone`, which prints each numbered update in a hailstone sequence."
+        "intro": "**Definition.** A *hailstone sequence* is formed by picking a positive integer `n` as the start then repeatedly updating `n` until it is 1 using this rule: if `n` is even, divide it by 2; if `n` is odd, multiply it by 3 and add 1.\n\nImplement `hailstone`, which prints each update in a hailstone sequence by displaying: the update number (counting up from 1), the current `n`, an `->` arrow symbol, and the updated `n`.\n\nThis implementation may not be possible using the template. If that’s the case, respond *Impossible* to the following questions."
       },
       "sp25m1-5": {
         "exam": "sp25m1",
         "number": "5",
         "title": "It Takes Two",
         "points": 4,
-        "intro": "Implement `at_least_two`, which returns whether at least two arguments are true values."
+        "intro": "Implement `at_least_two`, which takes three arguments. It returns `True` if at least two of them are true values and `False` otherwise. The built-in `bool` function takes one argument and returns `True` if it is a true value and `False` if it is a false value."
       },
       "fa26m1-1": {
         "exam": "fa26m1",
         "number": "1",
         "title": "What Would Python Display?",
         "points": 6,
-        "intro": "Complete the interactive interpreter output. For a function value write `FUNCTION`; if an error occurs write `ERROR`."
+        "intro": "Complete this What Would Python Display example by writing what the interactive interpreter would display on each blank line. For a function value, write `FUNCTION`. If an error occurs, write `ERROR`. There are no score penalties in this question for extra/missing quotation marks or apostrophes."
       },
       "fa26m1-2": {
         "exam": "fa26m1",
         "number": "2",
         "title": "New Print",
         "points": 4,
-        "intro": "Write what this code displays."
+        "intro": "Your friend hates that `print` returns `None`! They’ve tried to fix it…\n\nWrite what is displayed by this code. It’s recommended, but not required, that you draw an environment diagram. The answer is the same whether it is run in a file or in an interactive interpreter. **This code does not run forever or error.** You may not need all of the frames in the diagram.",
+        "figure": {
+          "src": "assets/fa26-mt1-q2.png",
+          "width": 539,
+          "height": 1100,
+          "alt": "From the Fall 2026 exam: the code and a blank environment diagram (optional scratch work): a Global frame with three blank rows, and frames f1 to f5, each with blanks for the function name, parent, two variables and the return value.",
+          "slots": [
+            [
+              116,
+              357,
+              172
+            ],
+            [
+              299,
+              357,
+              53
+            ],
+            [
+              116,
+              387,
+              172
+            ],
+            [
+              299,
+              387,
+              53
+            ],
+            [
+              116,
+              417,
+              172
+            ],
+            [
+              299,
+              417,
+              53
+            ],
+            [
+              63,
+              459,
+              89
+            ],
+            [
+              239,
+              459,
+              88
+            ],
+            [
+              116,
+              489,
+              172
+            ],
+            [
+              299,
+              489,
+              53
+            ],
+            [
+              116,
+              519,
+              172
+            ],
+            [
+              299,
+              519,
+              53
+            ],
+            [
+              299,
+              549,
+              53
+            ],
+            [
+              63,
+              592,
+              89
+            ],
+            [
+              239,
+              592,
+              88
+            ],
+            [
+              116,
+              622,
+              172
+            ],
+            [
+              299,
+              622,
+              53
+            ],
+            [
+              116,
+              652,
+              172
+            ],
+            [
+              299,
+              652,
+              53
+            ],
+            [
+              299,
+              682,
+              53
+            ],
+            [
+              63,
+              725,
+              89
+            ],
+            [
+              239,
+              725,
+              88
+            ],
+            [
+              116,
+              755,
+              172
+            ],
+            [
+              299,
+              755,
+              53
+            ],
+            [
+              116,
+              785,
+              172
+            ],
+            [
+              299,
+              785,
+              53
+            ],
+            [
+              299,
+              815,
+              53
+            ],
+            [
+              63,
+              857,
+              89
+            ],
+            [
+              239,
+              857,
+              88
+            ],
+            [
+              116,
+              887,
+              172
+            ],
+            [
+              299,
+              887,
+              53
+            ],
+            [
+              116,
+              917,
+              172
+            ],
+            [
+              299,
+              917,
+              53
+            ],
+            [
+              299,
+              947,
+              53
+            ],
+            [
+              63,
+              990,
+              89
+            ],
+            [
+              239,
+              990,
+              88
+            ],
+            [
+              116,
+              1020,
+              172
+            ],
+            [
+              299,
+              1020,
+              53
+            ],
+            [
+              116,
+              1050,
+              172
+            ],
+            [
+              299,
+              1050,
+              53
+            ],
+            [
+              299,
+              1080,
+              53
+            ]
+          ]
+        }
       },
       "fa26m1-3": {
         "exam": "fa26m1",
         "number": "3",
         "title": "Long Odds",
         "points": 4,
-        "intro": "A group is a consecutive sequence of digits that are either all odd or all even. Implement `num_long_groups` without the restricted characters named in the exam."
+        "intro": "**Definition.** A *group* is a consecutive sequence of digits that are either all odd or all even.\n\nImplement `num_long_groups`, which takes positive integers `n` and `k`. It returns the number of groups in `n` that have at least `k` digits. A group that is fully within another group is not counted. For example, 15732429999 has three groups: 1573, 242, and 9999. There are 3 groups with at least 3 digits, but only 2 groups with at least 4 digits, and 0 groups with at least 5 digits.\n\n**You may not write `str`, `len`, `if`, `else`, `[`, `]`, `3`, `4`, `5`, `6`, `7`, `8`, or `9` in your answers.**"
       },
       "fa26m1-4a": {
         "exam": "fa26m1",
         "number": "4.1",
         "title": "Space Between — gap",
         "points": 4,
-        "intro": "Implement `gap`, which returns the largest absolute difference between consecutive terms `term(1)` through `term(n)`."
+        "intro": "**You may not write `if`, `else`, `[`, `]`, `for`, or `range` in your answers.** You may use built-in functions: `min`, `max`, `pow`, `abs`, etc.\n\nImplement `gap`, which takes an integer `n` larger than 1 and a one-argument function `term`. It returns the largest absolute difference between any two consecutive terms in the sequence created by passing the numbers from 1 up to `n` (including `n`) to `term`."
       },
       "fa26m1-4b": {
         "exam": "fa26m1",
         "number": "4.2",
         "title": "Space Between — odd_gap",
         "points": 2,
-        "intro": "Implement `odd_gap`, which only examines odd inputs to `term` and calls `gap`."
+        "intro": "**You may not write `if`, `else`, `[`, `]`, `for`, or `range` in your answers.**\n\nImplement `odd_gap`, which takes an integer `n` larger than 2 and a one-argument function `term`. It returns the largest absolute difference between any two consecutive terms in the sequence created by passing only the odd numbers from 1 up to `n` (including `n` if `n` is odd) to `term`. The `odd_gap` function calls the `gap` function (from 4.1)."
       },
       "fa26m1-4c": {
         "exam": "fa26m1",
         "number": "4.3",
         "title": "Space Between — make_gap",
         "points": 0,
-        "intro": "A+ part: `make_gap(use)` uses `gap` and helper `f` to include only inputs for which `use` is true."
+        "intro": "This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+.\n\nImplement `make_gap`, which uses `gap` and the helper function `f` that is implemented below. `make_gap` takes a one-argument function `use` and returns a two-argument function. The returned function takes an integer `n` and a one-argument function `term`, and it returns the largest absolute difference between any two consecutive terms in the sequence created by passing to the `term` function only the numbers 1 up to `n` for which `use` returns a true value. Assume that `use` returns a true value for at least two of those numbers.\n\n**You may not write `for`, `:=`, `[`, `]`, `if`, `else`, `and`, `or`, `map`, `filter`, or `range` in your solution.** If your answer is long, you may write it on multiple lines.\n\n*Hint:* Call `f` twice with different `go` and `then` arguments."
       },
       "fa25f-1": {
         "exam": "fa25f",

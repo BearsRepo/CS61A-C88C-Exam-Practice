@@ -14,20 +14,174 @@
       "number": "1",
       "title": "What Would Python Display?",
       "points": 4,
-      "code": "bear = -1\noski = lambda print: print(bear)\nbear = -2\ns = \"Knock\""
+      "intro": "Assume the following code has been executed.",
+      "code": "bear = -1\noski = lambda print: print(bear)\nbear = -2\ns = \"Knock\"",
+      "outro": "For each expression below, write the output displayed by the interactive Python interpreter when the expression is evaluated. The output may have multiple lines. If an error occurs, write “Error”, but include all output displayed before the error. If evaluation would run forever, write “Forever”. To display a function value, write “Function”. The interactive interpreter displays the value of a successfully evaluated expression, unless it is `None`."
     },
     "fa22m1-2": {
       "exam": "fa22m1",
       "number": "2",
       "title": "Don’t Call Me, I’ll Call You",
       "points": 12,
-      "intro": "Complete the environment diagram through the second call to `f` and explain the error. The diagram is shown as it appears in the exam.",
-      "code": "def f(x):\n    y = max(x * x, 3 * x)\n    def zero(t):\n        if t(x) > 0:\n            return y\n        return 0\n    return zero\n\ny = 1\nwhile y < 10:\n    if f(y)(lambda z: z - y + 10):\n        max = y\n    y = y + 1",
-      "illustration": {
-        "src": "assets/fa22-mt1-q2-p3.png",
-        "width": 918,
-        "height": 1188,
-        "alt": "From the Fall 2022 exam: the `f`/`zero` code and an environment diagram. Global has blanks for f, y, and max; f1 and f2 show blanks for x, y, zero, Return values, and lambdas; f3 and f4 show the second call and stop before completion."
+      "intro": "When working on a large project, you get the error `'int' object is not callable` in the code below during the second call to `f`. Complete the environment diagram until the error occurs to identify the problem with the code. If a blank contains an arrow to a function, write the function as it would appear in the diagram.",
+      "code": "def f(x):\n    \"\"\"f(x)(t) returns max(x*x, 3*x)\n    if t(x) > 0, and 0 otherwise.\n    \"\"\"\n    y = max(x * x, 3 * x)\n    def zero(t):\n        if t(x) > 0:\n            return y\n        return 0\n    return zero\n\n# Find the largest positive y below 10\n# for which f(y)(lambda z: z - y + 10)\n# is not 0.\ny = 1\nwhile y < 10:\n    if f(y)(lambda z: z - y + 10):\n        max = y\n    y = y + 1",
+      "figure": {
+        "src": "assets/fa22-mt1-q2.png",
+        "width": 680,
+        "height": 619,
+        "alt": "From the Fall 2022 exam: an environment diagram to complete through the second call to f, beside the code. The Global frame binds f, y (a) and max (b); frames f1 (f), f2 (zero), f3 (λ <line 17>) and f4 (f) have boxes labeled (c) to (i).",
+        "slots": [
+          [
+            151,
+            42,
+            97
+          ],
+          [
+            260,
+            42,
+            49
+          ],
+          [
+            151,
+            77,
+            97
+          ],
+          [
+            260,
+            77,
+            49
+          ],
+          [
+            151,
+            112,
+            97
+          ],
+          [
+            261,
+            112,
+            48
+          ],
+          [
+            59,
+            156,
+            84
+          ],
+          [
+            211,
+            156,
+            91
+          ],
+          [
+            152,
+            192,
+            97
+          ],
+          [
+            261,
+            192,
+            49
+          ],
+          [
+            152,
+            220,
+            97
+          ],
+          [
+            261,
+            220,
+            49
+          ],
+          [
+            152,
+            250,
+            97
+          ],
+          [
+            261,
+            250,
+            49
+          ],
+          [
+            573,
+            251,
+            43
+          ],
+          [
+            261,
+            278,
+            49
+          ],
+          [
+            237,
+            320,
+            43
+          ],
+          [
+            59,
+            322,
+            84
+          ],
+          [
+            152,
+            360,
+            97
+          ],
+          [
+            261,
+            360,
+            49
+          ],
+          [
+            261,
+            391,
+            49
+          ],
+          [
+            237,
+            435,
+            43
+          ],
+          [
+            59,
+            436,
+            84
+          ],
+          [
+            265,
+            471,
+            43
+          ],
+          [
+            152,
+            474,
+            97
+          ],
+          [
+            261,
+            502,
+            49
+          ],
+          [
+            59,
+            548,
+            84
+          ],
+          [
+            211,
+            548,
+            91
+          ],
+          [
+            152,
+            578,
+            97
+          ],
+          [
+            261,
+            578,
+            49
+          ]
+        ]
       }
     },
     "fa22m1-3a": {
@@ -35,29 +189,32 @@
       "number": "3(a)",
       "title": "It’s Perfect — classify",
       "points": 4,
-      "code": "def classify(n):\n    total, k = 0, 1\n    while __<BLANK 1>__:\n        if __<BLANK 2>__:\n            __<BLANK 3>__\n        k = k + 1\n    if total == n:\n        return 'perfect'\n    elif __<BLANK 4>__:\n        return 'deficient'\n    else:\n        return 'abundant'"
+      "intro": "**Definitions.** A *perfect* number is a positive integer `n` whose proper factors (the factors of `n` below `n`) sum to exactly `n`. A number `n` is *abundant* if the sum of `n`’s proper factors is greater than `n` and *deficient* if that sum is less than `n`.\n\nImplement `classify`, a function that takes an integer `n` greater than 1. It returns the string `'deficient'`, `'perfect'`, or `'abundant'` that correctly describes `n`.",
+      "code": "def classify(n):\n    \"\"\"Return whether n > 1 is 'deficient', 'perfect', or 'abundant'.\n\n    >>> classify(6)   # Proper factors 1, 2 and 3 sum to exactly 6.\n    'perfect'\n    >>> classify(24)  # Proper factors 1, 2, 3, 4, 6, 8, and 12 sum to 36.\n    'abundant'\n    >>> classify(23)  # Proper factor 1 sums to 1.\n    'deficient'\n    \"\"\"\n    total, k = 0, 1\n    while __<BLANK 1>__:\n        if __<BLANK 2>__:\n            __<BLANK 3>__\n        k = k + 1\n    if total == n:\n        return 'perfect'\n    elif __<BLANK 4>__:\n        return 'deficient'\n    else:\n        return 'abundant'"
     },
     "fa22m1-3b": {
       "exam": "fa22m1",
       "number": "3(b)",
       "title": "It’s Perfect — nearest_perfect",
       "points": 6,
-      "code": "def nearest_perfect(n):\n    k = 0\n    while True:\n        if __<BLANK 5>__:\n            __<BLANK 6>__\n        if __<BLANK 7>__:\n            k = -k\n        else:\n            __<BLANK 8>__"
+      "intro": "Implement `nearest_perfect`, which takes an integer `n` above 5. It returns the nearest perfect number to `n`. If two perfect numbers are equally close to `n`, return the larger one. A number `a` is nearer to `n` than another number `b` if `abs(a - n) < abs(b - n)`. Assume `classify` (part (a)) is implemented correctly.",
+      "code": "def nearest_perfect(n):\n    \"\"\"Return the nearest perfect number to n. In a tie, return the larger one.\n\n    >>> nearest_perfect(8)   # 6 is perfect and 2 away from 8.\n    6\n    >>> nearest_perfect(20)  # 28 is perfect and 8 away from 20.\n    28\n    >>> nearest_perfect(17)  # Both 6 and 28 are 11 away from 17.\n    28\n    >>> nearest_perfect(6)   # 6 is perfect and 0 away from 6.\n    6\n    \"\"\"\n    k = 0\n    while True:\n        if __<BLANK 5>__:\n            __<BLANK 6>__\n        if __<BLANK 7>__:\n            k = -k\n        else:\n            __<BLANK 8>__"
     },
     "fa22m1-4": {
       "exam": "fa22m1",
       "number": "4",
       "title": "Super Powers",
       "points": 4,
-      "intro": "`power` means repeated application: `f^2(x) = f(f(x))`."
+      "intro": "**Definition.** A function power, written fⁿ(x), describes repeated application of a function f to x: f²(x) = f(f(x)), f⁵(x) = f(f(f(f(f(x))))), and so on.\n\n`funsquare` takes a one-argument function `f` and returns a one-argument function `f2` such that `f2(x)` has the same behavior as `f(f(x))` for all `x`. Part (a) asks which of the implementations A to F are correct.",
+      "code": ">>> triple = lambda x: 3 * x\n>>> funsquare(triple)(5)  # Equivalent to triple(triple(5))\n45\n\n# A\ndef funsquare(f):\n    return f(f)\n\n# B\ndef funsquare(f):\n    return lambda: f(f)\n\n# C\ndef funsquare(f, x):\n    def g(x):\n        return f(f(x))\n    return g\n\n# D\ndef funsquare(f):\n    return lambda x: f(f(x))\n\n# E\ndef funsquare(f, x):\n    return f(f(x))\n\n# F\ndef funsquare(f):\n    def g(x):\n        return f(f(x))\n    return g\n\n# (b) a function that takes a number x and returns 4x\n>>> quadruple = funsquare(__<BLANK 1>__)\n>>> quadruple(3)  # 4 * 3\n12\n\n# (c) f⁴(x) for a one-argument function f; you may not use a lambda expression\n>>> funfourth = __<BLANK 2>__\n>>> funfourth(triple)(10)  # 10 * 3 * 3 * 3 * 3\n810"
     },
     "fa22m1-5": {
       "exam": "fa22m1",
       "number": "5",
       "title": "A+ Question 1: Busy Beaver",
       "points": 0,
-      "intro": "This is an A+ question and is not worth regular points.",
-      "code": "def b(f):\n    \"\"\"Evaluate f() 64 times.\"\"\"\n    (lambda g: g(g(g(g(g(g(⟦a⟧)))))))(⟦b⟧)⟦c⟧"
+      "intro": "This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+.\n\nIntroduced by Tibor Radó in 1962, the Busy Beaver Game aims to find the terminating program of a given length that produces the most possible output. Here, we’ll explore one approach to generating a lot of output.\n\nImplement `b`, which takes a zero-argument function `f` that returns `None`. The `b` function calls its argument `f` 64 times and returns `None`.\n\n• You may not use any numbers or strings or any expressions that evaluate to numbers or strings.\n\n• You may not import any functions, but may use built-in functions that do not need to be imported.\n\n• You may not use lists, tuples, or dictionaries.\n\n• Your answer for blank 2 must be no longer than 50 characters, ignoring whitespace.",
+      "code": "def b(f):\n    \"\"\"Evaluate f() 64 times.\n\n    >>> a = lambda: print('A', end='')\n    >>> b(a)\n    AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n    \"\"\"\n    (lambda g: g(g(g(g(g(g(⟦a⟧)))))))(⟦b⟧)⟦c⟧"
     }
   },
   "questions": [
