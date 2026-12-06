@@ -15,14 +15,15 @@
       "title": "What Would Python Do(ot)?",
       "points": 6,
       "intro": "Assume the code below has been executed, and no errors occurred.",
-      "code": "about = 6 - 7\nabout, face = 6, about * 7\ndef make_something(f):\n    if f(about):\n        f = lambda k: about\n    def something(about):\n        return print(f(about) or print(about))\n    return something\nf = lambda x: 10 * x"
+      "code": "about = 6 - 7\nabout, face = 6, about * 7\ndef make_something(f):\n    if f(about):\n        f = lambda k: about\n    def something(about):\n        return print(f(about) or print(about))\n    return something\nf = lambda x: 10 * x",
+      "outro": "Example question: What would be displayed by evaluating `print(5)`? Answer: 5"
     },
     "fa25m1-2": {
       "exam": "fa25m1",
       "number": "2",
       "title": "Silksong",
       "points": 5,
-      "intro": "Complete the environment diagram below to answer the questions about calls to `print`. Only the questions are scored. Each call to `print` is evaluated once and no errors occur.",
+      "intro": "Complete the environment diagram below to answer the questions about the calls to `print`. Only the questions will be scored, not the diagram. Each call to `print` is evaluated once, and there are no errors caused by running this code.",
       "code": "def use(silk):\n    a = 2\n    print(lace(silk), a)       # (a)\n\ndef lace(pin):\n    a = print(pin())           # (b)\n    return a\n\na = 1\nthread = lambda x: a + x\na = 3\nneedle = lambda: thread(a * 10)\n\nuse(needle)\nprint(a)                       # (c)",
       "lineNumbers": true,
       "figure": {
@@ -234,40 +235,40 @@
       "number": "3",
       "title": "Saja Boys",
       "points": 8,
-      "intro": "A positive integer is patterned if every odd digit has a larger even digit somewhere before it.",
-      "code": "def patterned(n):\n    \"\"\"Return whether every odd digit has a larger even digit somewhere before it.\"\"\"\n    odd = 0\n    while n:\n        n, last = n // 10, n % 10\n        if last % 2 == 1:\n            ⟦a⟧\n        elif ⟦b⟧:\n            ⟦c⟧\n    return ⟦d⟧"
+      "intro": "**Definition.** A positive integer is *patterned* if every odd digit has a larger even digit somewhere before it. For example, 4123827 is patterned because the odd digit 7 has 8 (which is even and larger than 7) before it, and the 3 and 1 both have 4 before them.\n\nImplement `patterned`, which takes a positive integer `n`. It returns `True` if `n` is patterned and `False` otherwise. Your implementation should iterate through the digits of `n` just once. The name `odd` in the implementation should always be assigned to an integer from 0 to 9 (inclusive).",
+      "code": "def patterned(n):\n    \"\"\"Return whether every odd digit of n has a larger even digit somewhere before it.\n\n    >>> patterned(4123827)        # 8 is before 7; 4 is before 1 and 3\n    True\n    >>> patterned(4412123384137)\n    True\n    >>> patterned(2468)           # No odd digits\n    True\n    >>> patterned(1)              # No even digits\n    False\n    >>> patterned(8192)           # 9 does not have a larger even digit before it (or anywhere)\n    False\n    >>> patterned(238)            # 3 does not have a larger even digit before it (8 comes after)\n    False\n    >>> patterned(3888)           # 3 does not have a larger even digit before it (8 comes after)\n    False\n    >>> patterned(4321587)        # 5 does not have a larger even digit before it (8 comes after)\n    False\n    \"\"\"\n    odd = 0  # Hint: use the name odd to keep track of a digit you'll need later\n    while n:\n        n, last = n // 10, n % 10\n        if last % 2 == 1:\n            ⟦a⟧\n        elif ⟦b⟧:\n            ⟦c⟧\n    return ⟦d⟧"
     },
     "fa25m1-4a": {
       "exam": "fa25m1",
       "number": "4(a)",
       "title": "We’re Going Up — sum_sequence",
       "points": 6,
-      "intro": "Implement `sum_sequence`, which sums the terms of a finite up-sequence encoded by a next function `f`.",
-      "code": "def sum_sequence(f):\n    t = ⟦a⟧\n    total = 0\n    while t:\n        t, total = ⟦b⟧, ⟦c⟧\n    return total"
+      "intro": "**Definitions.** An *up-sequence* is a sequence of positive integers in which each term is larger than the last. The *next function* `f` for an up-sequence takes a non-negative integer `t` and encodes the sequence as follows: If `t` is any term of the sequence except the last one, then `f(t)` returns the next term in the sequence after `t`. If `t` is the last term of the sequence or not a term in the sequence, `f(t)` returns 0. Finally, when `t` is 0, then `f(0)` returns the first term of the sequence. For example, `fifty_evens` is a next function for the sequence 2, 4, 6, 8, ..., 98, 100.\n\nImplement `sum_sequence`, which takes a next function `f` for a finite up-sequence. It returns the sum of the terms of that sequence.",
+      "code": "def fifty_evens(t):\n    \"The next function for the finite sequence of the first 50 positive even numbers.\"\n    if t % 2 == 0 and t < 100:\n        return t + 2\n    return 0\n\ndef sum_sequence(f):\n    \"\"\"Return the sum of terms in a finite sequence.\n\n    >>> sum_sequence(fifty_evens)  # 2 + 4 + 6 + 8 + ... + 98 + 100 = 2550\n    2550\n    \"\"\"\n    t = ⟦a⟧\n    total = 0\n    while t:\n        t, total = ⟦b⟧, ⟦c⟧\n    return total"
     },
     "fa25m1-4b": {
       "exam": "fa25m1",
       "number": "4(b)",
       "title": "We’re Going Up — cap",
       "points": 6,
-      "intro": "Implement `cap`, which returns a next function for the finite up-sequence containing terms of `f` that are at most `n`.",
-      "code": "def cap(f, n):\n    def capped(t):\n        if ⟦d⟧:\n            ⟦e⟧\n        else:\n            return ⟦f⟧\n    return capped"
+      "intro": "Up-sequences and next functions are defined in part (a). `next_square` (below) is the next function for the infinite up-sequence of positive perfect squares: 1, 4, 9, 16, 25, ...\n\nImplement `cap`, which takes a next function `f` for an infinite up-sequence and a positive integer `n`. It returns a next function for the finite up-sequence containing the terms of `f` that are less than or equal to `n`. If `n` is a term of the up-sequence for `f`, then it is included in the result’s sequence.",
+      "code": "def next_square(t):\n    \"\"\"Compute the next perfect square.\n\n    >>> next_square(0)\n    1\n    >>> next_square(16)\n    25\n    >>> next_square(17) # Not a perfect square\n    0\n    \"\"\"\n    sqrt_t = t ** 0.5                    # The square root of t\n    if sqrt_t == round(sqrt_t):          # Make sure t was a perfect square\n        return (round(sqrt_t) + 1) ** 2  # Return the next perfect square\n    return 0\n\ndef cap(f, n):\n    \"\"\"Return the next function for the up-sequence for f up to (and possibly including) n.\n\n    >>> squares_up_to_25 = cap(next_square, 30)  # 30 is not in the next_square sequence\n    >>> squares_up_to_25(4)\n    9\n    >>> squares_up_to_25(16)\n    25\n    >>> squares_up_to_25(25)\n    0\n    >>> squares_up_to_25(17)                     # 17 is not in the next_square sequence\n    0\n    >>> cap(next_square, 81)(64)                 # 81 is in the next_square sequence\n    81\n    \"\"\"\n    def capped(t):\n        if ⟦d⟧:\n            ⟦e⟧\n        else:\n            return ⟦f⟧\n    return capped"
     },
     "fa25m1-4c": {
       "exam": "fa25m1",
       "number": "4(c)",
       "title": "We’re Going Up — reverse",
       "points": 4,
-      "intro": "Implement `reverse(f)`, which returns the previous function for the finite up-sequence encoded by `f`. You may call `max_term`.",
-      "code": "def reverse(f):\n    def previous(t):\n        if t == 0:\n            return ⟦g⟧\n        x = t - 1\n        while x > 0 and ⟦h⟧:\n            x = x - 1\n        return x\n    return previous"
+      "intro": "**Definition.** The *previous function* `g` for an up-sequence takes a non-negative integer `t`. If `t` is any other term than the first, `g(t)` is the previous term. If `t` is the first term or not a term at all, `g(t)` returns 0. `g(0)` is the last term.\n\nImplement `reverse`, which takes a next function `f` for a finite up-sequence. It returns the previous function for that same sequence. You may call `max_term`, which is described below, but you don’t need to implement `max_term`.",
+      "code": "def max_term(f):\n    \"\"\"Returns the largest term in the finite up-sequence for next function f.\n\n    >>> max_term(cap(next_square, 20)) # 16 is the largest square less than or equal to 20.\n    16\n    \"\"\"\n\ndef reverse(f):\n    \"\"\"Return the previous function for the up-sequence encoded by next function f.\n\n    >>> rev_squares = reverse(cap(next_square, 30)) # Goes in reverse through 1, 4, 9, 16, 25\n    >>> print(rev_squares(0), rev_squares(25), rev_squares(16), rev_squares(9), rev_squares(4))\n    25 16 9 4 1\n    >>> rev_squares(1)   # 1 is the first term\n    0\n    >>> rev_squares(10)  # 10 is not in the sequence\n    0\n    \"\"\"\n    def previous(t):\n        if t == 0:\n            return ⟦g⟧\n        x = t - 1\n        while x > 0 and ⟦h⟧:\n            x = x - 1\n        return x\n    return previous"
     },
     "fa25m1-4d": {
       "exam": "fa25m1",
       "number": "4(d)",
       "title": "We’re Going Up — sum_below",
       "points": 0,
-      "intro": "A+ part: implement `sum_below(f, n)` without `cap`, `max_term`, or `reverse`, and do not use `if`, `else`, `[` or `]`.",
-      "code": "def sum_below(f, n):\n    assert f(n), 'n is not a term'\n    return sum_sequence(⟦i⟧)"
+      "intro": "This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+.\n\nImplement `sum_below`, which takes a next function `f` for an infinite up-sequence and a positive integer `n` that is a term of the sequence. It returns the sum of the terms of the sequence for `f` that are less than (but not including) `n`.\n\n**You may not use `cap` or `max_term` or `reverse`. You may not use `if` or `else` or `[` or `]`.**",
+      "code": "def sum_below(f, n):\n    \"\"\"Return the sum of the terms of the sequence for f that are below n,\n    where n is a term in the sequence for f.\n\n    >>> sum_below(next_square, 25) # 1 + 4 + 9 + 16\n    30\n    \"\"\"\n    assert f(n), 'n is not a term of the up-sequence for f'\n    return sum_sequence(⟦i⟧)"
     }
   },
   "questions": [
