@@ -73,7 +73,7 @@
       "label": "(a)",
       "points": 1,
       "topics": [
-        "env"
+        "fundamentals"
       ],
       "difficulty": "easy",
       "type": "single_choice",
@@ -93,7 +93,7 @@
       "label": "(b)",
       "points": 1,
       "topics": [
-        "env"
+        "fundamentals"
       ],
       "difficulty": "easy",
       "type": "single_choice",
@@ -113,8 +113,7 @@
       "label": "(c)",
       "points": 2,
       "topics": [
-        "hof",
-        "env"
+        "hof"
       ],
       "difficulty": "medium",
       "type": "short_answer",
@@ -126,7 +125,7 @@
       "label": "(d)",
       "points": 2,
       "topics": [
-        "env"
+        "fundamentals"
       ],
       "difficulty": "easy",
       "type": "short_answer",

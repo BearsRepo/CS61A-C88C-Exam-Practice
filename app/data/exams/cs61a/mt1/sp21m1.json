@@ -704,8 +704,7 @@
       "points": 4,
       "topics": [
         "fundamentals",
-        "hof",
-        "recursion"
+        "hof"
       ],
       "difficulty": "hard",
       "type": "code",
@@ -730,8 +729,7 @@
       "label": "(a)",
       "points": 1,
       "topics": [
-        "hof",
-        "env"
+        "hof"
       ],
       "difficulty": "easy",
       "blank": "a",
@@ -744,8 +742,7 @@
       "label": "(b)",
       "points": 1,
       "topics": [
-        "hof",
-        "env"
+        "hof"
       ],
       "difficulty": "easy",
       "blank": "b",

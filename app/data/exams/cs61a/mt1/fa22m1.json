@@ -317,8 +317,7 @@
       "label": "i.",
       "points": 2,
       "topics": [
-        "fundamentals",
-        "recursion"
+        "fundamentals"
       ],
       "difficulty": "medium",
       "type": "short_answer",
