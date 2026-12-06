@@ -161,7 +161,32 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok(/verified test/.test(suite), `C88C copy of CS 61A Fall 2025 MT2 Q4 keeps its Run Code tests (${suite})`);
   const walk = await p2.evaluate(() => ['c88c-fa20m1', 'c88c-fa26m2', 'c88c-fa25m1'].map((id) => window.CS61A_WALKTHROUGHS.getWalkthroughPlaylist(id)));
   ok(walk.every((u) => /^https:\/\/www\.youtube\.com\/playlist\?list=/.test(u || '')), 'C88C exams have their walkthrough playlists');
+  // every C88C question with an environment diagram to fill in gets the editable diagram workspace, as in CS 61A
+  const figs = await p2.evaluate(() => Object.entries(window.CS61A_BANK.PROBLEMS).filter(([id]) => /^c88c-/.test(id)).filter(([, p]) => p.figure).map(([id]) => id));
+  const want = ['fa21m1-2', 'fa22m1-2', 'fa23m1-2', 'fa24m1-2', 'fa25m1-2', 'fa26m1-2', 'sp23m1-2', 'sp24m1-2', 'sp25m1-2',
+    'fa22m2-2', 'fa23m2-2', 'fa24m2-2', 'fa25m2-2', 'fa26m2-2', 'sp24m2-2', 'sp25m2-2'].map((x) => `c88c-${x}`);
+  ok(want.every((id) => figs.includes(id)), `C88C diagram questions have an editable diagram (missing: ${want.filter((id) => !figs.includes(id)).join(', ') || 'none'})`);
   await ctx2.close();
+  const ctx3 = await browser.createBrowserContext();
+  const p3 = await ctx3.newPage();
+  await welcomeScreen(p3);
+  await p3.setViewport({ width: 1400, height: 900 });
+  p3.on('pageerror', (e) => errors.push(String(e)));
+  await p3.evaluateOnNewDocument(() => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    localStorage.setItem('cs61a-practice:tour', JSON.stringify({ asked: true, on: false, seen: {} }));
+    localStorage.setItem('cs61a-practice:v1', JSON.stringify({ version: 5, prefs: { course: 'c88c', mode: 'practice', timerOn: false },
+      session: { course: 'c88c', ids: ['c88c-fa26m1-2a'], index: 0, title: 't', answers: {}, timer: null, startedAt: Date.now(), finished: false } }));
+  });
+  await p3.goto(APP_URL);
+  await p3.$eval('[data-action="enter"]', (b) => b.click());
+  await p3.waitForSelector('.resume [data-action="resume"]');
+  await p3.$eval('.resume [data-action="resume"]', (b) => b.click());
+  await p3.waitForSelector('#dg-canvas', { timeout: 10000 });
+  const spots = await p3.$$eval('#dg-canvas .dg-texts > *', (xs) => xs.length);
+  ok(spots >= 40, `C88C Fall 2026 MT1 Q2 (New Print): the diagram workspace opens with its blanks to type in (${spots})`);
+  await ctx3.close();
 
   ok(!errors.length, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
   await browser.close();

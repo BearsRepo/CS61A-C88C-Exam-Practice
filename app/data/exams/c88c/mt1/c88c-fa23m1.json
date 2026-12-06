@@ -25,13 +25,131 @@
       "title": "An Odd Implementation of Even",
       "points": 8,
       "intro": "Complete the environment diagram and answer the labeled blanks. The diagram and the partial implementation are shown as they appear in the exam.",
-      "illustration": {
-        "src": "assets/fa23-mt1-q2-p4.png",
-        "width": 918,
-        "height": 1188,
-        "alt": "From the Fall 2023 exam: an environment diagram for `even(f, n)`, its nested `check(h)` function, and a lambda. Global binds even. Frames f1, f2, and f3 show the parent, f/h/n/check/even bindings, and labeled blanks (a) through (f)."
-      },
-      "from": "fa23m1-2"
+      "code": "def even(f, n):\n    \"Return whether f(n) is even.\"\n    even = False\n    def check(h):\n        if h(n) % 2 == 0:\n            even = True\n    check(f)\n    return even\n\nn = 2\neven(lambda m: m + n, 4)",
+      "from": "fa23m1-2",
+      "figure": {
+        "src": "assets/c88c/fa23-mt1-q2.png",
+        "width": 680,
+        "height": 584,
+        "alt": "From the Fall 2023 exam: an environment diagram to complete, beside the code. The Global frame binds even and n; frame f1 (even), f2 (check) and f3 (λ <line 11>) have blanks and boxes labeled (a) to (f).",
+        "slots": [
+          [
+            279,
+            44,
+            44
+          ],
+          [
+            159,
+            47,
+            100
+          ],
+          [
+            280,
+            81,
+            42
+          ],
+          [
+            158,
+            83,
+            102
+          ],
+          [
+            61,
+            132,
+            88
+          ],
+          [
+            220,
+            132,
+            96
+          ],
+          [
+            278,
+            164,
+            46
+          ],
+          [
+            161,
+            194,
+            45
+          ],
+          [
+            279,
+            194,
+            44
+          ],
+          [
+            162,
+            225,
+            43
+          ],
+          [
+            273,
+            226,
+            53
+          ],
+          [
+            159,
+            256,
+            102
+          ],
+          [
+            278,
+            283,
+            46
+          ],
+          [
+            220,
+            330,
+            97
+          ],
+          [
+            62,
+            331,
+            87
+          ],
+          [
+            273,
+            368,
+            53
+          ],
+          [
+            273,
+            405,
+            53
+          ],
+          [
+            273,
+            438,
+            53
+          ],
+          [
+            249,
+            501,
+            44
+          ],
+          [
+            61,
+            503,
+            88
+          ],
+          [
+            159,
+            541,
+            102
+          ],
+          [
+            273,
+            541,
+            52
+          ],
+          [
+            274,
+            571,
+            51
+          ]
+        ]
+      }
     },
     "c88c-fa23m1-3a": {
       "exam": "c88c-fa23m1",

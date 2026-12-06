@@ -26,14 +26,131 @@
       "title": "Silence of the Lambda",
       "points": 8,
       "intro": "Complete the environment diagram below, then answer labeled blanks (a)-(f). The blanks with no labels have no questions associated with them and are not scored. If a blank contains an arrow to a function, write the function as it would appear in the diagram.",
-      "illustration": {
-        "src": "assets/sp24-mt1-q2.png",
-        "width": 525,
-        "height": 846,
-        "alt": "From the exam: the Silence of the Lambda environment diagram and code. The code executes def r(f), k=2, k,m=k,f(k), return m, n=10, g=(lambda n: k*n)(-1), and r(g). The diagram has Global, f1, f2, and f3 frames with labeled blanks (a)-(e) and a print call."
-      },
       "code": "def r(f):\n    k = 2\n    k, m = k, f(k)\n    return m\nn = 10\ng = (lambda n: k * n)(-1)\nr(g)",
-      "from": "sp24m1-2"
+      "from": "sp24m1-2",
+      "figure": {
+        "src": "assets/c88c/sp24-mt1-q2.png",
+        "width": 680,
+        "height": 484,
+        "alt": "From the Spring 2024 exam: the code and an environment diagram to complete. The Global frame binds r to a function, n = 10 and g (a); frames f1 (λ <line 6>), f2 (r) and f3 (λ <line 6>) have boxes labeled (b) to (e).",
+        "slots": [
+          [
+            148,
+            34,
+            92
+          ],
+          [
+            254,
+            34,
+            46
+          ],
+          [
+            148,
+            64,
+            93
+          ],
+          [
+            258,
+            90,
+            41
+          ],
+          [
+            147,
+            92,
+            94
+          ],
+          [
+            58,
+            133,
+            81
+          ],
+          [
+            205,
+            133,
+            88
+          ],
+          [
+            258,
+            162,
+            42
+          ],
+          [
+            148,
+            165,
+            94
+          ],
+          [
+            253,
+            194,
+            48
+          ],
+          [
+            58,
+            236,
+            81
+          ],
+          [
+            148,
+            271,
+            94
+          ],
+          [
+            254,
+            271,
+            47
+          ],
+          [
+            258,
+            298,
+            41
+          ],
+          [
+            148,
+            301,
+            94
+          ],
+          [
+            148,
+            329,
+            94
+          ],
+          [
+            254,
+            329,
+            47
+          ],
+          [
+            254,
+            359,
+            47
+          ],
+          [
+            58,
+            399,
+            81
+          ],
+          [
+            205,
+            399,
+            88
+          ],
+          [
+            149,
+            434,
+            92
+          ],
+          [
+            254,
+            434,
+            47
+          ],
+          [
+            253,
+            464,
+            49
+          ]
+        ]
+      }
     },
     "c88c-sp24m1-3": {
       "exam": "c88c-sp24m1",

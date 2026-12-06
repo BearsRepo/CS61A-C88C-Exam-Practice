@@ -169,7 +169,13 @@ for (const [id, problem] of Object.entries(c88.problems)) {
   if (!problem.from) continue;
   const original = a61.problems[problem.from];
   assert.ok(original, `${id} is copied from CS 61A problem ${problem.from}, which exists`);
-  assert.deepEqual(without(problem, ['exam', 'from']), without(original, ['exam']), `${id} matches ${problem.from}`);
+  // A copy may show its diagram differently (C88C gives every diagram question an editable `figure`); everything
+  // else must match the CS 61A original.
+  const shown = ['figure', 'illustration'];
+  // ...and where the CS 61A original has no code (it was only in the exam's picture), C88C's copy may add it.
+  if (!original.code) shown.push('code');
+  assert.deepEqual(without(problem, ['exam', 'from', ...shown]), without(original, ['exam', ...shown]), `${id} matches ${problem.from}`);
+  if (problem.figure) assert.ok(problem.figure.src && problem.figure.width > 0 && problem.figure.height > 0 && problem.figure.alt && Array.isArray(problem.figure.slots), `${id} has a complete figure`);
   copies++;
 }
 for (const [id, question] of Object.entries(c88.questions)) {
