@@ -34,9 +34,9 @@
       "intro": "Fill in each blank so that the code matches the environment diagram. Each blank may contain only one statement or expression.",
       "code": "def vote(vote):\n    please = ⟦a⟧\n    ⟦b⟧ = ty + 3\n    return please\n\nty = 1\nregister = ⟦c⟧(lambda nov: nov + ty)\n⟦d⟧\nregister(⟦e⟧)",
       "illustration": {
-        "src": "assets/fa20-mt1-q3-p11.png",
-        "width": 918,
-        "height": 1188,
+        "src": "assets/fa20-mt1-q3.png",
+        "width": 629,
+        "height": 532,
         "alt": "From the Fall 2020 exam: the target environment diagram for `vote`, `register`, and the lambda expressions, plus the first three code blanks. The Global frame binds ty to 3, vote to a function, and register to a lambda. Frames f1, f2, and f3 show their parent, bindings, and blank or known return values."
       }
     },

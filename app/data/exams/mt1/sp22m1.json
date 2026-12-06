@@ -23,13 +23,60 @@
       "title": "Ring My Bell Tower",
       "points": 8,
       "intro": "The following code was used to generate the environment diagram below. Complete the final state of the environment diagram, then answer labeled blanks (a)-(h). Line numbers have been omitted intentionally.",
-      "illustration": {
+      "code": "floor = 30\ndef bell(tower, ring):\n    ring += tower(ring)(floor)\n    def tower(steps):\n        return lambda steps: floor + steps\n    return tower(ring+1)\nmy = bell(lambda x: lambda y: x * y, floor)\nmy(38)",
+      "figure": {
         "src": "assets/sp22-mt1-q2.png",
-        "width": 589,
-        "height": 841,
-        "alt": "From the exam: the final environment diagram for Ring My Bell Tower. The Global frame binds floor=30, bell to a function, tower to a function, and my to a function. Frame f1 is bell [parent=Global], frame f2 is lambda x [parent=f1], frame f3 is tower [parent=Global], frame f4 is lambda steps [parent=f1], with labeled blanks (a)-(h). The code beside the diagram is shown as floor=30, bell(tower, ring), tower(steps), and the calls my=bell(...) and my(38)."
-      },
-      "code": "floor = 30\ndef bell(tower, ring):\n    ring += tower(ring)(floor)\n    def tower(steps):\n        return lambda steps: floor + steps\n    return tower(ring+1)\nmy = bell(lambda x: lambda y: x * y, floor)\nmy(38)"
+        "width": 607,
+        "height": 800,
+        "alt": "From the exam: the final environment diagram for Ring My Bell Tower. The Global frame binds floor=30, bell to a function, tower to a function, and my to a function. Frame f1 is bell [parent=Global], frame f2 is lambda x [parent=f1], frame f3 is tower [parent=Global], frame f4 is lambda steps [parent=f1], with labeled blanks (a)-(h). The code beside the diagram is shown as floor=30, bell(tower, ring), tower(steps), and the calls my=bell(...) and my(38).",
+        "slots": [
+          [
+            474,
+            175,
+            32
+          ],
+          [
+            179,
+            244,
+            28
+          ],
+          [
+            179,
+            366,
+            28
+          ],
+          [
+            179,
+            489,
+            27
+          ],
+          [
+            179,
+            526,
+            28
+          ],
+          [
+            179,
+            612,
+            28
+          ],
+          [
+            129,
+            707,
+            32
+          ],
+          [
+            179,
+            746,
+            25
+          ],
+          [
+            179,
+            783,
+            28
+          ]
+        ]
+      }
     },
     "sp22m1-3": {
       "exam": "sp22m1",

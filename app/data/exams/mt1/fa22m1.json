@@ -23,11 +23,163 @@
       "points": 12,
       "intro": "Complete the environment diagram through the second call to `f` and explain the error. The diagram is shown as it appears in the exam.",
       "code": "def f(x):\n    y = max(x * x, 3 * x)\n    def zero(t):\n        if t(x) > 0:\n            return y\n        return 0\n    return zero\n\ny = 1\nwhile y < 10:\n    if f(y)(lambda z: z - y + 10):\n        max = y\n    y = y + 1",
-      "illustration": {
-        "src": "assets/fa22-mt1-q2-p3.png",
-        "width": 918,
-        "height": 1188,
-        "alt": "From the Fall 2022 exam: the `f`/`zero` code and an environment diagram. Global has blanks for f, y, and max; f1 and f2 show blanks for x, y, zero, Return values, and lambdas; f3 and f4 show the second call and stop before completion."
+      "figure": {
+        "src": "assets/fa22-mt1-q2.png",
+        "width": 680,
+        "height": 619,
+        "alt": "From the Fall 2022 exam: an environment diagram to complete through the second call to f, beside the code. The Global frame binds f, y (a) and max (b); frames f1 (f), f2 (zero), f3 (λ <line 17>) and f4 (f) have boxes labeled (c) to (i).",
+        "slots": [
+          [
+            151,
+            42,
+            97
+          ],
+          [
+            260,
+            42,
+            49
+          ],
+          [
+            151,
+            77,
+            97
+          ],
+          [
+            260,
+            77,
+            49
+          ],
+          [
+            151,
+            112,
+            97
+          ],
+          [
+            261,
+            112,
+            48
+          ],
+          [
+            59,
+            156,
+            84
+          ],
+          [
+            211,
+            156,
+            91
+          ],
+          [
+            152,
+            192,
+            97
+          ],
+          [
+            261,
+            192,
+            49
+          ],
+          [
+            152,
+            220,
+            97
+          ],
+          [
+            261,
+            220,
+            49
+          ],
+          [
+            152,
+            250,
+            97
+          ],
+          [
+            261,
+            250,
+            49
+          ],
+          [
+            573,
+            251,
+            43
+          ],
+          [
+            261,
+            278,
+            49
+          ],
+          [
+            237,
+            320,
+            43
+          ],
+          [
+            59,
+            322,
+            84
+          ],
+          [
+            152,
+            360,
+            97
+          ],
+          [
+            261,
+            360,
+            49
+          ],
+          [
+            261,
+            391,
+            49
+          ],
+          [
+            237,
+            435,
+            43
+          ],
+          [
+            59,
+            436,
+            84
+          ],
+          [
+            265,
+            471,
+            43
+          ],
+          [
+            152,
+            474,
+            97
+          ],
+          [
+            261,
+            502,
+            49
+          ],
+          [
+            59,
+            548,
+            84
+          ],
+          [
+            211,
+            548,
+            91
+          ],
+          [
+            152,
+            578,
+            97
+          ],
+          [
+            261,
+            578,
+            49
+          ]
+        ]
       }
     },
     "fa22m1-3a": {
@@ -49,7 +201,8 @@
       "number": "4",
       "title": "Super Powers",
       "points": 4,
-      "intro": "`power` means repeated application: `f^2(x) = f(f(x))`."
+      "intro": "**Definition.** A function power, written fⁿ(x), describes repeated application of a function f to x: f²(x) = f(f(x)), f⁵(x) = f(f(f(f(f(x))))), and so on.\n\n`funsquare` takes a one-argument function `f` and returns a one-argument function `f2` such that `f2(x)` has the same behavior as `f(f(x))` for all `x`. Part (a) asks which of the implementations A to F are correct.",
+      "code": ">>> triple = lambda x: 3 * x\n>>> funsquare(triple)(5)  # Equivalent to triple(triple(5))\n45\n\n# A\ndef funsquare(f):\n    return f(f)\n\n# B\ndef funsquare(f):\n    return lambda: f(f)\n\n# C\ndef funsquare(f, x):\n    def g(x):\n        return f(f(x))\n    return g\n\n# D\ndef funsquare(f):\n    return lambda x: f(f(x))\n\n# E\ndef funsquare(f, x):\n    return f(f(x))\n\n# F\ndef funsquare(f):\n    def g(x):\n        return f(f(x))\n    return g\n\n# (b) a function that takes a number x and returns 4x\n>>> quadruple = funsquare(__<BLANK 1>__)\n>>> quadruple(3)  # 4 * 3\n12\n\n# (c) f⁴(x) for a one-argument function f; you may not use a lambda expression\n>>> funfourth = __<BLANK 2>__\n>>> funfourth(triple)(10)  # 10 * 3 * 3 * 3 * 3\n810"
     },
     "fa22m1-5": {
       "exam": "fa22m1",
