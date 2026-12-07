@@ -1,6 +1,7 @@
 // What is in scope for the current exam. Edit this file each semester; question banks never change.
 //
-// The question bank contains past CS 61A Midterm 1, Midterm 2 and Final exams. In Fall 2026 the Midterm 2
+// The question bank contains past CS 61A Midterm 1, Midterm 2 and Final exams, and C88C's midterm banks (copies of the
+// CS 61A midterms C88C practises with). C88C uses the same rules as CS 61A, without Gleam. In Fall 2026 the Midterm 2
 // questions are practice for CS 61A Midterm 3 and C88C Midterm 2, which cover about the same material; Midterm 1
 // and Final banks use this semester's topic scope to filter out-of-scope questions.
 //
@@ -34,6 +35,11 @@ window.CS61A_SCOPE = {
   outOfScopeTopics: ['efficiency', 'async', 'scheme'],
 
   problems: {
+    // ── C88C (data/exams/c88c/) ── C88C's scope is CS 61A's, without Gleam. Its copies of 61A questions follow the
+    // entry of the 61A question they were copied from (their `from` id), so they are not listed here again. Only
+    // C88C's own transcriptions (Fall 2020 and Fall 2026 Midterm 2) need entries of their own.
+    'c88c-fa20m2-1': { status: 'out', reason: 'Blank (a) is `nonlocal o` (nonlocal is out of scope)', source: 'inferred' },
+
     // Spring 2023 Q2 uses __repr__ (the Ed post marks all of Q2)
     'sp23-2a': { status: 'out', reason: 'Uses __repr__', source: 'ed' },
     'sp23-2b': { status: 'out', reason: 'Uses __repr__', source: 'ed' },

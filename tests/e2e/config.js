@@ -61,8 +61,18 @@ const welcomeScreen = (page) => page.evaluateOnNewDocument(() => {
   mo.observe(document, { childList: true, subtree: true });
 });
 
+// The page's bank holds every course (data/exams/cs61a/ and data/exams/c88c/). Suites written for CS 61A use this
+// CS 61A-only view of what they read from window.CS61A_BANK (exams tagged course 'c88c' and ids starting c88c- left out).
+function only61a(bank) {
+  const c88c = (id) => /^c88c-/.test(id);
+  const keep = (map) => Object.fromEntries(Object.entries(map || {}).filter(([id]) => !c88c(id)));
+  return Object.assign({}, bank, { EXAMS: keep(bank.EXAMS), PROBLEMS: keep(bank.PROBLEMS),
+    QUESTIONS: (bank.QUESTIONS || []).filter((q) => !c88c(q.id)), ANSWER_KEY: keep(bank.ANSWER_KEY) });
+}
+
 module.exports = {
   APP_PAGE,
+  only61a,
   APP_URL: envURL ? (envURL.endsWith('/') ? envURL + APP_PAGE : envURL)
     : `http://localhost:8000/${APP_PAGE}`,
   CHROME: process.env.CHROME || DEFAULT_CHROME,

@@ -86,7 +86,7 @@ ok(Object.keys(B.PROBLEMS).filter((pid) => /^fa21-/.test(pid)).every((pid) => !B
   await click('[data-action="enter"]');
   await page.goto(APP_URL); await wait(150);
   let S = await st();
-  ok(JSON.stringify(S.prefs.exams) === JSON.stringify(Object.keys(B.EXAMS)), `saved "all midterms" filter now includes 2022 and 2021 (${S.prefs.exams})`);
+  ok(JSON.stringify(S.prefs.exams.filter((id) => !/^c88c-/.test(id))) === JSON.stringify(Object.keys(B.EXAMS)) /* prefs.exams also keeps the C88C exams */, `saved "all midterms" filter now includes 2022 and 2021 (${S.prefs.exams})`);
   await seed({ prefs: { ...prefs, exams: ['sp23'], examsKnown: phase9 } });
   await click('[data-action="enter"]');
   await page.goto(APP_URL); await wait(150);

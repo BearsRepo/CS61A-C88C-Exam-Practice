@@ -6,7 +6,10 @@ const vm = require('node:vm');
 
 const ROOT = path.join(__dirname, '..');
 const APP = path.join(ROOT, 'app');
-const catalog = JSON.parse(fs.readFileSync(path.join(APP, 'data', 'exams', 'catalog.json'), 'utf8'));
+const catalog = JSON.parse(fs.readFileSync(path.join(APP, 'data', 'exams', 'cs61a', 'catalog.json'), 'utf8'));
+const c88cCatalog = JSON.parse(fs.readFileSync(path.join(APP, 'data', 'exams', 'c88c', 'catalog.json'), 'utf8'));
+const c88cExam = Object.values(c88cCatalog.python.exams)[0];
+const c88cProblem = Object.keys(c88cCatalog.python.problems).find((id) => c88cCatalog.python.problems[id].exam === c88cExam.id);
 const firstExam = Object.values(catalog.python.exams)[0];
 const firstProblem = Object.keys(catalog.python.problems).find((id) => catalog.python.problems[id].exam === firstExam.id);
 const firstQuestion = catalog.python.questions.find((question) => question.problem === firstProblem);
@@ -71,21 +74,26 @@ async function waitFor(predicate) {
   assert.doesNotMatch(runtime.appNode.innerHTML, /Loading question bank/, 'startup does not show the full-page loading message');
   assert.match(runtime.appNode.innerHTML, /role="status">Loading question data/, 'loading status remains available to screen readers');
   await waitFor(() => runtime.scripts.length === 1);
-  assert.deepEqual(runtime.requests, ['data/exams/catalog.json'], 'startup fetches only the catalog');
+  assert.deepEqual(runtime.requests, ['data/exams/cs61a/catalog.json', 'data/exams/c88c/catalog.json'], 'startup fetches only the two course catalogs');
   assert.equal(runtime.scripts[0].src, 'app.js', 'app starts after catalog initialization');
 
   const loader = runtime.context.window.CS61A_BANK_LOADER;
   await loader.ensureProblems([firstProblem]);
-  assert.ok(runtime.requests.includes(`data/exams/${firstExam.kind}/${firstExam.id}.json`), 'selected Python source is fetched');
+  assert.ok(runtime.requests.includes(`data/exams/cs61a/${firstExam.kind}/${firstExam.id}.json`), 'selected Python source is fetched');
   assert.equal(runtime.context.window.CS61A_BANK.PROBLEMS[firstProblem].code, JSON.parse(fs.readFileSync(
-    path.join(APP, 'data', 'exams', firstExam.kind, `${firstExam.id}.json`), 'utf8')).problems[firstProblem].code);
+    path.join(APP, 'data', 'exams', 'cs61a', firstExam.kind, `${firstExam.id}.json`), 'utf8')).problems[firstProblem].code);
+  assert.equal(runtime.context.window.CS61A_BANK.EXAMS[firstExam.id].course, 'cs61a', 'CS 61A exams are tagged with their course');
+  assert.equal(runtime.context.window.CS61A_BANK.EXAMS[c88cExam.id].course, 'c88c', 'C88C exams are tagged with their course');
+  await loader.ensureProblems([c88cProblem]);
+  assert.ok(runtime.requests.includes(`data/exams/c88c/${c88cExam.kind}/${c88cExam.id}.json`), 'a C88C source is fetched from the C88C folder');
+  assert.ok(runtime.context.window.CS61A_BANK.PROBLEMS[c88cProblem].code, 'C88C problem code merges into its catalog record');
   assert.ok(runtime.context.window.CS61A_BANK.QUESTIONS.find((question) => question.id === firstQuestion.id).prompt, 'full question data merges into its catalog record');
   const count = runtime.requests.length;
   await loader.ensureProblems([firstProblem]);
   assert.equal(runtime.requests.length, count, 'loaded sources are cached');
 
   await loader.ensureProblems([firstGleamProblem]);
-  assert.ok(runtime.requests.includes(`data/exams/gleam/${firstGleamSource}.json`), 'selected Gleam source is fetched independently');
+  assert.ok(runtime.requests.includes(`data/exams/cs61a/gleam/${firstGleamSource}.json`), 'selected Gleam source is fetched independently');
   assert.ok(runtime.context.window.CS61A_GLEAM_BANK.TESTS[firstGleamProblem], 'Gleam tests merge with the selected source');
 
   const savedRuntime = createRuntime({ session: {
@@ -104,7 +112,7 @@ async function waitFor(predicate) {
   await new Promise((resolve) => setTimeout(resolve, 0));
   assert.ok(prevented && resumed, 'saved-session actions forward to the app after async data is ready');
   await waitFor(() => savedRuntime.scripts.length === 1);
-  assert.ok(savedRuntime.requests.includes(`data/exams/${firstExam.kind}/${firstExam.id}.json`), 'an active saved session is loaded before app startup');
+  assert.ok(savedRuntime.requests.includes(`data/exams/cs61a/${firstExam.kind}/${firstExam.id}.json`), 'an active saved session is loaded before app startup');
   console.log('Verified the static loading shell, catalog-only startup, per-source loading, caching, Gleam data, and active-session preload.');
 })().catch((error) => {
   console.error(error);

@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "fa20m1",
+    "label": "Fall 2020 Midterm 1",
+    "kind": "mt1",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "fa20m1-1": {
+      "exam": "fa20m1",
+      "number": "1",
+      "title": "Down for the Count",
+      "points": 14,
+      "intro": "**Definition.** A *digit* is a non-negative integer less than 10. Integers contain digits. For example, the integer 21 contains the digits 1 and 2; 474 contains the digit 4 twice and the digit 7 once; 400 contains the digit 4 once and the digit 0 twice; -77 contains the digit 7 twice; and 0 is a 0-digit number that contains no digits.\n\n**Reminders.** You may call built-in functions that do not require import, such as `min`, `max`, `abs`, and `pow`. You may call functions defined in earlier parts of the question in your implementation for later parts, and you may assume that the functions you call are implemented correctly.\n\n**Restriction.** You may not call `str` or `repr` or use `[` or `]` in any part of this question.\n\n**(a)** Implement `count`, which takes a digit `element` and an integer `box`. It returns the number of times that `element` appears in `box`. Warning: `n % d` and `n // d` may not behave as you expect for negative `n`. For example, `-123 % 10` evaluates to 7 and `-1 // 10` evaluates to -1. You do not need to know how these operators apply to negative `n` in order to solve this problem.\n\n**(b)** Implement `count_nine`, which takes a digit `element` and a non-negative integer `box`. It returns the number of times that `element` appears in `box` and is not adjacent to a 9.\n\n**(c)** Implement `fit`, which takes two non-negative integers `pegs` and `holes`. It returns whether every digit in `pegs` appears at least as many times in `holes` as it does in `pegs`.",
+      "code": "def count(element, box):\n    \"\"\"Count how many times digit element appears in integer box.\n\n    >>> count(2, 222122)\n    5\n    >>> count(0, -2020)\n    2\n    >>> count(0, 0) # 0 has no digits\n    0\n    \"\"\"\n    assert element >= 0 and element < 10\n    ⟦a⟧\n    total = 0\n    while box > 0:\n        if ⟦b⟧:\n            total = ⟦c⟧\n        box = box // 10\n    return total\n\ndef count_nine(element, box):\n    \"\"\"Count how many times digit element appears in the non-negative integer\n    box in a place that is not next to a 9.\n\n    >>> count_nine(2, 222122)\n    5\n    >>> count_nine(1, 1911191) # Only the middle 1 is not next to a 9\n    1\n    >>> count_nine(9, 9)\n    1\n    >>> count_nine(9, 99)\n    0\n    >>> count_nine(3, 314159265359)\n    2\n    >>> count_nine(5, 314159265359)\n    1\n    >>> count_nine(9, 314159265359)\n    2\n    >>> count_nine(0, 0) # No digits are in 0\n    0\n    \"\"\"\n    assert element >= 0 and element < 10\n    assert box >= 0\n    nine, total = False, 0\n    while box > 0:\n        if ⟦d⟧ and not (nine or ⟦e⟧):\n            total = ⟦f⟧\n        nine = ⟦g⟧ == 9\n        box = box // 10\n    return total\n\ndef fit(pegs, holes):\n    \"\"\"Return whether every digit in pegs appears at least as many times in\n    holes as it does in pegs.\n\n    >>> fit(123, 321)    # Each digit appears once in pegs and in holes.\n    True\n    >>> fit(1213, 33221) # 1 appears twice in pegs, but only once in holes.\n    False\n    >>> fit(12, 22)      # 1 appears once in pegs, but not at all in holes.\n    False\n    >>> fit(314159, 112233456789)\n    True\n    \"\"\"\n    i = 0\n    while i <= ⟦h⟧:\n        if ⟦i⟧:\n            ⟦j⟧\n        i = i + 1\n    return ⟦k⟧"
+    },
+    "fa20m1-2": {
+      "exam": "fa20m1",
+      "number": "2",
+      "title": "Mystery Function",
+      "points": 8,
+      "intro": "Assume `mystery` is a deterministic pure function that takes one integer argument, returns an integer, and never errors. Assume the functions below are also defined.\n\n**Definition.** Two functions `f` and `g` have *identical behavior* if `f(x)` and `g(x)` return equal values or return functions with identical behavior, for every `x` that does not cause an error.",
+      "code": "def mystery(n):\n    ...\n\ndef add_two(y):\n    return y + 2\n\ndef two(y):\n    return 2\n\ndef constant(k):\n    def ignore(x):\n        return k\n    return ignore\n\ndef diff(f, g):\n    return lambda z: abs(f(z) - g(z))",
+      "outro": "Complete each statement so that it is true for all possible deterministic pure `mystery` functions."
+    },
+    "fa20m1-3": {
+      "exam": "fa20m1",
+      "number": "3",
+      "title": "Please Register to Vote",
+      "points": 8,
+      "intro": "Fill in each blank in the code example below so that its environment diagram is the one shown.\n\n**Restrictions.** You must use all of the blanks. Each blank can only include one statement or expression.",
+      "code": "def vote(vote):\n    please = ⟦a⟧\n    ⟦b⟧ = ty + 3\n    return please\n\nty = 1\nregister = ⟦c⟧(lambda nov: nov + ty)\n⟦d⟧\nregister(⟦e⟧)",
+      "illustration": {
+        "src": "assets/fa20-mt1-q3.png",
+        "width": 629,
+        "height": 532,
+        "alt": "From the Fall 2020 exam: the target environment diagram for `vote`, `register`, and the lambda expressions, plus the first three code blanks. The Global frame binds ty to 3, vote to a function, and register to a lambda. Frames f1, f2, and f3 show their parent, bindings, and blank or known return values."
+      }
+    },
+    "fa20m1-4": {
+      "exam": "fa20m1",
+      "number": "4",
+      "title": "Amazing Job Growth",
+      "points": 10,
+      "intro": "**Definition.** A *repeatable function* is a function that returns a repeatable function.\n\n**Reminder.** You may call built-in functions that do not require import, such as `min`, `max`, `abs`, and `pow`.\n\n**(a)** Implement `growth`, which takes a number `baseline` and returns a repeatable function `increase`. When `increase` is called on a number `observed`, it prints the difference between `observed` and the smallest argument passed to `growth` or `increase` so far among the repeated calls.\n\n**(b)** Implement `maxer`, a higher-order function that takes a function `smoke`, which takes a number and returns a number. The `maxer` function returns a repeatable function `fire` that takes a number `y` and prints the largest result of calling `smoke` on any value of `y` passed to `fire` so far among the repeated calls. Assume that `smoke` is a deterministic pure function.",
+      "code": "def growth(baseline):\n    \"\"\"Return a function that can be called repeatedly on numbers and prints\n    the difference between its argument and the smallest argument used so far\n    (including baseline).\n\n    >>> job = growth(148)(149)(150)(130)(133)(139)(137)\n    1\n    2\n    0\n    3\n    9\n    7\n    \"\"\"\n    def increase(observed):\n        under = ⟦a⟧\n        print(observed - under)\n        return ⟦b⟧\n    return increase\n\ndef square(x):\n    return x * x\n\ndef maxer(smoke):\n    \"\"\"Return a repeatable function fire(y) that prints the largest smoke(y) so far.\n\n    >>> g = maxer(square)\n    >>> h = g(2)(1)(3)(2)(-4) # print the largest square(y) so far\n    4\n    4\n    9\n    9\n    16\n    >>> h = maxer(abs)(2)(1)(3)(2)(-4) # print the largest abs(y) so far\n    2\n    2\n    3\n    3\n    4\n    \"\"\"\n    def fire(y):\n        ⟦c⟧\n        def haze(z):\n            if ⟦d⟧:\n                z = y\n            return ⟦e⟧\n        return haze\n    return fire"
+    }
+  },
+  "questions": [
+    {
+      "id": "fa20m1-1a",
+      "problem": "fa20m1-1",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill blank (a) in `count`."
+    },
+    {
+      "id": "fa20m1-1b",
+      "problem": "fa20m1-1",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which expression could fill blank (b)?",
+      "choices": [
+        "box == element",
+        "box % 10 == element",
+        "box % element == 0",
+        "box % element > 0"
+      ]
+    },
+    {
+      "id": "fa20m1-1c",
+      "problem": "fa20m1-1",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which expression could fill blank (c)?",
+      "choices": [
+        "total + 1",
+        "element",
+        "total + element",
+        "box % 10",
+        "total + box % 10"
+      ]
+    },
+    {
+      "id": "fa20m1-1d",
+      "problem": "fa20m1-1",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which expression could fill blank (a) in `count_nine`?",
+      "choices": [
+        "box == element",
+        "box % 10 == element",
+        "box % element == 0",
+        "box % element > 0"
+      ]
+    },
+    {
+      "id": "fa20m1-1e",
+      "problem": "fa20m1-1",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill blank (b) in `count_nine`."
+    },
+    {
+      "id": "fa20m1-1f",
+      "problem": "fa20m1-1",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which expression could fill blank (c) in `count_nine`?",
+      "choices": [
+        "total + 1",
+        "element",
+        "total + element",
+        "box % 10",
+        "total + box % 10"
+      ]
+    },
+    {
+      "id": "fa20m1-1g",
+      "problem": "fa20m1-1",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "g",
+      "type": "short_answer",
+      "prompt": "Fill blank (d) in `count_nine`."
+    },
+    {
+      "id": "fa20m1-1h",
+      "problem": "fa20m1-1",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "h",
+      "type": "short_answer",
+      "prompt": "Fill blank (a) in `fit`."
+    },
+    {
+      "id": "fa20m1-1i",
+      "problem": "fa20m1-1",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "i",
+      "type": "short_answer",
+      "prompt": "Fill blank (b) in `fit`."
+    },
+    {
+      "id": "fa20m1-1j",
+      "problem": "fa20m1-1",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "j",
+      "type": "short_answer",
+      "prompt": "Fill blank (c) in `fit`."
+    },
+    {
+      "id": "fa20m1-1k",
+      "problem": "fa20m1-1",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "k",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which expression could fill blank (d) in `fit`?",
+      "choices": [
+        "True",
+        "False",
+        "holes > pegs",
+        "pegs > holes",
+        "holes >= pegs",
+        "pegs >= holes"
+      ]
+    },
+    {
+      "id": "fa20m1-2a",
+      "problem": "fa20m1-2",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What expression is behaviorally identical to `constant(2)`?",
+      "choices": [
+        "add_two",
+        "add_two(0)",
+        "add_two(2)",
+        "two",
+        "two(0)",
+        "two(2)",
+        "None of these"
+      ]
+    },
+    {
+      "id": "fa20m1-2b",
+      "problem": "fa20m1-2",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What expression is behaviorally identical to `diff(constant(1), constant(-1))`?",
+      "choices": [
+        "constant",
+        "constant(0)",
+        "constant(2)",
+        "diff(constant, constant)",
+        "None of these"
+      ]
+    },
+    {
+      "id": "fa20m1-2c",
+      "problem": "fa20m1-2",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What expression is behaviorally identical to `diff(mystery, mystery)`?",
+      "choices": [
+        "constant",
+        "constant(0)",
+        "constant(2)",
+        "diff(constant, constant)",
+        "constant(mystery)",
+        "mystery",
+        "None of these"
+      ]
+    },
+    {
+      "id": "fa20m1-2d",
+      "problem": "fa20m1-2",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "hard",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What expression is behaviorally identical to `diff(mystery, diff(mystery, mystery))`?",
+      "choices": [
+        "mystery",
+        "abs(mystery)",
+        "lambda y: abs(mystery(y))",
+        "lambda y: mystery(abs(y))",
+        "lambda y: lambda z: mystery(abs(y)) - mystery(abs(z))",
+        "lambda y: lambda z: abs(mystery(y)) - abs(mystery(z))",
+        "lambda y: lambda z: abs(mystery(y) - mystery(z))",
+        "None of these"
+      ]
+    },
+    {
+      "id": "fa20m1-3a",
+      "problem": "fa20m1-3",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "hof",
+        "env"
+      ],
+      "difficulty": "hard",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which expression could fill blank (a)?",
+      "choices": [
+        "vote(ty)",
+        "vote(30)",
+        "vote",
+        "lambda nov: vote(nov) + third",
+        "lambda nov: vote(nov + third)",
+        "lambda nov: vote(nov) + ty",
+        "lambda nov: vote(nov + ty)"
+      ]
+    },
+    {
+      "id": "fa20m1-3b",
+      "problem": "fa20m1-3",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which name could fill blank (b)?",
+      "choices": [
+        "third",
+        "ty",
+        "please",
+        "vote"
+      ]
+    },
+    {
+      "id": "fa20m1-3c",
+      "problem": "fa20m1-3",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "env",
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which name could fill blank (c)?",
+      "choices": [
+        "third",
+        "ty",
+        "please",
+        "vote"
+      ]
+    },
+    {
+      "id": "fa20m1-3d",
+      "problem": "fa20m1-3",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill blank (d)."
+    },
+    {
+      "id": "fa20m1-3e",
+      "problem": "fa20m1-3",
+      "label": "(e)",
+      "points": 2,
+      "topics": [
+        "env",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Which expressions could fill blank (e)? Check all that apply.",
+      "choices": [
+        "ty * 10",
+        "ty - 1 + 30",
+        "30",
+        "third + 26",
+        "(lambda x: x + x)(15)"
+      ]
+    },
+    {
+      "id": "fa20m1-4a",
+      "problem": "fa20m1-4",
+      "label": "(a) i.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill blank (a) in `growth`."
+    },
+    {
+      "id": "fa20m1-4b",
+      "problem": "fa20m1-4",
+      "label": "(a) ii.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which expression could fill blank (b)?",
+      "choices": [
+        "increase",
+        "increase(under)",
+        "increase(observed)",
+        "increase(baseline)",
+        "growth",
+        "growth(under)",
+        "growth(observed)",
+        "growth(baseline)"
+      ]
+    },
+    {
+      "id": "fa20m1-4c",
+      "problem": "fa20m1-4",
+      "label": "(b) i.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill blank (a) in `maxer`. You may not write a return statement."
+    },
+    {
+      "id": "fa20m1-4d",
+      "problem": "fa20m1-4",
+      "label": "(b) ii.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill blank (b) in `maxer`."
+    },
+    {
+      "id": "fa20m1-4e",
+      "problem": "fa20m1-4",
+      "label": "(b) iii.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which expression could fill blank (c) in `maxer`?",
+      "choices": [
+        "y",
+        "smoke(y)",
+        "fire(y)",
+        "fire(smoke(y))",
+        "haze",
+        "haze(y)",
+        "haze(smoke(y))",
+        "z",
+        "smoke(z)",
+        "fire(z)",
+        "fire(smoke(z))",
+        "haze(z)",
+        "haze(smoke(z))"
+      ]
+    }
+  ],
+  "answer_key": {
+    "fa20m1-1a": {
+      "accepted": [
+        "box = abs(box)"
+      ]
+    },
+    "fa20m1-1b": {
+      "correct": 1
+    },
+    "fa20m1-1c": {
+      "correct": 0
+    },
+    "fa20m1-1d": {
+      "correct": 1
+    },
+    "fa20m1-1e": {
+      "accepted": [
+        "(box // 10) % 10 == 9"
+      ]
+    },
+    "fa20m1-1f": {
+      "correct": 0
+    },
+    "fa20m1-1g": {
+      "accepted": [
+        "box % 10"
+      ]
+    },
+    "fa20m1-1h": {
+      "accepted": [
+        "9"
+      ]
+    },
+    "fa20m1-1i": {
+      "accepted": [
+        "count(i, pegs) > count(i, holes)"
+      ]
+    },
+    "fa20m1-1j": {
+      "accepted": [
+        "return False"
+      ]
+    },
+    "fa20m1-1k": {
+      "correct": 0
+    },
+    "fa20m1-2a": {
+      "correct": 3
+    },
+    "fa20m1-2b": {
+      "correct": 2
+    },
+    "fa20m1-2c": {
+      "correct": 1
+    },
+    "fa20m1-2d": {
+      "correct": 2
+    },
+    "fa20m1-3a": {
+      "correct": 3
+    },
+    "fa20m1-3b": {
+      "correct": 0
+    },
+    "fa20m1-3c": {
+      "correct": 3
+    },
+    "fa20m1-3d": {
+      "accepted": [
+        "ty = 3"
+      ]
+    },
+    "fa20m1-3e": {
+      "correct": [
+        0,
+        2
+      ]
+    },
+    "fa20m1-4a": {
+      "accepted": [
+        "min(observed, baseline)"
+      ]
+    },
+    "fa20m1-4b": {
+      "correct": 5
+    },
+    "fa20m1-4c": {
+      "accepted": [
+        "print(smoke(y))"
+      ]
+    },
+    "fa20m1-4d": {
+      "accepted": [
+        "smoke(y) > smoke(z)"
+      ]
+    },
+    "fa20m1-4e": {
+      "correct": 9
+    }
+  }
+}

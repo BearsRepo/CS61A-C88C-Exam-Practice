@@ -3,7 +3,7 @@
 // question's tests), the Practice Summary without walkthrough videos, and Exam Mode never showing Gleam questions.
 // The Gleam compiler is vendored (app/vendor/gleam), so no internet connection is needed.
 const puppeteer = require('puppeteer-core');
-const { APP_URL, CHROME, skipTour, welcomeScreen } = require('./config');
+const { APP_URL, CHROME, skipTour, welcomeScreen, only61a } = require('./config');
 const KEY = 'cs61a-practice:v1';
 let fails = 0;
 const ok = (c, m) => { console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`); if (!c) fails++; };
@@ -65,7 +65,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   await page.goto(APP_URL);
   const G = await page.evaluate(() => window.CS61A_GLEAM_BANK);
-  const P = await page.evaluate(() => window.CS61A_BANK);
+  const P = only61a(await page.evaluate(() => window.CS61A_BANK));
   ok(G && G.QUESTIONS.length > 0 && Object.keys(G.PROBLEMS).length > 0, `the Gleam bank loads (${Object.keys(G.PROBLEMS).length} problems, ${G.QUESTIONS.length} parts)`);
 
   // ── Language picker ──
@@ -295,7 +295,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await tp.setViewport({ width: 1400, height: 900 });
     const bank = pid.startsWith('gl-') ? G : P;
     const ids = bank.QUESTIONS.filter((q) => q.problem === pid).map((q) => q.id);
-    const seen = Object.fromEntries(['modes', 'directions-practice', 'directions-exam', 'scope', 'annotate', 'notes', 'blanks', 'tutor', 'mark', 'dg-icons', 'dg-value', 'dg-list', 'dg-arrow', 'insights'].map((k) => [k, true]));
+    const seen = Object.fromEntries(['course', 'modes', 'directions-practice', 'directions-exam', 'scope', 'annotate', 'notes', 'blanks', 'tutor', 'mark', 'dg-icons', 'dg-value', 'dg-list', 'dg-arrow', 'insights'].map((k) => [k, true]));
     await tp.evaluateOnNewDocument((ids, seen) => {
       if (sessionStorage.getItem('seeded')) return;
       sessionStorage.setItem('seeded', '1');

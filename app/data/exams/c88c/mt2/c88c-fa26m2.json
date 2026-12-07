@@ -1,0 +1,1003 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "c88c-fa26m2",
+    "label": "Fall 2026 Midterm 2",
+    "kind": "mt2",
+    "source": "CS 61A Fall 2026 Midterm 3",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "c88c-fa26m2-1": {
+      "exam": "c88c-fa26m2",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 5,
+      "intro": "Assume the following code has been executed. These expressions are evaluated in order, so evaluating each expression could affect the result of evaluating later expressions.",
+      "code": "def odds(t):\n    for x in t:\n        if x % 2 == 1:\n            yield x\n\ndef echo(prefix):\n    def f(x):\n        print(prefix, x)\n        return x\n    return f\n\nnums = range(1, 5)\ng = map(echo('outer'), odds(map(echo('inner'), nums)))"
+    },
+    "c88c-fa26m2-2": {
+      "exam": "c88c-fa26m2",
+      "number": "2",
+      "title": "Under the Limit",
+      "points": 5,
+      "intro": "Write what is displayed by this code. It’s recommended, but not required, that you draw an environment diagram. The answer is the same whether it is run in a file or in an interactive interpreter. This code does not run forever or error.",
+      "code": "default = []\ndef under(s, limit):\n    if s == None:\n        s = default\n    def f(t):\n        while t.pop(0) < limit:\n            s.append(t.pop(0))\n    return f\n\ns = [3, 1, 4, 2, 5, 9]\nunder(None, 5)(s[2:])\nunder(None, 4)(s)\nprint([default, s])",
+      "lineNumbers": true,
+      "figure": {
+        "src": "assets/c88c/fa26-mt2-q2.png",
+        "width": 436,
+        "height": 1100,
+        "alt": "From the Fall 2026 exam: the code and a blank environment diagram (optional scratch work): a Global frame with three blank rows, and frames f1 to f5, each with blanks for the function name, parent, three variables and the return value.",
+        "slots": [
+          [
+            114,
+            334,
+            168
+          ],
+          [
+            293,
+            334,
+            52
+          ],
+          [
+            114,
+            359,
+            168
+          ],
+          [
+            293,
+            359,
+            52
+          ],
+          [
+            114,
+            384,
+            168
+          ],
+          [
+            293,
+            384,
+            52
+          ],
+          [
+            62,
+            422,
+            87
+          ],
+          [
+            234,
+            422,
+            87
+          ],
+          [
+            114,
+            447,
+            168
+          ],
+          [
+            293,
+            447,
+            52
+          ],
+          [
+            114,
+            473,
+            168
+          ],
+          [
+            293,
+            473,
+            52
+          ],
+          [
+            114,
+            498,
+            168
+          ],
+          [
+            293,
+            498,
+            52
+          ],
+          [
+            293,
+            523,
+            52
+          ],
+          [
+            62,
+            561,
+            87
+          ],
+          [
+            234,
+            561,
+            87
+          ],
+          [
+            114,
+            587,
+            168
+          ],
+          [
+            293,
+            587,
+            52
+          ],
+          [
+            114,
+            612,
+            168
+          ],
+          [
+            293,
+            612,
+            52
+          ],
+          [
+            114,
+            637,
+            168
+          ],
+          [
+            293,
+            637,
+            52
+          ],
+          [
+            293,
+            663,
+            52
+          ],
+          [
+            62,
+            701,
+            87
+          ],
+          [
+            234,
+            701,
+            86
+          ],
+          [
+            114,
+            726,
+            168
+          ],
+          [
+            293,
+            726,
+            52
+          ],
+          [
+            114,
+            751,
+            168
+          ],
+          [
+            293,
+            751,
+            52
+          ],
+          [
+            114,
+            777,
+            168
+          ],
+          [
+            293,
+            777,
+            52
+          ],
+          [
+            293,
+            802,
+            52
+          ],
+          [
+            62,
+            840,
+            87
+          ],
+          [
+            234,
+            840,
+            87
+          ],
+          [
+            114,
+            865,
+            168
+          ],
+          [
+            293,
+            865,
+            52
+          ],
+          [
+            114,
+            890,
+            168
+          ],
+          [
+            293,
+            890,
+            52
+          ],
+          [
+            114,
+            916,
+            168
+          ],
+          [
+            293,
+            916,
+            52
+          ],
+          [
+            293,
+            941,
+            52
+          ],
+          [
+            62,
+            979,
+            87
+          ],
+          [
+            234,
+            979,
+            87
+          ],
+          [
+            114,
+            1004,
+            168
+          ],
+          [
+            293,
+            1004,
+            52
+          ],
+          [
+            114,
+            1030,
+            168
+          ],
+          [
+            293,
+            1030,
+            52
+          ],
+          [
+            114,
+            1055,
+            168
+          ],
+          [
+            293,
+            1055,
+            52
+          ],
+          [
+            293,
+            1080,
+            52
+          ]
+        ]
+      }
+    },
+    "c88c-fa26m2-3": {
+      "exam": "c88c-fa26m2",
+      "number": "3",
+      "title": "Spooky Memoize",
+      "points": 7,
+      "intro": "Implement `memoize`, which takes a function `f` and returns a memoized version of `f`. Assume `f` is a one-argument function that takes a non-negative integer and returns an integer. The memoized version of `f` should call `f` at most once for each unique argument and only on the arguments passed to it. The return value of `f(n)` is stored in the list `crypt` at index `n`, and `crypt` contains `None` at each index `n` less than its length for which `f(n)` has not been called.",
+      "code": "def memoize(f):\n    \"\"\"Return a memoized version of f.\n    >>> def square(x):\n    ...     print('square', x)\n    ...     return x * x\n    >>> sq = memoize(square)\n    >>> sq(3)\n    square 3\n    9\n    >>> sq(3)\n    9\n    >>> [sq(5), sq(1), sq(3)]\n    square 5\n    square 1\n    [25, 1, 9]\n    \"\"\"\n    crypt = []  # like a cache, but spookier!\n    def memo_f(n):\n        if ⟦a⟧:\n            crypt.⟦b⟧(⟦c⟧)\n        if crypt[n] == None:\n            ⟦d⟧\n        return ⟦e⟧\n    return memo_f"
+    },
+    "c88c-fa26m2-4a": {
+      "exam": "c88c-fa26m2",
+      "number": "4.1",
+      "title": "Flip Sum — max_flip",
+      "points": 6,
+      "intro": "**Definition:** The *flip sum* of a list adds its even-indexed items and subtracts its odd-indexed items. For example, the flip sum of `[4, 1, 6, 2, 7]` is `4 - 1 + 6 - 2 + 7 = 14`. The flip sum of `[]` is 0.\n\nImplement `max_flip`, which takes a list of **positive** numbers `s` and returns the largest flip sum of any list that can be formed by removing zero or more items from `s` (without changing the order of the remaining items).",
+      "code": "def max_flip(s: list[int]) -> int:\n    \"\"\"Return the largest flip sum within a list of positive numbers s.\n\n    >>> max_flip([3, 1, 4])                     # 3 - 1 + 4\n    6\n    >>> max_flip([2, 9, 5])                     # 9\n    9\n    >>> max_flip([4, 1, 1, 6, 2, 7])            # 4 - 1 + 6 - 2 + 7\n    14\n    >>> max_flip([3, 9, 2, 6, 7, 4, 3, 1, 8])   # 9 - 2 + 7 - 1 + 8\n    21\n    \"\"\"\n    if not s:\n        return 0\n    return max(s + ⟦a⟧ + [⟦b⟧ for j in range(1, len(s))])"
+    },
+    "c88c-fa26m2-4b": {
+      "exam": "c88c-fa26m2",
+      "number": "4.2",
+      "title": "Flip Sum — flip_link",
+      "points": 3,
+      "intro": "Implement `flip_link`, which takes a linked list of numbers `s` **with an even length** and returns its flip sum (defined in 4.1). The `Link` class is available. **Your answer must be one line of code.**",
+      "code": "def flip_link(s: LinkedList[int]) -> int:\n    \"\"\"Return the flip sum of a linked list of numbers s.\n\n    >>> flip_link(Link(4, Link(1, Link(6, Link(2)))))            # 4 - 1 + 6 - 2\n    7\n    >>> flip_link(Link(5, Link(3)))                              # 5 - 3\n    2\n    \"\"\"\n    if not isinstance(s, Link):\n        return 0\n    assert isinstance(s.rest, Link)\n    ⟦a⟧"
+    },
+    "c88c-fa26m2-5a": {
+      "exam": "c88c-fa26m2",
+      "number": "5.1",
+      "title": "TreeDoh — inc",
+      "points": 3,
+      "intro": "The `Tree` class and `is_leaf` function are available.\n\n**Definition:** A root-to-leaf path is *increasing* if every label along it is larger than the label before it.\n\nImplement `inc`, which returns the number of increasing paths in a `Tree` `t`. **Your answer must be one line of code.**",
+      "code": "def inc(t: Tree[int]) -> int:\n    \"\"\"Return the number of increasing paths from the root of t to a leaf.\n    >>> t = Tree(3, [Tree(5, [Tree(4), Tree(6), Tree(8)]), Tree(2, [Tree(7)]), Tree(4)])\n    >>> inc(t)   # 3-5-6, 3-5-8, and 3-4\n    3\n    >>> inc(Tree(5, [Tree(1), Tree(2)]))\n    0\n    \"\"\"\n    if is_leaf(t):\n        return 1\n    ⟦a⟧"
+    },
+    "c88c-fa26m2-5b": {
+      "exam": "c88c-fa26m2",
+      "number": "5.2",
+      "title": "TreeDoh — no_last",
+      "points": 4,
+      "intro": "**Definition:** The *last leaf* of a tree `t` is the leaf whose label is printed last when `print(t)` is called. For example, the node labeled 0 is the last leaf in `Tree(1, [Tree(2, [Tree(3), Tree(4)]), Tree(0)])`.\n\nImplement `no_last`, which takes a `Tree` `t` **with at least two nodes** and returns a tree identical to `t` but without its last leaf. Do not mutate `t`.",
+      "code": "def no_last(t: Tree) -> Tree:\n    \"\"\"Return a tree identical to t but without its last leaf.\n    >>> t = Tree(1, [Tree(2, [Tree(3), Tree(4)]), Tree(5, [Tree(6, [Tree(7)])])])\n    >>> print(no_last(t))\n    1\n      2\n        3\n        4\n      5\n        6\n    >>> print(no_last(no_last(no_last(t))))   # removes 7, then 6, then 5\n    1\n      2\n        3\n        4\n    \"\"\"\n    if is_leaf(⟦a⟧):\n        return Tree(t.label, t.branches[:-1])\n    return Tree(t.label, ⟦b⟧)"
+    },
+    "c88c-fa26m2-6": {
+      "exam": "c88c-fa26m2",
+      "number": "6",
+      "title": "Tracker",
+      "points": 9,
+      "intro": "A `Tracker`, like an Apple AirTag, tracks locations but does not have GPS. Instead, it can request a location from a nearby `Phone`. It has an `owner` (str) and a `location`. Its `update_location` method requests the location of a nearby `Phone` and stores it.\n\nA `GPS` has a `locate` attribute that is a zero-argument function that returns a location (a two-element tuple). (An actual GPS receiver computes its location from timing signals broadcast by satellites. This one just pops from a list.)\n\nA `Phone` stores its `GPS` as a value in a dictionary called `gps`, keyed by `'p@ssw0rd'`. It also has a list of the trackers that have requested its location (one `Tracker` per request). The `request_location` method prints a warning if the tracker has requested this phone’s location before, records the tracker, and returns a location from its `GPS`. The warning begins with the `Phone`’s `warn` class attribute, which is different for `LoudPhone`.\n\nThe `hack` function returns a location from a phone’s `GPS` without using the secret `p@ssw0rd` and without calling `request_location`.",
+      "code": "class Tracker:\n    \"\"\"Requests locations from nearby phones and stores the most recent location it has received.\n\n    >>> t = Tracker('Oski')\n    >>> p = Phone(GPS([(37.94, -122.35), (37.77, -122.42), (37.44, -122.14)]))\n    >>> q = LoudPhone(GPS([(37.34, -121.89), (37.87, -122.27), (37.55, -121.99)]))\n    >>> t.update_location(p)\n    >>> t.update_location(q)\n    >>> t.update_location(p)\n    warning: a tracker owned by Oski requested your location again!\n    >>> t.update_location(q)\n    ALERT: a tracker owned by Oski requested your location again!\n    >>> Tracker('Oski').update_location(p) # Oski bought a new tracker, so no warning\n    >>> t.location\n    (37.87, -122.27)\n    \"\"\"\n    def __init__(self, owner: str):\n        self.owner = owner\n        self.location = None\n\n    def update_location(self, phone: Phone) -> None:\n        self.location = ⟦a⟧\n\nclass GPS:\n    def __init__(self, locations):\n        self.locate = locations.pop\n\nclass Phone:\n    warn = \"warning\"\n    def __init__(self, gps):\n        self.gps = {'p@ssw0rd': gps}\n        self.trackers = []\n\n    def request_location(self, t: Tracker) -> tuple[float, float]:\n        s = ⟦b⟧\n        if t in s:\n            print(f'{⟦c⟧}: a tracker owned by {⟦d⟧} requested your location again!')\n        s.append(t)\n        return ⟦e⟧\n\nclass LoudPhone(Phone):\n    warn = \"ALERT\"\n\ndef hack(phone: Phone):\n    \"\"\"Return the location of a phone without calling request_location.\n\n    >>> p = Phone(GPS([(37.91, -122.07), (37.86, -122.49)]))\n    >>> hack(p)\n    (37.86, -122.49)\n    >>> hack(p)\n    (37.91, -122.07)\n    >>> p.trackers\n    []\n    \"\"\"\n    return next(⟦f⟧).locate()"
+    },
+    "c88c-fa26m2-7": {
+      "exam": "c88c-fa26m2",
+      "number": "7",
+      "title": "Box and Pointer",
+      "points": 3,
+      "intro": "The box-and-pointer diagram shows the list `s` after both lines of this code are executed.",
+      "code": "s = [3, [[4, 5], 6]]\ns.append(⟦a⟧)",
+      "illustration": {
+        "src": "assets/c88c/fa26-mt2-q7.png",
+        "width": 690,
+        "height": 310,
+        "alt": "From the Fall 2026 exam: the global frame binds s to a three-element list. Element 0 is 3, element 1 points to a list whose element 0 points to the list [4, 5] and element 1 is 6, and element 2 points to a list whose element 0 is 7, element 1 points to the same [4, 5] list, and element 2 points to the list [8]."
+      }
+    },
+    "c88c-fa26m2-8": {
+      "exam": "c88c-fa26m2",
+      "number": "8",
+      "title": "Count Boxes",
+      "points": 0,
+      "intro": "This A+ question is worth no points; it can only raise a high A to an A+.\n\n**Definition:** A nested list of numbers is a list that contains only numbers and nested lists of numbers.\n\nFill in `count_boxes`, which takes a nested list of numbers `s` and returns the number of boxes in its box-and-pointer diagram.\n\n**Note:** `[4] in [[4]]` evaluates to `True`. **Restrictions:** You may not use `else`, `set`, `dict`, `frozenset`, `eval`, `exec`, `id`, `:=`, `{` or `}`.",
+      "code": "def count_boxes(s: list) -> int:\n    \"\"\"Return the number of boxes in the box-and-pointer diagram for s.\n\n    >>> count_boxes([3, 4, 5])\n    3\n    >>> t = [4, 5]\n    >>> count_boxes([t, t])           # t is drawn once\n    4\n    >>> count_boxes([[4, 5], [4, 5]]) # two different lists\n    6\n    >>> u = [t, t, t]\n    >>> v = [u, u[0], u + [4]]\n    >>> count_boxes(v)\n    12\n    \"\"\"\n    seen = []  # each list counted so far\n    def count(s: list) -> int:\n        seen.append(s)\n        return len(s) + ⟦a⟧\n    return count(s)"
+    }
+  },
+  "questions": [
+    {
+      "id": "c88c-fa26m2-1a",
+      "problem": "c88c-fa26m2-1",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "generators",
+        "iterators"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What is displayed by `print(sum(odds(nums)))`?",
+      "choices": [
+        "0",
+        "1",
+        "3",
+        "4",
+        "6",
+        "9",
+        "10",
+        "15"
+      ]
+    },
+    {
+      "id": "c88c-fa26m2-1b",
+      "problem": "c88c-fa26m2-1",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "iterators",
+        "generators",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Select all lines that are displayed by `print(next(g))`. If no lines are displayed, select *Nothing*.",
+      "choices": [
+        "inner 1",
+        "inner 2",
+        "inner 3",
+        "inner 4",
+        "inner 5",
+        "outer 1",
+        "outer 2",
+        "outer 3",
+        "outer 4",
+        "outer 5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "Nothing",
+        "ERROR (including StopIteration)"
+      ]
+    },
+    {
+      "id": "c88c-fa26m2-1c",
+      "problem": "c88c-fa26m2-1",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "iterators",
+        "generators",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Select all lines that are displayed by evaluating `print(next(g))` again. If no lines are displayed, select *Nothing*.",
+      "choices": [
+        "inner 1",
+        "inner 2",
+        "inner 3",
+        "inner 4",
+        "inner 5",
+        "outer 1",
+        "outer 2",
+        "outer 3",
+        "outer 4",
+        "outer 5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "Nothing",
+        "ERROR (including StopIteration)"
+      ]
+    },
+    {
+      "id": "c88c-fa26m2-2a",
+      "problem": "c88c-fa26m2-2",
+      "label": "(a)",
+      "points": 5,
+      "topics": [
+        "env",
+        "lists",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "What is displayed by this code?"
+    },
+    {
+      "id": "c88c-fa26m2-3a",
+      "problem": "c88c-fa26m2-3",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "hof",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (a)?",
+      "choices": [
+        "n <= 0",
+        "f(n) <= n",
+        "crypt[0] <= n",
+        "len(crypt) <= n",
+        "n not in crypt",
+        "crypt[n] == None",
+        "crypt[-1] <= n",
+        "n + len(crypt) <= 0"
+      ]
+    },
+    {
+      "id": "c88c-fa26m2-3b",
+      "problem": "c88c-fa26m2-3",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (b)?",
+      "choices": [
+        "pop",
+        "append",
+        "extend",
+        "insert",
+        "remove"
+      ]
+    },
+    {
+      "id": "c88c-fa26m2-3c",
+      "problem": "c88c-fa26m2-3",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "code",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "c88c-fa26m2-3d",
+      "problem": "c88c-fa26m2-3",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "hof",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (d)?",
+      "choices": [
+        "crypt[n] = n",
+        "crypt[-1] = n",
+        "crypt.append(f(n))",
+        "crypt.insert(n, f(n))",
+        "crypt[n] = f(n)",
+        "crypt[-1] = f(n)",
+        "crypt.append([f(n)])",
+        "crypt.insert(n, [f(n)])",
+        "crypt[n] = memo_f(n)",
+        "crypt[-1] = memo_f(n)",
+        "crypt = f(n)",
+        "crypt = crypt + f(n)",
+        "crypt[n] = f(crypt[n])",
+        "crypt[-1] = f(crypt[-1])"
+      ]
+    },
+    {
+      "id": "c88c-fa26m2-3e",
+      "problem": "c88c-fa26m2-3",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "hof",
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (e)?",
+      "choices": [
+        "n",
+        "f(n)",
+        "crypt",
+        "crypt[n]"
+      ]
+    },
+    {
+      "id": "c88c-fa26m2-4a-a",
+      "problem": "c88c-fa26m2-4a",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (a)?",
+      "choices": [
+        "max_flip(s[1:])",
+        "[max_flip(s[1:])]",
+        "s[0] + max_flip(s[1:])",
+        "[s[0] + max_flip(s[1:])]",
+        "s[0] - max_flip(s[1:])",
+        "[s[0] - max_flip(s[1:])]"
+      ]
+    },
+    {
+      "id": "c88c-fa26m2-4a-b",
+      "problem": "c88c-fa26m2-4a",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "recursion",
+        "lists"
+      ],
+      "difficulty": "hard",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "c88c-fa26m2-4a-c",
+      "problem": "c88c-fa26m2-4a",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "What is the purpose of including `s` in the expression `max(s + ...)` in the recursive case?",
+      "choices": [
+        "To include the flip sum of s with nothing removed.",
+        "To include every list of length one formed from s.",
+        "To include every list that starts with s[0].",
+        "To include every list that does not contain s[0]."
+      ]
+    },
+    {
+      "id": "c88c-fa26m2-4b-a",
+      "problem": "c88c-fa26m2-4b",
+      "label": "(a)",
+      "points": 3,
+      "topics": [
+        "links",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Write the missing line."
+    },
+    {
+      "id": "c88c-fa26m2-5a-a",
+      "problem": "c88c-fa26m2-5a",
+      "label": "(a)",
+      "points": 3,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Write the missing line."
+    },
+    {
+      "id": "c88c-fa26m2-5b-a",
+      "problem": "c88c-fa26m2-5b",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (a)?",
+      "choices": [
+        "t",
+        "t.branches[0]",
+        "no_last(t.branches[0])",
+        "t.branches",
+        "t.branches[-1]",
+        "no_last(t.branches[-1])"
+      ]
+    },
+    {
+      "id": "c88c-fa26m2-5b-b",
+      "problem": "c88c-fa26m2-5b",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "c88c-fa26m2-6a",
+      "problem": "c88c-fa26m2-6",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a). Your answer must call `request_location`."
+    },
+    {
+      "id": "c88c-fa26m2-6b",
+      "problem": "c88c-fa26m2-6",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Choose the correct choice to fill in blank (b).",
+      "choices": [
+        "[]",
+        "trackers",
+        "t.trackers",
+        "self.trackers",
+        "[t]",
+        "Phone.trackers",
+        "tracker.trackers",
+        "Tracker.trackers"
+      ]
+    },
+    {
+      "id": "c88c-fa26m2-6c",
+      "problem": "c88c-fa26m2-6",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Select all choices that correctly fill in blank (c).",
+      "choices": [
+        "warn",
+        "self.warn",
+        "Phone.warn",
+        "LoudPhone.warn",
+        "t.warn",
+        "super.warn",
+        "Tracker.warn",
+        "super().warn"
+      ]
+    },
+    {
+      "id": "c88c-fa26m2-6d",
+      "problem": "c88c-fa26m2-6",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Select all choices that correctly fill in blank (d).",
+      "choices": [
+        "t",
+        "owner",
+        "self.owner",
+        "Phone.owner",
+        "s",
+        "t.owner",
+        "self.t.owner",
+        "Tracker.owner"
+      ]
+    },
+    {
+      "id": "c88c-fa26m2-6e",
+      "problem": "c88c-fa26m2-6",
+      "label": "(e)",
+      "points": 2,
+      "topics": [
+        "oop",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Choose the correct choice to fill in blank (e).",
+      "choices": [
+        "gps['p@ssw0rd'].locate",
+        "gps['p@ssw0rd'].locate()",
+        "self.gps['p@ssw0rd'].locate",
+        "self.gps['p@ssw0rd'].locate()",
+        "Phone.gps['p@ssw0rd'].locate",
+        "Phone.gps['p@ssw0rd'].locate()",
+        "self['p@ssw0rd'].locate",
+        "self['p@ssw0rd'].locate()",
+        "gps['p@ssw0rd'].locate(self)",
+        "self['p@ssw0rd'].locate(self)",
+        "self.gps['p@ssw0rd'].locate(self)",
+        "Phone.gps['p@ssw0rd'].locate(self)"
+      ]
+    },
+    {
+      "id": "c88c-fa26m2-6f",
+      "problem": "c88c-fa26m2-6",
+      "label": "(f)",
+      "points": 2,
+      "topics": [
+        "iterators",
+        "oop"
+      ],
+      "difficulty": "hard",
+      "blank": "f",
+      "type": "code",
+      "prompt": "Fill in blank (f) in `hack`. You may not write quotation marks or `p@ssw0rd` or `request_location`."
+    },
+    {
+      "id": "c88c-fa26m2-7a",
+      "problem": "c88c-fa26m2-7",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a) so that executing the code produces this environment diagram."
+    },
+    {
+      "id": "c88c-fa26m2-7b",
+      "problem": "c88c-fa26m2-7",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "What is displayed by `print(s[2])`?"
+    },
+    {
+      "id": "c88c-fa26m2-8a",
+      "problem": "c88c-fa26m2-8",
+      "label": "A+",
+      "points": 0,
+      "topics": [
+        "lists",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill in the blank."
+    }
+  ],
+  "answer_key": {
+    "c88c-fa26m2-1a": {
+      "correct": 3,
+      "explanation": "`nums` is `range(1, 5)`: its odd values are 1 and 3, so the sum is 4. A range can be iterated again, so this does not use up `nums`."
+    },
+    "c88c-fa26m2-1b": {
+      "correct": [
+        0,
+        5,
+        10
+      ],
+      "explanation": "Everything is lazy: asking `g` for one value makes `odds` pull 1 through the inner `map` (prints `inner 1`), 1 is odd so the outer `map` gets it (prints `outer 1`), and `print` shows 1."
+    },
+    "c88c-fa26m2-1c": {
+      "correct": [
+        1,
+        2,
+        7,
+        12
+      ],
+      "explanation": "`odds` continues where it left off: 2 is pulled (`inner 2`) and skipped, then 3 (`inner 3`) is odd, so the outer `map` prints `outer 3` and `print` shows 3."
+    },
+    "c88c-fa26m2-2a": {
+      "accepted": [
+        "[[2, 1], [2, 5, 9]]"
+      ],
+      "explanation": "Both calls append to the same global `default` list. The first call pops from a copy (`s[2:]` is `[4, 2, 5, 9]`): 4 < 5 appends 2, then 5 stops it. The second pops from `s` itself: 3 < 4 appends 1, then 4 stops it, leaving `s` as `[2, 5, 9]`."
+    },
+    "c88c-fa26m2-3a": {
+      "correct": 3,
+      "explanation": "`crypt[n]` only exists when `n < len(crypt)`, so the list must grow first when `len(crypt) <= n`. The test may not call `f`."
+    },
+    "c88c-fa26m2-3b": {
+      "correct": 2,
+      "explanation": "Several `None` placeholders are added at once, from a list."
+    },
+    "c88c-fa26m2-3c": {
+      "accepted": [
+        "[None for i in range(n - len(crypt) + 1)]",
+        "[None] * (n - len(crypt) + 1)",
+        "[None for _ in range(n - len(crypt) + 1)]",
+        "[None] * (n + 1 - len(crypt))"
+      ]
+    },
+    "c88c-fa26m2-3d": {
+      "correct": 4,
+      "explanation": "The result of `f(n)` is stored at index `n`, replacing its `None`."
+    },
+    "c88c-fa26m2-3e": {
+      "correct": 3,
+      "explanation": "Return the stored value; calling `f(n)` again would break the “at most once” rule."
+    },
+    "c88c-fa26m2-4a-a": {
+      "correct": 1,
+      "explanation": "This option covers the lists that leave out `s[0]`. It has to be a list, because it is added to the list `s`."
+    },
+    "c88c-fa26m2-4a-b": {
+      "accepted": [
+        "s[0] - s[j] + max_flip(s[j+1:])",
+        "s[0] - s[j] + max_flip(s[j + 1:])",
+        "s[0] - s[j] + max_flip(s[j:])"
+      ]
+    },
+    "c88c-fa26m2-4a-c": {
+      "correct": 1,
+      "explanation": "The flip sum of a one-item list is that item, so the items of `s` themselves are the flip sums of every length-one list."
+    },
+    "c88c-fa26m2-4b-a": {
+      "accepted": [
+        "return s.first - s.rest.first + flip_link(s.rest.rest)"
+      ]
+    },
+    "c88c-fa26m2-5a-a": {
+      "accepted": [
+        "return sum([inc(b) for b in t.branches if b.label > t.label])"
+      ]
+    },
+    "c88c-fa26m2-5b-a": {
+      "correct": 4,
+      "explanation": "The last leaf is in the last branch. If that branch is itself a leaf, it is the last leaf, so drop it."
+    },
+    "c88c-fa26m2-5b-b": {
+      "accepted": [
+        "t.branches[:-1] + [no_last(t.branches[-1])]"
+      ]
+    },
+    "c88c-fa26m2-6a": {
+      "accepted": [
+        "phone.request_location(self)"
+      ]
+    },
+    "c88c-fa26m2-6b": {
+      "correct": 3,
+      "explanation": "`trackers` is an instance attribute of the phone (`self`), and `s` must be that same list so `s.append(t)` records the tracker."
+    },
+    "c88c-fa26m2-6c": {
+      "correct": [
+        1
+      ],
+      "explanation": "Only `self.warn` finds the class attribute of the phone’s own class, so a `LoudPhone` says ALERT."
+    },
+    "c88c-fa26m2-6d": {
+      "correct": [
+        5
+      ],
+      "explanation": "The owner belongs to the tracker `t`, not to the phone."
+    },
+    "c88c-fa26m2-6e": {
+      "correct": 3,
+      "explanation": "`gps` is the phone’s instance attribute (a dictionary); its GPS’s `locate` is a bound `pop` that takes no arguments, so call it with `()`."
+    },
+    "c88c-fa26m2-6f": {
+      "accepted": [
+        "iter(phone.gps.values())",
+        "map(phone.gps.get, phone.gps)",
+        "(phone.gps[k] for k in phone.gps)"
+      ]
+    },
+    "c88c-fa26m2-7a": {
+      "accepted": [
+        "[7, s[1][0], [8]]"
+      ]
+    },
+    "c88c-fa26m2-7b": {
+      "accepted": [
+        "[7, [4, 5], [8]]"
+      ]
+    },
+    "c88c-fa26m2-8a": {
+      "accepted": [
+        "sum([count(y) for y in s if type(y) == list and all([y is not z for z in seen])])"
+      ]
+    }
+  }
+}

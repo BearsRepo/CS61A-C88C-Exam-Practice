@@ -1,0 +1,767 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "sp22m1",
+    "label": "Spring 2022 Midterm 1",
+    "kind": "mt1",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "sp22m1-1": {
+      "exam": "sp22m1",
+      "number": "1",
+      "title": "What Would Python Dip?",
+      "points": 7,
+      "intro": "Assume the following code has been executed. What would the Python interpreter display? If the interpreter would include a new line, please enter a new line in your answer.",
+      "code": "def dipping(dots):\n    if print(\"you dip\"):\n        return print(\"i dip\")\n    else:\n        return print(dots) or dots or print(\"we dip\")"
+    },
+    "sp22m1-2": {
+      "exam": "sp22m1",
+      "number": "2",
+      "title": "Ring My Bell Tower",
+      "points": 8,
+      "intro": "The following code was used to generate the environment diagram below. Complete the final state of the environment diagram, then answer labeled blanks (a)-(h). Line numbers have been omitted intentionally.",
+      "code": "floor = 30\n\ndef bell(tower, ring):\n    ring += tower(ring)(floor)\n\n    def tower(steps):\n        return lambda steps: floor + steps\n\n    return tower(ring+1)\n\nmy = bell(\n  lambda x: lambda y: x * y,\n  floor)\nmy(38)",
+      "figure": {
+        "src": "assets/sp22-mt1-q2.png",
+        "width": 607,
+        "height": 800,
+        "alt": "From the exam: the final environment diagram for Ring My Bell Tower. The Global frame binds floor=30, bell to a function, tower to a function, and my to a function. Frame f1 is bell [parent=Global], frame f2 is lambda x [parent=f1], frame f3 is tower [parent=Global], frame f4 is lambda steps [parent=f1], with labeled blanks (a)-(h). The code beside the diagram is shown as floor=30, bell(tower, ring), tower(steps), and the calls my=bell(...) and my(38).",
+        "slots": [
+          [
+            474,
+            175,
+            32
+          ],
+          [
+            179,
+            244,
+            28
+          ],
+          [
+            179,
+            366,
+            28
+          ],
+          [
+            179,
+            489,
+            27
+          ],
+          [
+            179,
+            526,
+            28
+          ],
+          [
+            179,
+            612,
+            28
+          ],
+          [
+            129,
+            707,
+            32
+          ],
+          [
+            179,
+            746,
+            25
+          ],
+          [
+            179,
+            783,
+            28
+          ]
+        ]
+      }
+    },
+    "sp22m1-3": {
+      "exam": "sp22m1",
+      "number": "3",
+      "title": "Doctor Octalpus, Reborn",
+      "points": 6,
+      "intro": "The standard number representation system is the decimal system, where each digit in a number represents a power of ten. The right-most digit is the ones’ place, the next digit is the tens’ place, etc.\n\nIn the *octal* system, each digit in a number represents a power of eight. The right-most digit is still the 1’s place, but the next digit is the 8’s place, the next digit is the 64’s place, etc. Each digit ranges from 0-7, so octal numbers will never contain the digits 8 or 9.\n\nTo convert a number represented in octal to a number represented in decimal, each digit must be multiplied by the appropriate power of eight. For example, 123 is actually (1 * 64) + (2 * 8) + (3 * 1), resulting in a decimal representation of 83.\n\nImplement `convert_to_decimal`, which takes an octal number and returns the decimal equivalent. The octal number will always start with a non-0 digit, and the number will always be positive.",
+      "code": "def convert_to_decimal(octal):\n    \"\"\"\n    >>> convert_to_decimal(3)    # (8^0 * 3)\n    3\n    >>> convert_to_decimal(23)   # (8^1 * 2) + (8^0 * 3)\n    19\n    >>> convert_to_decimal(123)  # (8^2 * 1) + (8^1 * 2) + (8^0 * 3)\n    83\n    \"\"\"\n    decimal = 0\n    curr_place = ⟦a⟧\n    ⟦b⟧:\n        curr_digit = ⟦c⟧\n        decimal = ⟦d⟧\n        curr_place = ⟦e⟧\n        octal = ⟦f⟧\n    return decimal"
+    },
+    "sp22m1-4": {
+      "exam": "sp22m1",
+      "number": "4",
+      "title": "Forbidden Digits",
+      "points": 6,
+      "intro": "Implement `forbid_digit`, a higher-order function which takes two arguments, a function `f` and a digit `forbidden`, and returns another function. If the returned function is passed a number where the digit in the 1s place is equal to the `forbidden` digit, it should return the result of calling the given function on the number without that final digit. Otherwise, it should return the result of calling the given function on the number.\n\nPart (e) asks you to rewrite the body of the `forbid_digit` function in a single line of code.",
+      "code": "def forbid_digit(f, forbidden):\n    \"\"\"\n    >>> g = forbid_digit(lambda y: 200 // (y % 10), 0)\n    >>> g(11)\n    200\n    >>> g(10)\n    200\n    >>> g = forbid_digit(lambda x: f'{x}a', 6)\n    >>> g(61)\n    '61a'\n    >>> g(66)\n    '6a'\n    >>> g = forbid_digit(g, 3)\n    >>> g(43)\n    '4a'\n    >>> g(63)\n    '0a'\n    >>> g(44)\n    '44a'\n    \"\"\"\n    def forbid_wrapper(n):\n        if ⟦a⟧:\n            ⟦b⟧\n        else:\n            ⟦c⟧\n    ⟦d⟧"
+    },
+    "sp22m1-5": {
+      "exam": "sp22m1",
+      "number": "5",
+      "title": "The Floor is Lava",
+      "points": 7,
+      "intro": "Implement `lava_hopper`, a function that “hops” from one number to the next computed number and tries to avoid any number detected as “lava”. When it does land on “lava”, it steps backwards by one number until it finds a non-lava number and then keeps hopping.\n\nThe function takes four arguments: `start_number` (the initial number), `goal_number` (the target number), `next_hop` (a function that computes the next number based on the current), and `is_lava` (a function that returns a boolean indicating if a number is lava), and it returns the minimum number of hops required to get from `start_number` to at least `goal_number`. The number of hops does not include steps backwards. If either the `start_number` or `goal_number` spots are lava, it returns the string `'No lava allowed there!'`.\n\nFor example, consider the call `lava_hopper(1, 8, lambda x: x * 2, lambda x: x == 4)`. The function starts from the number 1 and then hops to the numbers 2, 4, realizes that’s lava, steps back to 3, hops to 6, hops to 12, and returns 4 (the number of hops required to get to/past 8).\n\nNote that depending on the functions passed in for `next_hop` and `is_lava`, it is possible for a correct `lava_hopper` implementation to result in an infinite loop. Part (g) asks for a call to `lava_hopper` that would result in an infinite loop.",
+      "code": "def lava_hopper(start_number, goal_number, next_hop, is_lava):\n    \"\"\"\n    >>> # hops from 1->2, 2->4, 4->8\n    >>> lava_hopper(1, 8, lambda x: x * 2, lambda x: False)\n    3\n    >>> # hops from 1->2, 2->4, steps to 3, hops 3->6, hops 6->12\n    >>> lava_hopper(1, 8, lambda x: x * 2, lambda x: x == 4)\n    4\n    >>> # hops from 1->2, 2->4, 4->8, steps to 7, then 6, then 5, hops to 10\n    >>> lava_hopper(1, 10, lambda x: x * 2, lambda x: 6 <= x <= 8)\n    4\n    >>> # hops from 3->6, 6->12, steps to 11, hops 11->22\n    >>> lava_hopper(3, 20, lambda x: x * 2, lambda x: x % 10 == 2)\n    3\n    >>> lava_hopper(1, 8, lambda x: x * 2, lambda x: x == 1)\n    'No lava allowed there!'\n    >>> lava_hopper(1, 8, lambda x: x * 2, lambda x: x == 8)\n    'No lava allowed there!'\n    \"\"\"\n    if ⟦a⟧:\n        return 'No lava allowed there!'\n    num_hops = 0\n    while ⟦b⟧:\n        ⟦c⟧:\n            ⟦d⟧\n        start_number = ⟦e⟧\n        ⟦f⟧\n    return num_hops"
+    },
+    "sp22m1-6": {
+      "exam": "sp22m1",
+      "number": "6",
+      "title": "Curry Up Now",
+      "points": 6,
+      "intro": "The function `order_meal` takes three arguments, `item_price`, `item_quantity`, and `ordered_at`, and either returns the total cost of the meal or reports how many hours should be waited before ordering. Only the doctests are shown below, as the implementation is not necessary for completing the question.\n\nImplement `curry_up_now`, a function that curries `order_meal` into a chain of three functions that each take a single argument. Once the third function is called, it should attempt to order the meal and print out the result. If the meal was successfully ordered during business hours, it should then return another curried function that can re-order the same item with a 50% discount.\n\nPart (e) asks you to rewrite the body of the inner `by` function in a single line of code, such that it behaves the same and passes the same doctests. Note that two calls to `order_meal` with the same parameters will always have the same result.",
+      "code": "def order_meal(item_price, item_quantity, ordered_at):\n    \"\"\"\n    >>> order_meal(5.99, 5, 11)\n    29.95\n    >>> order_meal(9.99, 5, 20)\n    49.95\n    >>> order_meal(8.99, 5, 7)\n    'Wait!'\n    \"\"\"\n\ndef curry_up_now(item_price):\n    \"\"\"\n    >>> curry_up_now(2.99)(2)(15)\n    5.98\n    <function <lambda>>\n    >>> lunch_special = curry_up_now(8.99)\n    >>> lunch_special(5)(11)\n    44.95\n    <function <lambda>>\n    >>> lunch_special(3)(13)(2)(14)\n    26.97\n    8.99\n    >>> no_discount = curry_up_now(10.99)(4)(7)\n    Wait!\n    >>> print(no_discount)\n    None\n    \"\"\"\n    def order_quantity(item_quantity):\n        def by(ordered_at):\n            result = ⟦a⟧\n            ⟦b⟧\n            ⟦c⟧:\n                return ⟦d⟧\n        return by\n    return order_quantity"
+    }
+  },
+  "questions": [
+    {
+      "id": "sp22m1-1a",
+      "problem": "sp22m1-1",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is displayed by `dipping(0)`?"
+    },
+    {
+      "id": "sp22m1-1b",
+      "problem": "sp22m1-1",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is displayed by `dipping(555)`?"
+    },
+    {
+      "id": "sp22m1-1c",
+      "problem": "sp22m1-1",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "What is returned by `dipping(0)`?"
+    },
+    {
+      "id": "sp22m1-1d",
+      "problem": "sp22m1-1",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "What is returned by `dipping(-666)`?"
+    },
+    {
+      "id": "sp22m1-1e",
+      "problem": "sp22m1-1",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "fundamentals",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "code",
+      "prompt": "Rewrite the body of `dipping` in one line."
+    },
+    {
+      "id": "sp22m1-2a",
+      "problem": "sp22m1-2",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "hard",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill blank (a)."
+    },
+    {
+      "id": "sp22m1-2b",
+      "problem": "sp22m1-2",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill blank (b)."
+    },
+    {
+      "id": "sp22m1-2c",
+      "problem": "sp22m1-2",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill blank (c)."
+    },
+    {
+      "id": "sp22m1-2d",
+      "problem": "sp22m1-2",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill blank (d)."
+    },
+    {
+      "id": "sp22m1-2e",
+      "problem": "sp22m1-2",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill blank (e)."
+    },
+    {
+      "id": "sp22m1-2f",
+      "problem": "sp22m1-2",
+      "label": "(f)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "short_answer",
+      "prompt": "Fill blank (f)."
+    },
+    {
+      "id": "sp22m1-2g",
+      "problem": "sp22m1-2",
+      "label": "(g)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "g",
+      "type": "short_answer",
+      "prompt": "Fill blank (g)."
+    },
+    {
+      "id": "sp22m1-2h",
+      "problem": "sp22m1-2",
+      "label": "(h)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "h",
+      "type": "short_answer",
+      "prompt": "Fill blank (h)."
+    },
+    {
+      "id": "sp22m1-3a",
+      "problem": "sp22m1-3",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill blank (a)."
+    },
+    {
+      "id": "sp22m1-3b",
+      "problem": "sp22m1-3",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill blank (b)."
+    },
+    {
+      "id": "sp22m1-3c",
+      "problem": "sp22m1-3",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "code",
+      "prompt": "Fill blank (c)."
+    },
+    {
+      "id": "sp22m1-3d",
+      "problem": "sp22m1-3",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "code",
+      "prompt": "Fill blank (d)."
+    },
+    {
+      "id": "sp22m1-3e",
+      "problem": "sp22m1-3",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "code",
+      "prompt": "Fill blank (e)."
+    },
+    {
+      "id": "sp22m1-3f",
+      "problem": "sp22m1-3",
+      "label": "(f)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "code",
+      "prompt": "Fill blank (f)."
+    },
+    {
+      "id": "sp22m1-4a",
+      "problem": "sp22m1-4",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill blank (a)."
+    },
+    {
+      "id": "sp22m1-4b",
+      "problem": "sp22m1-4",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill blank (b)."
+    },
+    {
+      "id": "sp22m1-4c",
+      "problem": "sp22m1-4",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "code",
+      "prompt": "Fill blank (c)."
+    },
+    {
+      "id": "sp22m1-4d",
+      "problem": "sp22m1-4",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "code",
+      "prompt": "Fill blank (d)."
+    },
+    {
+      "id": "sp22m1-4e",
+      "problem": "sp22m1-4",
+      "label": "(e)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "code",
+      "prompt": "Rewrite `forbid_digit` in one line."
+    },
+    {
+      "id": "sp22m1-5a",
+      "problem": "sp22m1-5",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "fundamentals",
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill blank (a)."
+    },
+    {
+      "id": "sp22m1-5b",
+      "problem": "sp22m1-5",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill blank (b)."
+    },
+    {
+      "id": "sp22m1-5c",
+      "problem": "sp22m1-5",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "fundamentals",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "code",
+      "prompt": "Fill blank (c)."
+    },
+    {
+      "id": "sp22m1-5d",
+      "problem": "sp22m1-5",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "code",
+      "prompt": "Fill blank (d)."
+    },
+    {
+      "id": "sp22m1-5e",
+      "problem": "sp22m1-5",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "fundamentals",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "code",
+      "prompt": "Fill blank (e)."
+    },
+    {
+      "id": "sp22m1-5f",
+      "problem": "sp22m1-5",
+      "label": "(f)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "code",
+      "prompt": "Fill blank (f)."
+    },
+    {
+      "id": "sp22m1-5g",
+      "problem": "sp22m1-5",
+      "label": "(g)",
+      "points": 1,
+      "topics": [
+        "fundamentals",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "type": "code",
+      "prompt": "Write a call to `lava_hopper` that would loop forever."
+    },
+    {
+      "id": "sp22m1-6a",
+      "problem": "sp22m1-6",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill blank (a)."
+    },
+    {
+      "id": "sp22m1-6b",
+      "problem": "sp22m1-6",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill blank (b)."
+    },
+    {
+      "id": "sp22m1-6c",
+      "problem": "sp22m1-6",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "code",
+      "prompt": "Fill blank (c)."
+    },
+    {
+      "id": "sp22m1-6d",
+      "problem": "sp22m1-6",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "code",
+      "prompt": "Fill blank (d)."
+    },
+    {
+      "id": "sp22m1-6e",
+      "problem": "sp22m1-6",
+      "label": "(e)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "hard",
+      "type": "code",
+      "prompt": "Rewrite the inner `by` function body in one line."
+    }
+  ],
+  "answer_key": {
+    "sp22m1-1a": {
+      "accepted": [
+        "you dip\n0\nwe dip"
+      ]
+    },
+    "sp22m1-1b": {
+      "accepted": [
+        "you dip\n555\n555"
+      ]
+    },
+    "sp22m1-1c": {
+      "accepted": [
+        "None"
+      ]
+    },
+    "sp22m1-1d": {
+      "accepted": [
+        "-666"
+      ]
+    },
+    "sp22m1-1e": {
+      "accepted": [
+        "return print(\"i dip\") if print(\"you dip\") else (print(dots) or dots or print(\"we dip\"))"
+      ]
+    },
+    "sp22m1-2a": {
+      "accepted": [
+        "930"
+      ]
+    },
+    "sp22m1-2b": {
+      "accepted": [
+        "30"
+      ]
+    },
+    "sp22m1-2c": {
+      "accepted": [
+        "30"
+      ]
+    },
+    "sp22m1-2d": {
+      "accepted": [
+        "900"
+      ]
+    },
+    "sp22m1-2e": {
+      "accepted": [
+        "931"
+      ]
+    },
+    "sp22m1-2f": {
+      "accepted": [
+        "38"
+      ]
+    },
+    "sp22m1-2g": {
+      "accepted": [
+        "68"
+      ]
+    },
+    "sp22m1-2h": {
+      "accepted": [
+        "f4"
+      ]
+    },
+    "sp22m1-3a": {
+      "accepted": [
+        "1"
+      ]
+    },
+    "sp22m1-3b": {
+      "accepted": [
+        "while octal > 0"
+      ]
+    },
+    "sp22m1-3c": {
+      "accepted": [
+        "octal % 10"
+      ]
+    },
+    "sp22m1-3d": {
+      "accepted": [
+        "decimal + (curr_digit * curr_place)",
+        "decimal + curr_digit * curr_place"
+      ]
+    },
+    "sp22m1-3e": {
+      "accepted": [
+        "curr_place * 8"
+      ]
+    },
+    "sp22m1-3f": {
+      "accepted": [
+        "octal // 10"
+      ]
+    },
+    "sp22m1-4a": {
+      "accepted": [
+        "n % 10 == forbidden"
+      ]
+    },
+    "sp22m1-4b": {
+      "accepted": [
+        "return f(n // 10)"
+      ]
+    },
+    "sp22m1-4c": {
+      "accepted": [
+        "return f(n)"
+      ]
+    },
+    "sp22m1-4d": {
+      "accepted": [
+        "return forbid_wrapper"
+      ]
+    },
+    "sp22m1-4e": {
+      "accepted": [
+        "return lambda n: f(n//10) if n % 10 == forbidden else f(n)",
+        "return lambda n: f(n // 10) if n % 10 == forbidden else f(n)"
+      ]
+    },
+    "sp22m1-5a": {
+      "accepted": [
+        "is_lava(start_number) or is_lava(goal_number)"
+      ]
+    },
+    "sp22m1-5b": {
+      "accepted": [
+        "start_number < goal_number"
+      ]
+    },
+    "sp22m1-5c": {
+      "accepted": [
+        "while is_lava(start_number)"
+      ]
+    },
+    "sp22m1-5d": {
+      "accepted": [
+        "start_number -= 1"
+      ]
+    },
+    "sp22m1-5e": {
+      "accepted": [
+        "next_hop(start_number)"
+      ]
+    },
+    "sp22m1-5f": {
+      "accepted": [
+        "num_hops += 1"
+      ]
+    },
+    "sp22m1-5g": {
+      "accepted": [
+        "lava_hopper(1, 8, lambda x: x + 1, lambda x: x == 6)"
+      ]
+    },
+    "sp22m1-6a": {
+      "accepted": [
+        "order_meal(item_price, item_quantity, ordered_at)"
+      ]
+    },
+    "sp22m1-6b": {
+      "accepted": [
+        "print(result)"
+      ]
+    },
+    "sp22m1-6c": {
+      "accepted": [
+        "if result != \"Wait!\"",
+        "if result != 'Wait!'"
+      ]
+    },
+    "sp22m1-6d": {
+      "accepted": [
+        "lambda item_quantity: lambda ordered_at: print(order_meal(item_price*0.50, item_quantity, ordered_at))",
+        "lambda item_quantity: lambda ordered_at: print(order_meal(item_price * 0.50, item_quantity, ordered_at))"
+      ]
+    },
+    "sp22m1-6e": {
+      "accepted": [
+        "print(order_meal(item_price, item_quantity, ordered_at)) or (lambda q: lambda h: print(order_meal(item_price*0.50, q, h)) if order_meal(item_price, item_quantity, ordered_at) != \"Wait!\" else None)"
+      ]
+    }
+  }
+}

@@ -63,7 +63,6 @@ p code, li code, .rich code { background: var(--code-bg); padding: 0 3px; border
 .home { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
 .home-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
 .home h1 { font-family: var(--serif); font-size: 34px; line-height: 1.2; margin: 0; color: var(--accent); }
-.home .tagline { color: var(--muted); margin: 4px 0 0; }
 .feedback-row { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; }
 .feedback-row + .notice { margin-top: 10px; }
 .btn-feedback { background: var(--accent-2); border-color: #d99a00; color: var(--ink); text-decoration: none; }
@@ -619,6 +618,25 @@ kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line-st
 .badge.set-open { background: var(--bad-soft); color: var(--bad); }
 /* ─────────── My Progress ─────────── */
 .home-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+/* Home: the course picker, left of Import / Export (a Berkeley-blue pill that names the course in use) */
+.course-dd { margin-right: 4px; }
+.course-btn { display: inline-flex; align-items: center; gap: 9px; background: var(--accent); color: #fff; border: 2px solid var(--accent); border-radius: 999px; padding: 5px 14px 5px 12px; font: inherit; cursor: pointer; box-shadow: 0 2px 8px rgba(0,50,98,.18); transition: background .12s, box-shadow .12s; }
+.course-btn:hover { background: #00264a; box-shadow: 0 4px 14px rgba(0,50,98,.28); }
+.course-dd.open .course-btn { box-shadow: 0 0 0 3px var(--accent-2); }
+.course-btn svg { width: 20px; height: 20px; fill: none; stroke: var(--accent-2); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+.course-btn-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; }
+.course-btn-txt small { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #c9d6e8; }
+.course-btn-txt b { font-size: 15px; font-weight: 700; }
+.course-caret { font-size: 12px; color: var(--accent-2); margin-left: 2px; }
+.course-panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 50; min-width: 100%; width: max-content; background: var(--paper); border: 1px solid var(--line-strong); border-radius: 12px; padding: 8px; box-shadow: 0 14px 40px rgba(0,0,0,.16); }
+.course-panel-h { margin: 2px 8px 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.course-opt { width: 100%; display: flex; align-items: flex-start; gap: 8px; text-align: left; background: none; border: 1.5px solid transparent; border-radius: 9px; padding: 8px 10px; font: inherit; color: var(--ink); cursor: pointer; }
+.course-opt:hover { background: var(--accent-soft); }
+.course-opt[aria-checked="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.course-check { width: 16px; flex: 0 0 auto; font-weight: 700; color: var(--accent); }
+.course-opt-txt { display: flex; flex-direction: column; }
+.course-opt-txt b { font-size: 15px; color: var(--accent); }
+.mp-course { display: inline-block; vertical-align: middle; margin-left: 8px; font: 700 14px/1 var(--sans); color: #fff; background: var(--accent); border-radius: 999px; padding: 5px 11px; }
 .btn-progress { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn-progress:hover:not(:disabled) { background: #00264a; }
 .mp-top { margin-bottom: 4px; }

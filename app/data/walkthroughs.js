@@ -27,6 +27,29 @@ window.CS61A_WALKTHROUGHS = (() => {
     sp23f: 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZcAyMGQiKmKotYDcjgXRnMx', // Spring 2023 Final
     fa22f: 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZcRqzzMB-kDTSH6FLx6uQ84', // Fall 2022 Final
     fa21f: 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZdqzIVxJ_gTbtHchjBNaw9N', // Fall 2021 Final
+
+    // ── C88C (data/exams/c88c/): the CS 61A walkthrough of the exam each C88C midterm comes from ──
+    // Links given by the project owner on 2026-12-05; each playlist's YouTube title was checked against its exam.
+    'c88c-fa26m1': 'https://www.youtube.com/playlist?list=PLF846nogz_Qg', // [CS 61A FA26] Midterm 1 Walkthrough
+    'c88c-fa25m1': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZfsmQ9OU1u29XPVlEFVEPxU', // [CS 61A FA25] Midterm 1
+    'c88c-sp25m1': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZeHbjBRWlfcuE1j0aBcTe9K', // [CS 61A SP25] Midterm 1
+    'c88c-fa24m1': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZdqdZaJ5HPGQfgcDv2uuAXD', // [CS 61A FA24] Midterm 1
+    'c88c-sp24m1': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZedYbv5Ufeg6MFiAJWq1emy', // [CS 61A SP24] Midterm 1
+    'c88c-fa23m1': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZfIOSMJkyXDorNAnGsOsEK5', // [CS 61A FA23] Midterm 1
+    'c88c-sp23m1': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZeKzOT5MaEyKpizylO9N5-j', // [CS 61A SP23] Midterm 1
+    'c88c-fa22m1': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZcljOPD9iZ_MfYOw8Rj6OGF', // [CS 61A FA22] Midterm 1
+    'c88c-fa21m1': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZfyDHKL8BChcCOAk6bx80fQ', // CS61A Fall 2021 Midterm 1
+    'c88c-fa20m1': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZfootmDorSVuITpvz84d4NH', // CS 61A Fall 2020: Midterm 1
+    'c88c-fa26m2': 'https://www.youtube.com/playlist?list=PLWlhOf0sYFuQ', // [CS 61A FA26] Midterm 3 Walkthrough
+    'c88c-fa25m2': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZdHLeNazq9I_9fq7RNi88_3', // [CS 61A FA25] Midterm 2
+    'c88c-sp25m2': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZdplR_nWuFysBTGb6vS1lPf', // [CS 61A SP25] Midterm 2
+    'c88c-fa24m2': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZdLRCSh96VduetN63u1RzEC', // [CS 61A FA24] Midterm 2
+    'c88c-sp24m2': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZfbmnkOylwvn2E3G6mhAIYj', // [CS 61A SP24] Midterm 2
+    'c88c-fa23m2': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZdFxYu7LlJI8DLhfxpqnSkO', // [CS 61A FA23] Midterm 2
+    'c88c-sp23m2': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZenSsdPn9cE8-OOM3nGcg5V', // [CS 61A SP23] Midterm 2
+    'c88c-fa22m2': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZcAajfg4WZT-DyuhXMlR_hJ', // [CS 61A FA22] Midterm 2
+    'c88c-fa21m2': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZcwZ1N5xCL2y48ca2U9dbw5', // CS61A Fall 2021 Midterm 2
+    'c88c-fa20m2': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZfXnYIh5Uq10IVRMExMX2qJ', // CS 61A Fall 2020: Midterm 2
   };
   const VALID = /^https:\/\/www\.youtube\.com\/playlist\?list=[A-Za-z0-9_-]+$/;
   // The playlist URL for an exam id, or null when there is none (unknown exam, or a malformed entry).

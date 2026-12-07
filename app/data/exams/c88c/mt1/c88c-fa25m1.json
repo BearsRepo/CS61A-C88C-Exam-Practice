@@ -1,0 +1,691 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "c88c-fa25m1",
+    "label": "Fall 2025 Midterm 1",
+    "kind": "mt1",
+    "from": "fa25m1",
+    "source": "CS 61A Fall 2025 Midterm 1",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "c88c-fa25m1-1": {
+      "exam": "c88c-fa25m1",
+      "number": "1",
+      "title": "What Would Python Do(ot)?",
+      "points": 6,
+      "intro": "Assume the code below has been executed, and no errors occurred.",
+      "code": "about = 6 - 7\nabout, face = 6, about * 7\ndef make_something(f):\n    if f(about):\n        f = lambda k: about\n    def something(about):\n        return print(f(about) or print(about))\n    return something\nf = lambda x: 10 * x",
+      "outro": "Example question: What would be displayed by evaluating `print(5)`? Answer: 5",
+      "from": "fa25m1-1"
+    },
+    "c88c-fa25m1-2": {
+      "exam": "c88c-fa25m1",
+      "number": "2",
+      "title": "Silksong",
+      "points": 5,
+      "intro": "Complete the environment diagram below to answer the questions about the calls to `print`. Only the questions will be scored, not the diagram. Each call to `print` is evaluated once, and there are no errors caused by running this code.",
+      "code": "def use(silk):\n    a = 2\n    print(lace(silk), a)       # (a)\n\ndef lace(pin):\n    a = print(pin())           # (b)\n    return a\n\na = 1\nthread = lambda x: a + x\na = 3\nneedle = lambda: thread(a * 10)\n\nuse(needle)\nprint(a)                       # (c)",
+      "lineNumbers": true,
+      "figure": {
+        "src": "assets/c88c/fa25-mt1-q2.png",
+        "width": 680,
+        "height": 520,
+        "alt": "From the Fall 2025 exam: the code and a blank environment diagram. The Global frame binds use and lace to functions and has blank rows; frames f1 to f4 are blank, with blanks for the function name, parent, variables and return value.",
+        "slots": [
+          [
+            369,
+            24,
+            36
+          ],
+          [
+            410,
+            24,
+            41
+          ],
+          [
+            369,
+            43,
+            36
+          ],
+          [
+            410,
+            43,
+            41
+          ],
+          [
+            410,
+            63,
+            41
+          ],
+          [
+            371,
+            64,
+            32
+          ],
+          [
+            410,
+            83,
+            41
+          ],
+          [
+            370,
+            84,
+            34
+          ],
+          [
+            369,
+            104,
+            36
+          ],
+          [
+            410,
+            104,
+            41
+          ],
+          [
+            369,
+            124,
+            36
+          ],
+          [
+            410,
+            124,
+            41
+          ],
+          [
+            294,
+            149,
+            37
+          ],
+          [
+            388,
+            149,
+            55
+          ],
+          [
+            369,
+            170,
+            36
+          ],
+          [
+            410,
+            170,
+            41
+          ],
+          [
+            370,
+            192,
+            34
+          ],
+          [
+            411,
+            192,
+            39
+          ],
+          [
+            410,
+            214,
+            40
+          ],
+          [
+            412,
+            237,
+            38
+          ],
+          [
+            294,
+            265,
+            37
+          ],
+          [
+            388,
+            265,
+            55
+          ],
+          [
+            370,
+            286,
+            34
+          ],
+          [
+            411,
+            286,
+            39
+          ],
+          [
+            369,
+            308,
+            35
+          ],
+          [
+            411,
+            308,
+            39
+          ],
+          [
+            369,
+            330,
+            36
+          ],
+          [
+            411,
+            330,
+            39
+          ],
+          [
+            410,
+            352,
+            41
+          ],
+          [
+            294,
+            385,
+            37
+          ],
+          [
+            388,
+            385,
+            55
+          ],
+          [
+            369,
+            405,
+            36
+          ],
+          [
+            410,
+            405,
+            40
+          ],
+          [
+            411,
+            426,
+            39
+          ],
+          [
+            294,
+            457,
+            37
+          ],
+          [
+            388,
+            457,
+            55
+          ],
+          [
+            410,
+            477,
+            41
+          ],
+          [
+            370,
+            478,
+            34
+          ],
+          [
+            411,
+            499,
+            39
+          ]
+        ]
+      },
+      "from": "fa25m1-2"
+    },
+    "c88c-fa25m1-3": {
+      "exam": "c88c-fa25m1",
+      "number": "3",
+      "title": "Saja Boys",
+      "points": 8,
+      "intro": "**Definition.** A positive integer is *patterned* if every odd digit has a larger even digit somewhere before it. For example, 4123827 is patterned because the odd digit 7 has 8 (which is even and larger than 7) before it, and the 3 and 1 both have 4 before them.\n\nImplement `patterned`, which takes a positive integer `n`. It returns `True` if `n` is patterned and `False` otherwise. Your implementation should iterate through the digits of `n` just once. The name `odd` in the implementation should always be assigned to an integer from 0 to 9 (inclusive).",
+      "code": "def patterned(n):\n    \"\"\"Return whether every odd digit of n has a larger even digit somewhere before it.\n\n    >>> patterned(4123827)        # 8 is before 7; 4 is before 1 and 3\n    True\n    >>> patterned(4412123384137)\n    True\n    >>> patterned(2468)           # No odd digits\n    True\n    >>> patterned(1)              # No even digits\n    False\n    >>> patterned(8192)           # 9 does not have a larger even digit before it (or anywhere)\n    False\n    >>> patterned(238)            # 3 does not have a larger even digit before it (8 comes after)\n    False\n    >>> patterned(3888)           # 3 does not have a larger even digit before it (8 comes after)\n    False\n    >>> patterned(4321587)        # 5 does not have a larger even digit before it (8 comes after)\n    False\n    \"\"\"\n    odd = 0  # Hint: use the name odd to keep track of a digit you'll need later\n    while n:\n        n, last = n // 10, n % 10\n        if last % 2 == 1:\n            ⟦a⟧\n        elif ⟦b⟧:\n            ⟦c⟧\n    return ⟦d⟧",
+      "from": "fa25m1-3"
+    },
+    "c88c-fa25m1-4a": {
+      "exam": "c88c-fa25m1",
+      "number": "4(a)",
+      "title": "We’re Going Up — sum_sequence",
+      "points": 6,
+      "intro": "**Definitions.** An *up-sequence* is a sequence of positive integers in which each term is larger than the last. The *next function* `f` for an up-sequence takes a non-negative integer `t` and encodes the sequence as follows: If `t` is any term of the sequence except the last one, then `f(t)` returns the next term in the sequence after `t`. If `t` is the last term of the sequence or not a term in the sequence, `f(t)` returns 0. Finally, when `t` is 0, then `f(0)` returns the first term of the sequence. For example, `fifty_evens` is a next function for the sequence 2, 4, 6, 8, ..., 98, 100.\n\nImplement `sum_sequence`, which takes a next function `f` for a finite up-sequence. It returns the sum of the terms of that sequence.",
+      "code": "def fifty_evens(t):\n    \"The next function for the finite sequence of the first 50 positive even numbers.\"\n    if t % 2 == 0 and t < 100:\n        return t + 2\n    return 0\n\ndef sum_sequence(f):\n    \"\"\"Return the sum of terms in a finite sequence.\n\n    >>> sum_sequence(fifty_evens)  # 2 + 4 + 6 + 8 + ... + 98 + 100 = 2550\n    2550\n    \"\"\"\n    t = ⟦a⟧\n    total = 0\n    while t:\n        t, total = ⟦b⟧, ⟦c⟧\n    return total",
+      "from": "fa25m1-4a"
+    },
+    "c88c-fa25m1-4b": {
+      "exam": "c88c-fa25m1",
+      "number": "4(b)",
+      "title": "We’re Going Up — cap",
+      "points": 6,
+      "intro": "Up-sequences and next functions are defined in part (a). `next_square` (below) is the next function for the infinite up-sequence of positive perfect squares: 1, 4, 9, 16, 25, ...\n\nImplement `cap`, which takes a next function `f` for an infinite up-sequence and a positive integer `n`. It returns a next function for the finite up-sequence containing the terms of `f` that are less than or equal to `n`. If `n` is a term of the up-sequence for `f`, then it is included in the result’s sequence.",
+      "code": "def next_square(t):\n    \"\"\"Compute the next perfect square.\n\n    >>> next_square(0)\n    1\n    >>> next_square(16)\n    25\n    >>> next_square(17) # Not a perfect square\n    0\n    \"\"\"\n    sqrt_t = t ** 0.5                    # The square root of t\n    if sqrt_t == round(sqrt_t):          # Make sure t was a perfect square\n        return (round(sqrt_t) + 1) ** 2  # Return the next perfect square\n    return 0\n\ndef cap(f, n):\n    \"\"\"Return the next function for the up-sequence for f up to (and possibly including) n.\n\n    >>> squares_up_to_25 = cap(next_square, 30)  # 30 is not in the next_square sequence\n    >>> squares_up_to_25(4)\n    9\n    >>> squares_up_to_25(16)\n    25\n    >>> squares_up_to_25(25)\n    0\n    >>> squares_up_to_25(17)                     # 17 is not in the next_square sequence\n    0\n    >>> cap(next_square, 81)(64)                 # 81 is in the next_square sequence\n    81\n    \"\"\"\n    def capped(t):\n        if ⟦d⟧:\n            ⟦e⟧\n        else:\n            return ⟦f⟧\n    return capped",
+      "from": "fa25m1-4b"
+    },
+    "c88c-fa25m1-4c": {
+      "exam": "c88c-fa25m1",
+      "number": "4(c)",
+      "title": "We’re Going Up — reverse",
+      "points": 4,
+      "intro": "**Definition.** The *previous function* `g` for an up-sequence takes a non-negative integer `t`. If `t` is any other term than the first, `g(t)` is the previous term. If `t` is the first term or not a term at all, `g(t)` returns 0. `g(0)` is the last term.\n\nImplement `reverse`, which takes a next function `f` for a finite up-sequence. It returns the previous function for that same sequence. You may call `max_term`, which is described below, but you don’t need to implement `max_term`.",
+      "code": "def max_term(f):\n    \"\"\"Returns the largest term in the finite up-sequence for next function f.\n\n    >>> max_term(cap(next_square, 20)) # 16 is the largest square less than or equal to 20.\n    16\n    \"\"\"\n\ndef reverse(f):\n    \"\"\"Return the previous function for the up-sequence encoded by next function f.\n\n    >>> rev_squares = reverse(cap(next_square, 30)) # Goes in reverse through 1, 4, 9, 16, 25\n    >>> print(rev_squares(0), rev_squares(25), rev_squares(16), rev_squares(9), rev_squares(4))\n    25 16 9 4 1\n    >>> rev_squares(1)   # 1 is the first term\n    0\n    >>> rev_squares(10)  # 10 is not in the sequence\n    0\n    \"\"\"\n    def previous(t):\n        if t == 0:\n            return ⟦g⟧\n        x = t - 1\n        while x > 0 and ⟦h⟧:\n            x = x - 1\n        return x\n    return previous",
+      "from": "fa25m1-4c"
+    },
+    "c88c-fa25m1-4d": {
+      "exam": "c88c-fa25m1",
+      "number": "4(d)",
+      "title": "We’re Going Up — sum_below",
+      "points": 0,
+      "intro": "This A+ question is not worth any points. It can only affect your course grade if you have a high A and might receive an A+.\n\nImplement `sum_below`, which takes a next function `f` for an infinite up-sequence and a positive integer `n` that is a term of the sequence. It returns the sum of the terms of the sequence for `f` that are less than (but not including) `n`.\n\n**You may not use `cap` or `max_term` or `reverse`. You may not use `if` or `else` or `[` or `]`.**",
+      "code": "def sum_below(f, n):\n    \"\"\"Return the sum of the terms of the sequence for f that are below n,\n    where n is a term in the sequence for f.\n\n    >>> sum_below(next_square, 25) # 1 + 4 + 9 + 16\n    30\n    \"\"\"\n    assert f(n), 'n is not a term of the up-sequence for f'\n    return sum_sequence(⟦i⟧)",
+      "from": "fa25m1-4d"
+    }
+  },
+  "questions": [
+    {
+      "id": "c88c-fa25m1-1a",
+      "problem": "c88c-fa25m1-1",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is displayed by `print(print(face))`?",
+      "from": "fa25m1-1a"
+    },
+    {
+      "id": "c88c-fa25m1-1b",
+      "problem": "c88c-fa25m1-1",
+      "label": "(b)",
+      "points": 4,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "What is displayed by `make_something(print)(8)`?",
+      "from": "fa25m1-1b"
+    },
+    {
+      "id": "c88c-fa25m1-2a",
+      "problem": "c88c-fa25m1-2",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is displayed by the call to `print` on line 3?",
+      "from": "fa25m1-2a"
+    },
+    {
+      "id": "c88c-fa25m1-2b",
+      "problem": "c88c-fa25m1-2",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "What is displayed by the call to `print` on line 6?",
+      "choices": [
+        "21",
+        "22",
+        "23",
+        "31",
+        "32",
+        "33"
+      ],
+      "from": "fa25m1-2b"
+    },
+    {
+      "id": "c88c-fa25m1-2c",
+      "problem": "c88c-fa25m1-2",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What is displayed by the call to `print` on line 15?",
+      "choices": [
+        "2",
+        "3",
+        "None"
+      ],
+      "from": "fa25m1-2c"
+    },
+    {
+      "id": "c88c-fa25m1-3a",
+      "problem": "c88c-fa25m1-3",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (a).",
+      "choices": [
+        "return False",
+        "return max(n) > last",
+        "return n % 10 > last",
+        "return n % 2 == 0 and n % 10 > last",
+        "odd = 0",
+        "odd = last",
+        "odd = n % 10",
+        "odd = max(n % 10, last)",
+        "odd = max(odd, last)"
+      ],
+      "from": "fa25m1-3a"
+    },
+    {
+      "id": "c88c-fa25m1-3b",
+      "problem": "c88c-fa25m1-3",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill in blank (b). You may not use `str`, `len`, `[` or `]`.",
+      "from": "fa25m1-3b"
+    },
+    {
+      "id": "c88c-fa25m1-3c",
+      "problem": "c88c-fa25m1-3",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "return False",
+        "return max(n) > last",
+        "return n % 10 > last",
+        "return n % 2 == 0 and n % 10 > last",
+        "odd = 0",
+        "odd = last",
+        "odd = n % 10",
+        "odd = max(n % 10, last)",
+        "odd = max(odd, last)"
+      ],
+      "from": "fa25m1-3c"
+    },
+    {
+      "id": "c88c-fa25m1-3d",
+      "problem": "c88c-fa25m1-3",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (d).",
+      "choices": [
+        "True",
+        "False",
+        "odd == 0",
+        "odd > 0",
+        "last == 0",
+        "last > 0",
+        "last % 2 == 0",
+        "last % 2 == 1"
+      ],
+      "from": "fa25m1-3d"
+    },
+    {
+      "id": "c88c-fa25m1-4a-a",
+      "problem": "c88c-fa25m1-4a",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill in blank (a).",
+      "from": "fa25m1-4a-a"
+    },
+    {
+      "id": "c88c-fa25m1-4a-b",
+      "problem": "c88c-fa25m1-4a",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill in blank (b).",
+      "from": "fa25m1-4a-b"
+    },
+    {
+      "id": "c88c-fa25m1-4a-c",
+      "problem": "c88c-fa25m1-4a",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "hof",
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (c).",
+      "choices": [
+        "total + 1",
+        "total + t",
+        "total + f",
+        "total + fifty_evens",
+        "total + f(t)",
+        "total + fifty_evens(t)"
+      ],
+      "from": "fa25m1-4a-c"
+    },
+    {
+      "id": "c88c-fa25m1-4b-d",
+      "problem": "c88c-fa25m1-4b",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "code",
+      "prompt": "Fill in blank (d).",
+      "from": "fa25m1-4b-d"
+    },
+    {
+      "id": "c88c-fa25m1-4b-e",
+      "problem": "c88c-fa25m1-4b",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (e).",
+      "choices": [
+        "t = 0",
+        "n += 1",
+        "n -= 1",
+        "t += 1",
+        "t -= 1",
+        "t = f(t)",
+        "t = next_square(t)",
+        "return n",
+        "return t",
+        "return 0"
+      ],
+      "from": "fa25m1-4b-e"
+    },
+    {
+      "id": "c88c-fa25m1-4b-f",
+      "problem": "c88c-fa25m1-4b",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill in blank (f).",
+      "choices": [
+        "n",
+        "t",
+        "f",
+        "f(t)",
+        "next_square",
+        "next_square(t)"
+      ],
+      "from": "fa25m1-4b-f"
+    },
+    {
+      "id": "c88c-fa25m1-4c-g",
+      "problem": "c88c-fa25m1-4c",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "g",
+      "type": "code",
+      "prompt": "Fill in blank (g).",
+      "from": "fa25m1-4c-g"
+    },
+    {
+      "id": "c88c-fa25m1-4c-h",
+      "problem": "c88c-fa25m1-4c",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "h",
+      "type": "code",
+      "prompt": "Fill in blank (h).",
+      "from": "fa25m1-4c-h"
+    },
+    {
+      "id": "c88c-fa25m1-4d-i",
+      "problem": "c88c-fa25m1-4d",
+      "label": "A+",
+      "points": 0,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "i",
+      "type": "code",
+      "prompt": "Fill in blank (i).",
+      "from": "fa25m1-4d-i"
+    }
+  ],
+  "answer_key": {
+    "c88c-fa25m1-1a": {
+      "accepted": [
+        "-7\nNone",
+        "-7\nNone"
+      ]
+    },
+    "c88c-fa25m1-1b": {
+      "accepted": [
+        "6\n8\n8\nNone"
+      ]
+    },
+    "c88c-fa25m1-2a": {
+      "accepted": [
+        "None 2"
+      ]
+    },
+    "c88c-fa25m1-2b": {
+      "correct": 5
+    },
+    "c88c-fa25m1-2c": {
+      "correct": 1
+    },
+    "c88c-fa25m1-3a": {
+      "correct": 8
+    },
+    "c88c-fa25m1-3b": {
+      "accepted": [
+        "last > odd"
+      ]
+    },
+    "c88c-fa25m1-3c": {
+      "correct": 4
+    },
+    "c88c-fa25m1-3d": {
+      "correct": 2
+    },
+    "c88c-fa25m1-4a-a": {
+      "accepted": [
+        "f(0)"
+      ]
+    },
+    "c88c-fa25m1-4a-b": {
+      "accepted": [
+        "f(t)"
+      ]
+    },
+    "c88c-fa25m1-4a-c": {
+      "correct": 1
+    },
+    "c88c-fa25m1-4b-d": {
+      "accepted": [
+        "f(t) > n"
+      ]
+    },
+    "c88c-fa25m1-4b-e": {
+      "correct": 9
+    },
+    "c88c-fa25m1-4b-f": {
+      "correct": 3
+    },
+    "c88c-fa25m1-4c-g": {
+      "accepted": [
+        "max_term(f)"
+      ]
+    },
+    "c88c-fa25m1-4c-h": {
+      "accepted": [
+        "f(x) != t"
+      ]
+    },
+    "c88c-fa25m1-4d-i": {
+      "accepted": [
+        "lambda u: (f(u) < n and f(u)) or 0",
+        "lambda t: int(f(t) < n)*f(t)",
+        "lambda u: f(u) - n and f(u)"
+      ]
+    }
+  }
+}

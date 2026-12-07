@@ -1,0 +1,775 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "c88c-sp23m1",
+    "label": "Spring 2023 Midterm 1",
+    "kind": "mt1",
+    "from": "sp23m1",
+    "source": "CS 61A Spring 2023 Midterm 1",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "c88c-sp23m1-1": {
+      "exam": "c88c-sp23m1",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 10,
+      "intro": "Assume the following code has been executed.",
+      "code": "e = 40\ndef glob(e):\n    print(e)\n    e = e + 1\n    return e\ndef mid(nights):\n    days = 7\n    if days or nights:\n        days, nights = (days and days + 1), (nights or days)\n    print(days)\n    return nights\ndef special(f, x):\n    return f(x) + f(x)",
+      "outro": "For each expression below, write the output displayed by the interactive Python interpreter when the expression is evaluated. The output may have multiple lines. If an error occurs, write “Error”, but include all output displayed before the error. To display a function value, write “Function”.",
+      "from": "sp23m1-1"
+    },
+    "c88c-sp23m1-2": {
+      "exam": "c88c-sp23m1",
+      "number": "2",
+      "title": "Square the Square",
+      "points": 6,
+      "intro": "Complete the environment diagram below and then answer the questions that follow. There is one question for each labeled blank in the diagram. The blanks with no labels have no questions associated with them and are not scored. **If a blank contains an arrow to a function, write the function as it would appear in the diagram. Do not add frames for calls to built-in functions.**",
+      "code": "def square(pow):\n    y = 2\n    def square(x):\n        pow(x, y)\n    return square\n\ndef is_it(square):\n    y = 0\n    square(2)\n\nis_it(square(lambda x, y: pow(x, y+1)))",
+      "figure": {
+        "src": "assets/c88c/sp23-mt1-q2.png",
+        "width": 680,
+        "height": 604,
+        "alt": "From the Spring 2023 exam: the code and an environment diagram to complete. The Global frame binds square and is_it to functions; frames f1 (square), f2 (is_it), f3 (square) and f4 have blanks and boxes labeled (a) to (f).",
+        "slots": [
+          [
+            140,
+            34,
+            95
+          ],
+          [
+            140,
+            69,
+            95
+          ],
+          [
+            248,
+            69,
+            48
+          ],
+          [
+            50,
+            112,
+            82
+          ],
+          [
+            199,
+            112,
+            90
+          ],
+          [
+            141,
+            147,
+            95
+          ],
+          [
+            249,
+            147,
+            48
+          ],
+          [
+            403,
+            148,
+            43
+          ],
+          [
+            141,
+            175,
+            95
+          ],
+          [
+            249,
+            175,
+            48
+          ],
+          [
+            141,
+            205,
+            95
+          ],
+          [
+            249,
+            205,
+            48
+          ],
+          [
+            572,
+            206,
+            42
+          ],
+          [
+            249,
+            232,
+            48
+          ],
+          [
+            50,
+            276,
+            82
+          ],
+          [
+            199,
+            276,
+            90
+          ],
+          [
+            141,
+            313,
+            95
+          ],
+          [
+            249,
+            313,
+            48
+          ],
+          [
+            249,
+            344,
+            48
+          ],
+          [
+            225,
+            382,
+            42
+          ],
+          [
+            50,
+            383,
+            82
+          ],
+          [
+            141,
+            420,
+            95
+          ],
+          [
+            249,
+            420,
+            48
+          ],
+          [
+            249,
+            448,
+            48
+          ],
+          [
+            71,
+            485,
+            42
+          ],
+          [
+            225,
+            485,
+            42
+          ],
+          [
+            141,
+            517,
+            95
+          ],
+          [
+            249,
+            517,
+            48
+          ],
+          [
+            141,
+            548,
+            95
+          ],
+          [
+            248,
+            548,
+            49
+          ],
+          [
+            249,
+            585,
+            48
+          ]
+        ]
+      },
+      "from": "sp23m1-2"
+    },
+    "c88c-sp23m1-3": {
+      "exam": "c88c-sp23m1",
+      "number": "3",
+      "title": "On Repeat",
+      "points": 14,
+      "intro": "**Definition:** A positive integer `n` is a *repeating sequence* of positive integer `m` if `n` is written by repeating the digits of `m` one or more times. For example, 616161 is a repeating sequence of 61, but 61616 is not.\n\n*Hint:* `pow(b, n)` raises `b` to the power of `n`. For example, `pow(10, 3)` is 1000, and `654321 % pow(10, 3)` is 321 (the last 3 digits).\n\n**(a)** Implement `repeating` which takes positive integers `t` and `n`. It returns whether `n` is a repeating sequence of some `t`-digit integer.\n\n**(b)** Implement `digits`, which takes a positive integer `n`. It returns the smallest `m` for which `n` is a repeating sequence of `m`. Assume `repeating` is implemented correctly (and you may use it).\n\n**You may not use `str` or `repr` or `[` or `]` or `for`.**",
+      "code": "def repeating(t, n):\n    \"\"\"Return whether t digits repeat to form positive integer n.\n\n    >>> repeating(1, 6161)\n    False\n    >>> repeating(2, 6161)  # repeats 61 (2 digits)\n    True\n    >>> repeating(3, 6161)\n    False\n    >>> repeating(4, 6161)  # repeats 6161 (4 digits)\n    True\n    >>> repeating(5, 6161)  # there are only 4 digits\n    False\n    \"\"\"\n    if ⟦a⟧ > n:  # check that n has at least t digits\n        return False\n    rest = n\n    while rest:\n        if rest % pow(10, t) != ⟦b⟧:\n            ⟦c⟧\n        ⟦d⟧\n    return ⟦e⟧\n\ndef digits(n):\n    \"\"\"Return the smallest m that repeats to form n.\n\n    >>> digits(6161616161)\n    61\n    >>> digits(33333333)\n    3\n    >>> digits(12312312)\n    12312312\n    >>> digits(123123123)\n    123\n    \"\"\"\n    k = 1\n    while True:\n        if ⟦f⟧:\n            return ⟦g⟧\n        ⟦h⟧",
+      "from": "sp23m1-3"
+    },
+    "c88c-sp23m1-4": {
+      "exam": "c88c-sp23m1",
+      "number": "4",
+      "title": "Perfect Ten",
+      "points": 10,
+      "intro": "**Definitions:**\n\n• A *non-negative function* takes one argument and returns a non-negative integer.\n\n• The *nearest multiple of 10* to a non-negative integer `n` is larger than `n` if the last digit of `n` is 5 or more and less than or equal to `n` otherwise. For example, the nearest multiple of 10 to 25 is 30, but the nearest multiple of 10 to 24 is 20.\n\n**(a)** Implement `nearest_ten`, which takes a non-negative function `f`. The function returned by calling `nearest_ten(f)` takes one argument `n` and returns the nearest multiple of 10 to `f(n)`. (In other words, it rounds `f(n)` to the nearest ten.) For blank (a), you may not use `round` or `int` or `//`.\n\n**(b)** Implement `distance`, which takes two arguments: a positive integer function `f` and a positive integer `n`. It returns the absolute difference (a non-negative integer) between `f(n)` and the nearest multiple of 10 to `f(n)`. You may not call `round` or `int` or use `+` or `-`. Assume `nearest_ten` is implemented correctly (and you may use it).\n\n**(c)** This A+ question is not worth any points. Use `nearest_ten` to implement `nearest_hundred`, which takes a positive integer function `f`. The function returned by calling `nearest_hundred(f)` takes a positive integer `n` and returns the nearest multiple of 100 to `f(n)`. Note: The nearest multiple of 100 to `n` is larger than `n` if and only if the tens digit of `n` is 5 or more, so 300 is nearest to 250, but 200 is nearest to 249. You may not call `round` or `int`. You may not use `str` or `repr` or `%`. Assume `nearest_ten` is implemented correctly, and you must use it.",
+      "code": "def nearest_ten(f):\n    \"\"\"nearest_ten returns a function of n that returns the multiple of 10 nearest to f(n).\n\n    >>> h = nearest_ten(lambda n: n * n)\n    >>> h(2)   # The nearest multiple of 10 to 2 * 2 = 4\n    0\n    >>> h(3)   # The nearest multiple of 10 to 3 * 3 = 9\n    10\n    >>> h(5)   # The nearest multiple of 10 to 5 * 5 = 25\n    30\n    >>> h(8)   # The nearest multiple of 10 to 8 * 8 = 64\n    60\n    >>> h(10)  # The nearest multiple of 10 to 10 * 10 = 100\n    100\n    \"\"\"\n    def g(n):\n        y = ⟦a⟧\n        rest, ones = y // 10, y % 10\n        if ⟦b⟧:\n            rest = ⟦c⟧\n        return ⟦d⟧\n    return g\n\ndef distance(f, n):\n    \"\"\"Return the absolute value of the difference between f(n)\n    and the nearest multiple of 10 to f(n).\n\n    >>> distance(lambda n: n * n, 4)  # 16 is 4 away from 20\n    4\n    >>> distance(lambda n: n * n, 9)  # 81 is 1 away from 80\n    1\n    \"\"\"\n    return abs(⟦e⟧ - ⟦f⟧)\n\ndef nearest_hundred(f):\n    \"\"\"nearest_hundred(f)(n) is the multiple of 100 nearest to f(n).\n\n    >>> h = nearest_hundred(lambda n: n * n)\n    >>> h(8)   # The nearest multiple of 100 to 8 * 8 = 64\n    100\n    >>> h(20)  # The nearest multiple of 100 to 20 * 20 = 400\n    400\n    >>> h(25)  # The nearest multiple of 100 to 25 * 25 = 625\n    600\n    \"\"\"\n    return ⟦g⟧",
+      "from": "sp23m1-4"
+    }
+  },
+  "questions": [
+    {
+      "id": "c88c-sp23m1-1a",
+      "problem": "c88c-sp23m1-1",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "What is displayed by `print(0, print(1), 2)`?",
+      "from": "sp23m1-1a"
+    },
+    {
+      "id": "c88c-sp23m1-1b",
+      "problem": "c88c-sp23m1-1",
+      "label": "(b)",
+      "points": 4,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is displayed by `print(glob(e), glob(3), e)`?",
+      "from": "sp23m1-1b"
+    },
+    {
+      "id": "c88c-sp23m1-1c",
+      "problem": "c88c-sp23m1-1",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "hof",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is returned by `mid(not 'swift')`?",
+      "from": "sp23m1-1c"
+    },
+    {
+      "id": "c88c-sp23m1-1d",
+      "problem": "c88c-sp23m1-1",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is returned by `special(str, 10)`?",
+      "from": "sp23m1-1d"
+    },
+    {
+      "id": "c88c-sp23m1-2a",
+      "problem": "c88c-sp23m1-2",
+      "label": "(a)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (a).",
+      "choices": [
+        "func pow(...) [parent=Global]",
+        "func pow(...) [parent=f1]",
+        "func lambda <line 11>(x, y) [parent=Global]",
+        "func lambda <line 11>(x, y) [parent=f1]"
+      ],
+      "from": "sp23m1-2a"
+    },
+    {
+      "id": "c88c-sp23m1-2b",
+      "problem": "c88c-sp23m1-2",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (b).",
+      "choices": [
+        "f1",
+        "Global",
+        "square",
+        "None of these"
+      ],
+      "from": "sp23m1-2b"
+    },
+    {
+      "id": "c88c-sp23m1-2c",
+      "problem": "c88c-sp23m1-2",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (c).",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "None of these"
+      ],
+      "from": "sp23m1-2c"
+    },
+    {
+      "id": "c88c-sp23m1-2d",
+      "problem": "c88c-sp23m1-2",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (d).",
+      "choices": [
+        "f1",
+        "Global",
+        "square",
+        "None of these"
+      ],
+      "from": "sp23m1-2d"
+    },
+    {
+      "id": "c88c-sp23m1-2e",
+      "problem": "c88c-sp23m1-2",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (e).",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "None of these"
+      ],
+      "from": "sp23m1-2e"
+    },
+    {
+      "id": "c88c-sp23m1-2f",
+      "problem": "c88c-sp23m1-2",
+      "label": "(f)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (f).",
+      "choices": [
+        "1",
+        "2",
+        "4",
+        "8",
+        "None of these"
+      ],
+      "from": "sp23m1-2f"
+    },
+    {
+      "id": "c88c-sp23m1-3a-a",
+      "problem": "c88c-sp23m1-3",
+      "label": "3(a)i",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (a).",
+      "choices": [
+        "t",
+        "t - 1",
+        "10 * t",
+        "10 * (t - 1)",
+        "pow(10, t)",
+        "pow(10, t - 1)"
+      ],
+      "from": "sp23m1-3a-a"
+    },
+    {
+      "id": "c88c-sp23m1-3a-b",
+      "problem": "c88c-sp23m1-3",
+      "label": "3(a)ii",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill blank (b).",
+      "from": "sp23m1-3a-b"
+    },
+    {
+      "id": "c88c-sp23m1-3a-c",
+      "problem": "c88c-sp23m1-3",
+      "label": "3(a)iii",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "code",
+      "prompt": "Fill blank (c).",
+      "from": "sp23m1-3a-c"
+    },
+    {
+      "id": "c88c-sp23m1-3a-d",
+      "problem": "c88c-sp23m1-3",
+      "label": "3(a)iv",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "code",
+      "prompt": "Fill blank (d).",
+      "from": "sp23m1-3a-d"
+    },
+    {
+      "id": "c88c-sp23m1-3a-e",
+      "problem": "c88c-sp23m1-3",
+      "label": "3(a)v",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (e).",
+      "choices": [
+        "True",
+        "False",
+        "rest == n",
+        "rest != n"
+      ],
+      "from": "sp23m1-3a-e"
+    },
+    {
+      "id": "c88c-sp23m1-3b-f",
+      "problem": "c88c-sp23m1-3",
+      "label": "3(b)i",
+      "points": 3,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "code",
+      "prompt": "Fill blank (f).",
+      "from": "sp23m1-3b-f"
+    },
+    {
+      "id": "c88c-sp23m1-3b-g",
+      "problem": "c88c-sp23m1-3",
+      "label": "3(b)ii",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "g",
+      "type": "code",
+      "prompt": "Fill blank (g).",
+      "from": "sp23m1-3b-g"
+    },
+    {
+      "id": "c88c-sp23m1-3b-h",
+      "problem": "c88c-sp23m1-3",
+      "label": "3(b)iii",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "h",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (h).",
+      "choices": [
+        "k = k + 1",
+        "n = n // 10",
+        "return False",
+        "return n"
+      ],
+      "from": "sp23m1-3b-h"
+    },
+    {
+      "id": "c88c-sp23m1-4a-a",
+      "problem": "c88c-sp23m1-4",
+      "label": "4(a)i",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill blank (a).",
+      "from": "sp23m1-4a-a"
+    },
+    {
+      "id": "c88c-sp23m1-4a-b",
+      "problem": "c88c-sp23m1-4",
+      "label": "4(a)ii",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (b).",
+      "choices": [
+        "rest > 5",
+        "rest >= 5",
+        "ones > 5",
+        "ones >= 5",
+        "y > 5",
+        "y >= 5"
+      ],
+      "from": "sp23m1-4a-b"
+    },
+    {
+      "id": "c88c-sp23m1-4a-c",
+      "problem": "c88c-sp23m1-4",
+      "label": "4(a)iii",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (c).",
+      "choices": [
+        "rest + ones",
+        "rest * 10 + ones",
+        "rest // 10",
+        "rest % 10",
+        "rest + 1"
+      ],
+      "from": "sp23m1-4a-c"
+    },
+    {
+      "id": "c88c-sp23m1-4a-d",
+      "problem": "c88c-sp23m1-4",
+      "label": "4(a)iv",
+      "points": 1,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (d).",
+      "choices": [
+        "rest",
+        "rest * 10",
+        "rest + ones",
+        "rest * 10 + ones",
+        "rest + round(ones)",
+        "rest * 10 + round(ones)",
+        "round(rest + ones)",
+        "round(rest * 10 + ones)"
+      ],
+      "from": "sp23m1-4a-d"
+    },
+    {
+      "id": "c88c-sp23m1-4b-e",
+      "problem": "c88c-sp23m1-4",
+      "label": "4(b)i",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (e).",
+      "choices": [
+        "f",
+        "f(n)",
+        "n",
+        "n * n",
+        "lambda n: n",
+        "lambda n: f(n)",
+        "lambda n: n * n",
+        "(lambda n: n * n)(n)"
+      ],
+      "from": "sp23m1-4b-e"
+    },
+    {
+      "id": "c88c-sp23m1-4b-f",
+      "problem": "c88c-sp23m1-4",
+      "label": "4(b)ii",
+      "points": 3,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "code",
+      "prompt": "Fill blank (f).",
+      "from": "sp23m1-4b-f"
+    },
+    {
+      "id": "c88c-sp23m1-4c-g",
+      "problem": "c88c-sp23m1-4",
+      "label": "4(c)",
+      "points": 0,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "g",
+      "type": "code",
+      "prompt": "Implement nearest_hundred using nearest_ten.",
+      "from": "sp23m1-4c-g"
+    }
+  ],
+  "answer_key": {
+    "c88c-sp23m1-1a": {
+      "accepted": [
+        "1\n0 None 2"
+      ]
+    },
+    "c88c-sp23m1-1b": {
+      "accepted": [
+        "40\n3\n41 4 40"
+      ]
+    },
+    "c88c-sp23m1-1c": {
+      "accepted": [
+        "8\n7"
+      ]
+    },
+    "c88c-sp23m1-1d": {
+      "accepted": [
+        "1010",
+        "‘1010’",
+        "“1010”"
+      ]
+    },
+    "c88c-sp23m1-2a": {
+      "correct": 2
+    },
+    "c88c-sp23m1-2b": {
+      "correct": 0
+    },
+    "c88c-sp23m1-2c": {
+      "correct": 0
+    },
+    "c88c-sp23m1-2d": {
+      "correct": 1
+    },
+    "c88c-sp23m1-2e": {
+      "correct": 1
+    },
+    "c88c-sp23m1-2f": {
+      "correct": 3
+    },
+    "c88c-sp23m1-3a-a": {
+      "correct": 5
+    },
+    "c88c-sp23m1-3a-b": {
+      "accepted": [
+        "n % pow(10, t)"
+      ]
+    },
+    "c88c-sp23m1-3a-c": {
+      "accepted": [
+        "return False"
+      ]
+    },
+    "c88c-sp23m1-3a-d": {
+      "accepted": [
+        "rest = rest // pow(10, t)"
+      ]
+    },
+    "c88c-sp23m1-3a-e": {
+      "correct": 0
+    },
+    "c88c-sp23m1-3b-f": {
+      "accepted": [
+        "repeating(k, n)"
+      ]
+    },
+    "c88c-sp23m1-3b-g": {
+      "accepted": [
+        "n % pow(10, k)"
+      ]
+    },
+    "c88c-sp23m1-3b-h": {
+      "correct": 0
+    },
+    "c88c-sp23m1-4a-a": {
+      "accepted": [
+        "f(n)"
+      ]
+    },
+    "c88c-sp23m1-4a-b": {
+      "correct": 3
+    },
+    "c88c-sp23m1-4a-c": {
+      "correct": 4
+    },
+    "c88c-sp23m1-4a-d": {
+      "correct": 1
+    },
+    "c88c-sp23m1-4b-e": {
+      "correct": 1
+    },
+    "c88c-sp23m1-4b-f": {
+      "accepted": [
+        "nearest_ten(f)(n)"
+      ]
+    },
+    "c88c-sp23m1-4c-g": {
+      "accepted": [
+        "lambda n: nearest_ten(lambda y: f(y) // 10)(n) * 10",
+        "lambda n: nearest_ten(lambda y: y // 10)(f(n)) * 10",
+        "lambda n: nearest_ten(lambda y: y)(f(n) // 10) * 10"
+      ]
+    }
+  }
+}

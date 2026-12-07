@@ -32,13 +32,16 @@ function installFake() {
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const put = (k, v) => localStorage.setItem(k, JSON.stringify(v));
   const opts = () => get('fake-sb-opts', {});
-  const KEYS = { practice_sessions: ['id'], question_attempts: ['session_id', 'question_id'], feature_events: ['user_id', 'dedupe_key'], activity_days: ['user_id', 'day'] };
+  const KEYS = { practice_sessions: ['id'], question_attempts: ['session_id', 'question_id'], feature_events: ['user_id', 'dedupe_key'], activity_days: ['user_id', 'day', 'course'] };
   const UID = '00000000-0000-4000-8000-000000000001';
   function apply(db, table, r, ignore) {
     const t = db[table] || (db[table] = {});
     const k = KEYS[table].map((c) => r[c]).join('|');
     const old = t[k];
     const sess = (id) => (db.practice_sessions || {})[id];
+    // like the real triggers: part rows and feature rows take their session's course; a row without one is cs61a
+    if ((table === 'question_attempts' || table === 'feature_events') && sess(r.session_id)) r = Object.assign({}, r, { course: sess(r.session_id).course });
+    if (table !== 'question_attempts' && !r.course) r = Object.assign({}, r, { course: 'cs61a' });
     if (table === 'question_attempts' && sess(r.session_id) && sess(r.session_id).status !== 'in_progress') return; // frozen
     if (!old) { t[k] = Object.assign({}, r); return; }
     if (ignore) return;
@@ -394,6 +397,43 @@ function installFake() {
   ok(!everything.includes(SECRET) && !everything.includes('result[node.label]') && !everything.includes('something else'), 'no answer text or code was ever sent or queued');
   ok((await calls(page)).filter((c) => c.rows).every((c) => c.rows.every((r) => r.user_id === '00000000-0000-4000-8000-000000000001')), 'every row is written as the signed-in anonymous user');
 
+  // ── Courses: every row names its course; a day active in both courses is one active day in each ──
+  const C88C_SET = ['c88c-sp25m2-4d', 'c88c-sp25m2-4e', 'c88c-sp25m2-4f', 'c88c-sp25m2-4g'];
+  await clean(page);
+  await seed(page, { version: 5, prefs: { course: 'c88c', mode: 'practice', timerOn: false }, session: { course: 'c88c', ids: C88C_SET, index: 0, title: 'C88C set', answers: {}, timer: null, startedAt: Date.now() - 1000, finished: false, notes: {}, annotations: {} } });
+  await page.goto(URL_);
+  await click(page, '.landing-resume[data-action="resume"]');
+  await click(page, 'label[for="c-c88c-sp25m2-4e-1"]'); await click(page, '#part-c88c-sp25m2-4e [data-action="check"]');
+  await page.$eval('[data-action="run-code"]', (b) => b.click()).catch(() => {}); await wait(500);
+  await settle(page);
+  const cAid = (await store(page)).session.aid;
+  const cSess = (await db(page, 'practice_sessions')).find((r) => r.id === cAid);
+  const cRows = (await db(page, 'question_attempts')).filter((r) => r.session_id === cAid);
+  ok(cSess && cSess.course === 'c88c' && cRows.length >= 1 && cRows.every((r) => r.course === 'c88c'), `a C88C practice set: its session and part rows are course c88c (${cSess && cSess.course})`);
+  ok((await calls(page)).filter((c) => c.table === 'practice_sessions').every((c) => c.rows.every((r) => r.course === 'cs61a' || r.course === 'c88c')), 'every session row the browser sends names its course');
+  const cRuns = (await db(page, 'feature_events')).filter((r) => r.session_id === cAid);
+  ok(cRuns.length === 0 || cRuns.every((r) => r.course === 'c88c'), 'Run Code in a C88C set is filed under C88C');
+  ok((await db(page, 'activity_days')).some((d) => d.day === today && d.course === 'c88c'), 'C88C activity today: an active day for c88c');
+  // a CS 61A exam in progress, then switch to C88C and back: it stays in progress (set aside, not discarded)
+  await click(page, '[data-action="go-home"], [data-action="home"], [data-action="exit"]').catch(() => {});
+  await page.goto(URL_); await click(page, '[data-action="enter"]');
+  await click(page, '#course-btn'); await click(page, '.course-opt[data-v="cs61a"]');
+  await click(page, '#mode-exam'); await click(page, '#exam-type-mt2'); await click(page, '#exam-id-fa24'); await click(page, '[data-action="start-exam"]'); await page.waitForSelector('#pane-right .part');
+  await settle(page);
+  const eAid = (await store(page)).exam.aid;
+  await click(page, '.p-footer [data-action="save-leave"]');
+  await click(page, '#course-btn'); await click(page, '.course-opt[data-v="c88c"]'); await settle(page);
+  let eRow = (await db(page, 'practice_sessions')).find((r) => r.id === eAid);
+  ok(eRow && eRow.course === 'cs61a' && eRow.status === 'in_progress' && !(await aState(page)).closed[eAid], `switching to C88C: the CS 61A exam stays in progress, not discarded (${eRow && eRow.status})`);
+  await click(page, '#course-btn'); await click(page, '.course-opt[data-v="cs61a"]'); await settle(page);
+  await click(page, '.resume [data-action="resume-exam"]'); await page.waitForSelector('#pane-right .part');
+  await click(page, '#nav-toggle'); await click(page, '[data-action="submit-exam"]'); await page.waitForSelector('.exam-results, .results', { timeout: 10000 }).catch(() => {});
+  await settle(page);
+  eRow = (await db(page, 'practice_sessions')).find((r) => r.id === eAid);
+  ok(eRow && eRow.status === 'completed' && eRow.course === 'cs61a', `back on CS 61A and submitted: the exam is finalized as completed (${eRow && eRow.status})`);
+  const daysToday = (await db(page, 'activity_days')).filter((d) => d.day === today).map((d) => d.course).sort();
+  ok(JSON.stringify(daysToday) === JSON.stringify(['c88c', 'cs61a']), `a day active in both courses: one active day in each (${daysToday})`);
+
   // ── Network failure and refused rows ──
   await clean(page); await setOpts(page, { fail: { practice_sessions: { status: 0, message: 'Failed to fetch' } } }); await seed(page, practiceSet()); await page.goto(URL_);
   await click(page, '.landing-resume[data-action="resume"]'); await click(page, 'label[for="c-sp25-4e-2"]'); await click(page, '#part-sp25-4e [data-action="check"]');
@@ -476,7 +516,8 @@ function installFake() {
   const fe = by('/rest/v1/feature_events'), fr = by('/rest/v1/rpc/finalize_session');
   ok(ps && /on_conflict=id/.test(ps.query) && /resolution=merge-duplicates/.test(ps.prefer) && ps.auth === 'Bearer mock-access', 'practice_sessions: upsert on id, as the signed-in user');
   ok(qq && /on_conflict=session_id%2Cquestion_id|on_conflict=session_id,question_id/.test(qq.query), 'question_attempts: upsert on (session_id, question_id)');
-  ok(dd && /resolution=ignore-duplicates/.test(dd.prefer) && JSON.parse(dd.body)[0].day === today, `activity_days: insert-or-ignore with the day (${dd && JSON.parse(dd.body)[0].day})`);
+  ok(dd && /resolution=ignore-duplicates/.test(dd.prefer) && JSON.parse(dd.body)[0].day === today && JSON.parse(dd.body)[0].course === 'cs61a' && /on_conflict=user_id%2Cday%2Ccourse|on_conflict=user_id,day,course/.test(dd.query),
+    `activity_days: insert-or-ignore on (user_id, day, course), with the day and course (${dd && JSON.parse(dd.body)[0].day})`);
   ok(fe.length >= 1 && /resolution=merge-duplicates/.test(fe[fe.length - 1].prefer) && /on_conflict=user_id%2Cdedupe_key|on_conflict=user_id,dedupe_key/.test(fe[fe.length - 1].query) && JSON.parse(fe[fe.length - 1].body)[0].count === 2,
     'feature_events (Run Code): merge on (user_id, dedupe_key) with the running total 2');
   ok(fr.length === 1 && fr[0].method === 'POST' && JSON.parse(fr[0].body).p_session.status === 'completed' && JSON.parse(fr[0].body).p_attempts.length === 5, 'Finish: POST /rest/v1/rpc/finalize_session with the session and its 5 parts');

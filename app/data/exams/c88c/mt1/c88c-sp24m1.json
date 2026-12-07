@@ -1,0 +1,740 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "c88c-sp24m1",
+    "label": "Spring 2024 Midterm 1",
+    "kind": "mt1",
+    "from": "sp24m1",
+    "source": "CS 61A Spring 2024 Midterm 1",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "c88c-sp24m1-1": {
+      "exam": "c88c-sp24m1",
+      "number": "1",
+      "title": "What Would Python Display?",
+      "points": 8,
+      "intro": "Assume the following code has been executed already.",
+      "code": "one = 1\n\ndef choose(one):\n    if big(one):\n        print('A')\n        if huge(one):\n            print('B')\n    elif big(one) or huge(one):\n        print('C')\n    if big(one) or print('D'):\n        print('E')\n    else:\n        print('F')\n\nbig = lambda x: x >= one\nhuge = lambda x: x > one\n\ndef which():\n    one = 3\n    def this():\n        return one\n        return one + 1\n    return this\n    one = 4",
+      "from": "sp24m1-1"
+    },
+    "c88c-sp24m1-2": {
+      "exam": "c88c-sp24m1",
+      "number": "2",
+      "title": "Silence of the Lambda",
+      "points": 8,
+      "intro": "Complete the environment diagram below and then answer the questions that follow. There is one question for each labeled blank in the diagram. The blanks with no labels have no questions associated with them and are not scored. If a blank contains an arrow to a function, write the function as it would appear in the diagram.",
+      "code": "def r(f):\n    k = 2\n    k, m = k+1, f(k)\n    return n\nn = 10\ng = (lambda n: lambda k: print(k * n))(-1)\nr(g)",
+      "figure": {
+        "src": "assets/c88c/sp24-mt1-q2.png",
+        "width": 680,
+        "height": 484,
+        "alt": "From the Spring 2024 exam: the code and an environment diagram to complete. The Global frame binds r to a function, n = 10 and g (a); frames f1 (λ <line 6>), f2 (r) and f3 (λ <line 6>) have boxes labeled (b) to (e).",
+        "slots": [
+          [
+            148,
+            34,
+            92
+          ],
+          [
+            254,
+            34,
+            46
+          ],
+          [
+            148,
+            64,
+            93
+          ],
+          [
+            258,
+            90,
+            41
+          ],
+          [
+            147,
+            92,
+            94
+          ],
+          [
+            58,
+            133,
+            81
+          ],
+          [
+            205,
+            133,
+            88
+          ],
+          [
+            258,
+            162,
+            42
+          ],
+          [
+            148,
+            165,
+            94
+          ],
+          [
+            253,
+            194,
+            48
+          ],
+          [
+            58,
+            236,
+            81
+          ],
+          [
+            148,
+            271,
+            94
+          ],
+          [
+            254,
+            271,
+            47
+          ],
+          [
+            258,
+            298,
+            41
+          ],
+          [
+            148,
+            301,
+            94
+          ],
+          [
+            148,
+            329,
+            94
+          ],
+          [
+            254,
+            329,
+            47
+          ],
+          [
+            254,
+            359,
+            47
+          ],
+          [
+            58,
+            399,
+            81
+          ],
+          [
+            205,
+            399,
+            88
+          ],
+          [
+            149,
+            434,
+            92
+          ],
+          [
+            254,
+            434,
+            47
+          ],
+          [
+            253,
+            464,
+            49
+          ]
+        ]
+      },
+      "from": "sp24m1-2"
+    },
+    "c88c-sp24m1-3": {
+      "exam": "c88c-sp24m1",
+      "number": "3",
+      "title": "Nearly Square",
+      "points": 8,
+      "intro": "Implement `near_square`, which takes positive integer `n` and non-negative integer `k`. It returns the largest integer less than or equal to `n` which is the product of two positive integers that differ by `k` or less. You may use `solve`, which is provided.",
+      "code": "def near_square(n, k):\n    \"\"\"Return the largest integer that is less than or equal to n and\n    equals a * b for some positive integers a and b where abs(a - b) <= k.\n\n    >>> near_square(125, 0)  # 11 * 11 = 121 and abs(11 - 11) = 0\n    121\n    >>> near_square(120, 3)  # 10 * 12 = 120 and abs(10 - 12) = 2\n    120\n    >>> near_square(120, 1)  # 10 * 11 = 110 and abs(10 - 11) = 1\n    110\n    \"\"\"\n    while True:\n        gap = k\n        while ⟦a⟧:\n            x = ⟦b⟧\n            if ⟦c⟧:  # Check if x is a whole number\n                return ⟦d⟧\n            ⟦e⟧\n        ⟦f⟧\n\ndef solve(b, c):\n    \"\"\"Returns the largest x for which x * (x + b) = c\n\n    >>> solve(2, 120)  # x=10 solves x * (x + 2) = 120\n    10.0\n    >>> solve(2, 121)  # x=10.045... solves x * (x + 2) = 121\n    10.045361017187261\n    \"\"\"\n    return (b*b/4 + c) ** 0.5 - b/2",
+      "from": "sp24m1-3"
+    },
+    "c88c-sp24m1-4": {
+      "exam": "c88c-sp24m1",
+      "number": "4",
+      "title": "Nice Dice",
+      "points": 16,
+      "intro": "A *dice integer* is a positive integer whose digits are all greater than or equal to 1 and all less than or equal to 6.\n\n**(a)** Implement `streak`, which takes a positive integer `n`. It returns `True` if `n` is a dice integer whose digits are all the same and `False` otherwise. Then fill in the blank of `changes`, which takes a dice number `n`. It returns the number of digits of `n` that are different from the digit to their left.\n\n**(b)** Fill in the blank of `count_if`, which takes a one-argument function `f`. It returns a function that takes a positive integer `n` and returns the count of its digits for which `f` returns a true value.\n\n**(c)** Fill in the blank of `count_at_least`, which takes a positive integer `k`. It returns a function that takes a positive integer `n` and returns the count of its digits that are greater than or equal to `k`.\n\n**(d)** Fill in the blank of `times`, which takes a non-negative integer `k`, a positive integer `n`, and a digit `d`. It returns `True` if `n` contains digit `d` exactly `k` times and `False` otherwise. You may use `count_if`.\n\n**(e)** This A+ question is not worth any points. Fill in the blank to implement `streak` using `count_if`. You may not write `else` or `*` or `**`. The expression is long, so you may use multiple lines to write it.",
+      "code": "def streak(n):\n    \"\"\"Return whether positive n is a dice integer in which all the digits are the same.\n\n    >>> streak(22222)\n    True\n    >>> streak(4)\n    True\n    >>> streak(22322)  # 2 and 3 are different digits.\n    False\n    >>> streak(99999)  # 9 is not allowed in a dice integer.\n    False\n    \"\"\"\n    d = n % 10\n    if ⟦a⟧:\n        return False\n    while n:\n        if ⟦b⟧:\n            ⟦c⟧\n        n = n // 10\n    return ⟦d⟧\n\ndef changes(n):\n    \"\"\"Return the number of adjacent digits that are different in dice number n.\n\n    >>> changes(22222)\n    0\n    >>> changes(222255)\n    1\n    >>> changes(22322)\n    2\n    >>> changes(22366666622)\n    3\n    >>> changes(52431)\n    4\n    \"\"\"\n    count = 0\n    while n >= 10:\n        if ⟦e⟧:\n            count = count + 1\n        n = n // 10\n    return count\n\ndef count_if(f):\n    \"\"\"Return a function that takes a positive integer n and returns\n    the count of its digits for which f returns a true value.\n\n    >>> is_three = lambda d: d == 3\n    >>> count_threes = count_if(is_three)  # count_threes returns the number of threes in n\n    >>> count_threes(431663334231)         # 3 appears 5 times\n    5\n    \"\"\"\n    def g(n):\n        count = 0\n        while n:\n            if ⟦f⟧:\n                count += 1\n            n = n // 10\n        return count\n    return g\n\ndef count_at_least(k):\n    \"\"\"Return a function that returns how many of the digits of its argument are at least k.\n\n    >>> above_3 = count_at_least(3)  # above_3 returns the # of digits greater than or equal to 3\n    >>> above_3(431663334231)\n    9\n    \"\"\"\n    return count_if(⟦g⟧)\n\ndef times(k, n, d):\n    \"\"\"Returns whether n contains digit d exactly k times.\n\n    >>> times(3, 6132344561, 4)   # 4 only appears 2 times\n    False\n    >>> times(3, 61323445614, 4)  # 4 appears exactly 3 times\n    True\n    \"\"\"\n    return ⟦h⟧\n\n# (e) A+: streak using count_if\ndef streak(n):\n    \"\"\"Return whether positive n is a dice integer in which all the digits are the same.\n\n    >>> streak(22222)\n    True\n    >>> streak(4)\n    True\n    >>> streak(22322)  # 2 and 3 are different digits.\n    False\n    >>> streak(99999)  # 9 is not allowed in a dice integer.\n    False\n    \"\"\"\n    return ⟦i⟧",
+      "from": "sp24m1-4"
+    }
+  },
+  "questions": [
+    {
+      "id": "c88c-sp24m1-1a",
+      "problem": "c88c-sp24m1-1",
+      "label": "(a)",
+      "points": 6,
+      "topics": [
+        "fundamentals",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "type": "multi_select",
+      "prompt": "Which lines are displayed after `choose(one + one)`?",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "None",
+        "None of the above"
+      ],
+      "from": "sp24m1-1a"
+    },
+    {
+      "id": "c88c-sp24m1-1b",
+      "problem": "c88c-sp24m1-1",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "hard",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What is displayed by `which()()`?",
+      "choices": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "A function",
+        "An error occurs before anything is displayed"
+      ],
+      "from": "sp24m1-1b"
+    },
+    {
+      "id": "c88c-sp24m1-2a",
+      "problem": "c88c-sp24m1-2",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "env",
+        "hof"
+      ],
+      "difficulty": "hard",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (a).",
+      "choices": [
+        "-1",
+        "1",
+        "-10",
+        "func lambda(n) [parent = Global]",
+        "func lambda(k) [parent = Global]",
+        "func lambda(n) [parent = f1]",
+        "func lambda(k) [parent = f1]"
+      ],
+      "from": "sp24m1-2a"
+    },
+    {
+      "id": "c88c-sp24m1-2b",
+      "problem": "c88c-sp24m1-2",
+      "label": "(b)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (b).",
+      "choices": [
+        "-1",
+        "2",
+        "3",
+        "10"
+      ],
+      "from": "sp24m1-2b"
+    },
+    {
+      "id": "c88c-sp24m1-2c",
+      "problem": "c88c-sp24m1-2",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (c).",
+      "choices": [
+        "-3",
+        "-2",
+        "20",
+        "30",
+        "None"
+      ],
+      "from": "sp24m1-2c"
+    },
+    {
+      "id": "c88c-sp24m1-2d",
+      "problem": "c88c-sp24m1-2",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (d).",
+      "choices": [
+        "-1",
+        "2",
+        "3",
+        "10"
+      ],
+      "from": "sp24m1-2d"
+    },
+    {
+      "id": "c88c-sp24m1-2e",
+      "problem": "c88c-sp24m1-2",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (e).",
+      "choices": [
+        "Global",
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "from": "sp24m1-2e"
+    },
+    {
+      "id": "c88c-sp24m1-2f",
+      "problem": "c88c-sp24m1-2",
+      "label": "(f)",
+      "points": 2,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What is printed on line 6?",
+      "choices": [
+        "-3",
+        "-2",
+        "20",
+        "30",
+        "None"
+      ],
+      "from": "sp24m1-2f"
+    },
+    {
+      "id": "c88c-sp24m1-3a",
+      "problem": "c88c-sp24m1-3",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "fundamentals",
+        "efficiency"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (a).",
+      "choices": [
+        "gap",
+        "gap != 0",
+        "gap > 0",
+        "gap >= 0"
+      ],
+      "from": "sp24m1-3a"
+    },
+    {
+      "id": "c88c-sp24m1-3b",
+      "problem": "c88c-sp24m1-3",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill blank (b).",
+      "from": "sp24m1-3b"
+    },
+    {
+      "id": "c88c-sp24m1-3c",
+      "problem": "c88c-sp24m1-3",
+      "label": "(c)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (c).",
+      "choices": [
+        "round(x)",
+        "x % 10",
+        "x == round(x)",
+        "x == x % 10"
+      ],
+      "from": "sp24m1-3c"
+    },
+    {
+      "id": "c88c-sp24m1-3d",
+      "problem": "c88c-sp24m1-3",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (d).",
+      "choices": [
+        "n",
+        "k",
+        "gap",
+        "True"
+      ],
+      "from": "sp24m1-3d"
+    },
+    {
+      "id": "c88c-sp24m1-3e",
+      "problem": "c88c-sp24m1-3",
+      "label": "(e)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (e).",
+      "choices": [
+        "n = n - 1",
+        "n = k - 1",
+        "n = n - k",
+        "gap = gap - 1",
+        "gap = k - 1",
+        "k = k - 1"
+      ],
+      "from": "sp24m1-3e"
+    },
+    {
+      "id": "c88c-sp24m1-3f",
+      "problem": "c88c-sp24m1-3",
+      "label": "(f)",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (f).",
+      "choices": [
+        "n = n - 1",
+        "n = k - 1",
+        "n = n - k",
+        "gap = gap - 1",
+        "gap = k - 1",
+        "k = k - 1"
+      ],
+      "from": "sp24m1-3f"
+    },
+    {
+      "id": "c88c-sp24m1-4a-a",
+      "problem": "c88c-sp24m1-4",
+      "label": "4(a)i",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (a).",
+      "choices": [
+        "d < 1 and d > 6",
+        "d < 1 or d > 6",
+        "n < 1 and n > 6",
+        "n < 1 or n > 6",
+        "min(n) < 1 and max(n) > 6",
+        "min(n) < 1 or max(n) > 6"
+      ],
+      "from": "sp24m1-4a-a"
+    },
+    {
+      "id": "c88c-sp24m1-4a-b",
+      "problem": "c88c-sp24m1-4",
+      "label": "4(a)ii",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "code",
+      "prompt": "Fill blank (b).",
+      "from": "sp24m1-4a-b"
+    },
+    {
+      "id": "c88c-sp24m1-4a-c",
+      "problem": "c88c-sp24m1-4",
+      "label": "4(a)iii",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (c).",
+      "choices": [
+        "d = n % 10",
+        "d = (n // 10) % 10",
+        "result = False",
+        "return False"
+      ],
+      "from": "sp24m1-4a-c"
+    },
+    {
+      "id": "c88c-sp24m1-4a-d",
+      "problem": "c88c-sp24m1-4",
+      "label": "4(a)iv",
+      "points": 1,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill blank (d).",
+      "choices": [
+        "True",
+        "result",
+        "d == n",
+        "d == n % 10"
+      ],
+      "from": "sp24m1-4a-d"
+    },
+    {
+      "id": "c88c-sp24m1-4a-e",
+      "problem": "c88c-sp24m1-4",
+      "label": "4(a)v",
+      "points": 2,
+      "topics": [
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill the blank in `changes`.",
+      "choices": [
+        "n != n % 100",
+        "n != n // 10",
+        "n != (n // 10) % 10",
+        "n != (n // 10) % 100",
+        "n % 10 != n % 100",
+        "n % 10 != n // 10",
+        "n % 10 != (n // 10) % 10",
+        "n % 10 != (n // 10) % 100"
+      ],
+      "from": "sp24m1-4a-e"
+    },
+    {
+      "id": "c88c-sp24m1-4b",
+      "problem": "c88c-sp24m1-4",
+      "label": "4(b)",
+      "points": 2,
+      "topics": [
+        "hof",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "f",
+      "type": "code",
+      "prompt": "Fill the blank in `count_if`.",
+      "from": "sp24m1-4b"
+    },
+    {
+      "id": "c88c-sp24m1-4c",
+      "problem": "c88c-sp24m1-4",
+      "label": "4(c)",
+      "points": 2,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "g",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Fill `count_at_least(k)`.",
+      "choices": [
+        "lambda: n % 10 >= k",
+        "lambda: n >= k",
+        "lambda: d >= k",
+        "lambda: d >= n % 10",
+        "lambda d: n % 10 >= k",
+        "lambda d: n >= k",
+        "lambda d: d >= k",
+        "lambda d: d >= n % 10",
+        "lambda d: lambda k: n % 10 >= k",
+        "lambda d: lambda k: n >= k",
+        "lambda d: lambda k: d >= k",
+        "lambda d: lambda k: d >= n % 10"
+      ],
+      "from": "sp24m1-4c"
+    },
+    {
+      "id": "c88c-sp24m1-4d",
+      "problem": "c88c-sp24m1-4",
+      "label": "4(d)",
+      "points": 4,
+      "topics": [
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "h",
+      "type": "code",
+      "prompt": "Implement `times(k, n, d)` using `count_if`.",
+      "from": "sp24m1-4d"
+    },
+    {
+      "id": "c88c-sp24m1-4e",
+      "problem": "c88c-sp24m1-4",
+      "label": "4(e) A+",
+      "points": 0,
+      "topics": [
+        "hof",
+        "fundamentals"
+      ],
+      "difficulty": "hard",
+      "blank": "i",
+      "type": "code",
+      "prompt": "Fill the A+ blank for `streak` using `count_if`. You may not use else or * or **.",
+      "from": "sp24m1-4e"
+    }
+  ],
+  "answer_key": {
+    "c88c-sp24m1-1a": {
+      "correct": [
+        0,
+        1,
+        4
+      ]
+    },
+    "c88c-sp24m1-1b": {
+      "correct": 1
+    },
+    "c88c-sp24m1-2a": {
+      "correct": 6
+    },
+    "c88c-sp24m1-2b": {
+      "correct": 0
+    },
+    "c88c-sp24m1-2c": {
+      "correct": 1
+    },
+    "c88c-sp24m1-2d": {
+      "correct": 3
+    },
+    "c88c-sp24m1-2e": {
+      "correct": 1
+    },
+    "c88c-sp24m1-2f": {
+      "correct": 1
+    },
+    "c88c-sp24m1-3a": {
+      "correct": 3
+    },
+    "c88c-sp24m1-3b": {
+      "accepted": [
+        "solve(gap, n)"
+      ]
+    },
+    "c88c-sp24m1-3c": {
+      "correct": 2
+    },
+    "c88c-sp24m1-3d": {
+      "correct": 0
+    },
+    "c88c-sp24m1-3e": {
+      "correct": 3
+    },
+    "c88c-sp24m1-3f": {
+      "correct": 0
+    },
+    "c88c-sp24m1-4a-a": {
+      "correct": 1
+    },
+    "c88c-sp24m1-4a-b": {
+      "accepted": [
+        "d != n % 10"
+      ]
+    },
+    "c88c-sp24m1-4a-c": {
+      "correct": 3
+    },
+    "c88c-sp24m1-4a-d": {
+      "correct": 0
+    },
+    "c88c-sp24m1-4a-e": {
+      "correct": 6
+    },
+    "c88c-sp24m1-4b": {
+      "accepted": [
+        "f(n % 10)"
+      ]
+    },
+    "c88c-sp24m1-4c": {
+      "correct": 6
+    },
+    "c88c-sp24m1-4d": {
+      "accepted": [
+        "k == count_if(lambda i: i == d)(n)"
+      ]
+    },
+    "c88c-sp24m1-4e": {
+      "accepted": [
+        "count_if(lambda d: True)(n) == count_if(lambda d: d > 0 and d < 7 and d == n % 10)(n)",
+        "count_if(lambda d: True)(n) == count_if(lambda d: d > 0 and d < 7 and d == n % 10)(n)",
+        "count_if(lambda d: d == n % 10)(n) == count_if(lambda d: d > 0 and d < 7)(n)"
+      ]
+    }
+  }
+}

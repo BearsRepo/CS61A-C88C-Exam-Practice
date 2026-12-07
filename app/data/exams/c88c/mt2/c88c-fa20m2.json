@@ -1,0 +1,905 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "c88c-fa20m2",
+    "label": "Fall 2020 Midterm 2",
+    "kind": "mt2",
+    "source": "CS 61A Fall 2020 Midterm 2",
+    "url": "https://cs61a.org/resources/",
+    "complete": true
+  },
+  "problems": {
+    "c88c-fa20m2-1": {
+      "exam": "c88c-fa20m2",
+      "number": "1",
+      "title": "Political Environment",
+      "points": 8,
+      "intro": "Fill in each blank in the code example below so that executing it would generate the environment diagram shown.\n\n**Restrictions:** You must use all of the blanks. Each blank can only include one statement or expression. In blanks (a), (b) and (c) you may not write any numbers or arithmetic operators (`+`, `-`, `*`, `/`, `//`, `**`).",
+      "code": "def v(o, t, e):\n    def m(y):\n        ⟦a⟧\n        ⟦b⟧\n    def n(o):\n        o.append(⟦c⟧)\n        o.append(⟦d⟧)\n    m(e)\n    n([t])\n    e = 2\n\nm = [3, 4]\n\nv(m, 5, 6)",
+      "illustration": {
+        "src": "assets/c88c/fa20-mt2-q1.png",
+        "width": 513,
+        "height": 565,
+        "alt": "From the Fall 2020 exam: the target environment diagram. Global frame: v is func v(o, t, e), m is the list [3, 4]. Frame f1 (v, parent Global): o points to a list whose element 0 points to [3, 4] and element 1 is 5; t is 5; e is 2; m and n are functions with parent f1. Frame f2 (m, parent f1): y is 6, returns None. Frame f3 (n, parent f1): o points to a list [5, pointer to [6], pointer to a list [5, pointer to that same [6]]], returns None."
+      }
+    },
+    "c88c-fa20m2-2a": {
+      "exam": "c88c-fa20m2",
+      "number": "2(a)",
+      "title": "Yield, Fibonacci! — fibs",
+      "points": 4,
+      "intro": "Implement `fibs`, a generator function that takes a one-argument pure function `f` and yields all Fibonacci numbers `x` for which `f(x)` returns a true value.\n\nThe Fibonacci numbers begin with 0 and then 1. Each subsequent Fibonacci number is the sum of the previous two. Yield the Fibonacci numbers in order.",
+      "code": "def fibs(f):\n    \"\"\"Yield all Fibonacci numbers x for which f(x) is a true value.\n\n    >>> odds = fibs(lambda x: x % 2 == 1)\n    >>> [next(odds) for i in range(10)]\n    [1, 1, 3, 5, 13, 21, 55, 89, 233, 377]\n    >>> bigs = fibs(lambda x: x > 20)\n    >>> [next(bigs) for i in range(10)]\n    [21, 34, 55, 89, 144, 233, 377, 610, 987, 1597]\n    >>> evens = fibs(lambda x: x % 2 == 0)\n    >>> [next(evens) for i in range(10)]\n    [0, 2, 8, 34, 144, 610, 2584, 10946, 46368, 196418]\n    \"\"\"\n    n, m = 0, 1\n    while ⟦a⟧:\n        if ⟦b⟧:\n            ⟦c⟧\n        ⟦d⟧"
+    },
+    "c88c-fa20m2-2b": {
+      "exam": "c88c-fa20m2",
+      "number": "2(b)",
+      "title": "Yield, Fibonacci! — filter_index",
+      "points": 6,
+      "intro": "**Definition.** For a linked list `s`, the *index* of an element is the number of times `rest` appears in the smallest dot expression containing only `s`, `rest`, and `first` that evaluates to that element. For example, in the linked list `s = Link(5, Link(7, Link(9, Link(11))))`, the index of 5 (`s.first`) is 0, the index of 7 (`s.rest.first`) is 1, and the index of 11 (`s.rest.rest.rest.first`) is 3.\n\nImplement `filter_index`, a function that takes a one-argument pure function `f` and a `Link` instance `s`. It returns a `Link` containing all elements of `s` that have an index `i` for which `f(i)` returns a true value. Assume that `s` is a finite linked list of numbers that contains no repeated elements. You may use the `Link` class.",
+      "code": "def filter_index(f, s):\n    \"\"\"Return a Link containing the elements of Link s that have an index i for\n    which f(i) is a true value.\n\n    >>> powers = Link(1, Link(2, Link(4, Link(8, Link(16, Link(32))))))\n    >>> filter_index(lambda x: x < 4, powers)\n    Link(1, Link(2, Link(4, Link(8))))\n    >>> filter_index(lambda x: x % 2 == 1, powers)\n    Link(2, Link(8, Link(32)))\n    \"\"\"\n    def helper(i, s):\n        if s is Link.empty:\n            return s\n        filtered_rest = ⟦a⟧\n        if ⟦b⟧:\n            return ⟦c⟧\n        else:\n            return filtered_rest\n    return ⟦d⟧"
+    },
+    "c88c-fa20m2-3a": {
+      "exam": "c88c-fa20m2",
+      "number": "3(a)",
+      "title": "Sparse Lists — __init__",
+      "points": 5,
+      "intro": "The `most_common` function returns the most common element in a non-empty list. You do not need to implement it: assume it is implemented for you.\n\nImplement the `SparseList` class. A `SparseList` instance represents a non-empty list `s`.\n\n• Its `common` attribute is the most common value in `s`.\n\n• Its `others` dictionary has a value for every element in `s` that is not `common`. The corresponding key is the index for that value in `s`.\n\n• Its `item` method takes a non-negative integer `i` and returns `s[i]`, or the string `'out of range'` if `i` is not smaller than the length of `s`.\n\n• Its `items` method returns a list with the same elements as `s` in the same order as `s`.\n\nFirst implement the `__init__` method, which takes a list `s`.",
+      "code": "def most_common(s):\n    \"\"\"Return the most common element in non-empty list s. In case of a tie,\n    return the most common element that appears first in s.\n\n    >>> most_common([3, 1, 4, 1, 5, 9])\n    1\n    >>> most_common([3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5])\n    5\n    \"\"\"\n\nclass SparseList:\n    \"\"\"Represent a non-empty list as a most common value and a dictionary from\n    indices to values that contains only values that are not the most common.\n\n    >>> pi = SparseList([3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5])\n    >>> pi.common\n    5\n    >>> pi.others\n    {0: 3, 1: 1, 2: 4, 3: 1, 5: 9, 6: 2, 7: 6, 9: 3}\n    >>> [pi.item(0), pi.item(1), pi.item(2), pi.item(3), pi.item(4)]\n    [3, 1, 4, 1, 5]\n    >>> pi.item(10)\n    5\n    >>> pi.item(11)\n    'out of range'\n    >>> pi.items()\n    [3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5]\n    \"\"\"\n    def __init__(self, s):\n        assert s, 's cannot be empty'\n        self.n = len(s)\n        self.common = most_common(⟦a⟧)\n        self.others = {⟦b⟧: ⟦c⟧ for i in range(⟦d⟧) if ⟦e⟧}"
+    },
+    "c88c-fa20m2-3b": {
+      "exam": "c88c-fa20m2",
+      "number": "3(b)",
+      "title": "Sparse Lists — item",
+      "points": 3,
+      "intro": "Implement the `item` method of `SparseList` (from part (a)), which takes a non-negative integer `i`.",
+      "code": "class SparseList:\n    ...\n    def item(self, i):\n        \"\"\"Return s[i] or 'out of range' if i is not smaller than the length of s.\"\"\"\n        assert i >= 0, 'index i must be non-negative'\n        if ⟦a⟧:\n            return 'out of range'\n        elif ⟦b⟧:\n            return ⟦c⟧\n        else:\n            return self.common"
+    },
+    "c88c-fa20m2-3c": {
+      "exam": "c88c-fa20m2",
+      "number": "3(c)",
+      "title": "Sparse Lists — items",
+      "points": 4,
+      "intro": "Implement the `items` method of `SparseList` (from part (a)).",
+      "code": "class SparseList:\n    ...\n    def items(self):\n        \"\"\"Return a list with the same elements as s in the same order as s.\"\"\"\n        return [⟦a⟧ for i in ⟦b⟧]"
+    },
+    "c88c-fa20m2-4a": {
+      "exam": "c88c-fa20m2",
+      "number": "4(a)",
+      "title": "Fork It — max_path",
+      "points": 4,
+      "intro": "The tree data abstraction (the constructor `tree`, the selectors `label` and `branches`, and the helper functions `is_leaf` and `is_tree`) is available. Do not violate its abstraction barriers.\n\nImplement `max_path`, which takes a tree `t` whose labels are all positive numbers and returns the largest sum of the labels along a path from the root of `t` to one of its leaves. You may call `tree`, `label`, `branches`, `is_leaf`, `is_tree`, and `max_path`.",
+      "code": "def max_path(t):\n    \"\"\"Return the largest sum of labels along any path from the root to a leaf\n    of tree t, which has positive numbers as labels.\n\n    >>> a = tree(1, [tree(2), tree(3), tree(4, [tree(5)])])\n    >>> max_path(a) # 1 + 4 + 5\n    10\n    >>> b = tree(6, [a, a, a])\n    >>> max_path(b) # 6 + 1 + 4 + 5\n    16\n    \"\"\"\n    return ⟦a⟧ + max(⟦b⟧ + ⟦c⟧)"
+    },
+    "c88c-fa20m2-4b": {
+      "exam": "c88c-fa20m2",
+      "number": "4(b)",
+      "title": "Fork It — is_fork and slide",
+      "points": 8,
+      "intro": "**Definition.** A *fork* is a tree in which exactly one node has more than one child (see the figure).\n\nImplement `is_fork` and its helper function `slide`. The `is_fork` function takes a tree `t` and returns `True` if `t` is a fork and `False` otherwise. You may call `tree`, `label`, `branches`, `is_leaf`, `is_tree`, `max_path`, `is_fork`, and `slide`.",
+      "code": "def is_fork(t):\n    \"\"\"Return whether tree t is a fork.\n\n    >>> is_fork(tree(1, [tree(2, [tree(3), tree(4), tree(5)])]))\n    True\n    >>> is_fork(tree(1, [tree(2, [tree(3)]), tree(4)]))\n    True\n    >>> is_fork(tree(1, [tree(2), tree(3), tree(4)]))\n    True\n    >>> is_fork(tree(1, [tree(2, [tree(3, [tree(5)]), tree(4, [tree(6)])])]))\n    True\n    >>> is_fork(tree(1))\n    False\n    >>> is_fork(tree(1, [tree(2, [tree(3)])]))\n    False\n    >>> is_fork(tree(1, [tree(2, [tree(3)]), tree(4, [tree(5), tree(6)])]))\n    False\n    >>> is_fork(tree(1, [tree(2, [tree(3, [tree(5, [tree(7), tree(8)]), tree(6)]), tree(4)])]))\n    False\n    \"\"\"\n    neck = slide(t)\n    if is_leaf(neck):\n        ⟦a⟧\n    return ⟦b⟧([⟦c⟧ for b in branches(⟦d⟧)])\n\ndef slide(t):\n    \"\"\"Return the deepest node within tree t whose ancestors all have exactly one child.\n\n    Definition: The ancestors of a node include its parent and the parents of all its ancestors.\n\n    >>> deepest = slide(tree(1, [tree(2, [tree(3)])]))\n    >>> label(deepest)\n    3\n    >>> label(slide(tree(1, [tree(2, [tree(3), tree(4)])])))\n    2\n    \"\"\"\n    while ⟦e⟧:\n        t = ⟦f⟧\n    return t",
+      "illustration": {
+        "src": "assets/c88c/fa20-mt2-q4b.png",
+        "width": 515,
+        "height": 515,
+        "alt": "From the Fall 2020 exam: examples of forks and non-forks. Forks: four trees, each with exactly one node (in blue) that has more than one child. Not forks: a path with no branching node and a single node (no nodes with more than one child), and three trees with several nodes that have more than one child (marked in blue)."
+      }
+    },
+    "c88c-fa20m2-4c": {
+      "exam": "c88c-fa20m2",
+      "number": "4(c)",
+      "title": "Fork It — max_fork",
+      "points": 8,
+      "intro": "**Definition.** A tree `t` *contains* a fork `u` if `u` is the result of pruning zero or more nodes from `t` (see the figure).\n\nImplement `max_fork`, which takes a tree `t` whose labels are all positive integers. It returns the largest sum of the labels of a fork that is contained in `t`. If `t` does not contain any forks, then `max_fork` returns 0. You may call `tree`, `label`, `branches`, `is_leaf`, `is_tree`, `max_path`, `is_fork`, `slide`, and `max_fork`.",
+      "code": "def max_fork(t):\n    \"\"\"Return the largest sum of the labels in any fork contained in tree t,\n    which has positive numbers as labels. If t contains no forks, return 0.\n\n    >>> a = tree(1, [tree(2), tree(3), tree(4, [tree(5)])])\n    >>> max_fork(a) # 1 + 2 + 3 + 4 + 5\n    15\n    >>> b = tree(6, [a, a, a])\n    >>> max_fork(b) #           6 + (1 + 4 + 5) + (1 + 4 + 5) + (1 + 4 + 5)\n    36\n    >>> c = tree(7, [tree(8), b, tree(9)])\n    >>> max_fork(c) #      7 + (6 + (1 + 4 + 5) + (1 + 4 + 5) + (1 + 4 + 5))\n    43\n    >>> d = tree(9, [c])\n    >>> max_fork(d) # 9 + 7 + (6 + (1 + 4 + 5) + (1 + 4 + 5) + (1 + 4 + 5))\n    52\n    >>> max_fork(tree(1, [tree(2, [tree(3)])])) # No forks here!\n    0\n    \"\"\"\n    n = len(branches(t))\n    if n == 0:\n        return 0\n    elif n == 1:\n        below = ⟦a⟧\n        if ⟦b⟧:\n            return ⟦c⟧ + below\n        else:\n            return 0\n    else:\n        here = sum([⟦d⟧ for b in branches(t)])\n        there = max([⟦e⟧ for b in branches(t)])\n        return label(t) + max(here, there)",
+      "illustration": {
+        "src": "assets/c88c/fa20-mt2-q4c.png",
+        "width": 519,
+        "height": 203,
+        "alt": "From the Fall 2020 exam: some forks contained in trees. In four example trees, the nodes kept in the fork are blue and black and the pruned nodes are white; each kept fork has exactly one node with more than one child."
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "c88c-fa20m2-1a",
+      "problem": "c88c-fa20m2-1",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "env"
+      ],
+      "difficulty": "hard",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "c88c-fa20m2-1b",
+      "problem": "c88c-fa20m2-1",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "env",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "c88c-fa20m2-1c",
+      "problem": "c88c-fa20m2-1",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "env",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "c88c-fa20m2-1d",
+      "problem": "c88c-fa20m2-1",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "lists"
+      ],
+      "difficulty": "hard",
+      "blank": "d",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (d)? Check all that apply.",
+      "choices": [
+        "o",
+        "[o]",
+        "list(o)",
+        "[list(o)]",
+        "list([o])",
+        "o + []",
+        "[o[0], o[1]]",
+        "o[:]"
+      ]
+    },
+    {
+      "id": "c88c-fa20m2-2a-a",
+      "problem": "c88c-fa20m2-2a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "generators"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (a)?",
+      "choices": [
+        "f(n)",
+        "f(m)",
+        "f(n) or f(m)",
+        "f(n) and f(m)",
+        "True",
+        "False"
+      ]
+    },
+    {
+      "id": "c88c-fa20m2-2a-b",
+      "problem": "c88c-fa20m2-2a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "generators"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (b)?",
+      "choices": [
+        "f(n)",
+        "f(m)",
+        "f(n) or f(m)",
+        "f(n) and f(m)",
+        "True",
+        "False"
+      ]
+    },
+    {
+      "id": "c88c-fa20m2-2a-c",
+      "problem": "c88c-fa20m2-2a",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "generators"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "c88c-fa20m2-2a-d",
+      "problem": "c88c-fa20m2-2a",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "generators",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "code",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "c88c-fa20m2-2b-a",
+      "problem": "c88c-fa20m2-2b",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "links",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (a)?",
+      "choices": [
+        "helper(i + 1, s.rest)",
+        "helper(i + 1, s.rest.rest)",
+        "filter_index(f, s.rest)",
+        "filter_index(f, s.rest.rest)",
+        "Link(helper(i + 1, s.rest))",
+        "Link(helper(i + 1, s.rest.rest))",
+        "Link(filter_index(f, s.rest))",
+        "Link(filter_index(f, s.rest.rest))"
+      ]
+    },
+    {
+      "id": "c88c-fa20m2-2b-b",
+      "problem": "c88c-fa20m2-2b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "links"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "c88c-fa20m2-2b-c",
+      "problem": "c88c-fa20m2-2b",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "links",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "c88c-fa20m2-2b-d",
+      "problem": "c88c-fa20m2-2b",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "links",
+        "recursion"
+      ],
+      "difficulty": "easy",
+      "blank": "d",
+      "type": "short_answer",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "c88c-fa20m2-3a-a",
+      "problem": "c88c-fa20m2-3a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "c88c-fa20m2-3a-b",
+      "problem": "c88c-fa20m2-3a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "oop",
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (b)?",
+      "choices": [
+        "i",
+        "self.i",
+        "n",
+        "self.n",
+        "s[i]",
+        "s"
+      ]
+    },
+    {
+      "id": "c88c-fa20m2-3a-c",
+      "problem": "c88c-fa20m2-3a",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "oop",
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "short_answer",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "c88c-fa20m2-3a-d",
+      "problem": "c88c-fa20m2-3a",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (d)? Check all that apply.",
+      "choices": [
+        "s",
+        "len(s)",
+        "self.s",
+        "len(self.s)",
+        "n",
+        "len(n)",
+        "self.n",
+        "len(self.n)"
+      ]
+    },
+    {
+      "id": "c88c-fa20m2-3a-e",
+      "problem": "c88c-fa20m2-3a",
+      "label": "v.",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "short_answer",
+      "prompt": "Fill in blank (e)."
+    },
+    {
+      "id": "c88c-fa20m2-3b-a",
+      "problem": "c88c-fa20m2-3b",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "oop"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "c88c-fa20m2-3b-b",
+      "problem": "c88c-fa20m2-3b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "oop",
+        "fundamentals"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "c88c-fa20m2-3b-c",
+      "problem": "c88c-fa20m2-3b",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "oop",
+        "fundamentals"
+      ],
+      "difficulty": "easy",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (c)?",
+      "choices": [
+        "others[i]",
+        "self.others[i]",
+        "others[self.i]",
+        "self.others[self.i]",
+        "others",
+        "self.others"
+      ]
+    },
+    {
+      "id": "c88c-fa20m2-3c-a",
+      "problem": "c88c-fa20m2-3c",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "oop",
+        "lists"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a). You may not use `and`, `or`, `if`, `else`, `[`, `]`, or `get`. Hint: Don’t repeat yourself."
+    },
+    {
+      "id": "c88c-fa20m2-3c-b",
+      "problem": "c88c-fa20m2-3c",
+      "label": "ii.",
+      "points": 2,
+      "topics": [
+        "oop",
+        "lists"
+      ],
+      "difficulty": "easy",
+      "blank": "b",
+      "type": "short_answer",
+      "prompt": "Fill in blank (b)."
+    },
+    {
+      "id": "c88c-fa20m2-4a-a",
+      "problem": "c88c-fa20m2-4a",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (a)?",
+      "choices": [
+        "t",
+        "label(t)",
+        "[t]",
+        "[label(t)]",
+        "[0]",
+        "sum([b for b in branches(t)])",
+        "sum([label(b) for b in branches(t)])"
+      ]
+    },
+    {
+      "id": "c88c-fa20m2-4a-b",
+      "problem": "c88c-fa20m2-4a",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (b)?",
+      "choices": [
+        "t",
+        "label(t)",
+        "[t]",
+        "[label(t)]",
+        "[0]",
+        "[label(b) for b in branches(t)]"
+      ]
+    },
+    {
+      "id": "c88c-fa20m2-4a-c",
+      "problem": "c88c-fa20m2-4a",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "code",
+      "prompt": "Fill in blank (c). You may not use the word `default`."
+    },
+    {
+      "id": "c88c-fa20m2-4b-a",
+      "problem": "c88c-fa20m2-4b",
+      "label": "i.",
+      "points": 1,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "easy",
+      "blank": "a",
+      "type": "short_answer",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "c88c-fa20m2-4b-b",
+      "problem": "c88c-fa20m2-4b",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "trees",
+        "hof"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (b)?",
+      "choices": [
+        "all",
+        "any",
+        "list",
+        "tree",
+        "branches",
+        "label"
+      ]
+    },
+    {
+      "id": "c88c-fa20m2-4b-c",
+      "problem": "c88c-fa20m2-4b",
+      "label": "iii.",
+      "points": 2,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "c",
+      "type": "code",
+      "prompt": "Fill in blank (c)."
+    },
+    {
+      "id": "c88c-fa20m2-4b-d",
+      "problem": "c88c-fa20m2-4b",
+      "label": "iv.",
+      "points": 1,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "medium",
+      "blank": "d",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (d)?",
+      "choices": [
+        "t",
+        "tree",
+        "neck",
+        "label(t)",
+        "label(tree)",
+        "label(neck)"
+      ]
+    },
+    {
+      "id": "c88c-fa20m2-4b-e",
+      "problem": "c88c-fa20m2-4b",
+      "label": "v.",
+      "points": 1,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "medium",
+      "blank": "e",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (e)?",
+      "choices": [
+        "len(branches(t)) == 1",
+        "len(branches(t)) > 1",
+        "len(branches(t)) != 1",
+        "branches(t) == 1",
+        "branches(t) > 1",
+        "branches(t) != 1"
+      ]
+    },
+    {
+      "id": "c88c-fa20m2-4b-f",
+      "problem": "c88c-fa20m2-4b",
+      "label": "vi.",
+      "points": 2,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "easy",
+      "blank": "f",
+      "type": "short_answer",
+      "prompt": "Fill in blank (f)."
+    },
+    {
+      "id": "c88c-fa20m2-4c-a",
+      "problem": "c88c-fa20m2-4c",
+      "label": "i.",
+      "points": 2,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "a",
+      "type": "code",
+      "prompt": "Fill in blank (a)."
+    },
+    {
+      "id": "c88c-fa20m2-4c-b",
+      "problem": "c88c-fa20m2-4c",
+      "label": "ii.",
+      "points": 1,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "medium",
+      "blank": "b",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (b)?",
+      "choices": [
+        "below > 0",
+        "label(t) > 0",
+        "max_fork(t) > 0",
+        "True",
+        "max_fork(t) > max_path(t)",
+        "is_fork(t)"
+      ]
+    },
+    {
+      "id": "c88c-fa20m2-4c-c",
+      "problem": "c88c-fa20m2-4c",
+      "label": "iii.",
+      "points": 1,
+      "topics": [
+        "trees"
+      ],
+      "difficulty": "medium",
+      "blank": "c",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which of these could fill in blank (c)?",
+      "choices": [
+        "1",
+        "label(t)",
+        "max_path(t)",
+        "label(slide(t))",
+        "max([label(b) for b in branches(t)])",
+        "label(branches(t)[0])"
+      ]
+    },
+    {
+      "id": "c88c-fa20m2-4c-d",
+      "problem": "c88c-fa20m2-4c",
+      "label": "iv.",
+      "points": 2,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "d",
+      "type": "code",
+      "prompt": "Fill in blank (d)."
+    },
+    {
+      "id": "c88c-fa20m2-4c-e",
+      "problem": "c88c-fa20m2-4c",
+      "label": "v.",
+      "points": 2,
+      "topics": [
+        "trees",
+        "recursion"
+      ],
+      "difficulty": "hard",
+      "blank": "e",
+      "type": "code",
+      "prompt": "Fill in blank (e)."
+    }
+  ],
+  "answer_key": {
+    "c88c-fa20m2-1a": {
+      "accepted": [
+        "nonlocal o"
+      ]
+    },
+    "c88c-fa20m2-1b": {
+      "accepted": [
+        "o = [o, t]",
+        "o = [o,t]"
+      ]
+    },
+    "c88c-fa20m2-1c": {
+      "accepted": [
+        "[e]"
+      ]
+    },
+    "c88c-fa20m2-1d": {
+      "correct": [
+        2,
+        5,
+        6,
+        7
+      ],
+      "explanation": "The last list in f3 is a new list holding 5 and the same `[6]` list, so blank (d) must make a shallow copy of `o` (which is `[5, [6]]` at that point). `[o]`, `[list(o)]` and `list([o])` wrap it in another list instead, and `o` itself would make the list contain itself."
+    },
+    "c88c-fa20m2-2a-a": {
+      "correct": 4,
+      "explanation": "There are infinitely many Fibonacci numbers, so the generator never stops on its own: `while True`."
+    },
+    "c88c-fa20m2-2a-b": {
+      "correct": 0,
+      "explanation": "`n` is the current Fibonacci number (it starts at 0), so yield it when `f(n)` is true."
+    },
+    "c88c-fa20m2-2a-c": {
+      "accepted": [
+        "yield n"
+      ]
+    },
+    "c88c-fa20m2-2a-d": {
+      "accepted": [
+        "n, m = m, n + m",
+        "n, m = m, m + n",
+        "n, m = m, n+m"
+      ]
+    },
+    "c88c-fa20m2-2b-a": {
+      "correct": 0,
+      "explanation": "The rest of the list starts at index `i + 1`. Calling `filter_index` again would restart the indices at 0."
+    },
+    "c88c-fa20m2-2b-b": {
+      "accepted": [
+        "f(i)"
+      ]
+    },
+    "c88c-fa20m2-2b-c": {
+      "accepted": [
+        "Link(s.first, filtered_rest)"
+      ]
+    },
+    "c88c-fa20m2-2b-d": {
+      "accepted": [
+        "helper(0, s)"
+      ]
+    },
+    "c88c-fa20m2-3a-a": {
+      "accepted": [
+        "s"
+      ]
+    },
+    "c88c-fa20m2-3a-b": {
+      "correct": 0,
+      "explanation": "The keys of `others` are indices into `s`."
+    },
+    "c88c-fa20m2-3a-c": {
+      "accepted": [
+        "s[i]"
+      ]
+    },
+    "c88c-fa20m2-3a-d": {
+      "correct": [
+        1,
+        6
+      ],
+      "explanation": "`self.n` was set to `len(s)` on the line before. There is no `self.s` attribute and no local name `n`."
+    },
+    "c88c-fa20m2-3a-e": {
+      "accepted": [
+        "s[i] != self.common",
+        "self.common != s[i]",
+        "not s[i] == self.common"
+      ]
+    },
+    "c88c-fa20m2-3b-a": {
+      "accepted": [
+        "i >= self.n",
+        "self.n <= i"
+      ]
+    },
+    "c88c-fa20m2-3b-b": {
+      "accepted": [
+        "i in self.others"
+      ]
+    },
+    "c88c-fa20m2-3b-c": {
+      "correct": 1,
+      "explanation": "`others` is an instance attribute, so it is reached through `self`; `i` is a local name, not an attribute."
+    },
+    "c88c-fa20m2-3c-a": {
+      "accepted": [
+        "self.item(i)"
+      ]
+    },
+    "c88c-fa20m2-3c-b": {
+      "accepted": [
+        "range(self.n)"
+      ]
+    },
+    "c88c-fa20m2-4a-a": {
+      "correct": 1
+    },
+    "c88c-fa20m2-4a-b": {
+      "correct": 4,
+      "explanation": "A leaf has no branches, and `max` of an empty list is an error, so `[0]` gives `max` something to return for a leaf."
+    },
+    "c88c-fa20m2-4a-c": {
+      "accepted": [
+        "[max_path(b) for b in branches(t)]"
+      ]
+    },
+    "c88c-fa20m2-4b-a": {
+      "accepted": [
+        "return False"
+      ]
+    },
+    "c88c-fa20m2-4b-b": {
+      "correct": 0,
+      "explanation": "Below the one node with several children, every branch must be a straight path, so every `slide(b)` must reach a leaf."
+    },
+    "c88c-fa20m2-4b-c": {
+      "accepted": [
+        "is_leaf(slide(b))"
+      ]
+    },
+    "c88c-fa20m2-4b-d": {
+      "correct": 2,
+      "explanation": "`neck` is the first node with more than one child; its branches are the ones that must not branch again."
+    },
+    "c88c-fa20m2-4b-e": {
+      "correct": 0
+    },
+    "c88c-fa20m2-4b-f": {
+      "accepted": [
+        "branches(t)[0]"
+      ]
+    },
+    "c88c-fa20m2-4c-a": {
+      "accepted": [
+        "max_fork(branches(t)[0])"
+      ]
+    },
+    "c88c-fa20m2-4c-b": {
+      "correct": 0,
+      "explanation": "With only one branch, `t` adds to a fork only if its single branch contains one (`below` is 0 when it does not)."
+    },
+    "c88c-fa20m2-4c-c": {
+      "correct": 1
+    },
+    "c88c-fa20m2-4c-d": {
+      "accepted": [
+        "max_path(b)"
+      ]
+    },
+    "c88c-fa20m2-4c-e": {
+      "accepted": [
+        "max_fork(b)"
+      ]
+    }
+  }
+}
