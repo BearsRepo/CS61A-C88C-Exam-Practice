@@ -60,7 +60,8 @@ async function waitFor(predicate) {
   const runtime = createRuntime(null);
   assert.match(runtime.appNode.innerHTML, /class="home bank-loading"/, 'startup shows the normal home layout');
   assert.match(runtime.appNode.innerHTML, /CS 61A &amp; C88C Exam Practice/, 'static page heading is present during loading');
-  assert.match(runtime.appNode.innerHTML, /Give Feedback/, 'static feedback link is present during loading');
+  assert.match(runtime.appNode.innerHTML, /data-loading-action="feedback">[^]*?Feedback<\/button>/, 'the header Feedback button is present during loading');
+  assert.doesNotMatch(runtime.appNode.innerHTML, /Give Feedback|forms\.gle/, 'no bottom Give Feedback link during loading');
   assert.match(runtime.appNode.innerHTML, /No account needed/, 'static privacy and storage copy is present during loading');
   assert.match(runtime.appNode.innerHTML, />Any<\/span>/, 'synchronous difficulty preferences render as text');
   assert.match(runtime.appNode.innerHTML, />5 questions<\/span>/, 'synchronous set-size preferences render as text');
@@ -70,7 +71,7 @@ async function waitFor(predicate) {
   assert.doesNotMatch(runtime.appNode.innerHTML, /<button[^>]*disabled/, 'loading-shell actions are not greyed out');
   assert.match(runtime.appNode.innerHTML, /<div class="bank-skeleton-summary"><span class="bank-skeleton-block"><\/span><\/div>/, 'matching summary uses one skeleton line');
   assert.match(runtime.appNode.innerHTML, /M5 20V12M12 20V5M19 20v-9/, 'My Progress uses its chart icon');
-  assert.match(runtime.appNode.innerHTML, /M4 5h16v11H9l-5 4z/, 'Give Feedback uses its message icon');
+  assert.match(runtime.appNode.innerHTML, /M4 5h16v11H9l-5 4z/, 'Feedback uses its message icon');
   assert.doesNotMatch(runtime.appNode.innerHTML, /Loading question bank/, 'startup does not show the full-page loading message');
   assert.match(runtime.appNode.innerHTML, /role="status">Loading question data/, 'loading status remains available to screen readers');
   await waitFor(() => runtime.scripts.length === 1);

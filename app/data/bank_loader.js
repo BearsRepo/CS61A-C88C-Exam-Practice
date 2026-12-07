@@ -106,12 +106,14 @@
       : `<span class="bank-skeleton-static-value">${content}</span>`}</div>`;
     const exporter = window.EXPORTER ? '<button class="btn btn-sm btn-home btn-exporter" data-loading-action="import-progress">Import Progress</button><button class="btn btn-sm btn-home btn-exporter" data-loading-action="export-progress">Export Progress</button>' : '';
     const tutorial = window.CS61A_TOUR ? `<button class="btn btn-sm btn-home btn-feedback" data-loading-action="replay-tour">${icon('tour')}Replay the tutorial</button>` : '';
+    // Opens the feedback popup as soon as the app is ready (forwarded like the other loading-screen buttons).
+    const feedback = `<button class="btn btn-sm btn-home btn-feedback" data-loading-action="feedback">${icon('msg')}Feedback</button>`;
     const sessionHTML = resumeHTML(saved.session) + resumeHTML(saved.exam, true);
     const progressSub = saved.session || saved.exam || (Array.isArray(saved.attempts) && saved.attempts.length)
       ? 'Your questions done and accuracy so far.' : 'Start practicing to see your progress here.';
     document.getElementById('app').innerHTML = `<main class="home bank-loading" aria-busy="true">
       <div class="home-head"><div><button class="home-brand" data-loading-action="landing"><h1>CS 61A &amp; C88C Exam Practice</h1></button></div>
-        <div class="home-actions"><div class="dd course-dd"><button class="course-btn" aria-label="Course: ${c88c ? 'C88C' : 'CS 61A'}">${icon('cap')}<span class="course-btn-txt"><small>My course</small><b>${c88c ? 'C88C' : 'CS 61A'}</b></span><span class="course-caret" aria-hidden="true">▾</span></button></div>${exporter} ${tutorial}</div></div>
+        <div class="home-actions"><div class="dd course-dd"><button class="course-btn" aria-label="Course: ${c88c ? 'C88C' : 'CS 61A'}">${icon('cap')}<span class="course-btn-txt"><small>My course</small><b>${c88c ? 'C88C' : 'CS 61A'}</b></span><span class="course-caret" aria-hidden="true">▾</span></button></div>${exporter} ${tutorial}${feedback}</div></div>
       ${sessionHTML}
       <button class="mp-teaser bank-loading-progress" data-loading-action="progress" aria-busy="true">
         <span class="mp-teaser-text"><span class="mp-teaser-h">${icon('chart')}My Progress</span><span class="mp-teaser-sub">${progressSub}</span><span class="mp-teaser-go">See all →</span></span>
@@ -134,7 +136,6 @@
           <button class="btn btn-primary btn-lg" data-loading-action="start">Start practice →</button>
         </div>
       </section>
-      <div class="feedback-row"><a class="btn btn-sm btn-home btn-feedback" href="https://forms.gle/VqhUJDZj1UNJq3gRA" target="_blank" rel="noopener noreferrer">${icon('msg')}Give Feedback</a><span class="feedback-note">Your feedback can make this platform better!</span></div>
       <div class="notice">No account needed. Your answers, code notes and annotations are saved in <b>this browser on this device</b> and are gone if you clear site data.</div>
       <p class="disclaimer">Privacy: this site uses Cloudflare Web Analytics for aggregate visit counts, without cookies. When you start practicing, Supabase gives this browser an anonymous ID (no name, email or password), and the site records usage summaries under it: which questions you practice, automatic grades and your self-grades, Check counts, solutions opened, Run Code and other feature use, estimated active time and active days. Your answers, code, notes and exam history stay in your browser’s localStorage and are never sent anywhere, unless you choose Python Tutor on a question, which opens pythontutor.com with that question’s code. <a href="privacy.html">Privacy Policy</a></p>
       <p class="disclaimer">Independent student project, not an official UC Berkeley / CS 61A service. Questions and answers are transcribed from CS 61A Midterm 1, Midterm 2, and Final exams, and, for Gleam, from this semester’s exam-prep worksheets and lecture examples, and credited on each question. Explanations were written for this prototype and are not official.</p>
