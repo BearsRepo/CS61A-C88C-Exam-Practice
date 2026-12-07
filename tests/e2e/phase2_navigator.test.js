@@ -114,6 +114,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   function QTYPE() { return null; }
   // Answer all parts of the multi-part group -> answered; then mark it -> answered + marked
   await page.click('#nav-toggle');
+  // Typed answers are saved 300 ms after the last keystroke; wait so the first part's "x" is in storage before
+  // the loop reads it, or the loop would add spaces to that part too and the whole group would count as answered.
+  await wait(400);
   const spaced = []; // parts given a whitespace-only answer (the first part already holds a real one)
   for (const id of mg.ids) {
     const type = await page.evaluate((id) => window.CS61A_BANK.QUESTIONS.find((q) => q.id === id).type, id);
