@@ -107,6 +107,7 @@
   const TOUR = window.CS61A_TOUR || null;   // first-visit tour and one-time tips (tour.js)
   const AUTH = window.CS61A_AUTH || null;   // anonymous Supabase sign-in (auth.js); never waited on
   const ANALYTICS = window.CS61A_ANALYTICS || null; // usage tracking (analytics.js); background only, never waited on
+  const FEEDBACK = window.CS61A_FEEDBACK || null;   // the star-rating popup (feedback.js)
   const newAid = () => (ANALYTICS ? ANALYTICS.newId() : undefined); // a practice set's / exam's id for usage tracking
   const QMAP = Object.fromEntries(EVERY_QUESTION.map((q) => [q.id, q]));
   const ORDER = Object.fromEntries(EVERY_QUESTION.map((q, i) => [q.id, i]));
@@ -305,7 +306,18 @@
     autoCounts: isObj(saved && saved.autoCounts) ? saved.autoCounts : {},
     // Unfinished exams of the courses not chosen right now (each course has its own exam in progress; see swapCourseWork).
     otherExams: (Array.isArray(saved && saved.otherExams) ? saved.otherExams : []).map(migrateAttempt).filter((x) => x && !x.submitted),
+    // The feedback popup (feedback.js): finished sets counted in this browser (practice sets + submitted exams, both
+    // courses), whether this browser was new when counting began, which automatic popups have shown, whether a
+    // rating was sent. Filled in just below when missing.
+    feedback: isObj(saved && saved.feedback) && Number.isInteger(saved.feedback.done) ? saved.feedback : null,
   };
+  // The first time: count the sets already finished, so the 5th-set popup comes at the right time. A browser with
+  // none is a new user, who also gets the popup after their first finished set.
+  if (!store.feedback) {
+    const done = [store.session, ...store.practice].filter((x) => x && x.finished).length + store.attempts.filter((a) => a.submitted).length;
+    store.feedback = { done, newUser: done === 0, shown: {}, rated: false };
+  }
+  if (!isObj(store.feedback.shown)) store.feedback.shown = {};
   snapshotInk(); // what storage holds now (see save)
   // Scratch code and annotations belong to the session they were made in. Before v4, practice kept them in
   // store-wide maps keyed by problem, so they leaked into every later set with the same question. A saved
@@ -3058,13 +3070,40 @@
   function finishSession() {
     const s = store.session;
     pauseTimer(s.timer);
-    if (!s.finished) { s.finished = true; s.finishedAt = Date.now(); }
+    const justFinished = !s.finished;
+    if (justFinished) { s.finished = true; s.finishedAt = Date.now(); store.feedback.done += 1; }
     ui.screen = 'results';
     ui.navOpen = false;
     save();
     if (ANALYTICS) ANALYTICS.changed(true); // capture the finished set's final snapshot now (Review can't change it)
     render();
     window.scrollTo(0, 0);
+    if (justFinished) maybeAskFeedback('results');
+  }
+  // After a finished set: the rating popup, at most once as a new user's first set and once at the 5th set, and
+  // never again by itself once a rating was sent. It opens a moment after the results, so the score is seen first.
+  const FEEDBACK_DELAY_MS = 900;
+  function feedbackDue() {
+    const f = store.feedback;
+    if (!FEEDBACK || !FEEDBACK.autoAllowed() || f.rated || staleTab) return null;
+    if (f.done >= 5 && !f.shown.fifth_set) return 'fifth_set';
+    if (f.newUser && !f.shown.first_set) return 'first_set';
+    return null;
+  }
+  function maybeAskFeedback(screen) {
+    if (!feedbackDue()) return;
+    setTimeout(() => {
+      const source = feedbackDue();
+      if (!source || ui.screen !== screen || FEEDBACK.isOpen()) return; // left the results meanwhile: next time
+      store.feedback.shown[source] = true;
+      if (source === 'fifth_set') store.feedback.shown.first_set = true;
+      save();
+      openFeedback(source);
+    }, FEEDBACK_DELAY_MS);
+  }
+  function openFeedback(source) {
+    if (!FEEDBACK) return;
+    FEEDBACK.open({ source, course: curCourse().id, onClose(rated) { if (rated && !store.feedback.rated) { store.feedback.rated = true; save(); } } });
   }
   const curGroup = () => cur().groups[cur().index];
 
@@ -3183,6 +3222,7 @@
     Object.assign(s, { submitted: true, finished: true, finishedAt: end, autoSubmitted: !!auto, leftAt: null });
     Object.assign(s, gradeAttempt(s)); // frozen grades + score for results and history
     store.attempts.push(s);
+    store.feedback.done += 1;
     store.exam = null;
     setView('review', s.id);
     ui.screen = 'exam-results';
@@ -3191,6 +3231,7 @@
     render();
     window.scrollTo(0, 0);
     announce(auto ? 'Time is up. Your exam was submitted automatically.' : 'Exam submitted.');
+    maybeAskFeedback('exam-results');
   }
   function confirmSubmit() {
     const s = store.exam;
@@ -3365,7 +3406,7 @@
     const mode = p.mode === 'exam' ? 'exam' : 'practice';
     const modeBtn = (m, title, sub) => `<button class="mode-opt" id="mode-${m}" data-action="mode" data-v="${m}" aria-pressed="${mode === m}"><b>${title}</b><span>${sub}</span></button>`;
     return `<main class="home">
-      <div class="home-head"><div><button class="home-brand" data-action="landing" title="Back to the welcome page"><h1>CS 61A &amp; C88C Exam Practice</h1></button></div><div class="home-actions">${courseMenuHTML()}${EXPORTER ? `<button class="btn btn-sm btn-home btn-exporter" data-action="import-progress">Import Progress</button><button class="btn btn-sm btn-home btn-exporter" data-action="export-progress">Export Progress</button>` : ''} ${TOUR ? `<button class="btn btn-sm btn-home btn-feedback" data-action="replay-tour">${icon('tour')}Replay the tutorial</button>` : ''}</div></div>
+      <div class="home-head"><div><button class="home-brand" data-action="landing" title="Back to the welcome page"><h1>CS 61A &amp; C88C Exam Practice</h1></button></div><div class="home-actions">${courseMenuHTML()}${EXPORTER ? `<button class="btn btn-sm btn-home btn-exporter" data-action="import-progress">Import Progress</button><button class="btn btn-sm btn-home btn-exporter" data-action="export-progress">Export Progress</button>` : ''} ${TOUR ? `<button class="btn btn-sm btn-home btn-feedback" data-action="replay-tour">${icon('tour')}Replay the tutorial</button>` : ''}<button class="btn btn-sm btn-home btn-feedback" data-action="feedback" id="feedback-top">${icon('msg')}Feedback</button></div></div>
       ${storageWarningHTML()}
       ${examResumeHTML()}
       ${resume}
@@ -3392,7 +3433,7 @@
         </div>
       </section>`}
 
-      <div class="feedback-row"><a class="btn btn-sm btn-home btn-feedback" href="${FEEDBACK_URL}" target="_blank" rel="noopener noreferrer">${icon('msg')}Give Feedback</a><span class="feedback-note">Your feedback can make this platform better!</span></div>
+      <div class="feedback-row"><button class="btn btn-sm btn-home btn-feedback" data-action="feedback" id="feedback-btn">${icon('msg')}Give Feedback</button><span class="feedback-note">Your feedback can make this platform better!</span></div>
       <div class="notice">No account needed. Your answers, code notes and annotations are saved in <b>this browser on this device</b> and are gone if you clear site data.</div>
       <p class="disclaimer">Privacy: this site uses Cloudflare Web Analytics for aggregate visit counts, without cookies. When you start practicing, Supabase gives this browser an anonymous ID (no name, email or password), and the site records usage summaries under it: which questions you practice, automatic grades and your self-grades, Check counts, solutions opened, Run Code and other feature use, estimated active time and active days. Your answers, code, notes and exam history stay in your browser’s localStorage and are never sent anywhere, unless you choose Python Tutor on a question, which opens pythontutor.com with that question’s code. <a href="privacy.html">Privacy Policy</a></p>
       <p class="disclaimer">Independent student project, not an official UC Berkeley / CS 61A service. Questions and answers are transcribed from CS 61A Midterm 1, Midterm 2, and Final exams, and, for Gleam, from this semester’s exam-prep worksheets and lecture examples, and credited on each question. Explanations were written for this prototype and are not official.</p>
@@ -3882,7 +3923,6 @@
     tour: '<circle cx="12" cy="12" r="9" /><path d="M10 8.5l5 3.5-5 3.5z" />',
     more: '<circle cx="12" cy="5.5" r="1.3" fill="currentColor" /><circle cx="12" cy="12" r="1.3" fill="currentColor" /><circle cx="12" cy="18.5" r="1.3" fill="currentColor" />',
   };
-  const FEEDBACK_URL = 'https://forms.gle/VqhUJDZj1UNJq3gRA'; // Google Form, opened in a new tab; nothing is collected here
   const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
 
   // These problems showed their figure here before it moved to the diagram workspace. Saved pen strokes are anchored
@@ -5088,6 +5128,7 @@
       // landing & home
       case 'enter': ui.screen = 'home'; window.scrollTo(0, 0); break;
       case 'replay-tour': if (TOUR) TOUR.replay(); return;
+      case 'feedback': openFeedback('manual'); return;
       case 'import-progress': if (EXPORTER) EXPORTER.importProgress(); return;
       case 'export-progress': if (EXPORTER) EXPORTER.exportProgress(); return;
       case 'landing': window.location.href = 'index.html'; return;
