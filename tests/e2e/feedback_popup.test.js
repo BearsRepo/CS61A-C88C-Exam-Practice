@@ -1,7 +1,7 @@
 // Feedback popup (app/feedback.js): a 1-5 star rating and a quick comment, sent to Supabase (public.feedback), with a
 // link to the Google Form for longer feedback. No real Supabase project is contacted: the app is served from a local
 // server, every request leaving it is blocked, and supabase-js is a small fake that records inserted rows.
-// Covers: the Give Feedback buttons (bottom of Home, and the header) open the popup instead of linking to the form;
+// Covers: the header Feedback button (the only one; no Give Feedback at the bottom) opens the popup, not the form;
 // closing it (Not now, ×, Esc, a click outside); stars by mouse and keyboard; Submit only after a star; the row sent
 // (rating, comment, source, course, user id; never an empty comment); "Thank you"; a failed send points to the form;
 // the automatic popups: a new user's first finished set (practice or exam), the 5th finished set (practice and exams
@@ -122,12 +122,13 @@ function installFake() {
   // ── Home: the buttons open the popup (no link to the form any more) ──
   await seed(null);
   const btns = await page.$$eval('[data-action="feedback"]', (bs) => bs.map((b) => ({ tag: b.tagName, text: b.textContent.trim(), top: !!b.closest('.home-head') })));
-  ok(btns.length === 2 && btns.every((b) => b.tag === 'BUTTON') && btns.some((b) => b.top && b.text === 'Feedback') && btns.some((b) => !b.top && b.text === 'Give Feedback'), `Give Feedback at the bottom and Feedback in the header, both buttons (${JSON.stringify(btns)})`);
+  ok(btns.length === 1 && btns[0].tag === 'BUTTON' && btns[0].top && btns[0].text === 'Feedback', `one Feedback button, in the header (${JSON.stringify(btns)})`);
+  ok(!(await has('.feedback-row')) && !/Give Feedback/.test(await text('.home')), 'no Give Feedback button at the bottom of Home');
   ok(!(await has(`.home a[href="${FORM}"]`)), 'no direct link to the Google Form on Home');
   ok(!(await has('.fb-overlay')), 'nothing pops up on a plain visit');
 
-  await click('#feedback-btn');
-  ok(await popup(), 'Give Feedback opens the popup');
+  await click('#feedback-top');
+  ok(await popup(), 'Feedback opens the popup');
   const box = await page.evaluate(() => {
     const c = document.querySelector('.fb-card').getBoundingClientRect();
     const more = document.querySelector('.fb-more');
@@ -151,15 +152,15 @@ function installFake() {
 
   await page.keyboard.press('Escape'); await wait(150);
   ok(!(await has('.fb-overlay')) && !(await page.evaluate(() => document.getElementById('app').inert)), 'Esc closes it and the page works again');
-  ok(await page.evaluate(() => document.activeElement && document.activeElement.id === 'feedback-btn'), 'focus goes back to the button');
-  await click('#feedback-top'); ok(await popup(), 'the header Feedback button opens it too');
+  ok(await page.evaluate(() => document.activeElement && document.activeElement.id === 'feedback-top'), 'focus goes back to the button');
+  await click('#feedback-top'); await popup();
   await page.mouse.click(15, 15); await wait(150);
   ok(!(await has('.fb-overlay')), 'a click outside the card closes it');
-  await click('#feedback-btn'); await popup(); await click('.fb-x'); await wait(150);
+  await click('#feedback-top'); await popup(); await click('.fb-x'); await wait(150);
   ok(!(await has('.fb-overlay')), '× closes it');
 
   // ── stars and sending ──
-  await click('#feedback-btn'); await popup();
+  await click('#feedback-top'); await popup();
   await click('.fb-star[data-n="4"]');
   const s = await page.evaluate(() => ({ on: document.querySelectorAll('.fb-star.on').length, checked: [...document.querySelectorAll('.fb-star')].map((b) => b.getAttribute('aria-checked')).join(), label: document.querySelector('.fb-label').textContent, submit: document.querySelector('[data-fb="submit"]').disabled }));
   ok(s.on === 4 && s.checked === 'false,false,false,true,false' && s.label === 'Very helpful' && !s.submit, `clicking the 4th star: 4 lit, “Very helpful”, Submit enabled (${JSON.stringify(s)})`);
@@ -184,7 +185,7 @@ function installFake() {
   await page.waitForSelector('.fb-overlay', { hidden: true, timeout: 4000 });
   ok((await st()).feedback.rated === true, 'the popup closes by itself; the browser remembers a rating was sent');
   // an empty comment is sent as null
-  await click('#feedback-btn'); await popup(); await click('.fb-star[data-n="5"]'); await click('[data-fb="submit"]');
+  await click('#feedback-top'); await popup(); await click('.fb-star[data-n="5"]'); await click('[data-fb="submit"]');
   await page.waitForSelector('.fb-thanks:not([hidden])', { timeout: 12000 });
   R = await rows();
   ok(R.length === 2 && R[1].rating === 5 && R[1].comment === null, 'an empty comment is sent as null; the button still works after rating');
@@ -266,8 +267,8 @@ function installFake() {
   await seed(null);
   await finishPractice();
   ok(await noPopup(), 'an automated browser without feedback.allowAutomation: no automatic popup');
-  await toHome(); await click('#feedback-btn');
-  ok(await popup(), 'but Give Feedback still opens it');
+  await toHome(); await click('#feedback-top');
+  ok(await popup(), 'but the Feedback button still opens it');
 
   ok(errors.length === 0, `no page errors (${errors.slice(0, 3).join(' | ')})`);
   await browser.close();
