@@ -40,7 +40,7 @@
   // work. Records from before courses existed are CS 61A's.
   const COURSES = [
     { id: 'cs61a', name: 'CS 61A', langs: ['all', 'python', 'gleam', 'sql'], kinds: ['mt1', 'mt2', 'final'], bank: true },
-    { id: 'c88c', name: 'C88C', langs: ['all', 'python', 'sql'], kinds: ['mt1', 'mt2'], bank: true },
+    { id: 'c88c', name: 'C88C', langs: ['all', 'python', 'sql'], kinds: ['mt1', 'mt2', 'final'], bank: true },
   ];
   const DEFAULT_COURSE = 'cs61a';
   const courseById = (id) => COURSES.find((c) => c.id === id) || COURSES[0];
@@ -59,12 +59,19 @@
   // practice sets and exams, which are all built from QUESTIONS.
   const SCOPE = window.CS61A_SCOPE || {};
   const OUT_TOPICS = new Set(SCOPE.outOfScopeTopics || []);
+  // Topics a course doesn't teach (C88C: generators). Not offered in that course, and a part tagged with one is hidden
+  // there even if it has other topics too.
+  const COURSE_OUT_TOPICS = Object.fromEntries(Object.entries(SCOPE.courses && typeof SCOPE.courses === 'object' ? SCOPE.courses : {})
+    .map(([c, x]) => [c, new Set((x && x.outOfScopeTopics) || [])]));
+  const topicOutIn = (t, course) => OUT_TOPICS.has(t) || !!(COURSE_OUT_TOPICS[course] && COURSE_OUT_TOPICS[course].has(t));
   const ownScopeEntry = (map, id) => (SCOPE[map] && Object.prototype.hasOwnProperty.call(SCOPE[map], id) ? SCOPE[map][id] : null);
   // A C88C copy follows its own entry if it has one, otherwise its CS 61A original's (C88C's scope is 61A's).
   const scopeEntry = (map, id) => ownScopeEntry(map, id) || ((map === 'problems' ? ORIGIN_PID : ORIGIN_QID)[id] ? ownScopeEntry(map, (map === 'problems' ? ORIGIN_PID : ORIGIN_QID)[id]) : null);
   function inScope(q) {
     const p = scopeEntry('problems', q.problem), own = scopeEntry('questions', q.id);
     if ((p && p.status === 'out') || (own && own.status === 'out')) return false;
+    const courseOut = COURSE_OUT_TOPICS[courseOfPid(q.problem)];
+    if (courseOut && q.topics.some((t) => courseOut.has(t))) return false;
     return !(q.topics.length && q.topics.every((t) => OUT_TOPICS.has(t)));
   }
   const QUESTIONS = ALL_QUESTIONS.filter(inScope); // Python and SQL (Exam Mode, full past exams)
@@ -2932,11 +2939,11 @@
   // (Gleam ones start with gl-, SQL ones with sql-), so no topic chosen in any section means every topic of all of
   // them. Source ids can repeat (a final is a source of both Python and SQL), so each section checks its own sources.
   const LANG_SECTIONS = {
-    python: (p) => ({ id: 'python', name: 'Python', questions: CV.PY_QUESTIONS, topicList: PY_TOPICS.filter((t) => !OUT_TOPICS.has(t.id)), topics: p.topics, topicsPref: 'topics',
+    python: (p) => ({ id: 'python', name: 'Python', questions: CV.PY_QUESTIONS, topicList: PY_TOPICS.filter((t) => !topicOutIn(t.id, curCourse().id)), topics: p.topics, topicsPref: 'topics',
       sourceList: Object.values(CV.EXAMS).sort(compareExams), sources: p.exams.filter((id) => CV.EXAMS[id]), sourcesPref: 'exams', byKind: true }),
     gleam: (p) => ({ id: 'gleam', name: 'Gleam', questions: CV.GL_QUESTIONS, topicList: GL.TOPICS, topics: p.glTopics, topicsPref: 'glTopics',
       sourceList: Object.values(CV.GL_SOURCES), sources: p.glSources.filter((id) => CV.GL_SOURCES[id]), sourcesPref: 'glSources' }),
-    sql: (p) => ({ id: 'sql', name: 'SQL', questions: CV.SQL_QUESTIONS, topicList: SQL_TOPICS.filter((t) => !OUT_TOPICS.has(t.id)), topics: p.sqlTopics, topicsPref: 'sqlTopics',
+    sql: (p) => ({ id: 'sql', name: 'SQL', questions: CV.SQL_QUESTIONS, topicList: SQL_TOPICS.filter((t) => !topicOutIn(t.id, curCourse().id)), topics: p.sqlTopics, topicsPref: 'sqlTopics',
       sourceList: CV.SQL_SOURCES.map((id) => EXAMS[id]).sort(compareExams), sources: p.sqlSources.filter((id) => CV.SQL_SOURCES.includes(id)), sourcesPref: 'sqlSources' }),
   };
   const LANG_ORDER = ['python', 'gleam', 'sql'].filter((id) => !LANGS.find((l) => l.id === id).soon);

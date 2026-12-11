@@ -4,7 +4,7 @@ const path = require('node:path');
 const DATA = path.join(__dirname, '..', 'app', 'data');
 const EXAMS_ROOT = path.join(DATA, 'exams');
 // Every course's bank, merged the way app/data/bank_loader.js merges them (exams and sources tagged with `course`).
-const COURSES = { cs61a: { kinds: ['mt1', 'mt2', 'final'], gleam: true }, c88c: { kinds: ['mt1', 'mt2'], gleam: false } };
+const COURSES = { cs61a: { kinds: ['mt1', 'mt2', 'final'], gleam: true }, c88c: { kinds: ['mt1', 'mt2', 'final'], gleam: false } };
 
 function readKind(course, kind) {
   const dir = path.join(EXAMS_ROOT, course, kind);

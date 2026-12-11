@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "exams": [
+    {
+      "id": "c88c-fa25f",
+      "file": "c88c-fa25f.json",
+      "label": "Fall 2025 Final",
+      "kind": "final",
+      "complete": true
+    },
+    {
+      "id": "c88c-sp25f",
+      "file": "c88c-sp25f.json",
+      "label": "Spring 2025 Final",
+      "kind": "final",
+      "complete": true
+    },
+    {
+      "id": "c88c-fa24f",
+      "file": "c88c-fa24f.json",
+      "label": "Fall 2024 Final",
+      "kind": "final",
+      "complete": true
+    },
+    {
+      "id": "c88c-sp24f",
+      "file": "c88c-sp24f.json",
+      "label": "Spring 2024 Final",
+      "kind": "final",
+      "complete": true
+    },
+    {
+      "id": "c88c-fa23f",
+      "file": "c88c-fa23f.json",
+      "label": "Fall 2023 Final",
+      "kind": "final",
+      "complete": true
+    },
+    {
+      "id": "c88c-sp23f",
+      "file": "c88c-sp23f.json",
+      "label": "Spring 2023 Final",
+      "kind": "final",
+      "complete": true
+    },
+    {
+      "id": "c88c-fa22f",
+      "file": "c88c-fa22f.json",
+      "label": "Fall 2022 Final",
+      "kind": "final",
+      "complete": true
+    },
+    {
+      "id": "c88c-fa21f",
+      "file": "c88c-fa21f.json",
+      "label": "Fall 2021 Final",
+      "kind": "final",
+      "complete": true
+    },
+    {
+      "id": "c88c-fa20f",
+      "file": "c88c-fa20f.json",
+      "label": "Fall 2020 Final",
+      "kind": "final",
+      "complete": true
+    }
+  ]
+}

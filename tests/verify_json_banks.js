@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'app', 'data');
 const EXAMS_ROOT = path.join(DATA, 'exams');
 // Each course has its own folder (data/exams/<course>/) with its own catalog.json; see tools/build_bank_catalog.mjs.
-const COURSES = { cs61a: { kinds: ['mt1', 'mt2', 'final'], gleam: true }, c88c: { kinds: ['mt1', 'mt2'], gleam: false } };
+const COURSES = { cs61a: { kinds: ['mt1', 'mt2', 'final'], gleam: true }, c88c: { kinds: ['mt1', 'mt2', 'final'], gleam: false } };
 let BANKS;
 const without = (record, keys) => Object.fromEntries(Object.entries(record).filter(([key]) => !keys.includes(key)));
 

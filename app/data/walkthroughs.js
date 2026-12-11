@@ -28,7 +28,7 @@ window.CS61A_WALKTHROUGHS = (() => {
     fa22f: 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZcRqzzMB-kDTSH6FLx6uQ84', // Fall 2022 Final
     fa21f: 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZdqzIVxJ_gTbtHchjBNaw9N', // Fall 2021 Final
 
-    // ── C88C (data/exams/c88c/): the CS 61A walkthrough of the exam each C88C midterm comes from ──
+    // ── C88C (data/exams/c88c/): the CS 61A walkthrough of the exam each C88C exam comes from ──
     // Links given by the project owner on 2026-12-05; each playlist's YouTube title was checked against its exam.
     'c88c-fa26m1': 'https://www.youtube.com/playlist?list=PLF846nogz_Qg', // [CS 61A FA26] Midterm 1 Walkthrough
     'c88c-fa25m1': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZfsmQ9OU1u29XPVlEFVEPxU', // [CS 61A FA25] Midterm 1
@@ -50,6 +50,16 @@ window.CS61A_WALKTHROUGHS = (() => {
     'c88c-fa22m2': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZcAajfg4WZT-DyuhXMlR_hJ', // [CS 61A FA22] Midterm 2
     'c88c-fa21m2': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZcwZ1N5xCL2y48ca2U9dbw5', // CS61A Fall 2021 Midterm 2
     'c88c-fa20m2': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZfXnYIh5Uq10IVRMExMX2qJ', // CS 61A Fall 2020: Midterm 2
+    // C88C finals: copies of the CS 61A finals. Links given by the project owner on 2026-12-10; each is the same playlist
+    // as the CS 61A final above. Fall 2020 Final has no walkthrough playlist.
+    'c88c-fa25f': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZee1n-ukPBeLEhAfAUYXngC', // Fall 2025 Final
+    'c88c-sp25f': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZeyOevOODbw2tKFLlQGQ3NI', // Spring 2025 Final
+    'c88c-fa24f': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZcwzHlkGBWsNm9ti2c7Q1O3', // Fall 2024 Final
+    'c88c-sp24f': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZcmxfWmIQpkzFsT03tbUWct', // Spring 2024 Final
+    'c88c-fa23f': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZddSeGrdHHiRlHu07nXxgnT', // Fall 2023 Final
+    'c88c-sp23f': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZcAyMGQiKmKotYDcjgXRnMx', // Spring 2023 Final
+    'c88c-fa22f': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZcRqzzMB-kDTSH6FLx6uQ84', // Fall 2022 Final
+    'c88c-fa21f': 'https://www.youtube.com/playlist?list=PLx38hZJ5RLZdqzIVxJ_gTbtHchjBNaw9N', // Fall 2021 Final
   };
   const VALID = /^https:\/\/www\.youtube\.com\/playlist\?list=[A-Za-z0-9_-]+$/;
   // The playlist URL for an exam id, or null when there is none (unknown exam, or a malformed entry).

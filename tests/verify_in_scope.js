@@ -24,6 +24,9 @@ if (!SCOPE) { fail('in_scope.js does not define window.CS61A_SCOPE'); process.ex
 const problems = SCOPE.problems || {};
 const questions = SCOPE.questions || {};
 const outTopics = new Set(SCOPE.outOfScopeTopics || []);
+// Extra topics per course (C88C: generators): a part of that course tagged with one is hidden, whatever its other topics.
+const courseOut = Object.fromEntries(Object.entries(SCOPE.courses || {}).map(([c, x]) => [c, new Set((x && x.outOfScopeTopics) || [])]));
+const courseOfQ = (q) => (EXAMS[PROBLEMS[q.problem].exam].course || (q.id.startsWith('c88c-') ? 'c88c' : 'cs61a'));
 const QIDS = new Set(QUESTIONS.map((q) => q.id));
 
 // 1. Every id exists (the typo check). Suggest the closest real id when one is missing.
@@ -36,6 +39,10 @@ let before = failures;
 Object.keys(problems).forEach((id) => { if (!PROBLEMS[id]) fail(`problems['${id}'] is not a problem in the bank${suggest(id, Object.keys(PROBLEMS))}`); });
 Object.keys(questions).forEach((id) => { if (!QIDS.has(id)) fail(`questions['${id}'] is not a question part in the bank${suggest(id, [...QIDS])}`); });
 [...outTopics].forEach((t) => { if (!TOPICS.some((x) => x.id === t)) fail(`outOfScopeTopics has unknown topic '${t}'`); });
+Object.entries(courseOut).forEach(([c, ts]) => {
+  if (!loadJsonBanks.COURSES[c]) fail(`courses has unknown course '${c}'`);
+  ts.forEach((t) => { if (!TOPICS.some((x) => x.id === t)) fail(`courses.${c}.outOfScopeTopics has unknown topic '${t}'`); });
+});
 if (failures === before) pass(`all ${Object.keys(problems).length} problem ids, ${Object.keys(questions).length} part ids and ${outTopics.size} topic ids exist`);
 
 // 2. Every entry is well formed.
@@ -58,7 +65,8 @@ const pEntry = (q) => entry(problems, q.problem, PROBLEMS[q.problem] && PROBLEMS
 const qEntry = (q) => entry(questions, q.id, q.from);
 const listedOut = (q) => (pEntry(q) && pEntry(q).status === 'out') || (qEntry(q) && qEntry(q).status === 'out');
 const topicOut = (q) => q.topics.length > 0 && q.topics.every((t) => outTopics.has(t));
-const inScope = (q) => !listedOut(q) && !topicOut(q);
+const courseTopicOut = (q) => !!courseOut[courseOfQ(q)] && q.topics.some((t) => courseOut[courseOfQ(q)].has(t));
+const inScope = (q) => !listedOut(q) && !topicOut(q) && !courseTopicOut(q);
 
 // 3. Questions hidden only by an out-of-scope topic should still be listed, so the file says why each one is gone.
 before = failures;
