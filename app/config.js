@@ -21,5 +21,8 @@ window.CS61A_CONFIG = {
   // anything (the safe rollback); the tables and their data stay as they are.
   analytics: {
     enabled: true,
+    // Engaged time per visit (website_visits). Turn on only after the website_visits migration has run and the
+    // Privacy Policy that describes it is published.
+    engagement: false,
   },
 };
