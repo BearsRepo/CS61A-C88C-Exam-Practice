@@ -21,6 +21,15 @@
 // nothing), and the database ignores any later write for it (retries, stale in-progress updates). A session finished
 // offline is finalized whenever the browser reconnects, within the queue's 30 days.
 //
+// Engaged time per visit (website_visits; supabase/migrations/20261210000000_website_visits.sql), on only when
+// config.js sets analytics.engagement: true. A visit is engaged time in the app past the welcome page (Home, Practice,
+// Exam, Review, My Progress) by a signed-in anonymous user: the tab is visible and focused and there was a click,
+// key, scroll or touch in the last IDLE_MS. A visit ends after VISIT_GAP_MS with no engaged time; it carries on across
+// navigation, refreshes and tabs (its state is in localStorage), and only the focused tab counts, so two tabs never
+// count the same moment twice. Each second is filed under the course chosen on the page at that moment. The row holds
+// running totals and is sent with the other rows (about once a minute while engaged, and on leaving the tab); the
+// database keeps the larger totals, so retries and late or repeated sends never add time. Nothing else is sent.
+//
 // It never blocks the app: everything runs later, in the background, and every failure is caught and logged. It is
 // off (does nothing, stores nothing) when config.js turns analytics off or when sign-in can't run here (not
 // configured, another host, opened as a file, automated tests), and an out-of-date tab (see app.js) does nothing.
@@ -34,9 +43,12 @@ window.CS61A_ANALYTICS = (() => {
   const BATCH = 100;                    // rows per request
   const BACKOFF_MS = [5000, 15000, 60000, 300000];
   const TICK_MS = 5000;                 // engaged-time sampling
+  const VISIT_GAP_MS = 30 * 60000;      // a visit ends after this long with no engaged time
+  const VISIT_COURSES = ['cs61a', 'c88c'];
   const AUTH = window.CS61A_AUTH || null;
   const cfg = (window.CS61A_CONFIG && window.CS61A_CONFIG.analytics) || {};
   const IDLE_MS = Math.max(1, Number(cfg.idleSeconds) || 60) * 1000;
+  const VISITS = cfg.engagement === true; // engaged time per visit (website_visits): off unless config.js turns it on
   // A set or exam's course: the one it was started in (records from before courses existed are CS 61A's).
   const DEFAULT_COURSE = 'cs61a';
   const courseOf = (s) => (s && typeof s.course === 'string' && s.course) || DEFAULT_COURSE;
@@ -57,7 +69,8 @@ window.CS61A_ANALYTICS = (() => {
   // queue: pending items · sent: hash of each row as last queued · open: in-progress session rows (to notice discards)
   // closed: sessions already finalized or discarded · meta: per-session counters · counts: Run Code totals
   // days: last day marked active, per course (before courses, one `day` for CS 61A)
-  const empty = () => ({ v: 1, queue: [], sent: {}, open: {}, closed: {}, meta: {}, counts: {}, days: {} });
+  // visit: the current visit { id, uid, start, last, sec: { course: seconds } } (website_visits)
+  const empty = () => ({ v: 1, queue: [], sent: {}, open: {}, closed: {}, meta: {}, counts: {}, days: {}, visit: null });
   function load() {
     try {
       const v = JSON.parse(localStorage.getItem(KEY));
@@ -84,7 +97,7 @@ window.CS61A_ANALYTICS = (() => {
   // ── the queue ──
   // item: { k: unique key, table, row, h: row hash, t: queued at, tries, next: not before, mode?, solo? }
   // table 'finalize' items carry { session, attempts } and become one finalize_session() call.
-  const PRIORITY = { feature_events: 0, activity_days: 1, question_attempts: 2, practice_sessions: 3, finalize: 4 };
+  const PRIORITY = { feature_events: 0, website_visits: 1, activity_days: 1, question_attempts: 2, practice_sessions: 3, finalize: 4 };
   function enqueue(st, k, table, row, mode) {
     const h = hash(JSON.stringify(row));
     if (st.sent[k] === h) return false;
@@ -217,6 +230,7 @@ window.CS61A_ANALYTICS = (() => {
         enqueue(st, `d:${today}:${course}`, 'activity_days', { day: today, course }, 'ignore');
         st.days[course] = today;
       });
+      if (st.visit) queueVisit(st, st.visit);
       const old = Date.now() - COUNT_AGE_MS;
       Object.keys(st.counts).forEach((k) => { if (st.counts[k].t < old) delete st.counts[k]; });
       write(st);
@@ -233,8 +247,8 @@ window.CS61A_ANALYTICS = (() => {
   // ── sending ──
   const retryable = (status, error) => !status || status === 401 || status === 408 || status === 429 || status >= 500
     || /fetch|network|timeout/i.test(String((error && error.message) || ''));
-  const CONFLICT = { practice_sessions: 'id', question_attempts: 'session_id,question_id', feature_events: 'user_id,dedupe_key', activity_days: 'user_id,day,course' };
-  const ORDER = ['practice_sessions', 'question_attempts', 'finalize', 'feature_events', 'activity_days']; // sessions before what refers to them
+  const CONFLICT = { practice_sessions: 'id', question_attempts: 'session_id,question_id', feature_events: 'user_id,dedupe_key', activity_days: 'user_id,day,course', website_visits: 'id' };
+  const ORDER = ['practice_sessions', 'question_attempts', 'finalize', 'feature_events', 'activity_days', 'website_visits']; // sessions before what refers to them
   const describe = (res) => [res.status && `status ${res.status}`, res.error && (res.error.code || res.error.name), res.error && res.error.message].filter(Boolean).join(' · ');
 
   function scheduleFlush(ms) {
@@ -326,19 +340,50 @@ window.CS61A_ANALYTICS = (() => {
     }
   }
 
+  // ── visits (website_visits) ──
+  // The row: running totals in whole seconds; the total is the sum of the courses' seconds (so they add up exactly).
+  function visitRow(v) {
+    const sec = Object.fromEntries(VISIT_COURSES.map((c) => [c, Math.min(86400, Math.floor((v.sec && v.sec[c]) || 0))]));
+    return {
+      id: v.id, started_at: iso(v.start), last_active_at: iso(v.last),
+      active_seconds: Math.min(86400, sec.cs61a + sec.c88c), cs61a_seconds: sec.cs61a, c88c_seconds: sec.c88c,
+    };
+  }
+  function queueVisit(st, v) {
+    const row = visitRow(v);
+    if (row.active_seconds > 0) enqueue(st, `v:${v.id}`, 'website_visits', row);
+  }
+  // `ms` of engaged time ending now, in `course`: added to the current visit, or to a new one after a long gap (or
+  // when the anonymous user changed). The visit being closed gets its final totals queued first.
+  function addVisitTime(st, now, ms, course, uid) {
+    let v = st.visit;
+    if (!v || v.uid !== uid || now - ms - v.last > VISIT_GAP_MS) {
+      if (v) queueVisit(st, v);
+      v = st.visit = { id: uuid(), uid, start: now - ms, last: now, sec: {} };
+    }
+    v.sec[course] = (v.sec[course] || 0) + ms / 1000;
+    v.last = now;
+  }
+
   // ── engaged time: visible, and a click / key / scroll / touch in the last IDLE_MS ──
+  // Goes to the set or exam on screen (practice_sessions.active_seconds) and, when visits are on, to the visit.
   function tickActive() {
     const now = Date.now();
     const span = Math.min(now - lastTick, TICK_MS * 2);
     lastTick = now;
     if (!on || stale() || document.visibilityState !== 'visible' || !lastInput) return;
-    const aid = app.activeAid();
-    if (!aid) return;
     const counted = Math.max(0, Math.min(span, lastInput + IDLE_MS - (now - span)));
     if (!counted) return;
+    const aid = app.activeAid();
+    const uid = VISITS && AUTH.status().userId;
+    const course = uid && app.course ? app.course() : null;
+    const visit = !!uid && VISIT_COURSES.includes(course) && !!app.inApp && app.inApp() && document.hasFocus();
+    if (!aid && !visit) return;
     const st = load();
-    if (!st.meta[aid] || st.closed[aid]) return; // not seen by sync yet, or already final
-    st.meta[aid].sec += counted / 1000;
+    let added = false;
+    if (aid && st.meta[aid] && !st.closed[aid]) { st.meta[aid].sec += counted / 1000; added = true; } // not yet seen by sync, or final: skipped
+    if (visit) { addVisitTime(st, now, counted, course, uid); added = true; }
+    if (!added) return;
     write(st);
     if (now - lastActiveSync > 60000) { lastActiveSync = now; changed(); } // engaged time reaches the database about once a minute
   }
@@ -354,6 +399,7 @@ window.CS61A_ANALYTICS = (() => {
     setInterval(tickActive, TICK_MS);
     // leaving the tab: write down what changed now (sent now if possible, otherwise on the next visit)
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sync(); });
+    window.addEventListener('pagehide', () => sync()); // closing or reloading: queued now, sent now or on the next visit
     window.addEventListener('online', () => scheduleFlush(0));
     changed();
   }
@@ -416,7 +462,7 @@ window.CS61A_ANALYTICS = (() => {
   const newId = uuid;
   function status() {
     const st = on ? load() : empty();
-    return { enabled: on, queued: st.queue.length, ...stats };
+    return { enabled: on, visits: on && VISITS, queued: st.queue.length, ...stats };
   }
 
   return { init, changed, checked, activity, feature, newId, status, flush: () => flush() };
