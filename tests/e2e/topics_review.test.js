@@ -68,12 +68,12 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // ── home card: full exams completed and questions practiced ──
   await home(DATA);
   const card = await page.evaluate(() => { const c = document.querySelector('.mp-teaser'); return { counts: [...c.querySelectorAll('.mp-teaser-count')].map((x) => `${x.querySelector('b').textContent} ${x.querySelector('small').textContent}`), other: /Accuracy|Improvement/.test(c.textContent) || !!c.querySelector('.ring'), totals: /\/\d/.test(c.textContent) }; });
-  ok(card.counts.join() === '0 Full Exams Completed,5 Questions Practiced' && !card.other && !card.totals, `home card: full exams completed and questions practiced (${card.counts.join(', ')}), no accuracy or improvement`);
+  ok(card.counts.join() === '— Avg. Time per Question,0 Full Exams Completed,5 Questions Practiced' && !card.other && !card.totals, `home card: full exams completed and questions practiced (${card.counts.join(', ')}), no accuracy or improvement`);
 
   // ── My Progress: plain counts from every language ──
   await click('[data-action="progress"]'); await wait(1300);
   const st = await stats();
-  ok(st.join() === '0,5', `two boxes: 0 full exams, 5 questions practiced (Checked practice parts + exam parts, each once) (${st.join(', ')})`);
+  ok(st.join() === '—,0,5', `three boxes: — avg. time (none recorded), 0 full exams, 5 questions practiced (Checked practice parts + exam parts, each once) (${st.join(', ')})`);
   ok(!(await has('.mp-stat small')) && !(await has('.tr-langs')) && !(await has('[data-action="tr-lang"]')), 'no "out of" totals and no language buttons');
 
   // ── the radar ──
