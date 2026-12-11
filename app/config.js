@@ -23,6 +23,6 @@ window.CS61A_CONFIG = {
     enabled: true,
     // Engaged time per visit (website_visits). Turn on only after the website_visits migration has run and the
     // Privacy Policy that describes it is published.
-    engagement: false,
+    engagement: true,
   },
 };
