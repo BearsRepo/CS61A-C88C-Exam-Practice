@@ -65,7 +65,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   });
   ok(card && card.tag === 'BUTTON' && card.action === 'progress', 'a My Progress card on the home page; the whole card is one button');
   ok(card && card.above && card.wide && card.tall, `it sits right above Practice Mode / Exam Mode, as wide as both, and taller (${JSON.stringify(card && { above: card.above, wide: card.wide, tall: card.tall })})`);
-  ok(card && card.counts.join() === '0 Full Exams Completed,0 Questions Practiced' && !card.other && !card.totals, `it shows full exams completed and questions practiced (${card && card.counts.join(', ')}), no accuracy or improvement, no "out of" totals`);
+  ok(card && card.counts.join() === '— Avg. Time per Question,0 Full Exams Completed,0 Questions Practiced' && !card.other && !card.totals, `it shows avg. time per question (—), full exams completed and questions practiced (${card && card.counts.join(', ')}), no accuracy or improvement, no "out of" totals`);
   ok(!(await has('.history')) && !(await has('.practice-history')), 'Practice Mode: no history at the bottom of the home page');
   await click('#mode-exam');
   ok(!(await has('.history')) && !(await has('.hist-row')), 'Exam Mode: no Exam history at the bottom of the home page');
@@ -73,8 +73,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await toProgress();
   ok(/My Progress/.test(await text('.progress h1')) && (await text('.mp-sub')) === 'Summary from your practice sets and exams', 'My Progress page: heading and "Summary from your practice sets and exams"');
   const empty = await page.$$eval('.mp-stat b', (b) => b.map((x) => x.textContent));
-  ok(empty.join() === '0,0', `nothing done yet: 0 full exams, 0 questions, as plain counts with no totals (${empty.join(', ')})`);
-  ok((await page.$$eval('.mp-stat span', (s) => s.map((x) => x.textContent))).join() === 'Full Exams Completed,Questions Practiced', 'only two boxes: Full Exams Completed and Questions Practiced (no Automatic Accuracy)');
+  ok(empty.join() === '—,0,0', `nothing done yet: — avg. time, 0 full exams, 0 questions, as plain counts with no totals (${empty.join(', ')})`);
+  ok((await page.$$eval('.mp-stat span', (s) => s.map((x) => x.textContent))).join() === 'Avg. Time per Question,Full Exams Completed,Questions Practiced', 'three boxes, left to right: Avg. Time per Question, Full Exams Completed, Questions Practiced (no Automatic Accuracy)');
   ok(/Nothing here yet/.test(await text('#mh-h ~ .mp-empty, .mp-card:nth-of-type(2) .mp-empty')) && !(await has('.mh-filter')), 'empty My History: a hint and no Filter button');
   ok(/Answer questions in Practice or Exam Mode/.test(await text('#tr-sec .mp-empty')), 'empty Topics to Review: a hint');
   await toHome();
@@ -95,7 +95,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     return { inCard: !!c.querySelector('.mh-open .mh-status'), links: c.querySelectorAll('a, .link').length, beside: del.left >= st.right && Math.abs((del.top + del.bottom) / 2 - (st.top + st.bottom) / 2) < 6, small: del.width <= 28 }; });
   ok(layout.inCard && layout.links === 0 && layout.beside && layout.small, `the whole card is one button (no Continue / Review link); a small Delete sits right of the status label (${JSON.stringify(layout)})`);
   ok(R[0].bg === GOLD, `In Progress is gold (${R[0].bg})`);
-  ok((await page.$$eval('.mp-stat b', (b) => b.map((x) => x.textContent.split('/')[0]))).join() === '0,1', 'an answered part counts toward Questions Practiced (fill-in-the-blank too)');
+  ok((await page.$$eval('.mp-stat b', (b) => b.slice(1).map((x) => x.textContent.split('/')[0]))).join() === '0,1', 'an answered part counts toward Questions Practiced (fill-in-the-blank too)');
 
   // ── set B: starting a new set keeps A, no warning dialog ──
   dialogs.length = 0;
@@ -207,8 +207,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // questions with an answered part in the Completed exams (A1 skipped its A+ part; A2 is Incomplete, so it is left out)
   const problems = new Set(plan.ids.map((id) => plan.problemOf[id]).concat(plan.p3problem));
   const stats = await page.$$eval('.mp-stat b', (b) => b.map((x) => x.textContent));
-  ok(stats[0] === '1', `Full Exams Completed: full exams with every part answered (A+ excepted): ${stats[0]}`);
-  ok(stats[1].split('/')[0] === String(problems.size), `Questions Practiced: every submitted exam (the Incomplete retake too), each question once (${stats[1]}, expected ${problems.size})`);
+  ok(stats[1] === '1', `Full Exams Completed: full exams with every part answered (A+ excepted): ${stats[1]}`);
+  ok(stats[2].split('/')[0] === String(problems.size), `Questions Practiced: every submitted exam (the Incomplete retake too), each question once (${stats[2]}, expected ${problems.size})`);
+  ok(stats[0] === '—', `Avg. Time per Question: older attempts with no recorded time show — (${stats[0]})`);
   R = await cards();
   ok(R.find((r) => r.id === 'xa1').tag === 'Completed' && R.find((r) => r.id === 'xa2').tag === 'Incomplete' && R.find((r) => r.id === 'xa1').action === 'open-attempt', 'exams: Completed (A+ unanswered is fine) / Incomplete (a part left unanswered), opened by their cards');
   ok(R.find((r) => r.id === 'xa1').meta.startsWith('Full Exam · ') && R.find((r) => r.id === 'xa3').meta.startsWith('Topic-based Exam · '), 'cards show the type: Full Exam / Topic-based Exam');
@@ -287,7 +288,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await seed({ version: 5, prefs: { mode: 'practice' }, attempts: [A1, A2, A3, A4] });
   await toProgress();
   const stats2 = await page.$$eval('.mp-stat b', (b) => b.map((x) => x.textContent));
-  ok(stats2[0] === '1' && stats2[1] === stats[1], `a Completed retake of the same exam: still 1 full exam (the same exam counts once), questions still counted once (${stats2[1]})`);
+  ok(stats2[1] === '1' && stats2[2] === stats[2], `a Completed retake of the same exam: still 1 full exam (the same exam counts once), questions still counted once (${stats2[2]})`);
 
   // ── phone width: no sideways scroll ──
   await toProgress();

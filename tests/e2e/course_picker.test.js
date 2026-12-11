@@ -59,7 +59,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await wait(500);
   await enter();
   ok(await has('[data-action="resume"]'), 'CS 61A: the unfinished set banner shows');
-  const n61 = await page.$$eval('.mp-teaser-count b', (bs) => bs[1].textContent);
+  const n61 = await page.$$eval('.mp-teaser-count b', (bs) => bs[2].textContent);
   ok(Number(n61) >= 1, 'CS 61A: My Progress counts the question practiced');
 
   // Switch to C88C
@@ -68,7 +68,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok(JSON.stringify(await langs()) === JSON.stringify(['All', 'Python', 'SQL']), 'C88C: no Gleam; SQL from the C88C finals');
   ok(await has('[data-action="menu"][data-id="topics"]') && await has('[data-action="menu"][data-id="exams"]') && !(await has('.course-soon')), 'C88C: Topics and Exams dropdowns, no coming-soon note');
   ok(!(await has('[data-action="resume"]')), 'C88C: the CS 61A set’s banner is not shown');
-  ok(await page.$$eval('.mp-teaser-count b', (bs) => bs.map((b) => b.textContent).join()) === '0,0', 'C88C: My Progress starts at zero');
+  ok(await page.$$eval('.mp-teaser-count b', (bs) => bs.map((b) => b.textContent).join()) === '—,0,0', 'C88C: My Progress starts at zero (— avg. time)');
   // the Exams menu lists C88C's 20 midterms and 9 finals only, all selected
   await page.evaluate(() => { document.querySelectorAll('[data-action="lang"][data-v="python"]').forEach((b) => b.click()); });
   await click('[data-action="menu"][data-id="exams"]');

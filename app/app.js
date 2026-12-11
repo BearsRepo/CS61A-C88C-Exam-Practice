@@ -180,6 +180,7 @@
   const snapshotInk = () => { savedInk.clear(); inkOwners().forEach((o) => savedInk.set(o, inkSnapshot(o.handwriting))); };
   function save() {
     if (staleTab) return;
+    qtFlush(Date.now()); // the question being worked on keeps its time so far (Avg. Time per Question)
     const json = JSON.stringify(store);
     storage.used = json.length;
     try {
@@ -2897,6 +2898,7 @@
     }
   }
   function tick() {
+    qtSync();
     // An exam whose time ran out is submitted, whichever screen is showing (also catches up after sleep/background).
     const ex = store.exam;
     if (ex && ex.timer && ex.timer.runningSince && timeLeft(ex.timer) <= 0) { submitExam(true); return; }
@@ -2931,6 +2933,37 @@
   const activeMs = (s) => (s.activeMs || 0) + (s.activeSince ? Date.now() - s.activeSince : 0);
   function stopActive(s, at) {
     if (s.activeSince) { s.activeMs = (s.activeMs || 0) + Math.max(0, (at || Date.now()) - s.activeSince); s.activeSince = null; }
+  }
+
+  // Time per question (My Progress: Avg. Time per Question). Each practice set and exam keeps its own record,
+  // qtime: { [question group pid]: active ms }, so every attempt counts on its own and stays in its course. Time runs
+  // only while that question is on screen in an unfinished Practice set or exam: it stops when the student moves to
+  // another question, leaves the page (hidden tab, Home, Save & Leave, Exit, finishing or submitting) or is idle for
+  // QT_IDLE (no input; the time is counted up to QT_IDLE after the last input), and picks up again on return. Review
+  // workspaces never count. Separate from the exam countdown, grades and answers.
+  const QT_IDLE = 10 * 60 * 1000;
+  let qt = null; // the question being timed: { s, pid, since }
+  let qtInput = Date.now();
+  ['pointerdown', 'pointermove', 'keydown', 'input', 'wheel', 'scroll', 'touchstart'].forEach((t) =>
+    document.addEventListener(t, () => { qtInput = Date.now(); }, { capture: true, passive: true }));
+  function qtTarget(now) {
+    if (staleTab || ui.screen !== 'practice' || document.visibilityState === 'hidden' || now - qtInput > QT_IDLE) return null;
+    const s = cur();
+    if (!s || isReview(s) || s.finished || s.submitted || !s.groups) return null;
+    const g = s.groups[s.index];
+    return g ? { s, pid: g.pid } : null;
+  }
+  function qtFlush(now) { // add the time since the last flush to the question being timed
+    if (!qt) return;
+    const ms = Math.round(Math.min(now, qtInput + QT_IDLE) - qt.since);
+    if (ms > 0) { const r = qt.s.qtime || (qt.s.qtime = {}); r[qt.pid] = (r[qt.pid] || 0) + ms; }
+    qt.since = now;
+  }
+  function qtSync() {
+    const now = Date.now();
+    const t = qtTarget(now);
+    if (qt && (!t || t.s !== qt.s || t.pid !== qt.pid)) { qtFlush(now); qt = null; }
+    if (!qt && t) qt = { s: t.s, pid: t.pid, since: now };
   }
 
   // ───────────────────────────── Bank filtering & sessions ─────────────────────────────
@@ -3219,6 +3252,7 @@
   function submitExam(auto) {
     const s = store.exam;
     if (!s || s.submitted) return;
+    qtSync(); qtFlush(Date.now()); qt = null; // the question on screen keeps its time up to now
     let end = Date.now();
     if (s.timer) {
       if (auto && s.timer.runningSince) end = Math.min(end, s.timer.runningSince + s.timer.remainingMs);
@@ -3665,10 +3699,20 @@
     }));
     courseExams().forEach((a) => a.ids.forEach((id) => { if (QMAP[id] && answered(a, id)) practiced.add(QMAP[id].problem); }));
     const fullDone = new Set(courseExams().filter((a) => a.kind === 'full' && setStatus(a) === 'completed').map((a) => a.examId));
+    // Avg. Time per Question: total active time / question-group attempts, where an attempt is one question group in one
+    // practice set or submitted exam that has an answer and recorded time (older work has none and is left out).
+    let qtMs = 0, qtN = 0;
+    const addTimes = (s, ok) => (s.groups || []).forEach((g) => {
+      const ms = s.qtime && s.qtime[g.pid];
+      if (ms > 0 && g.ids.some((id) => QMAP[id] && ok(s, id))) { qtMs += ms; qtN += 1; }
+    });
+    coursePractice().forEach((s) => addTimes(s, hasAnswer));
+    courseExams().forEach((a) => addTimes(a, answered));
     return {
       any: practiced.size > 0 || fullDone.size > 0,
       fullCompleted: fullDone.size,
       questions: practiced.size,
+      avgMs: qtN ? qtMs / qtN : null,
     };
   }
   // Every set and exam for My History: { s, type, status, at }. type: practice | full | topic | review (Topic Review).
@@ -3858,16 +3902,26 @@
     }, { threshold: 0.3 });
     trObserver.observe(el);
   }
-  // Home: a brief look at My Progress (full exams completed, questions practiced); the whole card opens My Progress.
+  // Avg. Time per Question as shown: "45s", "3m 05s", "1h 12m"; "—" with no timed attempts.
+  function avgTimeText(ms) {
+    if (ms == null) return '—';
+    const sec = Math.max(1, Math.round(ms / 1000));
+    if (sec < 60) return `${sec}s`;
+    if (sec < 3600) return `${Math.floor(sec / 60)}m ${String(sec % 60).padStart(2, '0')}s`;
+    const min = Math.round(sec / 60);
+    return `${Math.floor(min / 60)}h ${String(min % 60).padStart(2, '0')}m`;
+  }
+  const avgTimeSay = (ms) => (ms == null ? 'no average time per question yet' : `${avgTimeText(ms).replace(/h/, ' hours').replace(/m\b/, ' minutes').replace(/s$/, ' seconds')} average time per question`);
+  // Home: a brief look at My Progress (avg. time per question, full exams completed, questions practiced); the whole card opens My Progress.
   function progressCardHTML() {
     const st = progressStats();
     const count = (n, label) => `<span class="mp-teaser-count"><b>${n}</b><small>${label}</small></span>`;
-    const say = `My Progress: ${plural(st.fullCompleted, 'full exam')} completed, ${plural(st.questions, 'question')} practiced. Open My Progress`;
+    const say = `My Progress: ${avgTimeSay(st.avgMs)}, ${plural(st.fullCompleted, 'full exam')} completed, ${plural(st.questions, 'question')} practiced. Open My Progress`;
     return `<button class="mp-teaser" data-action="progress" aria-label="${say}">
         <span class="mp-teaser-text"><span class="mp-teaser-h">${icon('chart')}My Progress</span>
           <span class="mp-teaser-sub">${st.any ? `Your ${esc(curCourse().name)} practice so far.` : `Start practicing to see your ${esc(curCourse().name)} progress here.`}</span>
           <span class="mp-teaser-go">See all →</span></span>
-        <span class="mp-teaser-counts">${count(st.fullCompleted, 'Full Exams Completed')}${count(st.questions, 'Questions Practiced')}</span>
+        <span class="mp-teaser-counts">${count(avgTimeText(st.avgMs), 'Avg. Time per Question')}${count(st.fullCompleted, 'Full Exams Completed')}${count(st.questions, 'Questions Practiced')}</span>
       </button>`;
   }
   function renderProgress() {
@@ -3883,6 +3937,7 @@
         <h1 id="mp-h" class="mp-h1">My Progress <span class="mp-course">${esc(curCourse().name)}</span></h1>
         <p class="hint mp-sub">Summary from your practice sets and exams</p>
         <div class="mp-stats">
+          ${stat(avgTimeText(st.avgMs), 'Avg. Time per Question')}
           ${stat(st.fullCompleted, 'Full Exams Completed')}
           ${stat(st.questions, 'Questions Practiced')}
         </div>
@@ -5002,6 +5057,7 @@
     if (ui.screen === 'practice' && !cur()) { setView('practice'); ui.screen = 'home'; }
     if (ui.screen === 'results' && !store.session) ui.screen = 'home';
     if (ui.screen === 'exam-results' && !attemptById(ui.attemptId)) ui.screen = 'home';
+    qtSync(); // a question switch or leaving the question screen takes effect for question time right away
     if (ui.screen !== 'progress' && ui.menu === 'hfilter') ui.menu = null;
 
     if (ui.screen === 'practice') {
