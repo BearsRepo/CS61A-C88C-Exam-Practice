@@ -64,6 +64,10 @@ Rules:
   before engaged time existed) are left out; their number is shown as `left_out_no_time`.
 - Every query returns its sample size. With no data the averages are `NULL`, never `0`.
 
+Query 6, **Engagement Overview**, puts all five metrics for all / cs61a / c88c in one table (minutes, with sample
+sizes). It is the block to add to a Supabase report: save it as a shared snippet, then **Add block** in the report.
+The report's own date picker does not apply to it; its `days` value sets the window.
+
 ## Storage and retention
 
 About 250 bytes per visit including indexes: 10,000 visits ≈ 2.5 MB, 100,000 ≈ 25 MB (Supabase Free includes

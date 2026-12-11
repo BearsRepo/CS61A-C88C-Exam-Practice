@@ -100,3 +100,48 @@ SELECT (SELECT course FROM params) AS course,
        ROUND(AVG(active_seconds) FILTER (WHERE active_seconds > 0)) AS avg_seconds,
        ROUND(AVG(active_seconds) FILTER (WHERE active_seconds > 0) / 60, 1) AS avg_minutes
 FROM s;
+
+
+-- == 6. Engagement Overview (all five metrics, one block) ==
+-- One row each for all, cs61a and c88c: total, per user, per visit, practice and exam session averages in minutes,
+-- then the sample sizes. Same rules as queries 1–5. Used as the "Engagement Overview" block in the Supabase report.
+-- Window: the `days` value (30); for all time use 100000.
+WITH params AS (SELECT 30 AS days),
+courses(course) AS (VALUES ('all'), ('cs61a'), ('c88c')),
+v AS (
+  SELECT c.course, w.user_id,
+         CASE c.course WHEN 'cs61a' THEN w.cs61a_seconds WHEN 'c88c' THEN w.c88c_seconds ELSE w.active_seconds END AS sec
+  FROM public.website_visits w CROSS JOIN courses c, params p
+  WHERE w.started_at >= now() - make_interval(days => p.days)
+),
+vs AS (
+  SELECT course, SUM(sec) AS total_sec, COUNT(*) AS visits, COUNT(DISTINCT user_id) AS users
+  FROM v WHERE sec > 0 GROUP BY course
+),
+ss AS (
+  SELECT c.course,
+         COUNT(*) FILTER (WHERE ps.mode = 'practice') AS practice_n,
+         AVG(ps.active_seconds) FILTER (WHERE ps.mode = 'practice') AS practice_avg,
+         COUNT(*) FILTER (WHERE ps.mode = 'exam') AS exam_n,
+         AVG(ps.active_seconds) FILTER (WHERE ps.mode = 'exam') AS exam_avg
+  FROM courses c
+  JOIN public.practice_sessions ps ON (c.course = 'all' OR ps.course = c.course)
+  CROSS JOIN params p
+  WHERE ps.status = 'completed' AND ps.active_seconds > 0
+    AND ps.completed_at >= now() - make_interval(days => p.days)
+  GROUP BY c.course
+)
+SELECT c.course,
+       ROUND(vs.total_sec / 60.0, 1)                          AS total_active_min,
+       ROUND(vs.total_sec / 60.0 / NULLIF(vs.users, 0), 1)    AS avg_min_per_user,
+       ROUND(vs.total_sec / 60.0 / NULLIF(vs.visits, 0), 1)   AS avg_min_per_visit,
+       ROUND(ss.practice_avg / 60.0, 1)                       AS avg_practice_session_min,
+       ROUND(ss.exam_avg / 60.0, 1)                           AS avg_exam_session_min,
+       COALESCE(vs.users, 0)      AS users,
+       COALESCE(vs.visits, 0)     AS visits,
+       COALESCE(ss.practice_n, 0) AS practice_sessions,
+       COALESCE(ss.exam_n, 0)     AS exam_sessions
+FROM courses c
+LEFT JOIN vs ON vs.course = c.course
+LEFT JOIN ss ON ss.course = c.course
+ORDER BY CASE c.course WHEN 'all' THEN 0 WHEN 'cs61a' THEN 1 ELSE 2 END;
