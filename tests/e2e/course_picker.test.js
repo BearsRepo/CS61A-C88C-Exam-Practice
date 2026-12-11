@@ -1,6 +1,6 @@
-// Course picker (Home, top right): CS 61A by default, C88C remembered after a reload, C88C has no Gleam and no
-// questions yet (no Topics / Exams dropdowns, nothing to start), and each course has its own My Progress, My History
-// and resume banners.
+// Course picker (Home, top right): CS 61A by default, C88C remembered after a reload. C88C has its own copies of the
+// CS 61A midterms and finals, no Gleam and no generators; each course has its own My Progress, My History and resume
+// banners.
 const puppeteer = require('puppeteer-core');
 const { APP_URL, CHROME, welcomeScreen } = require('./config');
 const KEY = 'cs61a-practice:v1';
@@ -65,26 +65,46 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // Switch to C88C
   await pick('c88c');
   ok(await course() === 'C88C', 'picking C88C shows it on the button');
-  ok(JSON.stringify(await langs()) === JSON.stringify(['All', 'Python', 'SQLComing soon']), 'C88C: no Gleam; SQL waits for C88C finals');
+  ok(JSON.stringify(await langs()) === JSON.stringify(['All', 'Python', 'SQL']), 'C88C: no Gleam; SQL from the C88C finals');
   ok(await has('[data-action="menu"][data-id="topics"]') && await has('[data-action="menu"][data-id="exams"]') && !(await has('.course-soon')), 'C88C: Topics and Exams dropdowns, no coming-soon note');
   ok(!(await has('[data-action="resume"]')), 'C88C: the CS 61A set’s banner is not shown');
   ok(await page.$$eval('.mp-teaser-count b', (bs) => bs.map((b) => b.textContent).join()) === '0,0', 'C88C: My Progress starts at zero');
-  // the Exams menu lists C88C's 20 midterms only, all selected
+  // the Exams menu lists C88C's 20 midterms and 9 finals only, all selected
+  await page.evaluate(() => { document.querySelectorAll('[data-action="lang"][data-v="python"]').forEach((b) => b.click()); });
   await click('[data-action="menu"][data-id="exams"]');
   const exams = await page.$$eval('.dd-panel input[data-pref="exams"]', (xs) => xs.map((x) => [x.value, x.checked]));
-  ok(exams.length === 20 && exams.every(([id, on]) => id.startsWith('c88c-') && on), `C88C Exams menu: its 20 midterms, all selected (${exams.length})`);
-  ok(/^20 selected$|^All exams$/.test(await page.$eval('[data-action="menu"][data-id="exams"] .dd-val', (x) => x.textContent)), 'C88C Exams menu counts only C88C exams');
+  ok(exams.length === 29 && exams.every(([id, on]) => id.startsWith('c88c-') && on) && exams.filter(([id]) => /f$/.test(id)).length === 9,
+    `C88C Exams menu: its 20 midterms and 9 finals, all selected (${exams.length})`);
+  ok(/^29 selected$|^All exams$/.test(await page.$eval('[data-action="menu"][data-id="exams"] .dd-val', (x) => x.textContent)), 'C88C Exams menu counts only C88C exams');
   await page.keyboard.press('Escape'); await wait(80);
-  // Exam Mode: Midterm 1 and Midterm 2 (no Final), each C88C exam naming the CS 61A exam it comes from
+  // generators are not in C88C's scope: no Generators topic (CS 61A has it)
+  await click('[data-action="menu"][data-id="topics"]');
+  const c88Topics = await page.$$eval('.dd-panel input[data-pref="topics"]', (xs) => xs.map((x) => x.value));
+  ok(!c88Topics.includes('generators') && c88Topics.includes('iterators'), `C88C Topics menu: Iterators, no Generators (${c88Topics.join(', ')})`);
+  await page.keyboard.press('Escape'); await wait(80);
+  // Exam Mode: Midterm 1, Midterm 2 and Final, each C88C exam naming the CS 61A exam it comes from
   await click('#mode-exam');
   const kinds = await page.$$eval('input[name="exam-type"]', (xs) => xs.map((x) => x.value));
-  ok(JSON.stringify(kinds) === JSON.stringify(['mt1', 'mt2']), `C88C Exam Mode: Midterm 1 and Midterm 2 only (${kinds})`);
+  ok(JSON.stringify(kinds) === JSON.stringify(['mt1', 'mt2', 'final']), `C88C Exam Mode: Midterm 1, Midterm 2 and Final (${kinds})`);
   ok(!(await page.$eval('.exam-setup', (x) => x.textContent.includes('No Gleam questions'))), 'C88C Exam Mode: no Gleam note');
+  await click('#exam-type-final');
+  const finals = await page.$$eval('input[name="exam-id"]', (xs) => xs.map((x) => x.value));
+  ok(finals.length === 9 && finals.every((id) => /^c88c-(fa|sp)\d\df$/.test(id)), `C88C finals: 9, all C88C copies (${finals.join(', ')})`);
+  const fa25f = await page.$eval('label.kind-opt:has(#exam-id-c88c-fa25f)', (x) => x.textContent.replace(/\s+/g, ' '));
+  ok(/Fall 2025 Final/.test(fa25f) && /CS 61A Fall 2025 Final/.test(fa25f) && /58 points/.test(fa25f),
+    `Fall 2025 Final without generators (Q3 k, l) and CS 61A's out-of-scope parts: 58 points (${fa25f.trim().slice(0, 100)})`);
+  // topic-based exams: no Generators chip for C88C
+  await page.evaluate(() => { const b = document.querySelector('[data-action="exam-kind"][data-v="custom"], #exam-kind-custom, input[name="exam-kind"][value="custom"]'); if (b) b.click(); });
+  await wait(150);
+  const chips = await page.$$eval('.chips [data-action="xtopic"]', (xs) => xs.map((x) => x.dataset.id));
+  ok(chips.length > 0 && !chips.includes('generators') && chips.includes('sql'), `C88C topic-based exam: topic chips with SQL, no Generators (${chips.join(', ')})`);
+  await page.evaluate(() => { const b = document.querySelector('[data-action="exam-kind"][data-v="full"], #exam-kind-full, input[name="exam-kind"][value="full"]'); if (b) b.click(); });
+  await wait(150);
   await click('#exam-type-mt2');
   const fa26 = await page.$eval('label.kind-opt:has(#exam-id-c88c-fa26m2)', (x) => x.textContent.replace(/\s+/g, ' '));
-  ok(/Fall 2026 Midterm 2/.test(fa26) && /CS 61A Fall 2026 Midterm 3/.test(fa26) && /45 points/.test(fa26), `Fall 2026 Midterm 2 is CS 61A's Midterm 3, 45 points (${fa26.trim().slice(0, 90)})`);
+  ok(/Fall 2026 Midterm 2/.test(fa26) && /CS 61A Fall 2026 Midterm 3/.test(fa26) && /40 points/.test(fa26), `Fall 2026 Midterm 2 is CS 61A's Midterm 3, 40 points without its generators Q1 (${fa26.trim().slice(0, 90)})`);
   const fa20 = await page.$eval('label.kind-opt:has(#exam-id-c88c-fa20m2)', (x) => x.textContent.replace(/\s+/g, ' '));
-  ok(/8 questions/.test(fa20) && /42 points/.test(fa20), `Fall 2020 Midterm 2 without its out-of-scope Q1 (nonlocal): 8 questions, 42 points (${fa20.trim().slice(0, 90)})`);
+  ok(/7 questions/.test(fa20) && /38 points/.test(fa20), `Fall 2020 Midterm 2 without its out-of-scope Q1 (nonlocal) and Q2(a) (generators): 7 questions, 38 points (${fa20.trim().slice(0, 90)})`);
   await click('#mode-practice');
   // a C88C practice set: C88C questions, tagged C88C, with Run Code tests carried over from the CS 61A original
   await page.evaluate(() => { document.querySelectorAll('[data-action="lang"][data-v="python"]').forEach((b) => b.click()); });
@@ -161,12 +181,45 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok(/verified test/.test(suite), `C88C copy of CS 61A Fall 2025 MT2 Q4 keeps its Run Code tests (${suite})`);
   const walk = await p2.evaluate(() => ['c88c-fa20m1', 'c88c-fa26m2', 'c88c-fa25m1'].map((id) => window.CS61A_WALKTHROUGHS.getWalkthroughPlaylist(id)));
   ok(walk.every((u) => /^https:\/\/www\.youtube\.com\/playlist\?list=/.test(u || '')), 'C88C exams have their walkthrough playlists');
+  // each C88C final has its CS 61A final's playlist; Fall 2020 has none
+  const fWalk = await p2.evaluate(() => ['fa25f', 'sp25f', 'fa24f', 'sp24f', 'fa23f', 'sp23f', 'fa22f', 'fa21f', 'fa20f']
+    .map((id) => [window.CS61A_WALKTHROUGHS.getWalkthroughPlaylist(`c88c-${id}`), window.CS61A_WALKTHROUGHS.getWalkthroughPlaylist(id)]));
+  ok(fWalk.slice(0, 8).every(([c, a]) => c && c === a) && fWalk[8][0] === null && fWalk[8][1] === null, 'C88C finals: the CS 61A final walkthroughs, none for Fall 2020');
   // every C88C question with an environment diagram to fill in gets the editable diagram workspace, as in CS 61A
   const figs = await p2.evaluate(() => Object.entries(window.CS61A_BANK.PROBLEMS).filter(([id]) => /^c88c-/.test(id)).filter(([, p]) => p.figure).map(([id]) => id));
   const want = ['fa21m1-2', 'fa22m1-2', 'fa23m1-2', 'fa24m1-2', 'fa25m1-2', 'fa26m1-2', 'sp23m1-2', 'sp24m1-2', 'sp25m1-2',
     'fa22m2-2', 'fa23m2-2', 'fa24m2-2', 'fa25m2-2', 'fa26m2-2', 'sp24m2-2', 'sp25m2-2'].map((x) => `c88c-${x}`);
   ok(want.every((id) => figs.includes(id)), `C88C diagram questions have an editable diagram (missing: ${want.filter((id) => !figs.includes(id)).join(', ') || 'none'})`);
   await ctx2.close();
+
+  // SQL Run Code on a C88C final: the copy uses the CS 61A question's verified SQL tests
+  const ctx4 = await browser.createBrowserContext();
+  const p4 = await ctx4.newPage();
+  await welcomeScreen(p4);
+  await p4.setViewport({ width: 1400, height: 900 });
+  p4.on('pageerror', (e) => errors.push(String(e)));
+  await p4.evaluateOnNewDocument(() => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    localStorage.setItem('cs61a-practice:tour', JSON.stringify({ asked: true, on: false, seen: {} }));
+    localStorage.setItem('cs61a-practice:v1', JSON.stringify({ version: 5, prefs: { course: 'c88c', mode: 'practice', timerOn: false },
+      session: { course: 'c88c', ids: ['c88c-fa25f-8a', 'c88c-fa25f-8b'], index: 0, title: 't', answers: {}, timer: null, startedAt: Date.now(), finished: false } }));
+  });
+  await p4.goto(APP_URL);
+  await p4.$eval('[data-action="enter"]', (b) => b.click());
+  await p4.waitForSelector('.resume [data-action="resume"]');
+  await p4.$eval('.resume [data-action="resume"]', (b) => b.click());
+  await p4.waitForSelector('#run-btn', { timeout: 10000 });
+  await p4.$eval('#c-c88c-fa25f-8a-2', (x) => x.click()); await wait(80);
+  await p4.$eval('#c-c88c-fa25f-8b-5', (x) => x.click()); await wait(80);
+  await p4.$eval('#run-btn', (x) => x.click());
+  await p4.waitForFunction(() => {
+    const s = document.querySelector('#run-status');
+    return s && s.textContent && !/Loading|Running/.test(s.textContent) && !document.querySelector('#run-btn').disabled;
+  }, { timeout: 60000 });
+  const sqlTests = await p4.$eval('#tests-summary', (x) => x.textContent).catch(() => '');
+  ok(sqlTests === 'Passed 3/3 tests!', `C88C Fall 2025 Final Q8 (SQL): Run Code passes the CS 61A question's tests (${sqlTests})`);
+  await ctx4.close();
   const ctx3 = await browser.createBrowserContext();
   const p3 = await ctx3.newPage();
   await welcomeScreen(p3);

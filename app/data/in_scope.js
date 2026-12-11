@@ -1,7 +1,8 @@
 // What is in scope for the current exam. Edit this file each semester; question banks never change.
 //
-// The question bank contains past CS 61A Midterm 1, Midterm 2 and Final exams, and C88C's midterm banks (copies of the
-// CS 61A midterms C88C practises with). C88C uses the same rules as CS 61A, without Gleam. In Fall 2026 the Midterm 2
+// The question bank contains past CS 61A Midterm 1, Midterm 2 and Final exams, and C88C's banks (copies of the CS 61A
+// midterms and finals C88C practises with). C88C uses the same rules as CS 61A, plus no Gleam and no generators (see
+// `courses` below; confirmed by the project owner on 2026-12-10). In Fall 2026 the Midterm 2
 // questions are practice for CS 61A Midterm 3 and C88C Midterm 2, which cover about the same material; Midterm 1
 // and Final banks use this semester's topic scope to filter out-of-scope questions.
 //
@@ -15,6 +16,11 @@
 // Shape:
 //   outOfScopeTopics – topic ids (from TOPICS in exams/catalog.json). The topic is shown as not in scope, and a question
 //                      whose topics are all out of scope is hidden even if it is not listed below.
+//   courses          – extra topics a course does not teach, by course id: { c88c: { outOfScopeTopics: [...] } }.
+//                      For that course the topic is not offered, and a question tagged with it is hidden even when it has
+//                      other topics too (a blank in a generator needs generators, whatever else it tests). A question
+//                      that needs the topic without being tagged with it (e.g. a blank inside a generator function) is
+//                      listed below under the course's own ids. Gleam is not listed: C88C has no Gleam at all.
 //   problems         – keyed by PROBLEMS id. Applies to every part of that problem. A note here is shown in the left
 //                      pane: use it when the out-of-scope idea is in the question itself (its text or code).
 //   questions        – keyed by QUESTIONS id (one part). Use this when only some parts are affected. A note here is
@@ -30,15 +36,26 @@
 // Check this file with: node tests/verify_in_scope.js
 
 window.CS61A_SCOPE = {
-  label: 'CS 61A Midterm 3 and Final / C88C Midterm 2 (Fall 2026)',
+  label: 'CS 61A Midterm 3 and Final / C88C Midterm 2 and Final (Fall 2026)',
   source: 'https://edstem.org/us/courses/100850/discussion/8416140',
   outOfScopeTopics: ['efficiency', 'async', 'scheme'],
+  courses: {
+    c88c: { outOfScopeTopics: ['generators'] },
+  },
 
   problems: {
     // ── C88C (data/exams/c88c/) ── C88C's scope is CS 61A's, without Gleam. Its copies of 61A questions follow the
     // entry of the 61A question they were copied from (their `from` id), so they are not listed here again. Only
     // C88C's own transcriptions (Fall 2020 and Fall 2026 Midterm 2) need entries of their own.
     'c88c-fa20m2-1': { status: 'out', reason: 'Blank (a) is `nonlocal o` (nonlocal is out of scope)', source: 'inferred' },
+    // Generators are not in C88C's scope. Parts tagged `generators` are hidden by `courses` above; these problems also
+    // ask for blanks inside a generator function that are tagged with other topics, so the whole problem goes.
+    'c88c-fa21m2-3c': { status: 'out', reason: 'Generators (not in C88C’s scope): every blank is inside the generator `copy`', source: 'inferred' },
+    'c88c-sp25m2-3b': { status: 'out', reason: 'Generators (not in C88C’s scope): `split` is a generator method', source: 'inferred' },
+    'c88c-fa20f-3a': { status: 'out', reason: 'Generators (not in C88C’s scope): `wins` is a generator function', source: 'inferred' },
+    'c88c-fa22f-7a': { status: 'out', reason: 'Generators (not in C88C’s scope): `three_flips` is a generator function', source: 'inferred' },
+    'c88c-sp23f-3b': { status: 'out', reason: 'Generators (not in C88C’s scope): `gen` is a generator function', source: 'inferred' },
+    'c88c-sp25f-6c': { status: 'out', reason: 'Generators (not in C88C’s scope): `terms` is a generator function', source: 'inferred' },
 
     // Spring 2023 Q2 uses __repr__ (the Ed post marks all of Q2)
     'sp23-2a': { status: 'out', reason: 'Uses __repr__', source: 'ed' },

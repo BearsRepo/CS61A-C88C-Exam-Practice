@@ -39,7 +39,7 @@ const URLS = {
 
 // ── Playlist mapping (data only) ──
 ok(Object.entries(URLS).every(([e, u]) => W.getWalkthroughPlaylist(e) === u) && Object.keys(W.PLAYLISTS).filter((e) => !/^c88c-/.test(e)).length === 16, 'the eight midterms and eight finals provided map to their exact playlist URLs, and nothing else is listed for CS 61A');
-ok(Object.keys(W.PLAYLISTS).filter((e) => /^c88c-/.test(e)).length === 20, 'C88C: one playlist for each of its 20 midterms');
+ok(Object.keys(W.PLAYLISTS).filter((e) => /^c88c-/.test(e)).length === 28, 'C88C: one playlist for each of its 20 midterms and 8 of its 9 finals (none for Fall 2020)');
 ok(Object.keys(URLS).every((e) => B.EXAMS[e]), 'every mapped id is an exam id in the question bank');
 ok(['fa20', 'sp22', '', null, undefined, 'constructor', '__proto__', 'toString', 42].every((e) => W.getWalkthroughPlaylist(e) === null), 'unknown or odd exam ids → null');
 const byQ = (qid) => W.getWalkthroughPlaylist(B.PROBLEMS[B.QUESTIONS.find((q) => q.id === qid).problem].exam);

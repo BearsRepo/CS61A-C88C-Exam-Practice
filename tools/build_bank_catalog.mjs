@@ -4,13 +4,13 @@ import { fileURLToPath } from 'node:url';
 
 // Each course has its own folder under app/data/exams/ with its own catalog.json and one folder per exam kind:
 //   cs61a/  mt1, mt2, final (Python and SQL) and gleam (Gleam sources)
-//   c88c/   mt1, mt2 (no Gleam; C88C practises with past CS 61A midterms, copied into its own files)
+//   c88c/   mt1, mt2, final (no Gleam; C88C practises with past CS 61A exams, copied into its own files)
 // Question ids never repeat across courses (C88C ids start with c88c-), so the app can load both catalogs at once.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EXAMS_ROOT = path.join(ROOT, 'app', 'data', 'exams');
 const COURSES = {
   cs61a: { kinds: ['mt1', 'mt2', 'final'], gleam: true },
-  c88c: { kinds: ['mt1', 'mt2'], gleam: false },
+  c88c: { kinds: ['mt1', 'mt2', 'final'], gleam: false },
 };
 
 function fail(message) {
